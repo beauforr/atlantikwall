@@ -1,0 +1,24 @@
+---
+import { url } from '../lib/url';
+---
+
+<dialog class="zoek" aria-label="Zoeken en indeling" data-bron={url('/indeling.json')}>
+  <form>
+    <input
+      type="search"
+      aria-label="Zoek een eenheid"
+      placeholder="Zoek, bv. Breskens of WN 42"
+      autocomplete="off"
+      autocapitalize="off"
+      spellcheck="false"
+      enterkeyhint="go"
+    />
+    <button type="button">Sluiten</button>
+  </form>
+  <div class="zoek-vak"></div>
+</dialog>
+
+<script>
+  import { startZoeken } from '../lib/zoeken';
+  startZoeken(document.querySelector('dialog.zoek')!);
+</script>

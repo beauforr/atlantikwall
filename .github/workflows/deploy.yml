@@ -1,0 +1,160 @@
+name: Site publiceren
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Eén publicatie tegelijk. Komen er intussen nieuwe wijzigingen bij, dan volgt alleen de laatste.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Verwerkt geüploade bestanden en draait npm-pakketten: mag enkel lezen.
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      rapport: ${{ steps.rapport.outputs.tekst }}
+      verwerkt: ${{ steps.verwerkt.outputs.gewijzigd }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+
+      - name: Foto's verkleinen en korte kaartlinks omzetten
+        run: npm run verwerk
+
+      # De job "bewaren" zet deze wijzigingen terug in de repo.
+      - name: Verwerkte bestanden klaarzetten
+        id: verwerkt
+        run: |
+          git add src/uploads src/content
+          if git diff --cached --quiet; then exit 0; fi
+          git diff --cached --binary > verwerkt.patch
+          echo "gewijzigd=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.verwerkt.outputs.gewijzigd == 'true'
+        with:
+          name: verwerkt
+          path: verwerkt.patch
+          retention-days: 1
+
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+        id: pages
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          # Enkel beelden; gelezen inhoud wordt altijd opnieuw opgebouwd.
+          path: |
+            .astro-cache/assets
+            .astro-cache/deel
+          key: beelden-${{ github.run_id }}
+          restore-keys: beelden-
+
+      # Controleert eerst alle inhoud. Bij een fout stopt alles hier en blijft de huidige site online.
+      - name: Controleren en bouwen
+        run: npm run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Foutenrapport doorgeven
+        id: rapport
+        if: failure() && hashFiles('controle-rapport.md') != ''
+        run: |
+          grens="EINDE_$(openssl rand -hex 8)"
+          { echo "tekst<<$grens"; head -c 50000 controle-rapport.md; echo; echo "$grens"; } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
+  # Zet verkleinde foto's en omgezette kaartlinks terug, ook als de inhoud verder een fout bevat.
+  # Een push met GITHUB_TOKEN start geen nieuwe run; de build hierboven gebruikt ze al.
+  # Lukt het niet, dan is dat niet erg: de volgende run probeert het opnieuw.
+  bewaren:
+    needs: build
+    if: ${{ !cancelled() && needs.build.outputs.verwerkt == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: verwerkt
+          path: ${{ runner.temp }}
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for poging in 1 2 3; do
+            git apply --index --include='src/uploads/*' --include='src/content/*' "$RUNNER_TEMP/verwerkt.patch" || break
+            git commit -m "Uploads verwerkt: foto's verkleind, kaartlinks omgezet"
+            git push origin HEAD:main && exit 0
+            git fetch origin main && git reset --hard origin/main
+          done
+          echo "::warning::De verwerkte bestanden konden niet bewaard worden; de volgende run probeert opnieuw."
+
+  deploy:
+    needs: build
+    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deploy
+
+  # De redacteur ziet GitHub niet. Daarom opent een mislukte publicatie een issue (GitHub mailt
+  # de beheerder), en sluit de volgende geslaagde publicatie dat weer.
+  melding:
+    needs: [build, deploy]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TITEL: De site kon niet gepubliceerd worden
+      GELUKT: ${{ needs.deploy.result == 'success' }}
+      RAPPORT: ${{ needs.build.outputs.rapport }}
+      RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - run: |
+          # Via de API: "gh issue list --author" vindt issues van github-actions niet.
+          issue=$(gh api "repos/$GH_REPO/issues?state=open&creator=github-actions%5Bbot%5D&per_page=100" \
+            --jq "map(select(.title == \"$TITEL\"))[0].number // empty")
+          if [ "$GELUKT" = true ]; then
+            if [ -n "$issue" ]; then gh issue close "$issue" --comment "Opgelost: de site is weer gepubliceerd."; fi
+            exit 0
+          fi
+          {
+            echo "De vorige versie van de site staat nog gewoon online. Nieuwe wijzigingen verschijnen pas als dit opgelost is."
+            echo
+            echo "${RAPPORT:-Dit is geen fout in de inhoud maar een technisch probleem. Bekijk het logboek.}"
+            echo
+            echo "[Logboek]($RUN)"
+          } > bericht.md
+          if [ -n "$issue" ]; then gh issue comment "$issue" --body-file bericht.md
+          else gh issue create --title "$TITEL" --body-file bericht.md; fi

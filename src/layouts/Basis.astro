@@ -1,0 +1,107 @@
+---
+import '@fontsource/barlow/latin-400.css';
+import '@fontsource/barlow/latin-600.css';
+import '@fontsource/barlow/latin-ext-400.css';
+import '@fontsource/barlow-condensed/latin-600.css';
+import '@fontsource/barlow-condensed/latin-ext-600.css';
+import '@fontsource/big-shoulders-stencil/latin-700.css';
+import '@fontsource/big-shoulders-stencil/latin-ext-700.css';
+import '../styles/site.css';
+import { getEntry } from 'astro:content';
+import Zoeken from '../components/Zoeken.astro';
+import { url } from '../lib/url';
+
+interface Props {
+  titel?: string;
+  beschrijving?: string;
+  /** Eén niveau hoger. Zonder dit staat de naam van de site in de balk. */
+  omhoog?: { titel: string; href: string };
+  opKaart?: boolean;
+  /** Pad van het deelbeeld onder /deel/; zonder dit het beeld van de startpagina. */
+  deel?: string;
+  /** Geen voettekst, voor de kaart die het hele venster vult. */
+  zonderVoet?: boolean;
+  /** Niet opnemen in zoekmachines. */
+  verborgen?: boolean;
+}
+const { titel, beschrijving, omhoog, opKaart, deel = 'start', zonderVoet, verborgen } = Astro.props;
+const site = (await getEntry('startpagina', 'startpagina'))!.data;
+
+// Wie een link deelt, heeft volledige adressen nodig.
+const volledig = (pad: string) => new URL(pad, Astro.site ?? Astro.url).href;
+const thuis = url('/');
+// De redacteur ziet hieraan of een wijziging al online staat.
+const bijgewerkt = new Intl.DateTimeFormat('nl-BE', {
+  dateStyle: 'long',
+  timeStyle: 'short',
+  timeZone: 'Europe/Brussels',
+}).format(new Date());
+---
+
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titel ? `${titel} – ${site.titel}` : site.titel}</title>
+    {beschrijving && <meta name="description" content={beschrijving} />}
+    {
+      verborgen ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <link rel="canonical" href={volledig(Astro.url.pathname)} />
+      )
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.titel} />
+    <meta property="og:title" content={titel ?? site.titel} />
+    {beschrijving && <meta property="og:description" content={beschrijving} />}
+    <meta property="og:url" content={volledig(Astro.url.pathname)} />
+    <meta property="og:image" content={volledig(url(`/deel/${deel}.jpg`))} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={titel ?? site.titel} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0d0d0c" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="overslaan" href="#inhoud">Naar de inhoud</a>
+    <nav class="balk" aria-label="Hoofdmenu">
+      <a class="thuis" href={thuis} aria-label="Naar de startpagina">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M1 8l7-6 7 6M3.500 6.500V14h9V6.500" />
+        </svg>
+      </a>
+      {
+        omhoog && omhoog.href !== thuis ? (
+          <a class="omhoog" href={omhoog.href} aria-label={`Eén niveau hoger: ${omhoog.titel}`}>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 14V3M3 8l5-5 5 5" />
+            </svg>
+            <span>{omhoog.titel}</span>
+          </a>
+        ) : (
+          <a class="omhoog" href={thuis}>
+            <span>{site.titel}</span>
+          </a>
+        )
+      }
+      <div class="menu">
+        {/* Zonder JavaScript leidt deze link gewoon naar de indeling op de startpagina. */}
+        <a href={url('/#indeling')} data-zoek>Zoeken</a>
+        <a href={url('/kaart/')} aria-current={opKaart ? 'page' : undefined}>Kaart</a>
+      </div>
+    </nav>
+    <slot />
+    {
+      !zonderVoet && (
+        <footer class="voet">
+          <a href={url('/begrippen/')}>Begrippen</a>
+          <p>Laatst bijgewerkt op {bijgewerkt}</p>
+        </footer>
+      )
+    }
+    <Zoeken />
+  </body>
+</html>

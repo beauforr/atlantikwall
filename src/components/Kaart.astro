@@ -1,0 +1,109 @@
+---
+import 'maplibre-gl/dist/maplibre-gl.css';
+import { posities, type Eenheid } from '../lib/boom';
+import { tekens } from '../lib/kaarttekens';
+import { toegangen, toestanden } from '../lib/types.mjs';
+import { url } from '../lib/url';
+
+interface Props {
+  /** De kaart toont deze eenheden met alles eronder, en past haar uitsnede daarop aan. */
+  eenheden: Eenheid[];
+  titel: string;
+  /** Enkel deze eenheden zelf, niet wat eronder hangt. */
+  zonderOnderliggende?: boolean;
+  /** Vult het hele venster (kaartpagina). */
+  vol?: boolean;
+}
+const { eenheden, titel, zonderOnderliggende = false, vol = false } = Astro.props;
+const punten = posities(zonderOnderliggende ? eenheden.map((e) => ({ ...e, kinderen: [] })) : eenheden);
+const lats = punten.map((p) => p.locatie.lat);
+const lngs = punten.map((p) => p.locatie.lng);
+const grenzen = [Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)];
+const legende = [
+  { type: 'Stp.', naam: 'Stützpunkt' },
+  { type: 'WN', naam: 'Widerstandsnest' },
+].map((l) => ({ ...l, aantal: punten.filter((p) => p.type === l.type).length }));
+
+// Filteren heeft enkel zin als de posities op deze kaart van elkaar verschillen.
+const filters = (
+  [
+    { veld: 'toestand', naam: 'Toestand', waarden: toestanden },
+    { veld: 'toegang', naam: 'Toegang', waarden: toegangen },
+  ] as const
+)
+  .map((f) => ({ ...f, waarden: f.waarden.filter((w) => punten.some((p) => p[f.veld] === w)) }))
+  .filter((f) => f.waarden.length && punten.some((p) => p[f.veld] !== f.waarden[0]));
+---
+
+{
+  punten.length > 0 && (
+    <section class:list={['kaart', { vol }]}>
+      {!vol && <h2>{titel}</h2>}
+      <div
+        class="kaart-vlak"
+        role="region"
+        aria-label={`Kaart: ${titel}`}
+        data-kaart
+        data-bron={url('/kaart/posities.json')}
+        data-grenzen={JSON.stringify(grenzen)}
+        data-onder={JSON.stringify(eenheden.map((e) => e.pad))}
+        data-exact={zonderOnderliggende ? '' : undefined}
+        data-vol={vol ? '' : undefined}
+      >
+        <p class="kaart-melding">Kaart laden…</p>
+      </div>
+      <ul class="legende" lang="de">
+        {legende
+          .filter((l) => l.aantal)
+          .map((l) => (
+            <li>
+              <Fragment set:html={tekens[l.type]} />
+              {l.naam} <span class="aantal">{l.aantal}</span>
+            </li>
+          ))}
+      </ul>
+      <div class="kaart-bediening" hidden>
+        <button type="button" data-dichtbij>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 0v4M8 12v4M0 8h4M12 8h4M8 12A4 4 0 108 4a4 4 0 000 8z" />
+          </svg>
+          Bij mij in de buurt
+        </button>
+        {filters.map((f) => (
+          <label>
+            {f.naam}
+            <select data-filter={f.veld}>
+              <option value="">Alles</option>
+              {f.waarden.map((w) => (
+                <option>{w}</option>
+              ))}
+            </select>
+          </label>
+        ))}
+        <p class="kaart-stand" role="status" />
+      </div>
+    </section>
+  )
+}
+
+<script>
+  // De kaartbibliotheek is groot: pas laden als een kaart bijna in beeld komt.
+  const wachter = new IntersectionObserver(
+    (items) => {
+      for (const { isIntersecting, target } of items) {
+        if (!isIntersecting) continue;
+        wachter.unobserve(target);
+        const vlak = target as HTMLElement;
+        import('../lib/kaart')
+          .then(({ maakKaart }) => maakKaart(vlak))
+          .catch((fout) => {
+            console.error(fout);
+            vlak.innerHTML =
+              '<p class="kaart-melding">De kaart kan in deze browser niet geladen worden.</p>';
+          });
+      }
+    },
+    { rootMargin: '300px' },
+  );
+  document.querySelectorAll('[data-kaart]').forEach((vlak) => wachter.observe(vlak));
+</script>

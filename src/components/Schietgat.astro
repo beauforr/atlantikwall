@@ -1,0 +1,12 @@
+---
+// Een getrapt schietgat: per niveau dieper in de hiërarchie komt er een trede bij.
+interface Props {
+  treden: number;
+}
+const treden = Math.min(Astro.props.treden, 7);
+const open = '<div class="trede">'.repeat(treden);
+const dicht = '</div>'.repeat(treden);
+const binnen = await Astro.slots.render('default');
+---
+
+<div class="schietgat" set:html={`${open}<div class="opening">${binnen}</div>${dicht}`} />

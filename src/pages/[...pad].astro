@@ -1,0 +1,120 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Gegevens from '../components/Gegevens.astro';
+import Fotos from '../components/Fotos.astro';
+import Kaart from '../components/Kaart.astro';
+import Lijst from '../components/Lijst.astro';
+import Route from '../components/Route.astro';
+import Schietgat from '../components/Schietgat.astro';
+import Tekst from '../components/Tekst.astro';
+import Basis from '../layouts/Basis.astro';
+import { begripHref } from '../lib/begrippen';
+import { buren, heeftInfopagina, laadBoom, voorouders, type Eenheid } from '../lib/boom';
+import { INFOPAGINA } from '../lib/schema.mjs';
+import { uitleg } from '../lib/types.mjs';
+import { url } from '../lib/url';
+
+export const getStaticPaths = (async () =>
+  (await laadBoom()).alle.map((eenheid) => ({
+    params: { pad: eenheid.pad },
+    props: { eenheid },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  eenheid: Eenheid;
+}
+const { eenheid } = Astro.props;
+const boven = voorouders(eenheid);
+const { kinderen, ouder } = eenheid;
+const { vorige, volgende } = buren(eenheid);
+const heeftInhoud = Boolean(
+  eenheid.tekst.trim() ||
+    eenheid.fotos.length ||
+    eenheid.toestand ||
+    eenheid.toegang ||
+    eenheid.bunkers.length ||
+    eenheid.route,
+);
+const uitlegHref = await begripHref(eenheid.type);
+const isLeeg = !heeftInhoud && !kinderen.length && !heeftInfopagina(eenheid) && !eenheid.locatie;
+---
+
+<Basis
+  titel={eenheid.titel}
+  beschrijving={[
+    [uitleg[eenheid.type], eenheid.gebied].filter(Boolean).join(', '),
+    boven.map((e) => e.titel).join(' › '),
+  ]
+    .filter(Boolean)
+    .join(' · ')}
+  deel={eenheid.pad}
+  omhoog={ouder ?? { titel: 'Overzicht', href: url('/') }}
+>
+  <header class="wand">
+    <Route eenheden={boven} />
+    <Schietgat treden={boven.length + 1}>
+      <p class="soort" lang="de">
+        {uitlegHref ? <a href={uitlegHref}>{uitleg[eenheid.type]}</a> : uitleg[eenheid.type]}
+      </p>
+      <h1 lang="de">{eenheid.titel}</h1>
+      {eenheid.gebied && <p>{eenheid.gebied}</p>}
+    </Schietgat>
+  </header>
+  <main id="inhoud">
+    {
+      heeftInfopagina(eenheid) && (
+        <a class="infoknop" href={`${eenheid.href}${INFOPAGINA}/`}>
+          <span>Bezettende troepen</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M5 2l6 6-6 6" />
+          </svg>
+        </a>
+      )
+    }
+    {/* Eerst de weg naar beneden, dan de beschrijving; op een breed scherm naast elkaar. */}
+    <div class:list={['inhoud', { naast: heeftInhoud && kinderen.length > 0 }]}>
+      {
+        kinderen.length > 0 && (
+          <section>
+            <h2>Onderliggende eenheden</h2>
+            {heeftInhoud && kinderen.length > 3 && (
+              <a class="spring" href="#beschrijving">
+                Naar de beschrijving
+              </a>
+            )}
+            <Lijst eenheden={kinderen} />
+          </section>
+        )
+      }
+      {
+        heeftInhoud && (
+          <div id="beschrijving" class="beschrijving">
+            <Gegevens eenheid={eenheid} />
+            <Tekst markdown={eenheid.tekst} />
+            <Fotos fotos={eenheid.fotos} bij={eenheid.titel} />
+          </div>
+        )
+      }
+    </div>
+    {isLeeg && <p class="leeg">Over deze eenheid staat nog geen informatie op de site.</p>}
+    <Kaart eenheden={[eenheid]} titel={kinderen.length ? `Posities in ${eenheid.titel}` : 'Ligging'} />
+    {
+      (vorige || volgende) && (
+        <nav class="buren" aria-label={`Andere eenheden in ${ouder!.titel}`}>
+          {vorige && (
+            <a href={vorige.href} rel="prev">
+              <span>Vorige</span>
+              {vorige.titel}
+            </a>
+          )}
+          {volgende && (
+            <a href={volgende.href} rel="next">
+              <span>Volgende</span>
+              {volgende.titel}
+            </a>
+          )}
+        </nav>
+      )
+    }
+  </main>
+</Basis>

@@ -1,0 +1,21 @@
+---
+import type { Eenheid } from '../lib/boom';
+import { url } from '../lib/url';
+
+interface Props {
+  eenheden: Eenheid[];
+}
+---
+
+<nav class="route" aria-label="Kruimelpad">
+  <ol>
+    <li><a href={url('/')}>Start</a></li>
+    {
+      Astro.props.eenheden.map((e) => (
+        <li>
+          <a href={e.href}>{e.titel}</a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

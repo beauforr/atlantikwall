@@ -1,0 +1,52 @@
+---
+import { getEntry } from 'astro:content';
+import Kaart from '../components/Kaart.astro';
+import Lijst from '../components/Lijst.astro';
+import Schietgat from '../components/Schietgat.astro';
+import Tekst from '../components/Tekst.astro';
+import Basis from '../layouts/Basis.astro';
+import { bunkertypes, laadBoom } from '../lib/boom';
+import { url } from '../lib/url';
+
+const { data, body } = (await getEntry('startpagina', 'startpagina'))!;
+const { wortels } = await laadBoom();
+---
+
+<Basis beschrijving={data.ondertitel}>
+  <header class="wand start">
+    <Schietgat treden={4}>
+      <h1>{data.titel}</h1>
+      {data.ondertitel && <p>{data.ondertitel}</p>}
+    </Schietgat>
+  </header>
+  <main id="inhoud">
+    <Tekst markdown={body} />
+    <a class="zoekveld" href="#indeling" data-zoek>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l4 4M7 12A5 5 0 107 2a5 5 0 000 10z"></path></svg>
+      Zoek een plaats, Stützpunkt of Widerstandsnest
+    </a>
+    <section id="indeling">
+      <h2>Indeling</h2>
+      <Lijst eenheden={wortels} />
+    </section>
+    <div class="knoppen">
+      {
+        [
+          bunkertypes(wortels).length > 0 && { naam: 'Bunkertypes', pad: '/bunkertypes/' },
+          { naam: 'Begrippen', pad: '/begrippen/' },
+        ].map(
+          (k) =>
+            k && (
+              <a class="infoknop" href={url(k.pad)}>
+                <span>{k.naam}</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M5 2l6 6-6 6" />
+                </svg>
+              </a>
+            ),
+        )
+      }
+    </div>
+    <Kaart eenheden={wortels} titel="Alle posities" />
+  </main>
+</Basis>

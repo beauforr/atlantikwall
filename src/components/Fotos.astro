@@ -1,0 +1,41 @@
+---
+import { responsief } from '../lib/fotos';
+
+interface Props {
+  fotos: { foto: string; bijschrift?: string }[];
+  /** Waar de foto's bij horen; beschrijft een foto zonder bijschrift. */
+  bij: string;
+}
+const { fotos, bij } = Astro.props;
+const sizes = fotos.length > 1 ? '(min-width: 48rem) 30rem, 100vw' : '(min-width: 64rem) 60rem, 100vw';
+const beelden = await Promise.all(
+  fotos.map(async (f) => ({
+    ...f,
+    ...(await responsief(f.foto, sizes)),
+    alt: f.bijschrift ?? `Foto van ${bij}`,
+  })),
+);
+---
+
+{
+  beelden.length > 0 && (
+    <div class:list={['fotos', { enkel: beelden.length === 1 }]}>
+      {beelden.map((b) => (
+        <figure>
+          <a href={b.src} aria-label={`Foto vergroten: ${b.alt}`}>
+            <img
+              src={b.src}
+              srcset={b.srcset}
+              sizes={b.sizes}
+              width={b.width}
+              height={b.height}
+              alt={b.alt}
+              loading="lazy"
+            />
+          </a>
+          {b.bijschrift && <figcaption>{b.bijschrift}</figcaption>}
+        </figure>
+      ))}
+    </div>
+  )
+}

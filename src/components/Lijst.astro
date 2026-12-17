@@ -1,0 +1,41 @@
+---
+import { voorouders, voorproef, type Eenheid } from '../lib/boom';
+import { verklein } from '../lib/fotos';
+
+interface Props {
+  eenheden: Eenheid[];
+  /** Toont waar de eenheid onder hangt, voor lijsten die dwars door de boom gaan. */
+  metRoute?: boolean;
+}
+const { eenheden, metRoute } = Astro.props;
+const rijen = await Promise.all(
+  eenheden.map(async (e) => ({
+    ...e,
+    beeld: e.fotos[0] && (await verklein(e.fotos[0].foto, 176)),
+    onder: metRoute
+      ? voorouders(e)
+          .map((v) => v.titel)
+          .join(' › ')
+      : [e.gebied, voorproef(e)].filter(Boolean).join(' · '),
+  })),
+);
+---
+
+<ul class="planken">
+  {
+    rijen.map((e) => (
+      <li>
+        <a href={e.href}>
+          {e.beeld && <img src={e.beeld.src} alt="" width="88" height="88" loading="lazy" />}
+          <span class="plank-tekst">
+            <span class="plank-naam">{e.titel}</span>
+            {e.onder && <span class="plank-onder">{e.onder}</span>}
+          </span>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M5 2l6 6-6 6" />
+          </svg>
+        </a>
+      </li>
+    ))
+  }
+</ul>

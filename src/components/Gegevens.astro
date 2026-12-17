@@ -1,0 +1,58 @@
+---
+import { bunkerHref, type Eenheid } from '../lib/boom';
+
+interface Props {
+  eenheid: Eenheid;
+}
+const { toestand, toegang, bunkers, route, locatie } = Astro.props.eenheid;
+---
+
+{
+  (toestand || toegang || bunkers.length > 0) && (
+    <dl class="gegevens">
+      {toestand && (
+        <div>
+          <dt>Toestand</dt>
+          <dd>{toestand}</dd>
+        </div>
+      )}
+      {toegang && (
+        <div>
+          <dt>Toegang</dt>
+          <dd>{toegang}</dd>
+        </div>
+      )}
+      {bunkers.length > 0 && (
+        <div>
+          <dt>Bunkertypes</dt>
+          <dd>
+            <ul>
+              {bunkers.map(({ type, aantal }) => (
+                <li>
+                  {aantal && `${aantal} × `}
+                  <a href={bunkerHref(type)}>{type}</a>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      )}
+    </dl>
+  )
+}
+{
+  route && locatie && (
+    <a
+      class="infoknop route-knop"
+      rel="noopener noreferrer"
+      href={`https://www.google.com/maps/dir/?api=1&destination=${locatie.lat},${locatie.lng}`}
+    >
+      <span>
+        Route hierheen <small>via Google Maps</small>
+      </span>
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M3 13L13 3M6 3h7v7" />
+      </svg>
+    </a>
+  )
+}

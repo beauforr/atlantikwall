@@ -1,0 +1,27 @@
+---
+import { responsief } from '../lib/fotos';
+import { maakHtml, uploadsIn, vervangUploads } from '../lib/tekst.mjs';
+import { url } from '../lib/url';
+
+interface Props {
+  markdown?: string;
+}
+
+// Foto's in de tekst verkleinen, en interne links laten werken onder /<repo>/.
+let html = maakHtml(Astro.props.markdown);
+const beelden = new Map(
+  await Promise.all(
+    uploadsIn(html).map(
+      async (pad: string) =>
+        [pad, await responsief(pad, '(min-width: 48rem) 44rem, 100vw')] as const,
+    ),
+  ),
+);
+html = vervangUploads(html, (pad: string) => {
+  const b = beelden.get(pad)!;
+  return `src="${b.src}" ${b.srcset ? `srcset="${b.srcset}" sizes="${b.sizes}"` : ''} width="${b.width}" height="${b.height}" loading="lazy"`;
+});
+html = html.replace(/href="(\/[^/"][^"]*)"/g, (_: string, pad: string) => `href="${url(pad)}"`);
+---
+
+{html && <div class="tekst" set:html={html} />}

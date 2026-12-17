@@ -1,0 +1,249 @@
+# Configuratie van Pages CMS (https://app.pagescms.org).
+# De veldnamen (name) horen bij src/lib/schema.mjs; labels en uitleg mag je vrij aanpassen.
+
+media:
+  - name: fotos
+    label: Foto's
+    input: src/uploads
+    output: /uploads
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+
+# Geen commit.identity: user instellen: dan komen naam en e-mailadres van de redacteur in de
+# openbare geschiedenis van de repo.
+
+components:
+  fotos:
+    label: Foto's
+    type: object
+    list:
+      collapsible:
+        summary: '{index}. {bijschrift}'
+    fields:
+      - name: foto
+        label: Foto
+        type: image
+        required: true
+      - name: bijschrift
+        label: Bijschrift
+        description: >-
+          Wat is er te zien? Staat onder de foto, en wordt voorgelezen aan wie de foto niet kan zien.
+        type: string
+
+content:
+  # Enkel om te lezen. De tekst zelf staat in HANDLEIDING.md.
+  - name: handleiding
+    label: Handleiding
+    icon: HelpCircle
+    type: file
+    path: HANDLEIDING.md
+    operations: false
+    fields:
+      - name: body
+        label: Zo werkt het
+        type: rich-text
+        readonly: true
+        options:
+          switcher: false
+
+  - name: eenheden
+    label: Eenheden
+    icon: HierarchySquare01
+    type: collection
+    path: src/content/eenheden
+    # Elke eenheid is een map met index.md; onderliggende eenheden zitten in die map.
+    filename: '{primary}/index.md'
+    create:
+      label: Nieuw AOK (hoogste niveau)
+    operations:
+      rename: false
+    view:
+      layout: tree
+      node:
+        filename: index.md
+        hideDirs: nodes
+      primary: titel
+      fields: [titel, type, volgorde]
+      sort: [volgorde, titel]
+      search: [titel, gebied]
+      default:
+        sort: volgorde
+        order: asc
+    fields:
+      - name: titel
+        label: Naam
+        description: >-
+          Zoals ze op de site moet staan, bv. **Stp. Gruppe Breskens** of **WN 42**. Het webadres
+          ontstaat uit de eerste naam en verandert later niet meer mee.
+        type: string
+        required: true
+        options:
+          maxlength: 100
+      - name: type
+        label: Type
+        type: select
+        required: true
+        options:
+          # Nieuw type nodig? Voeg hier een regel toe; de site neemt ze vanzelf over.
+          # Het deel na " – " verschijnt op de site als uitleg bij de afkorting.
+          values:
+            - { value: WN, label: WN – Widerstandsnest }
+            - { value: Stp., label: Stp. – Stützpunkt }
+            - { value: Stp. Gruppe, label: Stp. Gruppe – Stützpunktgruppe }
+            - { value: K.V. Untergruppe, label: K.V. Untergruppe – Küstenverteidigungsuntergruppe }
+            - { value: K.V. Gruppe, label: K.V. Gruppe – Küstenverteidigungsgruppe }
+            - { value: Unterabschnitt, label: Unterabschnitt }
+            - { value: Abschnitt, label: Abschnitt }
+            - { value: Festung, label: Festung }
+            - { value: Verteidigungsbereich, label: Verteidigungsbereich }
+            - { value: Verteidigungsstab, label: Verteidigungsstab }
+            - { value: Stadtverteidigungsraum, label: Stadtverteidigungsraum }
+            - { value: Sector, label: Sector }
+            - { value: KVA, label: KVA – Küstenverteidigungsabschnitt }
+            - { value: AOK, label: AOK – Armeeoberkommando }
+            - { value: Wbfh., label: Wbfh. – Wehrmachtbefehlshaber }
+      - name: gebied
+        label: Gebied of plaats
+        description: Niet verplicht, bv. **Hardelot – Merlimont**.
+        type: string
+      - name: locatie
+        label: Locatie op de kaart
+        description: >-
+          Enkel voor een **Stp.** of **WN**. Plak een Google Maps-link, of coördinaten zoals
+          **51.40123, 3.54321**. Tip: klik in Google Maps met de rechtermuisknop op de plek en
+          klik op de coördinaten om ze te kopiëren.
+        type: string
+        pattern:
+          # Vangt enkel grove fouten op; de site controleert daarna grondig.
+          regex: '^.*(https?://\S+|\d+[.,°]\d*\D+\d+).*$'
+          message: Plak een Google Maps-link of twee getallen, bv. 51.40123, 3.54321
+      - name: toestand
+        label: Toestand
+        description: Niet verplicht. Bezoekers kunnen er op de kaart op filteren.
+        type: select
+        options:
+          # Bij "Verdwenen" en "Privéterrein" toont de site geen routeknop (GEEN_ROUTE in
+          # src/lib/schema.mjs). Hernoem je die, pas ze dan ook daar aan.
+          values: [Goed bewaard, Beschadigd, Ruïne, Verdwenen]
+      - name: toegang
+        label: Toegang
+        description: Niet verplicht. Bezoekers kunnen er op de kaart op filteren.
+        type: select
+        options:
+          values: [Vrij toegankelijk, Museum, Enkel van buitenaf te zien, Privéterrein]
+      - name: bunkers
+        label: Bunkertypes
+        description: >-
+          Niet verplicht. Elk type krijgt vanzelf een eigen pagina met alle plaatsen waar het
+          voorkomt. **R621**, **R 621** en **Regelbau 621** tellen als hetzelfde type.
+        type: object
+        list:
+          collapsible:
+            summary: '{type}'
+        fields:
+          - name: type
+            label: Type
+            description: Bv. **R621**, **L409** of **Vf2a**.
+            type: string
+            required: true
+            options:
+              maxlength: 100
+          - name: aantal
+            label: Aantal
+            description: Leeg laten als het niet bekend is.
+            type: number
+      - name: body
+        label: Beschrijving
+        type: rich-text
+        options:
+          switcher: false
+      - name: fotos
+        component: fotos
+        description: De eerste foto verschijnt ook in de lijsten en op de kaart.
+      - name: infopagina
+        label: Infopagina over de bezettende troepen
+        description: >-
+          Voor een AOK of KVA. Zodra hier iets staat, krijgt deze eenheid op de site een aparte
+          pagina "Bezettende troepen".
+        type: object
+        fields:
+          - name: tekst
+            label: Tekst
+            type: rich-text
+            options:
+              switcher: false
+          - name: fotos
+            component: fotos
+      - name: volgorde
+        label: Volgorde
+        description: >-
+          Niet verplicht. Laagste getal staat eerst; zonder getal volgt de eenheid daarna, op naam.
+        type: number
+      - name: verberg
+        label: Niet tonen op de site
+        description: >-
+          Lege velden verschijnen sowieso niet. Kies hier wat **wel ingevuld** is maar (nog) niet op
+          de site mag. Het blijft bewaard in het openbare archief van de site: zet hier dus niets
+          geheims.
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: gebied, label: Gebied of plaats }
+            - { value: locatie, label: Locatie op de kaart }
+            - { value: toestand, label: Toestand }
+            - { value: toegang, label: Toegang }
+            - { value: bunkers, label: Bunkertypes }
+            - { value: beschrijving, label: Beschrijving }
+            - { value: fotos, label: Foto's }
+            - { value: infopagina, label: Infopagina }
+
+  - name: startpagina
+    label: Startpagina
+    icon: Home01
+    type: file
+    path: src/content/startpagina.md
+    operations: false
+    fields:
+      - name: titel
+        label: Titel van de site
+        type: string
+        required: true
+      - name: ondertitel
+        label: Ondertitel
+        type: string
+      - name: body
+        label: Inleiding
+        type: rich-text
+        options:
+          switcher: false
+
+  - name: begrippen
+    label: Begrippen
+    icon: Book02
+    type: file
+    path: src/content/begrippen.md
+    operations: false
+    fields:
+      - name: begrippen
+        label: Begrippen
+        description: De volgorde maakt niet uit; de site zet ze alfabetisch.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{naam}'
+        fields:
+          - name: naam
+            label: Begrip
+            description: Voluit, bv. **Widerstandsnest**.
+            type: string
+            required: true
+          - name: afkorting
+            label: Afkorting
+            description: Niet verplicht, bv. **WN**.
+            type: string
+          - name: uitleg
+            label: Uitleg
+            type: text
+            required: true

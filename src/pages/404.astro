@@ -1,0 +1,17 @@
+---
+import Schietgat from '../components/Schietgat.astro';
+import Basis from '../layouts/Basis.astro';
+import { url } from '../lib/url';
+---
+
+<Basis titel="Pagina niet gevonden" verborgen>
+  <header class="wand">
+    <Schietgat treden={2}>
+      <h1>Pagina niet gevonden</h1>
+      <p>Misschien is deze eenheid hernoemd of verplaatst.</p>
+    </Schietgat>
+  </header>
+  <main id="inhoud">
+    <a class="infoknop" href={url('/')}><span>Naar het overzicht</span></a>
+  </main>
+</Basis>

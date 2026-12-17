@@ -1,0 +1,230 @@
+import { after, before, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import sharp from 'sharp';
+import { controleerInhoud } from '../src/lib/controle.mjs';
+
+let wortel;
+before(() => (wortel = mkdtempSync(join(tmpdir(), 'controle-'))));
+after(() => rmSync(wortel, { recursive: true, force: true }));
+
+/** Controleert een minisite met een geldige AOK plus de gegeven bestanden. */
+async function fouten(bestanden) {
+  rmSync(join(wortel, 'src'), { recursive: true, force: true });
+  rmSync(join(wortel, 'omleidingen.json'), { force: true });
+  mkdirSync(join(wortel, 'src/uploads'), { recursive: true });
+  const echt = await sharp({ create: { width: 8, height: 8, channels: 3, background: '#888' } })
+    .jpeg()
+    .toBuffer();
+  const alles = {
+    'src/content/startpagina.md': '---\ntitel: Test\n---\n',
+    'src/content/begrippen.md': '---\nbegrippen: []\n---\n',
+    'src/content/eenheden/aok/index.md': '---\ntitel: AOK\ntype: AOK\n---\n',
+    'src/uploads/echt.jpg': echt,
+    ...bestanden,
+  };
+  for (const [pad, inhoud] of Object.entries(alles)) {
+    mkdirSync(dirname(join(wortel, pad)), { recursive: true });
+    writeFileSync(join(wortel, pad), inhoud ?? echt);
+  }
+  return (await controleerInhoud(wortel)).fouten.map((f) => `${f.waar}: ${f.wat}`);
+}
+const wn = (kop, tekst = '') => ({
+  'src/content/eenheden/aok/wn/index.md': `---\n${kop}\n---\n${tekst}`,
+});
+
+/** Een tak onder de AOK: elk volgend type hangt onder het vorige. */
+const tak = (...types) =>
+  Object.fromEntries(
+    types.map((type, n) => [
+      `src/content/eenheden/aok/${types
+        .slice(0, n + 1)
+        .map((_, i) => `n${i}`)
+        .join('/')}/index.md`,
+      `---\ntitel: ${type} ${n}\ntype: ${type}\n---\n`,
+    ]),
+  );
+
+const goed = {
+  'enkel naam en type': wn('titel: WN 1\ntype: WN'),
+  'leeg gelaten velden': wn(
+    "titel: WN 1\ntype: WN\ngebied: ''\nlocatie: ''\nvolgorde: null\nfotos: []\ninfopagina:\n  tekst: ''\n  fotos: []",
+  ),
+  'alle keuzevelden en bunkertypes': wn(
+    'titel: WN 1\ntype: WN\ntoestand: Ruïne\ntoegang: Museum\nbunkers:\n  - type: 621\n  - type: Vf2a\n    aantal: 3',
+  ),
+  'leeg gelaten keuzevelden': wn(
+    "titel: WN 1\ntype: WN\ntoestand: ''\ntoegang: null\nbunkers: []\nverberg: []",
+  ),
+  'ontbrekende foto in een verborgen onderdeel': wn(
+    'titel: WN 1\ntype: WN\nfotos:\n  - foto: /uploads/weg.jpg\nverberg: [fotos]',
+  ),
+  'namen met bijzondere tekens': Object.fromEntries(
+    Object.entries({
+      's-gravenhage': "'s Gravenhage",
+      'aber-wrac-h': "Aber Wrac'h",
+      'großer-bar': 'Großer Bär',
+      'œuvre': 'Œuvre',
+      'a-b': 'a --- b',
+    }).map(([map, titel]) => [
+      `src/content/eenheden/aok/${map}/index.md`,
+      `---\ntitel: "${titel}"\ntype: WN\n---\n`,
+    ]),
+  ),
+  'zelfde naam op een andere plaats': {
+    'src/content/eenheden/b/index.md': '---\ntitel: B\ntype: AOK\n---\n',
+    'src/content/eenheden/b/wn/index.md': '---\ntitel: WN 1\ntype: WN\n---\n',
+    ...wn('titel: WN 1\ntype: WN'),
+  },
+  'omleiding naar een verhuisde eenheid': {
+    ...wn('titel: WN 1\ntype: WN'),
+    'omleidingen.json': '{"oud/wn":"aok/wn"}',
+  },
+  'foto met een spatie in de naam, in de tekst': {
+    ...wn('titel: WN 1\ntype: WN', '![x](</uploads/mijn foto (1).jpg>)'),
+    'src/uploads/mijn foto (1).jpg': null,
+  },
+  'naam die op een getal lijkt': wn('titel: 1944\ntype: WN'),
+  'foto in veld en in tekst': wn(
+    'titel: WN 1\ntype: WN\nfotos:\n  - foto: /uploads/echt.jpg',
+    '![a](/uploads/echt.jpg)',
+  ),
+  'geplakte Google Maps-link': wn(
+    'titel: WN 1\ntype: WN\nlocatie: https://www.google.com/maps/@51.4,3.5,15z',
+  ),
+  'Stp. Gruppe onder Unterabschnitt onder KVA': tak(
+    'KVA',
+    'Unterabschnitt',
+    'Stp. Gruppe',
+    'Stp.',
+    'WN',
+  ),
+  'types zonder vaste rang ertussen': tak(
+    'KVA',
+    'Verteidigungsbereich',
+    'Sector',
+    'Stp. Gruppe',
+    'WN',
+  ),
+};
+for (const [naam, bestanden] of Object.entries(goed)) {
+  test(`aanvaardt: ${naam}`, async () => assert.deepEqual(await fouten(bestanden), []));
+}
+
+const fout = {
+  'dubbele naam op dezelfde plaats': [
+    { ...wn('titel: WN 9\ntype: WN'), 'src/content/eenheden/aok/wn-1/index.md': '---\ntitel: wn  9\ntype: WN\n---\n' },
+    /bestaat al op deze plaats \(src\/content\/eenheden\/aok\/wn\/index.md\)/,
+  ],
+  'mapnaam die geen webadres is': [
+    { 'src/content/eenheden/aok/WN 1/index.md': '---\ntitel: WN 1\ntype: WN\n---\n' },
+    /mag enkel kleine letters/,
+  ],
+  'veel te lange naam': [wn(`titel: ${'x'.repeat(120)}\ntype: WN`), /"Naam" mag hoogstens 100 tekens/],
+  'afbeelding van een andere site': [
+    wn('titel: WN 1\ntype: WN', '![x](https://example.com/a.jpg)'),
+    /niet geüpload is \(https:\/\/example.com\/a.jpg\)/,
+  ],
+  'geplakte afbeelding zonder bestand': [
+    wn('titel: WN 1\ntype: WN', '![x](data:image/png;base64,AAAA)'),
+    /niet geüpload is\. Verwijder/,
+  ],
+  'svg met de naam van een png': [
+    {
+      ...wn('titel: WN 1\ntype: WN\nfotos:\n  - foto: /uploads/nep.png'),
+      'src/uploads/nep.png': '<svg xmlns="http://www.w3.org/2000/svg" width="5" height="5"></svg>',
+    },
+    /in werkelijkheid een svg-bestand/,
+  ],
+  'omleiding naar een onbestaand adres': [
+    { 'omleidingen.json': '{"oud":"aok/weg"}' },
+    /omleidingen.json: het nieuwe adres "aok\/weg" bestaat niet/,
+  ],
+  'omleiding van een bestaand adres': [
+    { ...wn('titel: WN 1\ntype: WN'), 'omleidingen.json': '{"aok/wn":"aok"}' },
+    /bestaat nog als eenheid/,
+  ],
+  'lege naam': [wn("titel: ''\ntype: WN"), /"Naam" is verplicht/],
+  'onbekend type': [wn('titel: WN 1\ntype: Bunker'), /"Type".*moet een van deze zijn/],
+  'omgewisselde coördinaten': [
+    wn('titel: WN 1\ntype: WN\nlocatie: 3.54321, 51.40123'),
+    /^WN 1 .*"Locatie".*omgewisseld/,
+  ],
+  'coördinaten buiten het gebied': [
+    wn('titel: WN 1\ntype: WN\nlocatie: 40.7, -74.0'),
+    /buiten het gebied/,
+  ],
+  'locatie bij een hogere eenheid': [
+    wn('titel: G\ntype: Stp. Gruppe\nlocatie: 51.4, 3.5'),
+    /enkel bij Stp. of WN/,
+  ],
+  'begrip zonder uitleg': [
+    { 'src/content/begrippen.md': '---\nbegrippen:\n  - naam: Festung\n---\n' },
+    /"Begrippen › nr. 1 › Uitleg" is verplicht/,
+  ],
+  'onbekende toestand': [
+    wn('titel: WN 1\ntype: WN\ntoestand: Mooi'),
+    /"Toestand" moet een van deze zijn/,
+  ],
+  'lege rij bij bunkertypes': [
+    wn('titel: WN 1\ntype: WN\nbunkers:\n  - aantal: 2'),
+    /"Bunkertypes › nr. 1 › Type" vul een type in/,
+  ],
+  'onmogelijk aantal bunkers': [
+    wn('titel: WN 1\ntype: WN\nbunkers:\n  - type: R621\n    aantal: 0'),
+    /"Bunkertypes › nr. 1 › Aantal" moet minstens 1 zijn/,
+  ],
+  'onleesbare korte link': [
+    wn('titel: WN 1\ntype: WN\nlocatie: https://maps.app.goo.gl/x'),
+    /kon niet gelezen worden/,
+  ],
+  'verwijderde foto': [
+    wn('titel: WN 1\ntype: WN\nfotos:\n  - foto: /uploads/weg.jpg'),
+    /bestaat niet \(meer\)/,
+  ],
+  'lege rij bij foto’s': [
+    wn('titel: WN 1\ntype: WN\nfotos:\n  - bijschrift: x'),
+    /"Foto’s › nr. 1 › Foto" kies een foto/,
+  ],
+  'verwijderde foto in tekst': [
+    wn('titel: WN 1\ntype: WN', '![a](/uploads/weg.jpg)'),
+    /bestaat niet \(meer\)/,
+  ],
+  'verwijderde foto op infopagina': [
+    wn('titel: K\ntype: KVA\ninfopagina:\n  fotos:\n    - foto: /uploads/weg.jpg'),
+    /bestaat niet \(meer\)/,
+  ],
+  'beschadigde foto': [
+    {
+      ...wn('titel: WN 1\ntype: WN\nfotos:\n  - foto: /uploads/nep.jpg'),
+      'src/uploads/nep.jpg': 'geen foto',
+    },
+    /beschadigd/,
+  ],
+  'kapotte YAML': [wn('titel: [kapot\ntype: WN'), /onleesbaar/],
+  'verwijderde bovenliggende eenheid': [
+    { 'src/content/eenheden/aok/weg/wn/index.md': '---\ntitel: WN 1\ntype: WN\n---\n' },
+    /eenheden\/aok\/weg: deze eenheid is verwijderd/,
+  ],
+  'hogere eenheid onder een lagere': [
+    tak('Stp. Gruppe', 'Unterabschnitt'),
+    /^Unterabschnitt 1 .*\(Unterabschnitt\) staat hoger dan Stp. Gruppe .*onder "Stp. Gruppe 0"/,
+  ],
+  'hogere eenheid onder een lagere, met een niveau ertussen': [
+    tak('Stp. Gruppe', 'Sector', 'KVA'),
+    /^KVA 2 .*staat hoger dan Stp. Gruppe/,
+  ],
+  'gereserveerde naam': [
+    { 'src/content/eenheden/kaart/index.md': '---\ntitel: Kaart\ntype: AOK\n---\n' },
+    /gereserveerd/,
+  ],
+};
+for (const [naam, [bestanden, melding]] of Object.entries(fout)) {
+  test(`weigert met uitleg: ${naam}`, async () => {
+    const gevonden = await fouten(bestanden);
+    assert.equal(gevonden.length, 1, gevonden.join('\n'));
+    assert.match(gevonden[0], melding);
+  });
+}

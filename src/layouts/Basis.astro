@@ -91,6 +91,13 @@ const bijgewerkt = new Intl.DateTimeFormat('nl-BE', {
         {/* Zonder JavaScript leidt deze link gewoon naar de indeling op de startpagina. */}
         <a href={url('/#indeling')} data-zoek>Zoeken</a>
         <a href={url('/kaart/')} aria-current={opKaart ? 'page' : undefined}>Kaart</a>
+        <a
+          class="breed"
+          href={url('/begrippen/')}
+          aria-current={Astro.url.pathname.replace(/\/?$/, '/') === url('/begrippen/') ? 'page' : undefined}
+        >
+          Begrippen
+        </a>
       </div>
     </nav>
     <slot />

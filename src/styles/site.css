@@ -116,6 +116,15 @@ a {
 .balk .menu a:last-child {
   padding-right: var(--marge);
 }
+/* Op een telefoon is er geen plaats naast de weg omhoog; daar staat Begrippen onderaan de pagina. */
+@media (max-width: 40rem) {
+  .balk .menu .breed {
+    display: none;
+  }
+  .balk .menu a:nth-last-child(2) {
+    padding-right: var(--marge);
+  }
+}
 .balk a:hover,
 .balk a[aria-current] {
   background: #2c2b29;

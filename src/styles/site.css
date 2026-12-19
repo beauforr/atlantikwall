@@ -1726,7 +1726,8 @@ figcaption {
   html:has(.kaart.vol) .zoek-duim {
     display: none;
   }
-  .naar-boven {
+  /* Met html ervoor: wint van de gewone regel voor .naar-boven, die later in dit bestand staat. */
+  html .naar-boven {
     right: calc(max(1rem, env(safe-area-inset-right)) + 4.25rem);
     bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 0.25rem);
   }
@@ -2899,8 +2900,9 @@ html:active-view-transition-type(terug)::view-transition-new(root) {
 }
 .naar-boven .vulling {
   stroke: var(--signaal);
-  stroke-dasharray: 100;
-  stroke-dashoffset: calc(100 - var(--gelezen, 0) * 100);
+  /* De rand is 204 eenheden lang (25,5 + 51 + 51 + 51 + 25,5). Met eenheden en zonder pathLength: zo rekent elke browser hetzelfde. */
+  stroke-dasharray: 204px;
+  stroke-dashoffset: calc(204px - var(--gelezen, 0) * 204px);
 }
 
 /* Lijsten: de foto zoomt wat in, de pijl schuift op */

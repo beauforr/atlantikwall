@@ -208,7 +208,6 @@ const talen = TALEN.map((tl) => ({ taal: tl, naam: vertaler(tl)('taalnaam'), hre
         <footer class="voet">
           <nav aria-label={t('naslag')}>
             {naslag.map((n) => <a href={n.href}>{n.naam}</a>)}
-            <a href={link('/rss.xml', taal)} type="application/rss+xml">RSS</a>
           </nav>
           <p>{t('bijgewerkt', bijgewerkt)}</p>
         </footer>
@@ -222,7 +221,7 @@ const talen = TALEN.map((tl) => ({ taal: tl, naam: vertaler(tl)('taalnaam'), hre
       {/* De rand vult zich terwijl je leest (--gelezen, zie bediening.ts). */}
       <svg class="gelezen" viewBox="0 0 54 54" aria-hidden="true">
         <path class="spoor" d="M27 1.5h25.5v51h-51v-51z"></path>
-        <path class="vulling" d="M27 1.5h25.5v51h-51v-51z" pathLength="100"></path>
+        <path class="vulling" d="M27 1.5h25.5v51h-51v-51z"></path>
       </svg>
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M3 8l5-5 5 5"></path></svg>
     </a>

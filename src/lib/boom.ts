@@ -151,6 +151,24 @@ export function inDeBuurt(eenheid: Eenheid, wortels: Eenheid[], aantal = 5, maxM
 /** De KVA waaronder een eenheid valt (of zijzelf), voor het filter op de kaart. */
 export const sectorVan = (e: Eenheid) => [...voorouders(e), e].find((v) => v.type === 'KVA');
 
+/** Zoveel kleuren heeft de site voor de KVA's (zie [data-kleur] in site.css); daarna begint het opnieuw. */
+const SECTORKLEUREN = 10;
+
+/**
+ * De KVA van een eenheid, als kenteken: de letter ("B", "A1") en een kleurnummer, volgens de volgorde
+ * van de KVA's in de boom. Zo krijgt een nieuwe KVA vanzelf de volgende kleur.
+ */
+export async function sectorKenteken(e: Eenheid) {
+  const sector = sectorVan(e);
+  if (!sector) return;
+  const kvas = (await laadBoom()).alle.filter((v) => v.type === 'KVA');
+  return {
+    letter: sector.titel.replace(/^KVA\s*/, ''),
+    titel: sector.titel,
+    kleur: String(kvas.findIndex((v) => v.pad === sector.pad) % SECTORKLEUREN),
+  };
+}
+
 /** Deze eenheden en alles eronder. */
 export const metOnderliggende = (eenheden: Eenheid[]): Eenheid[] =>
   eenheden.flatMap((e) => [e, ...metOnderliggende(e.kinderen)]);

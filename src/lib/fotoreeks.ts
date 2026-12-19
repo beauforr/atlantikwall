@@ -3,9 +3,10 @@
  * bijgesneden), zoals een fotoboek. Een groep foto's met één bijschrift blijft in één rij.
  *
  * Per rij een hoogte zodat de groepen samen de breedte vullen; die hoogte blijft dicht bij --rij
- * (site.css). Een laatste rij die niet vol raakt, wordt niet uitgerekt. De breedte van elke groep
- * (--b) en de verhouding van elke foto (--r) gaan via CSSOM: de Content Security Policy laat geen
- * style-attributen in de HTML toe.
+ * (site.css). Een laatste rij die niet vol raakt, wordt niet uitgerekt. Ingeklapt vult de laatste rij
+ * zich aan met foto's van achter "Alle foto's tonen" (data-aanvulling), zodat ze toch vol is.
+ * De breedte van elke groep (--b) en de verhouding van elke foto (--r) gaan via CSSOM: de Content
+ * Security Policy laat geen style-attributen in de HTML toe.
  *
  * Zonder JavaScript staan alle foto's in een eenvoudig rooster, ook die van "Alle foto's tonen".
  */
@@ -66,7 +67,11 @@ function verdeel(reeks: HTMLElement, alle: Groep[]) {
   const H = px(reeks, '--rij') || 176;
   const g = px(reeks, '--tussen') || 12;
   const ingeklapt = reeks.classList.contains('ingeklapt');
-  const groepen = alle.filter((x) => !(ingeklapt && x.el.hasAttribute('data-later')));
+  for (const x of alle) x.el.removeAttribute('data-aanvulling');
+  const later = (x: Groep) => ingeklapt && x.el.hasAttribute('data-later');
+  const groepen = alle.filter((x) => !later(x));
+  // Wat achter de knop zit: daarmee wordt de laatste zichtbare rij aangevuld.
+  const reserve = alle.filter(later);
   // Breedte van een rij op hoogte h, en de hoogte waarop een rij precies W breed is.
   const vast = (rij: Groep[]) => rij.reduce((t, x) => t + (x.n - 1) * g, 0) + (rij.length - 1) * g;
   const som = (rij: Groep[]) => rij.reduce((t, x) => t + x.s, 0);
@@ -93,17 +98,41 @@ function verdeel(reeks: HTMLElement, alle: Groep[]) {
       rij = met;
     }
   }
+  // Ingeklapt: de laatste rij aanvullen met verborgen groepen tot ze vol is. Een groep die een nieuwe
+  // rij zou beginnen, blijft verborgen.
+  for (const groep of reserve) {
+    if (!rij.length) break;
+    const met = [...rij, groep];
+    if (hoogte(met) >= H) {
+      groep.el.setAttribute('data-aanvulling', '');
+      rij = met;
+      continue;
+    }
+    const zonder = hoogte(rij);
+    if (Math.abs(Math.log(hoogte(met) / H)) < Math.abs(Math.log(zonder / H))) {
+      groep.el.setAttribute('data-aanvulling', '');
+      zet(met, hoogte(met));
+    } else {
+      zet(rij, Math.min(zonder, H * MAX_HOGER));
+    }
+    rij = [];
+  }
   // De laatste rij: niet uitrekken, enkel kleiner maken als ze niet past.
   if (rij.length) zet(rij, Math.min(hoogte(rij), H));
+  // Alles wat verborgen zat, staat al in de laatste rij: dan valt er niets meer te tonen.
+  const meer = reeks.querySelector<HTMLButtonElement>('button.meer');
+  if (meer && ingeklapt) meer.hidden = reserve.every((x) => x.el.hasAttribute('data-aanvulling'));
 }
 
 /** Klapt de reeks open, bv. omdat de fotoviewer een verborgen foto toont. */
 export function toonAlles(reeks: HTMLElement, focus = false) {
   if (!reeks.classList.contains('ingeklapt')) return;
+  // De eerste foto die er echt bij komt (niet een die de laatste rij al aanvulde).
+  const eerste = reeks.querySelector<HTMLElement>('[data-later]:not([data-aanvulling]) a');
   reeks.classList.remove('ingeklapt');
   const meer = reeks.querySelector<HTMLButtonElement>('button.meer');
   if (meer) meer.hidden = true;
   reeks.dispatchEvent(new Event('opengeklapt'));
   // Wie met het toetsenbord werkt, gaat verder bij de eerste foto die erbij kwam.
-  if (focus) reeks.querySelector<HTMLElement>('[data-later] a')?.focus();
+  if (focus) eerste?.focus();
 }

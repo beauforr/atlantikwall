@@ -1,4 +1,5 @@
 import { startBegripkaart } from './begripkaart';
+import { startEenheidkaart } from './eenheidkaart';
 
 /** De knoppen in de balk en de knop "Naar boven". Zelfde sleutels als src/lib/taalkeuze.mjs. */
 
@@ -18,14 +19,143 @@ export function startBediening() {
   startNaarBoven();
   startInhoudstafel();
   startBegripkaart();
+  startEenheidkaart();
   startVoorbeelden();
   startSneltoetsen();
   startKopieren();
   startTellers();
   startTijdlijnen();
+  startRichting();
+  startVegen();
+  startVerschijnen();
 }
 
 const rustig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Naar de vorige of volgende eenheid (klik, pijltjestoets of vegen): onthoud de richting, zodat de
+ * nieuwe pagina van die kant binnenschuift. Het script in de head (taalkeuze.mjs) leest ze.
+ */
+function startRichting() {
+  document.addEventListener('click', (e) => {
+    const buur = (e.target as Element).closest?.('.buren a[rel]');
+    if (!buur) return;
+    try {
+      sessionStorage.setItem('richting', buur.getAttribute('rel') === 'next' ? 'verder' : 'terug');
+    } catch {
+      // Geen opslag: dan gewoon de gewone overgang.
+    }
+  });
+}
+
+/** Of iets onder de vinger zelf opzij schuift (een tabel, een rij foto's): dan is vegen voor dat element. */
+function schuiftOpzij(el: Element | null) {
+  for (; el && el !== document.body; el = el.parentElement) {
+    const { overflowX } = getComputedStyle(el);
+    if ((overflowX === 'auto' || overflowX === 'scroll') && el.scrollWidth > el.clientWidth) return true;
+  }
+  return false;
+}
+
+/**
+ * Op een aanraakscherm: naar links vegen gaat naar de volgende eenheid, naar rechts naar de vorige,
+ * net als de pijltjestoetsen. De pagina volgt de vinger een beetje, als teken dat het kan.
+ */
+function startVegen() {
+  if (!matchMedia('(pointer: coarse)').matches) return;
+  const main = document.querySelector<HTMLElement>('main');
+  const buur = (rel: string) => document.querySelector<HTMLAnchorElement>(`.buren a[rel='${rel}']`);
+  if (!main || (!buur('prev') && !buur('next'))) return;
+  const RAND = 24; // Vanaf de rand van het scherm is vegen "terug" van de browser zelf.
+  let begin: { x: number; y: number; t: number } | null = null;
+  let opzij = false;
+
+  const terugzetten = () => {
+    main.style.transition = 'translate 0.2s ease';
+    main.style.translate = '';
+    opzij = false;
+  };
+
+  addEventListener(
+    'touchstart',
+    (e) => {
+      begin = null;
+      if (e.touches.length !== 1) return;
+      const { clientX: x, clientY: y } = e.touches[0];
+      const doel = e.target as Element;
+      if (x < RAND || x > innerWidth - RAND) return;
+      if (doel.closest('input, textarea, select, button, .kaart-vlak, .fotos, dialog, .tijdlijn')) return;
+      if (schuiftOpzij(doel)) return;
+      begin = { x, y, t: performance.now() };
+    },
+    { passive: true },
+  );
+  addEventListener(
+    'touchmove',
+    (e) => {
+      if (!begin || rustig()) return;
+      const dx = e.touches[0].clientX - begin.x;
+      const dy = e.touches[0].clientY - begin.y;
+      // Enkel als het duidelijk opzij gaat, en er aan die kant iets is.
+      if (!opzij && (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.5)) return;
+      if (!buur(dx < 0 ? 'next' : 'prev')) return;
+      opzij = true;
+      main.style.transition = 'none';
+      main.style.translate = `${Math.max(-40, Math.min(40, dx * 0.2))}px 0`;
+    },
+    { passive: true },
+  );
+  addEventListener(
+    'touchend',
+    (e) => {
+      if (!begin) return;
+      const dx = e.changedTouches[0].clientX - begin.x;
+      const dy = e.changedTouches[0].clientY - begin.y;
+      const snel = performance.now() - begin.t < 700;
+      begin = null;
+      if (opzij) terugzetten();
+      if (!snel || Math.abs(dx) < 80 || Math.abs(dx) < Math.abs(dy) * 2) return;
+      if (getSelection()?.toString()) return;
+      buur(dx < 0 ? 'next' : 'prev')?.click();
+    },
+    { passive: true },
+  );
+  addEventListener('touchcancel', () => {
+    begin = null;
+    if (opzij) terugzetten();
+  });
+}
+
+/**
+ * Foto's lager op de pagina komen één voor één tevoorschijn als ze in beeld scrollen. Wat bij het
+ * laden al in beeld is, blijft gewoon staan; zonder JavaScript is alles meteen zichtbaar.
+ */
+function startVerschijnen() {
+  if (rustig()) return;
+  const kijker = new IntersectionObserver(
+    (items) => {
+      // Wat tegelijk in beeld komt, verschijnt kort na elkaar, van links naar rechts.
+      items
+        .filter((i) => i.isIntersecting)
+        .forEach(({ target }, n) => {
+          kijker.unobserve(target);
+          const el = target as HTMLElement;
+          el.style.transitionDelay = `${Math.min(n * 60, 360)}ms`;
+          el.classList.add('in');
+          el.addEventListener('transitionend', () => (el.style.transitionDelay = ''), { once: true });
+        });
+    },
+    { rootMargin: '0px 0px -8% 0px' },
+  );
+  for (const a of document.querySelectorAll<HTMLElement>('.fotos a[data-nr]')) {
+    const { top } = a.getBoundingClientRect();
+    // Al in beeld: laten staan. Verborgen achter "Alle foto's" (geen offsetParent) wel volgen: die
+    // verschijnen zodra ze getoond worden.
+    if (top < innerHeight && a.offsetParent) continue;
+    a.classList.add('verschijnt');
+    kijker.observe(a);
+  }
+}
 
 /** "/" opent het zoekvenster; pijl links en rechts gaan naar de vorige en volgende eenheid. */
 function startSneltoetsen() {
@@ -95,7 +225,9 @@ function startTellers() {
       const t = Math.min(1, (nu - begin) / duur);
       // Snel vertrekken, zacht landen.
       el.textContent = opmaak.format(Math.round(doel * (1 - (1 - t) ** 3)));
+      // Aan het eind een stempel op het getal (zie .cijfers strong.gestempeld).
       if (t < 1) requestAnimationFrame(stap);
+      else el.classList.add('gestempeld');
     };
     requestAnimationFrame(stap);
   };

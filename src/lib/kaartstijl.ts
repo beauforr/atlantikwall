@@ -18,6 +18,8 @@ const PALET = {
     tekst: '#1d1c1b',
     halo: 'rgba(186,184,178,.9)',
     landnaam: 'rgba(29,28,27,.5)',
+    raster: 'rgba(29,28,27,.16)',
+    rastertekst: 'rgba(29,28,27,.55)',
   },
   donker: {
     land: '#3a3936',
@@ -28,6 +30,8 @@ const PALET = {
     tekst: '#dddbd4',
     halo: 'rgba(20,20,19,.85)',
     landnaam: 'rgba(221,219,212,.45)',
+    raster: 'rgba(221,219,212,.1)',
+    rastertekst: 'rgba(221,219,212,.45)',
   },
 };
 type Thema = keyof typeof PALET;
@@ -48,6 +52,10 @@ export function kleuren(thema: Thema): Record<string, Record<string, unknown>> {
     kustlijn: { 'line-color': p.kust },
     landsgrenzen: { 'line-color': p.tekst },
     landen: { 'text-color': p.landnaam },
+    raster: { 'line-color': p.raster },
+    'raster-fijn': { 'line-color': p.raster },
+    'raster-tekst': { 'text-color': p.rastertekst, 'text-halo-color': p.halo },
+    'raster-tekst-fijn': { 'text-color': p.rastertekst, 'text-halo-color': p.halo },
     steden: plaatsnaam,
     stadjes: plaatsnaam,
     dorpen: plaatsnaam,
@@ -98,6 +106,59 @@ const plaats = (
   paint: { 'text-halo-width': 1.6 },
 });
 
+/** "51°06′N": graden en minuten, zoals op een stafkaart. */
+function graden(waarde: number, pos: string, neg: string) {
+  const totaal = Math.round(Math.abs(waarde) * 60);
+  const g = Math.floor(totaal / 60);
+  const m = totaal % 60;
+  return `${g}°${m ? `${String(m).padStart(2, '0')}′` : ''}${waarde < 0 ? neg : pos}`;
+}
+
+/**
+ * Een coördinatenraster zoals op een stafkaart: om de graad, en ingezoomd om de tiende graad (6′).
+ * Enkel rond de kust van de Noordzee en het Kanaal, waar de posities liggen.
+ */
+function raster(): GeoJSON.FeatureCollection<GeoJSON.LineString> {
+  const features: GeoJSON.Feature<GeoJSON.LineString>[] = [];
+  const [west, oost, zuid, noord] = [-6, 12, 42, 58];
+  for (let i = west * 10; i <= oost * 10; i++) {
+    const lng = i / 10;
+    features.push({
+      type: 'Feature',
+      properties: { grof: i % 10 === 0, tekst: graden(lng, 'E', 'W') },
+      geometry: { type: 'LineString', coordinates: [[lng, zuid], [lng, noord]] },
+    });
+  }
+  for (let i = zuid * 10; i <= noord * 10; i++) {
+    const lat = i / 10;
+    features.push({
+      type: 'Feature',
+      properties: { grof: i % 10 === 0, tekst: graden(lat, 'N', 'S') },
+      geometry: { type: 'LineString', coordinates: [[west, lat], [oost, lat]] },
+    });
+  }
+  return { type: 'FeatureCollection', features };
+}
+
+/** De graden langs de lijnen van het raster: de grove altijd, de fijne pas ingezoomd. */
+const rasterTekst = (id: string, grof: boolean, minzoom: number): StyleSpecification['layers'][number] => ({
+  id,
+  type: 'symbol',
+  source: 'raster',
+  minzoom,
+  filter: grof ? ['get', 'grof'] : ['!', ['get', 'grof']],
+  layout: {
+    'symbol-placement': 'line',
+    'symbol-spacing': 420,
+    'text-field': ['get', 'tekst'],
+    'text-font': ['Barlow Condensed'],
+    'text-size': 12,
+    'text-letter-spacing': 0.06,
+    'text-padding': 30,
+  },
+  paint: { 'text-halo-width': 1.4 },
+});
+
 /** Enkel land, water, kustlijn, landsgrenzen en een paar plaatsnamen, in de kleuren van de site. */
 export const stijl = (taal: string, thema: Thema): StyleSpecification => {
   const naam = naamIn(taal);
@@ -112,6 +173,7 @@ export const stijl = (taal: string, thema: Thema): StyleSpecification => {
   sources: {
     // De verplichte bronvermelding komt uit deze bron mee en wordt door de kaart getoond.
     osm: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' },
+    raster: { type: 'geojson', data: raster() },
   },
   layers: [
     { id: 'land-kleur', type: 'background', paint: {} },
@@ -183,6 +245,24 @@ export const stijl = (taal: string, thema: Thema): StyleSpecification => {
       },
       paint: {},
     },
+    // Het raster onder de plaatsnamen, boven land en zee.
+    {
+      id: 'raster',
+      type: 'line',
+      source: 'raster',
+      filter: ['get', 'grof'],
+      paint: { 'line-width': 1 },
+    },
+    {
+      id: 'raster-fijn',
+      type: 'line',
+      source: 'raster',
+      minzoom: 8,
+      filter: ['!', ['get', 'grof']],
+      paint: { 'line-width': 0.75, 'line-dasharray': [4, 3] },
+    },
+    rasterTekst('raster-tekst', true, 0),
+    rasterTekst('raster-tekst-fijn', false, 9),
     plaats(naam, 'steden', 'city', 4, 14, [14, 24], 8),
     plaats(naam, 'stadjes', 'town', 8, 15, [13, 20]),
     plaats(naam, 'dorpen', 'village', 11, 17, [13, 18]),

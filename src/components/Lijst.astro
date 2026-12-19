@@ -1,5 +1,5 @@
 ---
-import { eenheidHref, voorouders, voorproef, type Eenheid } from '../lib/boom';
+import { eenheidHref, sectorKenteken, voorouders, voorproef, type Eenheid } from '../lib/boom';
 import { verklein } from '../lib/fotos';
 import { isNieuw } from '../lib/geschiedenis.mjs';
 import { vertaler } from '../lib/vertalingen.mjs';
@@ -18,8 +18,10 @@ const t = vertaler(taal);
 const rijen = await Promise.all(
   eenheden.map(async (e) => ({
     titel: e.titel,
+    pad: e.pad,
     href: eenheidHref(e, taal),
     nieuw: isNieuw(e.pad),
+    kleur: (await sectorKenteken(e))?.kleur,
     beeld: e.fotos[0] && (await verklein(e.fotos[0].foto, 176)),
     onder:
       onder?.(e) ??
@@ -38,7 +40,7 @@ const metBeelden = rijen.some((e) => e.beeld);
   {
     rijen.map((e) => (
       <li>
-        <a href={e.href}>
+        <a href={e.href} data-pad={e.pad} data-kleur={e.kleur}>
           {e.beeld ? (
             <span class="plank-beeld">
               <img src={e.beeld.src} alt="" width="88" height="88" loading="lazy" decoding="async" />

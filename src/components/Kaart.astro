@@ -35,6 +35,8 @@ const waardenVan = (p: (typeof punten)[number]): Record<string, string[]> => ({
   bunker: [...new Set(p.bunkers.map((b) => bunkerSlug(b.type)))],
   toestand: [p.toestand].filter((w): w is string => Boolean(w)),
   toegang: [p.toegang].filter((w): w is string => Boolean(w)),
+  type: [p.type],
+  foto: [p.fotos.length ? 'ja' : 'nee'],
 });
 const perPunt = punten.map(waardenVan);
 const typeNamen = new Map(bunkertypes(eenheden).map((b) => [b.slug, b.naam]));
@@ -44,6 +46,12 @@ const uniek = (veld: string) => [...new Set(perPunt.flatMap((w) => w[veld]))];
 // Filteren heeft enkel zin als de posities op deze kaart van elkaar verschillen: een keuze die
 // alle posities heeft (of geen enkele), laat niets weg.
 const filters = [
+  {
+    veld: 'type',
+    naam: t('soortPositie'),
+    duits: true,
+    waarden: legende.filter((l) => l.aantal).map((l) => ({ waarde: l.type, naam: l.naam })),
+  },
   { veld: 'sector', naam: 'KVA', duits: true, waarden: uniek('sector').map((w) => ({ waarde: w, naam: w })).sort(opNaam) },
   {
     veld: 'bunker',
@@ -62,6 +70,14 @@ const filters = [
     veld: 'toegang',
     naam: t('toegang'),
     waarden: toegangen.filter((w: string) => uniek('toegang').includes(w)).map((w: string) => ({ waarde: w, naam: t.keuze(w) })),
+  },
+  {
+    veld: 'foto',
+    naam: t('fotos'),
+    waarden: [
+      { waarde: 'ja', naam: t('metFoto') },
+      { waarde: 'nee', naam: t('zonderFoto') },
+    ].filter((w) => uniek('foto').includes(w.waarde)),
   },
 ].filter(
   (f) =>

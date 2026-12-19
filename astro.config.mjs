@@ -13,6 +13,9 @@ export default defineConfig({
   trailingSlash: 'always',
   cacheDir: './.astro-cache',
   devToolbar: { enabled: false },
+  // Een link laden zodra iemand erover beweegt of erop focust: de klik voelt dan meteen. Astro slaat
+  // dit over bij "databesparing" of een trage verbinding.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   // Oude adressen van verhuisde eenheden, zie omleidingen.json.
   redirects: Object.fromEntries(
     Object.entries(leesOmleidingen()).map(([oud, nieuw]) => [

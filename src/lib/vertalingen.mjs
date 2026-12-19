@@ -280,6 +280,9 @@ export const TEKSTEN = {
 
   // Bunkertypes
   bunkertype: { nl: 'Bunkertype', en: 'Bunker type', fr: 'Type de bunker' },
+  soortPositie: { nl: 'Soort', en: 'Kind', fr: 'Sorte' },
+  metFoto: { nl: 'Met foto', en: 'With photo', fr: 'Avec photo' },
+  zonderFoto: { nl: 'Zonder foto', en: 'Without photo', fr: 'Sans photo' },
   bunkertypeNaam: {
     nl: (n) => `Bunkertype ${n}`,
     en: (n) => `Bunker type ${n}`,

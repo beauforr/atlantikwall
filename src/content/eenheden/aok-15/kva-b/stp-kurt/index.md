@@ -1,0 +1,65 @@
+---
+titel: Stp. Kurt
+type: Stp.
+bunkers:
+  - type: R502
+    aantal: 1
+bezetting:
+  - eenheid: Inf. Rgt. 574 - I. / 574 - 2. Kp.
+    paginas:
+      - Inf. Rgt. 574
+    van: 1941-12-10
+  - eenheid: III./Luftwaffenjäger-Regiment 35
+    van: 1941-12-10
+    tot: 1944-06-01
+fotos:
+  - foto: /uploads/kva-b/stp-kurt-01.jpg
+    bijschrift: Een soort betonnen sokkel in de duinen
+    bijschrift_en: Some kind of concrete base in the dunes
+    bijschrift_fr: Base en bétone dans les dunes
+    concept:
+      - bijschrift
+  - foto: /uploads/kva-b/stp-kurt-02.jpg
+    bijschrift: Bedolven Vf
+    bijschrift_en: Covered Vf
+    bijschrift_fr: Vf enterré
+    concept:
+      - bijschrift
+  - foto: /uploads/kva-b/stp-kurt-03.jpg
+    bijschrift: |-
+      Unknown type
+      Type inconnu
+  - foto: /uploads/kva-b/stp-kurt-04.jpg
+    bijschrift: R 502?
+  - foto: /uploads/kva-b/stp-kurt-05.jpg
+    bijschrift: Volgens de eigenaar een toiletbunker
+    bijschrift_en: According to the owner, a toilet bunker
+    bijschrift_fr: Selon le propriétaire, un bunker santaire
+    concept:
+      - bijschrift
+  - foto: /uploads/kva-b/stp-kurt-06.jpg
+    bijschrift: De binnenkant
+    bijschrift_en: The interior
+    bijschrift_fr: L'intérieur
+    concept:
+      - bijschrift
+  - foto: /uploads/kva-b/stp-kurt-07.jpg
+    bijschrift: Achterkant van de bunker
+    bijschrift_en: Back side of the bunker
+    bijschrift_fr: Face arrière du bunker
+    concept:
+      - bijschrift
+  - foto: /uploads/kva-b/stp-kurt-08.jpg
+    bijschrift: Kleine observatiepost
+    bijschrift_en: Small observation stand
+    bijschrift_fr: Petit poste d'observation
+    concept:
+      - bijschrift
+  - foto: /uploads/kva-b/stp-kurt-09.jpg
+    bijschrift: Binnen in de post
+    bijschrift_en: Inside the stand
+    bijschrift_fr: L’intérieur
+    concept:
+      - bijschrift
+  - foto: /uploads/kva-b/stp-kurt-10.jpg
+---

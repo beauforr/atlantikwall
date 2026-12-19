@@ -11,7 +11,7 @@ import Tekst from '../components/Tekst.astro';
 import Basis from '../layouts/Basis.astro';
 import { begripHref } from '../lib/begrippen';
 import { gewijzigdOp } from '../lib/geschiedenis.mjs';
-import { buren, eenheidHref, heeftInfopagina, inDeBuurt, laadBoom, voorouders, type Eenheid } from '../lib/boom';
+import { buren, eenheidHref, heeftInfopagina, inDeBuurt, laadBoom, sectorKenteken, voorouders, type Eenheid } from '../lib/boom';
 import { toonAfstand } from '../lib/locatie.mjs';
 import { INFOPAGINA, POSITIE_TYPES } from '../lib/schema.mjs';
 import { vertaald } from '../lib/talen.mjs';
@@ -49,6 +49,8 @@ const gewijzigd = gewijzigdOp().get(eenheid.pad);
 // De dichtste andere posities, met hun afstand en gebied.
 const dichtbij = inDeBuurt(eenheid, (await laadBoom()).wortels);
 const afstandVan = new Map(dichtbij.map(({ eenheid: e, meter }) => [e.pad, toonAfstand(meter, locale(taal))]));
+// De KVA als tab aan de rand van de kop, in haar eigen kleur (zie .tab en [data-kleur] in site.css).
+const sector = await sectorKenteken(eenheid);
 const isLeeg = !heeftInhoud && !kinderen.length && !heeftInfopagina(eenheid) && !eenheid.locatie;
 ---
 
@@ -62,7 +64,8 @@ const isLeeg = !heeftInhoud && !kinderen.length && !heeftInfopagina(eenheid) && 
   deel={eenheid.pad}
   omhoog={ouder ? { titel: ouder.titel, href: eenheidHref(ouder, taal) } : { titel: t('overzicht'), href: link('/', taal) }}
 >
-  <header class="wand">
+  <header class="wand" data-kleur={sector?.kleur}>
+    {sector && <span class="tab" aria-hidden="true" lang="de">{sector.letter}</span>}
     <Route eenheden={boven} taal={taal} huidig={eenheid} />
     <Schietgat treden={boven.length + 1}>
       <p class="soort" lang="de">

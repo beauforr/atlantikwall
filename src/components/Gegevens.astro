@@ -20,7 +20,7 @@ const coordinaten = locatie && `${locatie.lat.toFixed(5)}, ${locatie.lng.toFixed
 
 {
   (toestand || toegang || coordinaten || bunkers.length > 0 || bezetting.length > 0 || bewapening.length > 0) && (
-    <dl class="gegevens">
+    <dl class="gegevens" data-akte={eenheid.pad.toUpperCase()} data-stempel={eenheid.type}>
       {toestand && (
         <div>
           <dt>{t('toestand')}</dt>

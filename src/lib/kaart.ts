@@ -80,6 +80,12 @@ export async function maakKaart(vlak: HTMLElement) {
   kaart.touchZoomRotate.disableRotation();
   kaart.addControl(new AttributionControl({ compact: false }), 'bottom-right');
   kaart.addControl(new NavigationControl({ showCompass: false }), 'top-right');
+  // De kaart draait niet: het noorden is altijd boven. Een pijl zoals op een stafkaart.
+  const noord = document.createElement('div');
+  noord.className = 'noordpijl';
+  noord.setAttribute('aria-hidden', 'true');
+  noord.innerHTML = '<svg viewBox="0 0 24 36"><path class="licht" d="M12 2 4 26l8-5z"/><path class="donker" d="M12 2l8 24-8-5z"/><text x="12" y="35">N</text></svg>';
+  vlak.append(noord);
 
   kaart.once('style.load', () => {
     kaart.addImage(BETON, betonBeeld, { pixelRatio: 2 });
@@ -127,6 +133,42 @@ export async function maakKaart(vlak: HTMLElement) {
     return true;
   }
 
+  /**
+   * Met de muis over een positie in een lijst op dezelfde pagina: als de kaart in beeld is, glijdt
+   * ze erheen en licht de markering even op. Enkel met een muis: een tik opent gewoon de pagina.
+   */
+  if (vol === undefined) {
+    let klok: ReturnType<typeof setTimeout> | undefined;
+    let vorige = '';
+    document.addEventListener('pointerover', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const rij = (e.target as Element).closest<HTMLAnchorElement>('.planken a[data-pad]');
+      if (!rij || rij.dataset.pad === vorige) return;
+      vorige = rij.dataset.pad!;
+      clearTimeout(klok);
+      // Even wachten: wie met de muis over de lijst schuift, laat de kaart niet alle kanten op vliegen.
+      klok = setTimeout(() => toonUitLijst(rij.dataset.pad!), 150);
+    });
+  }
+
+  function toonUitLijst(pad: string) {
+    const r = vlak.getBoundingClientRect();
+    if (r.bottom < 60 || r.top > innerHeight - 60) return;
+    const punt = gekozen.find((f) => f.properties.pad === pad);
+    if (!punt) return;
+    venster.remove();
+    // Ver genoeg ingezoomd dat de positie niet in een groep zit (zie clusterMaxZoom).
+    kaart.easeTo({ center: punt.geometry.coordinates as [number, number], zoom: Math.max(kaart.getZoom(), 15.5), duration: 700 });
+    kaart.once('idle', () => {
+      const el = inBeeld.get(pad)?.getElement();
+      if (!el) return;
+      el.classList.remove('oplichten');
+      void el.offsetWidth;
+      el.classList.add('oplichten');
+      el.addEventListener('animationend', () => el.classList.remove('oplichten'), { once: true });
+    });
+  }
+
   const bediening = vlak.parentElement!.querySelector<HTMLElement>('.kaart-bediening')!;
   const stand = bediening.querySelector<HTMLElement>('.kaart-stand')!;
   const keuzes = [...bediening.querySelectorAll<HTMLSelectElement>('[data-filter]')];
@@ -140,9 +182,13 @@ export async function maakKaart(vlak: HTMLElement) {
   bediening.querySelector('[data-dichtbij]')!.addEventListener('click', toonDichtbij);
 
   function filter() {
-    // Het veld "bunker" heeft een lijst (bunkers), de andere één waarde.
+    // Het veld "bunker" heeft een lijst (bunkers), "foto" kijkt of er een is, de andere zijn één waarde.
     const past = (p: Positie, veld: string, waarde: string) =>
-      veld === 'bunker' ? (p.bunkers ?? []).includes(waarde) : p[veld as 'toestand' | 'toegang' | 'sector'] === waarde;
+      veld === 'bunker'
+        ? (p.bunkers ?? []).includes(waarde)
+        : veld === 'foto'
+          ? (p.foto ? 'ja' : 'nee') === waarde
+          : p[veld as 'toestand' | 'toegang' | 'sector' | 'type'] === waarde;
     gekozen = punten.filter(({ properties }) =>
       keuzes.every((k) => !k.value || past(properties, k.dataset.filter!, k.value)),
     );
@@ -207,6 +253,19 @@ export async function maakKaart(vlak: HTMLElement) {
 
   const inBeeld = new Map<string, Marker>();
 
+  // De eerste markeringen vallen een voor een op hun plaats, van west naar oost langs de kust.
+  let eersteKeer: number | undefined;
+  const westOost = gekozen.map((f) => f.geometry.coordinates[0]);
+  const west = Math.min(...westOost);
+  const breedte = Math.max(...westOost) - west || 1;
+  function laatVallen(el: HTMLElement, lng: number) {
+    eersteKeer ??= performance.now();
+    if (performance.now() - eersteKeer > 1500 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.classList.add('valt');
+    el.style.animationDelay = `${Math.round(((lng - west) / breedte) * 700)}ms`;
+    el.addEventListener('animationend', () => el.classList.remove('valt'), { once: true });
+  }
+
   /** Zet voor elk zichtbaar punt en elke groep een HTML-markering, en ruimt de rest op. */
   function toonMarkeringen() {
     const nodig = new Set<string>();
@@ -220,6 +279,7 @@ export async function maakKaart(vlak: HTMLElement) {
       const element = properties.cluster
         ? groep(properties.cluster_id, properties.point_count, plek)
         : positie(punt as unknown as Punt, plek);
+      laatVallen(element, plek[0]);
       inBeeld.set(sleutel, new Marker({ element }).setLngLat(plek).addTo(kaart));
     }
     for (const [sleutel, marker] of inBeeld) {
@@ -256,7 +316,9 @@ export async function maakKaart(vlak: HTMLElement) {
   function positie({ properties }: Punt, plek: [number, number]) {
     const el = knop('positie', vul(teksten.details, { naam: properties.titel }), () => {
       venster.setLngLat(plek).setDOMContent(inhoud(properties)).addTo(kaart);
-      pasVensterIn();
+      // De kaart glijdt naar de positie, iets onder het midden: zo past het venster erboven.
+      kaart.easeTo({ center: plek, offset: [0, kaart.getContainer().clientHeight * 0.22], duration: 450 });
+      kaart.once('moveend', pasVensterIn);
     });
     el.innerHTML = tekens[properties.type] ?? '';
     return el;

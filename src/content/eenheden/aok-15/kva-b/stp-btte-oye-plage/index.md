@@ -1,0 +1,57 @@
+---
+titel: Stp. Btte. Oye-Plage
+type: Stp.
+bunkers:
+  - type: M270
+    aantal: 1
+bezetting:
+  - eenheid: Inf. Rgt. 574 - I. / 574 - 2. Kp.
+    paginas:
+      - Inf. Rgt. 574
+    van: 1941-12-10
+  - eenheid: III./Luftwaffenjäger-Regiment 35
+    van: 1941-12-10
+    tot: 1944-06-01
+  - eenheid: 8./204 MAA
+bewapening:
+  - aantal: 4
+    wapen: 15 mm SK C/28
+fotos:
+  - foto: /uploads/kva-b/stp-btte-oye-plage-01.jpg
+    bijschrift: De bekende “kerktoren”
+    bijschrift_en: The famous “church” tower
+    bijschrift_fr: La tour "d'église"
+    concept:
+      - bijschrift
+  - foto: /uploads/kva-b/stp-btte-oye-plage-02.jpg
+    bijschrift: De binnenkant
+    bijschrift_en: The interior
+    bijschrift_fr: L’intérieur
+    concept:
+      - bijschrift
+  - foto: /uploads/kva-b/stp-btte-oye-plage-03.jpg
+    bijschrift: Ruïnes van een M 270
+    bijschrift_en: Ruins of an M 270
+    bijschrift_fr: Les ruines d'un M 270
+    concept:
+      - bijschrift
+  - foto: /uploads/kva-b/stp-btte-oye-plage-04.jpg
+    bijschrift: Ruïnes van een M 270
+    bijschrift_en: Ruins of an M 270
+    bijschrift_fr: Les ruines d'un M 270
+    concept:
+      - bijschrift
+  - foto: /uploads/kva-b/stp-btte-oye-plage-05.jpg
+    bijschrift: Ruïnes van een M 270
+    bijschrift_en: Ruins of an M 270
+    bijschrift_fr: Les ruines d'un M 270
+    concept:
+      - bijschrift
+  - foto: /uploads/kva-b/stp-btte-oye-plage-06.jpg
+    bijschrift: Overal liggen brokken beton verspreid
+    bijschrift_en: Pieces of concrete are scattered around
+    bijschrift_fr: Des morceaux de béton sont dispersés dans les champs
+    concept:
+      - bijschrift
+  - foto: /uploads/kva-b/stp-btte-oye-plage-07.jpg
+---

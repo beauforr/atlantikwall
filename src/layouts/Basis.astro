@@ -96,6 +96,8 @@ const talen = TALEN.map((tl) => ({ taal: tl, naam: vertaler(tl)('taalnaam'), hre
     <meta name="twitter:card" content="summary_large_image" />
     {/* De balk bovenaan is zwart, in het lichte en het donkere thema. */}
     <meta name="theme-color" content="#0d0d0c" />
+    {/* Feedlezers vinden zo de nieuwste eenheden (src/lib/feed.ts). */}
+    <link rel="alternate" type="application/rss+xml" title={`${siteTitel} – ${t('recent')}`} href={link('/rss.xml', taal)} />
     <meta name="color-scheme" content="light dark" />
     {/* De SVG bevat een lichte en een donkere versie; zie scripts/maak-logo.mjs. */}
     <link rel="icon" href={url('/favicon-32.png')} sizes="32x32" type="image/png" />
@@ -198,6 +200,7 @@ const talen = TALEN.map((tl) => ({ taal: tl, naam: vertaler(tl)('taalnaam'), hre
         <footer class="voet">
           <nav aria-label={t('naslag')}>
             {naslag.map((n) => <a href={n.href}>{n.naam}</a>)}
+            <a href={link('/rss.xml', taal)} type="application/rss+xml">RSS</a>
           </nav>
           <p>{t('bijgewerkt', bijgewerkt)}</p>
         </footer>

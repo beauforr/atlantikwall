@@ -76,7 +76,16 @@ export function startVergroot(venster: HTMLDialogElement) {
     // De attributen geven de ware grootte, niet die van het kleine beeld op de pagina.
     breed = Number(klein.getAttribute('width')) || klein.naturalWidth;
     hoog = Number(klein.getAttribute('height')) || klein.naturalHeight;
-    img.src = link.href;
+    // Eerst het kleine beeld, dat al geladen is: zo is er meteen iets te zien (en te laten groeien).
+    // De grote foto neemt het over zodra ze binnen is.
+    if (klein.complete && klein.currentSrc) {
+      img.src = klein.currentSrc;
+      const groot = new Image();
+      groot.onload = () => {
+        if (reeks[nu] === link && venster.open) img.src = link.href;
+      };
+      groot.src = link.href;
+    } else img.src = link.href;
     img.alt = klein.alt;
     const tekst = link.closest('figure')?.querySelector('figcaption .tekst');
     bijschrift.textContent = tekst?.textContent ?? '';
@@ -102,7 +111,44 @@ export function startVergroot(venster: HTMLDialogElement) {
     laad(Math.max(0, reeks.indexOf(link)));
     if (stap) history.pushState({ foto: true }, '', adres(`#foto-${nummer(link)}`));
     eigenStap = stap;
-    if (!venster.open) venster.showModal();
+    if (venster.open) return;
+    venster.showModal();
+    // Na een klik groeit de foto uit haar plaats op de pagina; bij een adres met #foto-12 niet.
+    if (stap) groei(link, 'open');
+  };
+
+  const rustig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /** Alles in het venster behalve de foto: knoppen, teller, bijschrift. */
+  const rest = () => [...venster.children].filter((el) => el !== img) as HTMLElement[];
+
+  /**
+   * Laat de grote foto groeien uit het kleine beeld op de pagina, of er weer in krimpen. Geeft
+   * een belofte die klaar is als de beweging gedaan is (meteen, als er niets te bewegen valt).
+   */
+  const groei = (link: HTMLAnchorElement, richting: 'open' | 'dicht') => {
+    const klein = link.querySelector('img');
+    const van = klein?.getBoundingClientRect();
+    const groot = img.getBoundingClientRect();
+    if (rustig() || !van?.width || !groot.width) return Promise.resolve();
+    const s = van.width / groot.width;
+    const dx = van.left + van.width / 2 - (groot.left + groot.width / 2);
+    const dy = van.top + van.height / 2 - (groot.top + groot.height / 2);
+    const alsKlein = { transform: `translate(${dx}px, ${dy}px) scale(${s})`, borderRadius: `${0.6 / s}rem` };
+    const alsGroot = { transform: 'translate(0px, 0px) scale(1)', borderRadius: '0.6rem' };
+    const open = richting === 'open';
+    const duur = open ? 340 : 260;
+    const zacht = open ? 'cubic-bezier(0.2, 0.8, 0.2, 1)' : 'cubic-bezier(0.4, 0, 0.6, 1)';
+    // Het kleine beeld "verhuist": even onzichtbaar op de pagina.
+    klein!.style.visibility = 'hidden';
+    const beweging = img.animate(open ? [alsKlein, alsGroot] : [alsGroot, alsKlein], { duration: duur, easing: zacht });
+    for (const el of rest())
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: open ? 250 : 120, delay: open ? 120 : 0, direction: open ? 'normal' : 'reverse', fill: 'both', easing: 'ease' });
+    return beweging.finished
+      .catch(() => {})
+      .finally(() => {
+        klein!.style.visibility = '';
+        for (const el of rest()) el.getAnimations().forEach((a) => a.cancel());
+      });
   };
 
   const blader = (richting: number) => {
@@ -114,16 +160,28 @@ export function startVergroot(venster: HTMLDialogElement) {
   };
 
   /** Sluit zonder iets aan de geschiedenis te doen; bv. na de terugknop. */
+  let sluitend = false;
   const sluitVenster = () => {
-    if (!venster.open) return;
-    venster.close();
-    // Een foto die ingeklapt zat, of buiten beeld ligt: tonen waar je gebleven was.
+    if (!venster.open || sluitend) return;
+    // Een foto die ingeklapt zat, of buiten beeld ligt: eerst tonen waar je gebleven was (achter
+    // het venster), dan krimpt de foto daar naartoe.
     const link = reeks[nu];
-    if (!link) return;
-    const container = link.closest<HTMLElement>('[data-fotos]');
-    if (container) toonAlles(container);
-    const plek = link.getBoundingClientRect();
-    if (plek.bottom < 0 || plek.top > innerHeight) link.scrollIntoView({ block: 'center' });
+    if (link) {
+      const container = link.closest<HTMLElement>('[data-fotos]');
+      if (container) toonAlles(container);
+      const plek = link.getBoundingClientRect();
+      if (plek.bottom < 0 || plek.top > innerHeight) link.scrollIntoView({ block: 'center' });
+    }
+    // Ingezoomd terugkrimpen zou eerst verspringen: dan gewoon sluiten.
+    if (!link || schaal > 1.01) {
+      venster.close();
+      return;
+    }
+    sluitend = true;
+    void groei(link, 'dicht').then(() => {
+      sluitend = false;
+      venster.close();
+    });
   };
 
   /** Sluiten met klik, ×, of Escape: de stap van het openen terugnemen in plaats van er een toe te voegen. */

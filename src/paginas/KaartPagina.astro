@@ -1,0 +1,30 @@
+---
+import Kaart from '../components/Kaart.astro';
+import Basis from '../layouts/Basis.astro';
+import { laadBoom, posities } from '../lib/boom';
+import { link } from '../lib/url';
+import { vertaler } from '../lib/vertalingen.mjs';
+
+interface Props {
+  taal: string;
+}
+const { taal } = Astro.props;
+const t = vertaler(taal);
+const { wortels } = await laadBoom();
+const aantal = posities(wortels).length;
+---
+
+<Basis
+  taal={taal}
+  pad="/kaart/"
+  titel={t('kaart')}
+  beschrijving={t('kaartBeschrijving')}
+  omhoog={{ titel: t('overzicht'), href: link('/', taal) }}
+  huidig="kaart"
+  zonderVoet
+>
+  <main id="inhoud" class="volle-kaart">
+    <h1 class="onzichtbaar">{t('kaartTitel')}</h1>
+    {aantal ? <Kaart eenheden={wortels} titel={t('allePosities')} taal={taal} vol /> : <p class="leeg">{t('geenPosities')}</p>}
+  </main>
+</Basis>

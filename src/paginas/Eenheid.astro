@@ -1,0 +1,156 @@
+---
+import Fotos from '../components/Fotos.astro';
+import Gegevens from '../components/Gegevens.astro';
+import Indeling from '../components/Indeling.astro';
+import Kaart from '../components/Kaart.astro';
+import Lijst from '../components/Lijst.astro';
+import Route from '../components/Route.astro';
+import Schietgat from '../components/Schietgat.astro';
+import Silhouet from '../components/Silhouet.astro';
+import Tekst from '../components/Tekst.astro';
+import Basis from '../layouts/Basis.astro';
+import { begripHref } from '../lib/begrippen';
+import { gewijzigdOp } from '../lib/geschiedenis.mjs';
+import { buren, eenheidHref, heeftInfopagina, inDeBuurt, laadBoom, voorouders, type Eenheid } from '../lib/boom';
+import { toonAfstand } from '../lib/locatie.mjs';
+import { INFOPAGINA, POSITIE_TYPES } from '../lib/schema.mjs';
+import { vertaald } from '../lib/talen.mjs';
+import { uitleg } from '../lib/types.mjs';
+import { link } from '../lib/url';
+import { locale, vertaler } from '../lib/vertalingen.mjs';
+
+interface Props {
+  eenheid: Eenheid;
+  taal: string;
+}
+const { eenheid, taal } = Astro.props;
+const t = vertaler(taal);
+const boven = voorouders(eenheid);
+const { kinderen, ouder } = eenheid;
+const { vorige, volgende } = buren(eenheid);
+const hier = eenheidHref(eenheid, taal);
+const tekst = vertaald(eenheid, 'tekst', taal);
+const heeftInhoud = Boolean(
+  tekst ||
+    eenheid.fotos.length ||
+    eenheid.toestand ||
+    eenheid.toegang ||
+    eenheid.bunkers.length ||
+    (eenheid.bezetting.length && POSITIE_TYPES.includes(eenheid.type)) ||
+    eenheid.bewapening.length ||
+    eenheid.route,
+);
+const uitlegHref = await begripHref(eenheid.type, taal);
+// Een positie in het terrein zonder foto's: een tekening in plaats van niets.
+const geenFotos = ['Stp.', 'WN', 'Batterie'].includes(eenheid.type) && !eenheid.fotos.length && !kinderen.length;
+// Het blok met de beschrijving: ook om de tekening te tonen bij een positie zonder foto's.
+const toonBeschrijving = heeftInhoud || geenFotos;
+const gewijzigd = gewijzigdOp().get(eenheid.pad);
+// De dichtste andere posities, met hun afstand en gebied.
+const dichtbij = inDeBuurt(eenheid, (await laadBoom()).wortels);
+const afstandVan = new Map(dichtbij.map(({ eenheid: e, meter }) => [e.pad, toonAfstand(meter, locale(taal))]));
+const isLeeg = !heeftInhoud && !kinderen.length && !heeftInfopagina(eenheid) && !eenheid.locatie;
+---
+
+<Basis
+  taal={taal}
+  pad={`/${eenheid.pad}/`}
+  titel={eenheid.titel}
+  beschrijving={[[uitleg[eenheid.type], eenheid.gebied].filter(Boolean).join(', '), boven.map((e) => e.titel).join(' › ')]
+    .filter(Boolean)
+    .join(' · ')}
+  deel={eenheid.pad}
+  omhoog={ouder ? { titel: ouder.titel, href: eenheidHref(ouder, taal) } : { titel: t('overzicht'), href: link('/', taal) }}
+>
+  <header class="wand">
+    <Route eenheden={boven} taal={taal} huidig={eenheid} />
+    <Schietgat treden={boven.length + 1}>
+      <p class="soort" lang="de">
+        {uitlegHref ? <a href={uitlegHref}>{uitleg[eenheid.type]}</a> : uitleg[eenheid.type]}
+      </p>
+      <h1 lang="de">{eenheid.titel}</h1>
+      {eenheid.gebied && <p>{eenheid.gebied}</p>}
+    </Schietgat>
+  </header>
+  <main id="inhoud">
+    {
+      heeftInfopagina(eenheid) && (
+        <a class="infoknop" href={`${hier}${INFOPAGINA}/`}>
+          <span>{t('bezettendeTroepen')}</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M5 2l6 6-6 6" />
+          </svg>
+        </a>
+      )
+    }
+    {/* Eerst de weg naar beneden, dan de beschrijving; op een breed scherm naast elkaar. */}
+    <div class:list={['inhoud', { naast: heeftInhoud && kinderen.length > 0 }]}>
+      {
+        kinderen.length > 0 && (
+          <section>
+            <h2>{t('onderliggend')}</h2>
+            {heeftInhoud && kinderen.length > 3 && (
+              <a class="spring" href="#beschrijving">
+                {t('naarBeschrijving')}
+              </a>
+            )}
+            <Lijst eenheden={kinderen} taal={taal} />
+          </section>
+        )
+      }
+      {
+        toonBeschrijving && (
+          <div id="beschrijving" class="beschrijving">
+            <Gegevens eenheid={eenheid} taal={taal} />
+            {tekst && <Tekst markdown={tekst.tekst} taal={taal} lang={tekst.taal} concept={tekst.concept} niet={hier} />}
+            <Fotos fotos={eenheid.fotos} bij={eenheid.titel} taal={taal} niet={hier} />
+            {geenFotos && (
+              <div class="geen-fotos">
+                <Silhouet />
+                <p>{t('geenFotos')}</p>
+              </div>
+            )}
+          </div>
+        )
+      }
+    </div>
+    {isLeeg && <p class="leeg">{t('leeg')}</p>}
+    <Kaart eenheden={[eenheid]} titel={kinderen.length ? t('positiesIn', eenheid.titel) : t('ligging')} taal={taal} />
+    {
+      dichtbij.length > 0 && (
+        <section class="in-de-buurt">
+          <h2>{t('inDeBuurt')}</h2>
+          <Lijst
+            eenheden={dichtbij.map((d) => d.eenheid)}
+            taal={taal}
+            onder={(e) => [afstandVan.get(e.pad), e.gebied].filter(Boolean).join(' · ')}
+          />
+        </section>
+      )
+    }
+    <Indeling eenheid={eenheid} taal={taal} />
+    {gewijzigd && <p class="gewijzigd">{t('paginaGewijzigd', t.datum(gewijzigd, 'long'))}</p>}
+    {
+      (vorige || volgende) && (
+        <nav class="buren" aria-label={t('andereIn', ouder!.titel)}>
+          {vorige && (
+            <a href={eenheidHref(vorige, taal)} rel="prev" aria-keyshortcuts="ArrowLeft">
+              <span>
+                <kbd aria-hidden="true">←</kbd> {t('vorige')}
+              </span>
+              {vorige.titel}
+            </a>
+          )}
+          {volgende && (
+            <a href={eenheidHref(volgende, taal)} rel="next" aria-keyshortcuts="ArrowRight">
+              <span>
+                {t('volgende')} <kbd aria-hidden="true">→</kbd>
+              </span>
+              {volgende.titel}
+            </a>
+          )}
+        </nav>
+      )
+    }
+  </main>
+</Basis>

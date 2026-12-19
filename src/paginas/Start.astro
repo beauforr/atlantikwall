@@ -1,0 +1,125 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import logo from '../assets/logo-donker.png';
+import Kaart from '../components/Kaart.astro';
+import Lijst from '../components/Lijst.astro';
+import Schietgat from '../components/Schietgat.astro';
+import Tekst from '../components/Tekst.astro';
+import VanDeDag from '../components/VanDeDag.astro';
+import Basis from '../layouts/Basis.astro';
+import { bunkertypes, eenheidHref, laadBoom, troepen } from '../lib/boom';
+import { toegevoegdOp } from '../lib/geschiedenis.mjs';
+import { POSITIE_TYPES } from '../lib/schema.mjs';
+import { vertaald } from '../lib/talen.mjs';
+import { link } from '../lib/url';
+import { vertaler } from '../lib/vertalingen.mjs';
+
+interface Props {
+  taal: string;
+}
+const { taal } = Astro.props;
+const t = vertaler(taal);
+const { data, body } = (await getEntry('startpagina', 'startpagina'))!;
+// De Nederlandse inleiding is de tekst onder de velden.
+const start = { ...data, inleiding: body };
+const titel = vertaald(start, 'titel', taal)!;
+const ondertitel = vertaald(start, 'ondertitel', taal);
+const inleiding = vertaald(start, 'inleiding', taal);
+
+const { wortels, alle } = await laadBoom();
+const types = bunkertypes(wortels);
+const aantalTroepen = troepen(alle).length;
+
+// Enkel wat de site echt heeft: posities en foto's tellen in de inhoud zelf.
+const cijfers = [
+  { tekst: t('aantalEenheden', alle.length) },
+  { tekst: t('aantalPosities', alle.filter((e) => POSITIE_TYPES.includes(e.type)).length) },
+  {
+    tekst: t(
+      'aantalFotos',
+      alle.reduce((n, e) => n + e.fotos.length + e.infopagina.fotos.length, 0),
+    ),
+  },
+  types.length > 0 && { tekst: t('aantalTypes', types.length), href: link('/bunkertypes/', taal) },
+].filter((c): c is { tekst: string; href?: string } => Boolean(c));
+
+// Recent toegevoegd: de nieuwste posities met iets te zien (tekst of foto's), volgens git.
+const datums = toegevoegdOp();
+const recent = alle
+  .filter((e) => datums.has(e.pad) && (e.fotos.length || e.tekst.trim()))
+  .sort((a, b) => datums.get(b.pad)!.localeCompare(datums.get(a.pad)!) || 0)
+  .slice(0, 6);
+// Niet tonen als alles op dezelfde dag kwam (de eerste versie van de site): dat zegt niets.
+const toonRecent = new Set(alle.map((e) => datums.get(e.pad)?.slice(0, 10))).size > 1;
+
+const knoppen = [
+  types.length > 0 && { naam: t('bunkertypes'), pad: '/bunkertypes/' },
+  aantalTroepen > 0 && { naam: t('troepen'), pad: '/troepen/' },
+  { naam: t('afkortingen'), pad: '/afkortingen/' },
+  { naam: t('begrippen'), pad: '/begrippen/' },
+].filter((k): k is { naam: string; pad: string } => Boolean(k));
+---
+
+<Basis taal={taal} pad="/" beschrijving={ondertitel?.tekst}>
+  <header class="wand start">
+    <Schietgat treden={4}>
+      <div class="merk">
+        <Image src={logo} alt="" widths={[240, 480]} sizes="(min-width: 64rem) 15rem, 26vw" loading="eager" />
+        <div>
+          <h1 lang={titel.taal}>{titel.tekst}</h1>
+          {ondertitel && <p lang={ondertitel.taal}>{ondertitel.tekst}</p>}
+        </div>
+      </div>
+    </Schietgat>
+  </header>
+  <main id="inhoud">
+    {inleiding && <Tekst markdown={inleiding.tekst} taal={taal} lang={inleiding.taal} concept={inleiding.concept} />}
+    <a class="zoekveld" href="#indeling" data-zoek>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l4 4M7 12A5 5 0 107 2a5 5 0 000 10z"></path></svg>
+      {t('zoekveld')}
+    </a>
+    <section class="cijfers" aria-labelledby="cijfers">
+      <h2 id="cijfers" class="onzichtbaar">{t('cijfers')}</h2>
+      <ul>
+        {
+          cijfers.map((c) => {
+            const [getal, ...rest] = c.tekst.split(' ');
+            const inhoud = (
+              <>
+                <strong data-tel={getal}>{t.getal(Number(getal))}</strong> {rest.join(' ')}
+              </>
+            );
+            return <li>{c.href ? <a href={c.href}>{inhoud}</a> : inhoud}</li>;
+          })
+        }
+      </ul>
+    </section>
+    <VanDeDag alle={alle} taal={taal} />
+    <section id="indeling">
+      <h2>{t('indeling')}</h2>
+      <Lijst eenheden={wortels} taal={taal} />
+    </section>
+    {
+      toonRecent && recent.length > 0 && (
+        <section class="recent">
+          <h2>{t('recent')}</h2>
+          <Lijst eenheden={recent} taal={taal} onder={(e) => t('toegevoegd', t.datum(datums.get(e.pad)!, 'long'))} />
+        </section>
+      )
+    }
+    <div class="knoppen">
+      {
+        knoppen.map((k) => (
+          <a class="infoknop" href={link(k.pad, taal)}>
+            <span>{k.naam}</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M5 2l6 6-6 6" />
+            </svg>
+          </a>
+        ))
+      }
+    </div>
+    <Kaart eenheden={wortels} titel={t('allePosities')} taal={taal} />
+  </main>
+</Basis>

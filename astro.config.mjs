@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import { leesOmleidingen } from './src/lib/bestanden.mjs';
+import { TAALSCRIPT_HASH } from './src/lib/taalkeuze.mjs';
 
 // In GitHub Actions komen SITE_URL en BASE_PATH uit de Pages-instellingen van de repo.
 // Daardoor werkt de site zowel op <gebruiker>.github.io/<repo>/ als op een eigen domein,
@@ -23,6 +24,8 @@ export default defineConfig({
     // Astro voegt zelf de hashes toe van de eigen scripts en stijlen. Enkel de kaart haalt iets
     // van een andere server. Werkt niet tijdens `npm run dev`, wel in de build.
     csp: {
+      // Het kleine script in de head dat de taal van de bijschriften zet (src/lib/taalkeuze.mjs).
+      scriptDirective: { hashes: [TAALSCRIPT_HASH] },
       directives: [
         "default-src 'self'",
         "img-src 'self' data: blob:",

@@ -1,20 +1,24 @@
 ---
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { posities, type Eenheid } from '../lib/boom';
+import { bunkertypes, posities, sectorVan, type Eenheid } from '../lib/boom';
+import { bunkerSlug } from '../lib/bunkers.mjs';
 import { tekens } from '../lib/kaarttekens';
 import { toegangen, toestanden } from '../lib/types.mjs';
-import { url } from '../lib/url';
+import { link, url } from '../lib/url';
+import { KAART, vertaler } from '../lib/vertalingen.mjs';
 
 interface Props {
   /** De kaart toont deze eenheden met alles eronder, en past haar uitsnede daarop aan. */
   eenheden: Eenheid[];
   titel: string;
+  taal: string;
   /** Enkel deze eenheden zelf, niet wat eronder hangt. */
   zonderOnderliggende?: boolean;
   /** Vult het hele venster (kaartpagina). */
   vol?: boolean;
 }
-const { eenheden, titel, zonderOnderliggende = false, vol = false } = Astro.props;
+const { eenheden, titel, taal, zonderOnderliggende = false, vol = false } = Astro.props;
+const t = vertaler(taal);
 const punten = posities(zonderOnderliggende ? eenheden.map((e) => ({ ...e, kinderen: [] })) : eenheden);
 const lats = punten.map((p) => p.locatie.lat);
 const lngs = punten.map((p) => p.locatie.lng);
@@ -22,17 +26,49 @@ const grenzen = [Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.m
 const legende = [
   { type: 'Stp.', naam: 'Stützpunkt' },
   { type: 'WN', naam: 'Widerstandsnest' },
+  { type: 'Batterie', naam: 'Batterie' },
 ].map((l) => ({ ...l, aantal: punten.filter((p) => p.type === l.type).length }));
 
-// Filteren heeft enkel zin als de posities op deze kaart van elkaar verschillen.
-const filters = (
-  [
-    { veld: 'toestand', naam: 'Toestand', waarden: toestanden },
-    { veld: 'toegang', naam: 'Toegang', waarden: toegangen },
-  ] as const
-)
-  .map((f) => ({ ...f, waarden: f.waarden.filter((w) => punten.some((p) => p[f.veld] === w)) }))
-  .filter((f) => f.waarden.length && punten.some((p) => p[f.veld] !== f.waarden[0]));
+// Per positie de waarden waarop te filteren valt; bunkertypes kunnen er meerdere zijn.
+const waardenVan = (p: (typeof punten)[number]): Record<string, string[]> => ({
+  sector: [sectorVan(p)?.titel].filter((w): w is string => Boolean(w)),
+  bunker: [...new Set(p.bunkers.map((b) => bunkerSlug(b.type)))],
+  toestand: [p.toestand].filter((w): w is string => Boolean(w)),
+  toegang: [p.toegang].filter((w): w is string => Boolean(w)),
+});
+const perPunt = punten.map(waardenVan);
+const typeNamen = new Map(bunkertypes(eenheden).map((b) => [b.slug, b.naam]));
+const opNaam = (a: { naam: string }, b: { naam: string }) => a.naam.localeCompare(b.naam, 'de', { numeric: true });
+const uniek = (veld: string) => [...new Set(perPunt.flatMap((w) => w[veld]))];
+
+// Filteren heeft enkel zin als de posities op deze kaart van elkaar verschillen: een keuze die
+// alle posities heeft (of geen enkele), laat niets weg.
+const filters = [
+  { veld: 'sector', naam: 'KVA', duits: true, waarden: uniek('sector').map((w) => ({ waarde: w, naam: w })).sort(opNaam) },
+  {
+    veld: 'bunker',
+    naam: t('bunkertype'),
+    duits: true,
+    waarden: uniek('bunker')
+      .map((w) => ({ waarde: w, naam: typeNamen.get(w) ?? w }))
+      .sort(opNaam),
+  },
+  {
+    veld: 'toestand',
+    naam: t('toestand'),
+    waarden: toestanden.filter((w: string) => uniek('toestand').includes(w)).map((w: string) => ({ waarde: w, naam: t.keuze(w) })),
+  },
+  {
+    veld: 'toegang',
+    naam: t('toegang'),
+    waarden: toegangen.filter((w: string) => uniek('toegang').includes(w)).map((w: string) => ({ waarde: w, naam: t.keuze(w) })),
+  },
+].filter(
+  (f) =>
+    f.waarden.length > 1 ||
+    (f.waarden.length === 1 && perPunt.some((w) => !w[f.veld].includes(f.waarden[0].waarde))),
+);
+const keuzes = Object.fromEntries([...toestanden, ...toegangen].map((w) => [w, t.keuze(w)]));
 ---
 
 {
@@ -42,15 +78,20 @@ const filters = (
       <div
         class="kaart-vlak"
         role="region"
-        aria-label={`Kaart: ${titel}`}
+        aria-label={t('kaartVan', titel)}
         data-kaart
         data-bron={url('/kaart/posities.json')}
+        data-taal={taal}
+        data-thuis={link('/', taal)}
+        data-teksten={JSON.stringify(KAART[taal as keyof typeof KAART])}
+        data-keuzes={JSON.stringify(keuzes)}
+        data-fout={t('kaartFout')}
         data-grenzen={JSON.stringify(grenzen)}
         data-onder={JSON.stringify(eenheden.map((e) => e.pad))}
         data-exact={zonderOnderliggende ? '' : undefined}
         data-vol={vol ? '' : undefined}
       >
-        <p class="kaart-melding">Kaart laden…</p>
+        <p class="kaart-melding laden">{t('kaartLaden').replace('…', '')}</p>
       </div>
       <ul class="legende" lang="de">
         {legende
@@ -67,15 +108,17 @@ const filters = (
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <path d="M8 0v4M8 12v4M0 8h4M12 8h4M8 12A4 4 0 108 4a4 4 0 000 8z" />
           </svg>
-          Bij mij in de buurt
+          {t('dichtbij')}
         </button>
         {filters.map((f) => (
           <label>
-            {f.naam}
+            <span lang={f.duits && f.naam === 'KVA' ? 'de' : undefined}>{f.naam}</span>
             <select data-filter={f.veld}>
-              <option value="">Alles</option>
+              <option value="">{t('alles')}</option>
               {f.waarden.map((w) => (
-                <option>{w}</option>
+                <option value={w.waarde} lang={f.duits ? 'de' : undefined}>
+                  {w.naam}
+                </option>
               ))}
             </select>
           </label>
@@ -98,8 +141,10 @@ const filters = (
           .then(({ maakKaart }) => maakKaart(vlak))
           .catch((fout) => {
             console.error(fout);
-            vlak.innerHTML =
-              '<p class="kaart-melding">De kaart kan in deze browser niet geladen worden.</p>';
+            const p = document.createElement('p');
+            p.className = 'kaart-melding';
+            p.textContent = vlak.dataset.fout!;
+            vlak.replaceChildren(p);
           });
       }
     },

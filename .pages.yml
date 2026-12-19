@@ -18,17 +18,42 @@ components:
     type: object
     list:
       collapsible:
-        summary: '{index}. {bijschrift}'
+        # Pages CMS kent geen "anders"-regel: toon Nederlands en Engels naast elkaar.
+        summary: '{index}. {bijschrift} | {bijschrift_en}'
     fields:
       - name: foto
         label: Foto
         type: image
         required: true
+      # Bezoekers kiezen bovenaan de site een taal; zie src/lib/talen.mjs.
       - name: bijschrift
-        label: Bijschrift
+        label: Bijschrift (Nederlands)
         description: >-
           Wat is er te zien? Staat onder de foto, en wordt voorgelezen aan wie de foto niet kan zien.
-        type: string
+          Een term die in elke taal hetzelfde is, zoals **R 621**, zet u enkel hier.
+        type: text
+      - name: bijschrift_en
+        label: Bijschrift (Engels)
+        description: >-
+          Niet verplicht. Bezoekers zien het bijschrift in de taal die ze bovenaan kiezen. Ontbreekt
+          die taal, dan zien ze het Engelse, en anders het Nederlandse of het Franse.
+        type: text
+      - name: bijschrift_fr
+        label: Bijschrift (Frans)
+        description: Niet verplicht.
+        type: text
+      - name: concept
+        label: Nog na te kijken vertaling
+        description: >-
+          Deze vertalingen maakte een machine. Op de site staat er een klein merkteken bij. Klopt de
+          vertaling, haal ze dan hier weg (of verbeter ze eerst).
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: bijschrift, label: Nederlands }
+            - { value: bijschrift_en, label: Engels }
+            - { value: bijschrift_fr, label: Frans }
 
 content:
   # Enkel om te lezen. De tekst zelf staat in HANDLEIDING.md.
@@ -99,6 +124,7 @@ content:
             - { value: Verteidigungsstab, label: Verteidigungsstab }
             - { value: Stadtverteidigungsraum, label: Stadtverteidigungsraum }
             - { value: Sector, label: Sector }
+            - { value: Batterie, label: Batterie }
             - { value: KVA, label: KVA – Küstenverteidigungsabschnitt }
             - { value: AOK, label: AOK – Armeeoberkommando }
             - { value: Wbfh., label: Wbfh. – Wehrmachtbefehlshaber }
@@ -152,26 +178,146 @@ content:
             label: Aantal
             description: Leeg laten als het niet bekend is.
             type: number
+      - name: bezetting
+        label: Bezetting
+        description: >-
+          Niet verplicht. Welke troepen hier lagen, en wanneer. Elke eenheid krijgt vanzelf een eigen
+          pagina met alle plaatsen waar ze lag.
+        type: object
+        list:
+          collapsible:
+            summary: '{eenheid} {van}'
+        fields:
+          - name: eenheid
+            label: Eenheid
+            description: Zoals in de bron, bv. **Inf. Rgt. 574 - I. / 574 - 6. Kp.**
+            type: string
+            required: true
+          - name: paginas
+            label: Op de pagina van
+            description: >-
+              Niet verplicht. Leeg: de eenheid hierboven krijgt zelf een pagina. Is ze een onderdeel
+              van een grotere eenheid, vul die dan hier in, bv. **Inf. Rgt. 574**. Meer dan één mag.
+            type: string
+            list: true
+          - name: van
+            label: Van
+            description: Niet verplicht.
+            type: date
+            default: ''
+            options:
+              format: yyyy-MM-dd
+          - name: tot
+            label: Tot
+            description: Niet verplicht. Leeg als het einde niet bekend is.
+            type: date
+            default: ''
+            options:
+              format: yyyy-MM-dd
+          - name: opmerking
+            label: Opmerking (Nederlands)
+            type: text
+          - name: opmerking_en
+            label: Opmerking (Engels)
+            type: text
+          - name: opmerking_fr
+            label: Opmerking (Frans)
+            type: text
+          - name: embleem
+            label: Embleem
+            description: Niet verplicht. Een klein beeld naast deze regel.
+            type: image
+          - name: concept
+            label: Nog na te kijken vertaling
+            type: select
+            options:
+              multiple: true
+              values:
+                - { value: opmerking, label: Nederlands }
+                - { value: opmerking_en, label: Engels }
+                - { value: opmerking_fr, label: Frans }
+      - name: bewapening
+        label: Bewapening
+        description: >-
+          Niet verplicht. De site legt afkortingen als **sMg**, **Pak** of **(b)** vanzelf uit op een
+          aparte pagina.
+        type: object
+        list:
+          collapsible:
+            summary: '{aantal} × {wapen}'
+        fields:
+          - name: aantal
+            label: Aantal
+            description: Leeg laten als het niet bekend is.
+            type: number
+          - name: wapen
+            label: Wapen
+            description: Bv. **7,5 cm Beutegeschütz (b)** of **sMg 34**.
+            type: string
+            required: true
       - name: body
-        label: Beschrijving
+        label: Beschrijving (Nederlands)
         type: rich-text
         options:
           switcher: false
+      - name: tekst_en
+        label: Beschrijving (Engels)
+        description: >-
+          Niet verplicht. Bezoekers zien de beschrijving in hun taal; ontbreekt die, dan de Engelse,
+          en anders de Nederlandse of de Franse.
+        type: rich-text
+        options:
+          switcher: false
+      - name: tekst_fr
+        label: Beschrijving (Frans)
+        type: rich-text
+        options:
+          switcher: false
+      - name: concept
+        label: Nog na te kijken vertaling (beschrijving)
+        description: >-
+          Deze vertalingen maakte een machine. Klopt de vertaling, haal ze dan hier weg.
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: tekst, label: Nederlands }
+            - { value: tekst_en, label: Engels }
+            - { value: tekst_fr, label: Frans }
       - name: fotos
         component: fotos
         description: De eerste foto verschijnt ook in de lijsten en op de kaart.
       - name: infopagina
         label: Infopagina over de bezettende troepen
         description: >-
-          Voor een AOK of KVA. Zodra hier iets staat, krijgt deze eenheid op de site een aparte
-          pagina "Bezettende troepen".
+          Voor een AOK of KVA. Zodra hier iets staat, of zodra deze eenheid een **Bezetting** heeft,
+          krijgt ze op de site een aparte pagina "Bezettende troepen", met een tijdlijn.
         type: object
         fields:
           - name: tekst
-            label: Tekst
+            label: Tekst (Nederlands)
             type: rich-text
             options:
               switcher: false
+          - name: tekst_en
+            label: Tekst (Engels)
+            type: rich-text
+            options:
+              switcher: false
+          - name: tekst_fr
+            label: Tekst (Frans)
+            type: rich-text
+            options:
+              switcher: false
+          - name: concept
+            label: Nog na te kijken vertaling
+            type: select
+            options:
+              multiple: true
+              values:
+                - { value: tekst, label: Nederlands }
+                - { value: tekst_en, label: Engels }
+                - { value: tekst_fr, label: Frans }
           - name: fotos
             component: fotos
       - name: volgorde
@@ -194,6 +340,8 @@ content:
             - { value: toestand, label: Toestand }
             - { value: toegang, label: Toegang }
             - { value: bunkers, label: Bunkertypes }
+            - { value: bezetting, label: Bezetting }
+            - { value: bewapening, label: Bewapening }
             - { value: beschrijving, label: Beschrijving }
             - { value: fotos, label: Foto's }
             - { value: infopagina, label: Infopagina }
@@ -206,17 +354,56 @@ content:
     operations: false
     fields:
       - name: titel
-        label: Titel van de site
+        label: Titel van de site (Nederlands)
         type: string
         required: true
+      - name: titel_en
+        label: Titel (Engels)
+        description: Niet verplicht. Leeg = dezelfde titel als in het Nederlands.
+        type: string
+      - name: titel_fr
+        label: Titel (Frans)
+        description: Niet verplicht.
+        type: string
       - name: ondertitel
-        label: Ondertitel
+        label: Ondertitel (Nederlands)
+        type: string
+      - name: ondertitel_en
+        label: Ondertitel (Engels)
+        type: string
+      - name: ondertitel_fr
+        label: Ondertitel (Frans)
         type: string
       - name: body
-        label: Inleiding
+        label: Inleiding (Nederlands)
         type: rich-text
         options:
           switcher: false
+      - name: inleiding_en
+        label: Inleiding (Engels)
+        type: rich-text
+        options:
+          switcher: false
+      - name: inleiding_fr
+        label: Inleiding (Frans)
+        type: rich-text
+        options:
+          switcher: false
+      - name: concept
+        label: Nog na te kijken vertaling
+        description: Deze vertalingen maakte een machine. Klopt de vertaling, haal ze dan hier weg.
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: titel_en, label: Titel (Engels) }
+            - { value: titel_fr, label: Titel (Frans) }
+            - { value: ondertitel, label: Ondertitel (Nederlands) }
+            - { value: ondertitel_en, label: Ondertitel (Engels) }
+            - { value: ondertitel_fr, label: Ondertitel (Frans) }
+            - { value: inleiding, label: Inleiding (Nederlands) }
+            - { value: inleiding_en, label: Inleiding (Engels) }
+            - { value: inleiding_fr, label: Inleiding (Frans) }
 
   - name: begrippen
     label: Begrippen
@@ -243,7 +430,29 @@ content:
             label: Afkorting
             description: Niet verplicht, bv. **WN**.
             type: string
+          - name: ook
+            label: Ook geschreven als
+            description: >-
+              Niet verplicht. De site maakt van het begrip een link in bijschriften en teksten; ook van
+              deze schrijfwijzen, bv. **Tobruks** of **Gruppenunterstand**.
+            type: string
+            list: true
           - name: uitleg
-            label: Uitleg
+            label: Uitleg (Nederlands)
+            description: Minstens één taal is verplicht.
             type: text
-            required: true
+          - name: uitleg_en
+            label: Uitleg (Engels)
+            type: text
+          - name: uitleg_fr
+            label: Uitleg (Frans)
+            type: text
+          - name: concept
+            label: Nog na te kijken vertaling
+            type: select
+            options:
+              multiple: true
+              values:
+                - { value: uitleg, label: Nederlands }
+                - { value: uitleg_en, label: Engels }
+                - { value: uitleg_fr, label: Frans }

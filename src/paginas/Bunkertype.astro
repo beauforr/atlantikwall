@@ -1,0 +1,42 @@
+---
+import Kaart from '../components/Kaart.astro';
+import Lijst from '../components/Lijst.astro';
+import Schietgat from '../components/Schietgat.astro';
+import Basis from '../layouts/Basis.astro';
+import type { Bunkertype } from '../lib/boom';
+import { STANDAARDTAAL } from '../lib/talen.mjs';
+import { link } from '../lib/url';
+import { vertaler } from '../lib/vertalingen.mjs';
+
+interface Props {
+  type: Bunkertype;
+  taal: string;
+}
+const { type, taal } = Astro.props;
+const { naam, slug, eenheden } = type;
+const t = vertaler(taal);
+---
+
+<Basis
+  taal={taal}
+  pad={`/bunkertypes/${slug}/`}
+  titel={t('bunkertypeNaam', naam)}
+  beschrijving={t('waarVoorkomt', naam)}
+  deel={`${taal === STANDAARDTAAL ? '' : `${taal}/`}bunkertypes/${slug}`}
+  omhoog={{ titel: t('bunkertypes'), href: link('/bunkertypes/', taal) }}
+  huidig="bunkertypes"
+>
+  <header class="wand">
+    <Schietgat treden={2}>
+      <p class="soort">{t('bunkertype')}</p>
+      <h1>{naam}</h1>
+    </Schietgat>
+  </header>
+  <main id="inhoud">
+    <section>
+      <h2>{t('waarDitType')}</h2>
+      <Lijst eenheden={eenheden} taal={taal} metRoute />
+    </section>
+    <Kaart eenheden={eenheden} titel={t('opDeKaart')} taal={taal} zonderOnderliggende />
+  </main>
+</Basis>

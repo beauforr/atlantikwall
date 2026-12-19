@@ -31,6 +31,11 @@ async function fouten(bestanden) {
   }
   return (await controleerInhoud(wortel)).fouten.map((f) => `${f.waar}: ${f.wat}`);
 }
+/** Zelfde minisite, maar de waarschuwingen. */
+async function waarschuwingen(bestanden) {
+  await fouten(bestanden);
+  return (await controleerInhoud(wortel)).waarschuwingen.map((f) => `${f.waar}: ${f.wat}`);
+}
 const wn = (kop, tekst = '') => ({
   'src/content/eenheden/aok/wn/index.md': `---\n${kop}\n---\n${tekst}`,
 });
@@ -228,3 +233,16 @@ for (const [naam, [bestanden, melding]] of Object.entries(fout)) {
     assert.match(gevonden[0], melding);
   });
 }
+
+test('waarschuwt zonder te weigeren: kleine foto, enkel Frans, geen locatie, concepten', async () => {
+  const bestanden = wn(
+    'titel: WN 1\ntype: WN\nfotos:\n  - foto: /uploads/echt.jpg\n    bijschrift_fr: Entrée\n    concept: [bijschrift_fr]',
+  );
+  assert.deepEqual(await fouten(bestanden), []);
+  const w = await waarschuwingen(bestanden);
+  assert.equal(w.length, 4, w.join('\n'));
+  assert.match(w.join('\n'), /1 foto is kleiner dan 600 pixels/);
+  assert.match(w.join('\n'), /enkel een Frans bijschrift/);
+  assert.match(w.join('\n'), /geen locatie/);
+  assert.match(w.join('\n'), /1 conceptvertaling is nog niet nagekeken/);
+});

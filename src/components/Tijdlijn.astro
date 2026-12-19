@@ -1,0 +1,87 @@
+---
+// Een tijdlijn, enkel uit de data die op de site staan (zie maakTijdlijn in src/lib/tijd.mjs).
+// In SVG met procenten: de Content Security Policy laat geen style-attributen toe.
+import { maakTijdlijn } from '../lib/tijd.mjs';
+import { vertaler } from '../lib/vertalingen.mjs';
+
+interface Props {
+  taal: string;
+  rijen: { naam: string; href?: string; periodes: { van?: string; tot?: string; titel: string }[] }[];
+  /** Kop boven de tijdlijn; zonder dit "Tijdlijn". */
+  kop?: string;
+}
+const { taal, rijen, kop } = Astro.props;
+const t = vertaler(taal);
+const lijn = maakTijdlijn(rijen);
+// Een vaste naam: staan er twee tijdlijnen op een pagina, dan is het hetzelfde verloop.
+const id = 'tijdlijn-vervaag';
+const p = (n: number) => `${n.toFixed(3)}%`;
+---
+
+{
+  lijn && (
+    <section class="tijdlijn">
+      <h2>{kop ?? t('tijdlijn')}</h2>
+      <p class="tijdlijn-uitleg">{t('tijdlijnUitleg')}</p>
+      <svg class="verloop" width="0" height="0" aria-hidden="true">
+        <defs>
+          <linearGradient id={id}>
+            <stop offset="0" class="vol" />
+            <stop offset="1" class="leeg" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <ol>
+        <li class="as" aria-hidden="true">
+          <span />
+          <svg width="100%" height="22">
+            {lijn.jaren.map((j) => (
+              <>
+                <line x1={p(j.x)} x2={p(j.x)} y1="10" y2="22" />
+                <text x={p(j.x)} dx="4" y="16">
+                  {j.jaar}
+                </text>
+              </>
+            ))}
+          </svg>
+        </li>
+        {lijn.rijen.map((rij) => (
+          <li>
+            <span class="naam" lang="de">
+              {rij.href ? <a href={rij.href}>{rij.naam}</a> : rij.naam}
+            </span>
+            <svg width="100%" height="18">
+              {lijn.jaren.map((j) => (
+                <line x1={p(j.x)} x2={p(j.x)} y1="0" y2="18" />
+              ))}
+              {rij.balken.map((b) => (
+                <rect
+                  x={p(b.x)}
+                  width={p(b.breed)}
+                  y="3"
+                  height="12"
+                  rx="2"
+                  fill={b.open ? `url(#${id})` : undefined}
+                  class:list={{ open: b.open }}
+                >
+                  <title>{b.titel}</title>
+                </rect>
+              ))}
+            </svg>
+          </li>
+        ))}
+      </ol>
+      {lijn.zonderDatum.length > 0 && (
+        <p class="zonder-datum">
+          {t('zonderDatum')}:{' '}
+          {lijn.zonderDatum.map((z, n) => (
+            <>
+              {n > 0 && ', '}
+              <span lang="de">{z.href ? <a href={z.href}>{z.naam}</a> : z.naam}</span>
+            </>
+          ))}
+        </p>
+      )}
+    </section>
+  )
+}

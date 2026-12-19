@@ -1,41 +1,21 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import Fotos from '../../components/Fotos.astro';
-import Route from '../../components/Route.astro';
-import Schietgat from '../../components/Schietgat.astro';
-import Tekst from '../../components/Tekst.astro';
-import Basis from '../../layouts/Basis.astro';
-import { heeftInfopagina, laadBoom, voorouders, type Eenheid } from '../../lib/boom';
-import { INFOPAGINA } from '../../lib/schema.mjs';
+import { heeftInfopagina, laadBoom, type Eenheid } from '../../lib/boom';
+import { STANDAARDTAAL, TALEN } from '../../lib/talen.mjs';
+import Infopagina from '../../paginas/Infopagina.astro';
 
 export const getStaticPaths = (async () =>
-  (await laadBoom()).alle.filter(heeftInfopagina).map((eenheid) => ({
-    params: { pad: eenheid.pad },
-    props: { eenheid },
-  }))) satisfies GetStaticPaths;
+  (await laadBoom()).alle.filter(heeftInfopagina).flatMap((eenheid) =>
+    TALEN.map((taal) => ({
+      params: { pad: taal === STANDAARDTAAL ? eenheid.pad : `${taal}/${eenheid.pad}` },
+      props: { eenheid, taal },
+    })),
+  )) satisfies GetStaticPaths;
 
 interface Props {
   eenheid: Eenheid;
+  taal: string;
 }
-const { eenheid } = Astro.props;
-const route = [...voorouders(eenheid), eenheid];
 ---
 
-<Basis
-  titel={`Bezettende troepen, ${eenheid.titel}`}
-  beschrijving={`De bezettende troepen in ${eenheid.titel}`}
-  omhoog={eenheid}
-  deel={`${eenheid.pad}/${INFOPAGINA}`}
->
-  <header class="wand">
-    <Route eenheden={route} />
-    <Schietgat treden={route.length + 1}>
-      <p class="soort" lang="de">{eenheid.titel}</p>
-      <h1>Bezettende troepen</h1>
-    </Schietgat>
-  </header>
-  <main id="inhoud">
-    <Tekst markdown={eenheid.infopagina.tekst} />
-    <Fotos fotos={eenheid.infopagina.fotos} bij={`de troepen in ${eenheid.titel}`} />
-  </main>
-</Basis>
+<Infopagina {...Astro.props} />

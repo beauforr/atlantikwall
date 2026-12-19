@@ -1,0 +1,50 @@
+---
+import Schietgat from '../components/Schietgat.astro';
+import Basis from '../layouts/Basis.astro';
+import { TALEN } from '../lib/talen.mjs';
+import { link, url } from '../lib/url';
+import { vertaler } from '../lib/vertalingen.mjs';
+
+// Eén pagina voor elke taal: de server kent de taal van de bezoeker niet.
+const talen = TALEN.map((taal) => ({ taal, t: vertaler(taal) }));
+const [{ t }] = talen;
+// Voor het script onderaan: per taal de zoekgegevens en de kop boven de suggesties.
+const perTaal = JSON.stringify(
+  Object.fromEntries(talen.map(({ taal, t }) => [taal, { bron: link('/indeling.json', taal), kop: t('bedoeldU') }])),
+);
+---
+
+<Basis taal="nl" titel={t('nietGevonden')} verborgen>
+  <header class="wand">
+    <Schietgat treden={2}>
+      <h1>{t('nietGevonden')}</h1>
+      <p>{t('misschienVerplaatst')}</p>
+      {talen.slice(1).map(({ taal, t }) => (
+        <p lang={taal}>{t('nietGevonden')}. {t('misschienVerplaatst')}</p>
+      ))}
+    </Schietgat>
+  </header>
+  <main id="inhoud">
+    <section class="suggesties" data-suggesties data-basis={url('/')} data-talen={perTaal} hidden>
+      <h2></h2>
+      <ul class="planken"></ul>
+    </section>
+    <div class="knoppen">
+      {
+        talen.map(({ taal, t }) => (
+          <a class="infoknop" href={link('/', taal)} hreflang={taal} lang={taal}>
+            <span>{t('naarOverzicht')}</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M5 2l6 6-6 6" />
+            </svg>
+          </a>
+        ))
+      }
+    </div>
+  </main>
+</Basis>
+
+<script>
+  import { startSuggesties } from '../lib/suggesties';
+  startSuggesties(document.querySelector<HTMLElement>('[data-suggesties]')!);
+</script>

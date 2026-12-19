@@ -1,0 +1,19 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { bunkertypes, laadBoom, type Bunkertype } from '../../../lib/boom';
+import { ANDERE_TALEN } from '../../../lib/url';
+import Pagina from '../../../paginas/Bunkertype.astro';
+
+export const getStaticPaths = (async () => {
+  const types = bunkertypes((await laadBoom()).wortels);
+  return ANDERE_TALEN.flatMap((taal) =>
+    types.map((type) => ({ params: { taal, type: type.slug }, props: { type } })),
+  );
+}) satisfies GetStaticPaths;
+
+interface Props {
+  type: Bunkertype;
+}
+---
+
+<Pagina type={Astro.props.type} taal={Astro.params.taal!} />

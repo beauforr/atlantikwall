@@ -1,11 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import Kaart from '../../components/Kaart.astro';
-import Lijst from '../../components/Lijst.astro';
-import Schietgat from '../../components/Schietgat.astro';
-import Basis from '../../layouts/Basis.astro';
 import { bunkertypes, laadBoom, type Bunkertype } from '../../lib/boom';
-import { url } from '../../lib/url';
+import Pagina from '../../paginas/Bunkertype.astro';
 
 export const getStaticPaths = (async () =>
   bunkertypes((await laadBoom()).wortels).map((type) => ({
@@ -16,26 +12,6 @@ export const getStaticPaths = (async () =>
 interface Props {
   type: Bunkertype;
 }
-const { naam, slug, eenheden } = Astro.props.type;
 ---
 
-<Basis
-  titel={`Bunkertype ${naam}`}
-  beschrijving={`Waar komt bunkertype ${naam} voor?`}
-  deel={`bunkertypes/${slug}`}
-  omhoog={{ titel: 'Bunkertypes', href: url('/bunkertypes/') }}
->
-  <header class="wand">
-    <Schietgat treden={2}>
-      <p class="soort">Bunkertype</p>
-      <h1>{naam}</h1>
-    </Schietgat>
-  </header>
-  <main id="inhoud">
-    <section>
-      <h2>Waar dit type voorkomt</h2>
-      <Lijst eenheden={eenheden} metRoute />
-    </section>
-    <Kaart eenheden={eenheden} titel="Op de kaart" zonderOnderliggende />
-  </main>
-</Basis>
+<Pagina type={Astro.props.type} taal="nl" />

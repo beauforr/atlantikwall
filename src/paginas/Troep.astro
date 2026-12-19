@@ -1,0 +1,93 @@
+---
+import Schietgat from '../components/Schietgat.astro';
+import Tijdlijn from '../components/Tijdlijn.astro';
+import Basis from '../layouts/Basis.astro';
+import { eenheidHref, heeftInfopagina, type Troep } from '../lib/boom';
+import { INFOPAGINA, POSITIE_TYPES } from '../lib/schema.mjs';
+import { vertaald } from '../lib/talen.mjs';
+import { periode } from '../lib/tijd.mjs';
+import { link } from '../lib/url';
+import { vertaler } from '../lib/vertalingen.mjs';
+
+interface Props {
+  troep: Troep;
+  taal: string;
+}
+const { troep, taal } = Astro.props;
+const t = vertaler(taal);
+const anders = troep.schrijfwijzen.filter((s) => s !== troep.naam);
+
+// Elke vermelding: waar, wanneer, en zoals het in de bron staat.
+const regels = troep.vermeldingen.map(({ positie, regel }) => ({
+  positie,
+  // Een hogere eenheid (KVA) toont haar troepen op de pagina "Bezettende troepen".
+  href:
+    !POSITIE_TYPES.includes(positie.type) && heeftInfopagina(positie)
+      ? `${eenheidHref(positie, taal)}${INFOPAGINA}/`
+      : eenheidHref(positie, taal),
+  regel,
+  periode: periode(regel, t),
+  opmerking: vertaald(regel, 'opmerking', taal),
+}));
+const rijen = regels.map((r) => ({
+  naam: r.positie.titel,
+  href: r.href,
+  periodes: [{ van: r.regel.van, tot: r.regel.tot, titel: r.regel.eenheid }],
+}));
+---
+
+<Basis
+  taal={taal}
+  pad={`/troepen/${troep.slug}/`}
+  titel={troep.naam}
+  beschrijving={t('troepBeschrijving', troep.naam)}
+  omhoog={{ titel: t('troepen'), href: link('/troepen/', taal) }}
+  huidig="troepen"
+>
+  <header class="wand">
+    <Schietgat treden={2}>
+      <p class="soort">{t('troep')}</p>
+      <h1 lang="de">{troep.naam}</h1>
+      {
+        anders.length > 0 && (
+          <p>
+            {t('ookGeschreven')}: <span lang="de">{anders.join(', ')}</span>
+          </p>
+        )
+      }
+    </Schietgat>
+  </header>
+  <main id="inhoud">
+    <section>
+      <h2>{t('bezettePosities')}</h2>
+      <ul class="vermeldingen">
+        {
+          regels.map((r) => (
+            <li>
+              <a href={r.href} lang="de">
+                {r.positie.titel}
+              </a>
+              <span class="periode">{r.periode}</span>
+              {r.regel.eenheid !== troep.naam && (
+                <span class="ook" lang="de">
+                  {r.regel.eenheid}
+                </span>
+              )}
+              {r.opmerking && (
+                <span class="opmerking" lang={r.opmerking.taal}>
+                  {r.opmerking.tekst}
+                  {r.opmerking.concept && (
+                    <small class="concept" title={t('conceptUitleg')}>
+                      {t('concept')}
+                    </small>
+                  )}
+                </span>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+    <Tijdlijn taal={taal} rijen={rijen} />
+  </main>
+</Basis>

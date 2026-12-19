@@ -1,0 +1,8 @@
+---
+import Pagina from '../../../paginas/KaartPagina.astro';
+import { andereTalen } from '../../../lib/url';
+
+export const getStaticPaths = andereTalen;
+---
+
+<Pagina taal={Astro.params.taal!} />

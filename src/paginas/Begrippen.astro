@@ -1,0 +1,102 @@
+---
+import Schietgat from '../components/Schietgat.astro';
+import Tekst from '../components/Tekst.astro';
+import Basis from '../layouts/Basis.astro';
+import { begripHref, laadBegrippen } from '../lib/begrippen';
+import { vertaald } from '../lib/talen.mjs';
+import { link } from '../lib/url';
+import { vertaler } from '../lib/vertalingen.mjs';
+
+interface Props {
+  taal: string;
+}
+const { taal } = Astro.props;
+const t = vertaler(taal);
+const begrippen = (await laadBegrippen()).map((b) => ({ ...b, tekst: vertaald(b, 'uitleg', taal) }));
+
+// Van groot naar klein, zoals RANGORDE in src/lib/schema.mjs. Elke reeks is een weg naar beneden.
+const niveaus = [
+  { naam: t('legercommando'), reeksen: [['AOK'], ['Wbfh.']] },
+  { naam: t('kustsector'), reeksen: [['KVA']] },
+  {
+    naam: t('onderverdeling'),
+    tussen: t('enOf'),
+    reeksen: [
+      ['Abschnitt', 'Unterabschnitt'],
+      ['K.V. Gruppe', 'K.V. Untergruppe'],
+    ],
+  },
+  { naam: t('stellingen'), reeksen: [['Stp. Gruppe', 'Stp.', 'WN'], ['Batterie']] },
+];
+const links = Object.fromEntries(
+  await Promise.all(niveaus.flatMap((n) => n.reeksen.flat()).map(async (s) => [s, await begripHref(s, taal)])),
+);
+---
+
+<Basis
+  taal={taal}
+  pad="/begrippen/"
+  titel={t('begrippen')}
+  beschrijving={t('begrippenBeschrijving')}
+  omhoog={{ titel: t('overzicht'), href: link('/', taal) }}
+  huidig="begrippen"
+>
+  <header class="wand">
+    <Schietgat treden={1}>
+      <h1>{t('begrippen')}</h1>
+      <p>{t('begrippenOnder')}</p>
+    </Schietgat>
+  </header>
+  <main id="inhoud">
+    <section class="opbouw" aria-labelledby="opbouw">
+      <h2 id="opbouw">{t('grootNaarKlein')}</h2>
+      <ol>
+        {
+          niveaus.map((n) => (
+            <li>
+              <span class="niveau">{n.naam}</span>
+              <span class="reeksen">
+                {n.reeksen.map((reeks, i) => (
+                  <>
+                    {i > 0 && <span>{n.tussen ?? t('of')}</span>}
+                    <span class="reeks" lang="de">
+                      {reeks.map((s, j) => (
+                        <>
+                          {j > 0 && <span aria-hidden="true">→</span>}
+                          {links[s] ? <a href={links[s]}>{s}</a> : <span>{s}</span>}
+                        </>
+                      ))}
+                    </span>
+                  </>
+                ))}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+      <p>{t('nietElkNiveau')}</p>
+    </section>
+    <dl class="begrippen">
+      {
+        begrippen.map((b) => (
+          <div id={b.anker}>
+            <dt>
+              <span lang="de">{b.naam}</span>
+              {b.afkorting && <abbr lang="de">{b.afkorting}</abbr>}
+              {b.ook.length > 0 && (
+                <span class="ook" lang="de">
+                  {b.ook.join(', ')}
+                </span>
+              )}
+            </dt>
+            <dd>
+              {b.tekst && (
+                <Tekst markdown={b.tekst.tekst} taal={taal} lang={b.tekst.taal} concept={b.tekst.concept} zonderBegrippen />
+              )}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </main>
+</Basis>

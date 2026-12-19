@@ -1,14 +1,28 @@
 ---
+import { laadKoppelaar } from '../lib/begrippen';
 import { responsief } from '../lib/fotos';
 import { maakHtml, uploadsIn, vervangUploads } from '../lib/tekst.mjs';
-import { url } from '../lib/url';
+import { link } from '../lib/url';
+import { vertaler } from '../lib/vertalingen.mjs';
 
 interface Props {
   markdown?: string;
+  /** Taal van de pagina: interne links gaan naar dezelfde taal. */
+  taal: string;
+  /** Taal waarin de tekst echt staat, als die anders is (de Engelse tekst op een Franse pagina). */
+  lang?: string;
+  /** Een machine vertaalde deze tekst; de eigenaar las ze nog niet na. */
+  concept?: boolean;
+  /** Adres van de pagina zelf: daar linkt een begrip niet naartoe. */
+  niet?: string;
+  /** Geen links naar begrippen (op de begrippenpagina zelf). */
+  zonderBegrippen?: boolean;
 }
+const { markdown, taal, lang, concept, niet, zonderBegrippen } = Astro.props;
+const t = vertaler(taal);
 
-// Foto's in de tekst verkleinen, en interne links laten werken onder /<repo>/.
-let html = maakHtml(Astro.props.markdown);
+// Foto's in de tekst verkleinen, en interne links laten werken onder /<repo>/ en in de taal.
+let html = maakHtml(markdown);
 const beelden = new Map(
   await Promise.all(
     uploadsIn(html).map(
@@ -21,7 +35,21 @@ html = vervangUploads(html, (pad: string) => {
   const b = beelden.get(pad)!;
   return `src="${b.src}" ${b.srcset ? `srcset="${b.srcset}" sizes="${b.sizes}"` : ''} width="${b.width}" height="${b.height}" loading="lazy"`;
 });
-html = html.replace(/href="(\/[^/"][^"]*)"/g, (_: string, pad: string) => `href="${url(pad)}"`);
+html = html.replace(/href="(\/[^/"][^"]*)"/g, (_: string, pad: string) => `href="${link(pad, taal)}"`);
+if (!zonderBegrippen) html = (await laadKoppelaar(taal))(html, { niet });
 ---
 
-{html && <div class="tekst" set:html={html} />}
+{
+  html && (
+    <div class="tekst" lang={lang && lang !== taal ? lang : undefined}>
+      <Fragment set:html={html} />
+      {concept && (
+        <p class="concept-regel">
+          <small class="concept" title={t('conceptUitleg')}>
+            {t('concept')}
+          </small>
+        </p>
+      )}
+    </div>
+  )
+}

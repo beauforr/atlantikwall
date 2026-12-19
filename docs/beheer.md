@@ -65,9 +65,13 @@ The Pages CMS interface is not available in Dutch; the labels and help texts of 
 `.github/workflows/deploy.yml` does this, in order:
 
 1. **Process uploads** (`npm run verwerk`). Photos are scaled to at most 2000 px and stripped of metadata, including GPS. Short `maps.app.goo.gl` links are replaced by coordinates.
-2. **Check all content** (`npm run controleer`). Required fields, types, duplicate names under one parent, missing or damaged photos, units whose parent was deleted, units nested under a lower-ranking one, coordinates (readable, inside the area, not swapped) and redirects.
+2. **Check all content** (`npm run controleer`). Required fields, types, duplicate names under one parent, missing or damaged photos, units whose parent was deleted, units nested under a lower-ranking one, coordinates (readable, inside the area, not swapped), occupation dates (Tot not before Van) and redirects.
+
+   It also prints **warnings** that never stop the site: photos smaller than 600 px, captions only in French, positions without a location, and draft translations still to review. They appear in the run's summary on GitHub, not in the issue.
 3. **Build and publish.** Visitors get small WebP versions of the photos.
 4. **Save the processed files** back to the repository, in a separate job.
+
+The build checks out the full git history without file contents (`fetch-depth: 0`, `filter: blob:none`): **Recently added** on the home page uses the date each unit was first committed (`src/lib/geschiedenis.mjs`).
 
 If step 2 or 3 fails, nothing is published and the previous version stays online. The workflow then opens an **issue** that says in Dutch what is wrong and in which file, and GitHub emails you. The next successful run closes it. Later edits also wait until the problem is fixed.
 
@@ -123,7 +127,7 @@ Needs Node 22.23.4 or newer.
 ```sh
 npm install
 npm run dev      # http://localhost:4321
-npm test         # location, fields, search and content checks
+npm test         # location, fields, languages, search, links, timeline and content checks
 npm run build    # check + build, same as the workflow
 ```
 
@@ -134,14 +138,41 @@ npm run build    # check + build, same as the workflow
 | Choices for Toestand and Toegang            | `.pages.yml`; the site and map filters follow          |
 | Field rules                                 | `src/lib/schema.mjs` (keep in step with `.pages.yml`)  |
 | Glossary                                    | `src/content/begrippen.md`, also editable in the CMS   |
-| Overview of levels above the glossary       | `niveaus` in `src/pages/begrippen.astro`               |
+| Overview of levels above the glossary       | `niveaus` in `src/paginas/Begrippen.astro`             |
+| Abbreviations page (weapons, origin letters, units) | `src/lib/afkortingen.mjs`                      |
 | Redirects for moved units                   | `omleidingen.json`                                     |
 | Content Security Policy                     | `astro.config.mjs`                                     |
 | Places without a directions button          | `GEEN_ROUTE` in `src/lib/schema.mjs`                   |
 | Pictures shown when a link is shared        | `src/lib/deelbeeld.ts`                                 |
+| Logo; dark version and phone icon follow from it | `src/assets/logo.png`, then `npm run logo`          |
+| Which language of a text a visitor sees (fallback rule) | `src/lib/talen.mjs`                         |
+| Texts of the site itself (menus, buttons, map) in NL/EN/FR | `src/lib/vertalingen.mjs`                |
+| Pages, shared by all languages              | `src/paginas/`; the routes are in `src/pages/` (Dutch) and `src/pages/[taal]/` |
+| Language menu, remembered language, theme   | `src/layouts/Basis.astro`, `src/lib/bediening.ts`, `src/lib/taalkeuze.mjs` (inline head script; its hash is added to the CSP automatically) |
+| Photo rows, "show all", shared captions     | `src/lib/fotoreeks.ts`, `src/lib/fotogroepen.mjs`, `src/components/Fotos.astro` |
+| Photo viewer (zoom, arrows, swipe, back button) | `src/lib/vergroot.ts`                             |
+| Search index (units, types, troops, captions) | `src/lib/indeling.ts`, `src/lib/zoeken.ts`, `src/lib/zoektekst.mjs` |
+| Automatic links to glossary terms and positions | `src/lib/koppelingen.mjs`, `laadKoppelaar` in `src/lib/begrippen.ts` |
+| Troop pages; spellings that count as the same unit | `src/lib/troepen.mjs`, `troepen()` in `src/lib/boom.ts` |
+| Timelines                                   | `src/lib/tijd.mjs`, `src/components/Tijdlijn.astro` |
+| Warnings that don't stop the site           | end of `src/lib/controle.mjs`                        |
 | Ranking of unit types                       | `RANGORDE` in `src/lib/schema.mjs`                     |
 | Area in which positions are allowed         | `GEBIED` in `src/lib/locatie.mjs`                      |
 | Map colours and layers, marker shapes       | `src/lib/kaartstijl.ts`, `src/lib/kaarttekens.ts`      |
-| Colours, typography, layout                 | `src/styles/site.css`                                  |
+| Colours (light and dark), typography, layout | `src/styles/site.css`; the colour tokens with `light-dark()` are at the top |
 
 A new unit type only needs a line in `.pages.yml`; add it to `RANGORDE` too if it has a fixed rank. Festung, Verteidigungsbereich, Verteidigungsstab, Stadtverteidigungsraum and Sector have none, so they are allowed anywhere. Positions are currently allowed from the Wadden Sea to the Spanish border; widen `GEBIED` if Denmark or Norway are ever added.
+
+### Languages
+
+Every page exists three times: Dutch without a prefix (`/aok-15/`), English under `/en/` and French under `/fr/`. The slugs stay Dutch in every language, so a link only needs the prefix. Each page lists its other languages with `hreflang`, and so does the sitemap.
+
+- **Content** has one field per language: the base field is Dutch (`bijschrift`, `tekst`, `uitleg`), then `<field>_en` and `<field>_fr`. The Dutch description of a unit is the body of its `index.md`. A visitor sees the chosen language, else English, else Dutch, else French.
+- **Draft translations** are listed per item in `concept` (field names such as `bijschrift_fr` or `tekst`). The site marks them, and `npm run controleer` counts them as warnings.
+- **German terms stay German** in every language (Stützpunkt, Munitionsunterstand, sMg 34…).
+- **Visitors are never redirected** on a first visit, and neither are search engines. Only someone who picked a language in the menu is sent to that language on later visits (`localStorage`).
+- A new key in `vertalingen.mjs` needs all three languages; `test/talen.test.mjs` checks that, and that every choice in `.pages.yml` is translated.
+
+### Dark mode
+
+The site follows the system setting; the moon button in the bar overrides it and remembers the choice. All page colours are tokens at the top of `site.css`. The bar, buttons and photo frames stay black in both themes. The map switches palette live (`kleuren()` in `src/lib/kaartstijl.ts`). The logo always sits on black, so it needs no dark variant. The favicon is the simple bunker in `public/favicon.svg`, drawn by hand because the logo is too detailed at 16–32 px.

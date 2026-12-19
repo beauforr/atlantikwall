@@ -13,7 +13,7 @@
   <a href="docs/beheer.md#7-working-on-the-site"><b>Development</b></a>
 </p>
 
-<img src="docs/beeld/schermen.webp" alt="The map on a computer, and a position and an army command on a phone" width="100%">
+<img src="docs/beeld/schermen.webp" alt="A position with its occupation and armament on a computer; on phones, a position in English and a coastal sector in French in dark mode" width="100%">
 
 ## What's in it
 
@@ -22,7 +22,10 @@
 | <img src="docs/beeld/stp.svg" width="34" alt=""> | **Drill down** from AOK to KVA to Stützpunkt and Widerstandsnest, and back up in one tap |
 | <img src="docs/beeld/wn.svg" width="34" alt=""> | **Map** with every position, filters for condition and access, and "near me" |
 | <img src="docs/beeld/bunker.svg" width="34" alt=""> | **Bunker types**: every place with an R621 on one page |
-| <img src="docs/beeld/boek.svg" width="34" alt=""> | **Glossary** for the German terms |
+| <img src="docs/beeld/boek.svg" width="34" alt=""> | **Glossary** for the German terms, linked from every caption and text, plus a page of weapon and unit **abbreviations** |
+| <img src="docs/beeld/stp.svg" width="34" alt=""> | **Troops**: a page per German unit with every position it held, and **timelines** built only from the dates on the site |
+| <img src="docs/beeld/wn.svg" width="34" alt=""> | **Photos** in rows that keep their shape; a viewer with zoom, arrows, swipe and a working back button |
+| <img src="docs/beeld/bunker.svg" width="34" alt=""> | **Dutch, English and French**, with draft translations marked until reviewed, and a **dark mode** |
 
 ## How an edit goes live
 

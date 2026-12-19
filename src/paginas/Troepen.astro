@@ -1,0 +1,70 @@
+---
+import Schietgat from '../components/Schietgat.astro';
+import Tijdlijn from '../components/Tijdlijn.astro';
+import Basis from '../layouts/Basis.astro';
+import { laadBoom, troepen, troepHref } from '../lib/boom';
+import { link } from '../lib/url';
+import { vertaler } from '../lib/vertalingen.mjs';
+
+interface Props {
+  taal: string;
+}
+const { taal } = Astro.props;
+const t = vertaler(taal);
+const lijst = troepen((await laadBoom()).alle);
+
+// Per troep één rij; dezelfde periode op meer posities telt één keer.
+const rijen = lijst.map((tr) => {
+  const periodes = new Map<string, { van?: string; tot?: string; titel: string }>();
+  for (const { regel } of tr.vermeldingen) {
+    periodes.set(`${regel.van}|${regel.tot}`, { van: regel.van, tot: regel.tot, titel: tr.naam });
+  }
+  return { naam: tr.naam, href: troepHref(tr.slug, taal), periodes: [...periodes.values()] };
+});
+---
+
+<Basis
+  taal={taal}
+  pad="/troepen/"
+  titel={t('troepen')}
+  beschrijving={t('troepenOnder')}
+  omhoog={{ titel: t('overzicht'), href: link('/', taal) }}
+  huidig="troepen"
+>
+  <header class="wand">
+    <Schietgat treden={1}>
+      <h1>{t('troepen')}</h1>
+      <p>{t('troepenOnder')}</p>
+    </Schietgat>
+  </header>
+  <main id="inhoud">
+    {
+      lijst.length ? (
+        <>
+          <ul class="planken">
+            {lijst.map((tr) => (
+              <li>
+                <a href={troepHref(tr.slug, taal)}>
+                  <span class="plank-tekst">
+                    <span class="plank-naam" lang="de">
+                      {tr.naam}
+                    </span>
+                    <span class="plank-onder" lang="de">
+                      {[...new Set(tr.vermeldingen.map((v) => v.positie.titel))].join(', ')}
+                    </span>
+                  </span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M5 2l6 6-6 6" />
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <Tijdlijn taal={taal} rijen={rijen} />
+        </>
+      ) : (
+        <p class="leeg">{t('geenTroepen')}</p>
+      )
+    }
+  </main>
+</Basis>

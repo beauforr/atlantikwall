@@ -1,0 +1,109 @@
+/**
+ * Een reeks foto's in rijen die precies de breedte vullen, elke foto in haar eigen vorm (niets
+ * bijgesneden), zoals een fotoboek. Een groep foto's met één bijschrift blijft in één rij.
+ *
+ * Per rij een hoogte zodat de groepen samen de breedte vullen; die hoogte blijft dicht bij --rij
+ * (site.css). Een laatste rij die niet vol raakt, wordt niet uitgerekt. De breedte van elke groep
+ * (--b) en de verhouding van elke foto (--r) gaan via CSSOM: de Content Security Policy laat geen
+ * style-attributen in de HTML toe.
+ *
+ * Zonder JavaScript staan alle foto's in een eenvoudig rooster, ook die van "Alle foto's tonen".
+ */
+
+interface Groep {
+  el: HTMLElement;
+  /** Som van de verhoudingen (breedte / hoogte) van de foto's. */
+  s: number;
+  n: number;
+}
+
+/** Hoeveel hoger dan --rij een rij mag worden om de breedte te vullen. */
+const MAX_HOGER = 1.6;
+
+const px = (el: HTMLElement, naam: string) => {
+  const waarde = getComputedStyle(el).getPropertyValue(naam).trim();
+  const getal = parseFloat(waarde);
+  return waarde.endsWith('rem') ? getal * parseFloat(getComputedStyle(document.documentElement).fontSize) : getal;
+};
+
+export function startFotos(reeks: HTMLElement) {
+  if (reeks.dataset.klaar) return;
+  reeks.dataset.klaar = '';
+  if (!reeks.classList.contains('enkel')) {
+    const groepen: Groep[] = [...reeks.querySelectorAll<HTMLElement>('.fotogroep')].map((el) => {
+      const links = [...el.querySelectorAll<HTMLElement>('a[data-r]')];
+      let s = 0;
+      for (const a of links) {
+        const r = Number(a.dataset.r) || 1.5;
+        a.style.setProperty('--r', String(r));
+        s += r;
+      }
+      return { el, s, n: links.length };
+    });
+    reeks.classList.add('rijen');
+    const schik = () => verdeel(reeks, groepen);
+    let breedte = 0;
+    new ResizeObserver(([item]) => {
+      // Enkel bij een andere breedte: een hogere reeks (bv. na openklappen) verandert niets.
+      if (Math.abs(item.contentRect.width - breedte) < 1) return;
+      breedte = item.contentRect.width;
+      schik();
+    }).observe(reeks);
+    reeks.addEventListener('opengeklapt', schik);
+  }
+
+  const meer = reeks.querySelector<HTMLButtonElement>('button.meer');
+  if (!meer) return;
+  reeks.classList.add('ingeklapt');
+  meer.hidden = false;
+  meer.addEventListener('click', () => toonAlles(reeks, true));
+}
+
+/** Verdeelt de zichtbare groepen over rijen en geeft elke groep haar breedte. */
+function verdeel(reeks: HTMLElement, alle: Groep[]) {
+  const W = reeks.clientWidth;
+  if (!W) return;
+  const H = px(reeks, '--rij') || 176;
+  const g = px(reeks, '--tussen') || 12;
+  const ingeklapt = reeks.classList.contains('ingeklapt');
+  const groepen = alle.filter((x) => !(ingeklapt && x.el.hasAttribute('data-later')));
+  // Breedte van een rij op hoogte h, en de hoogte waarop een rij precies W breed is.
+  const vast = (rij: Groep[]) => rij.reduce((t, x) => t + (x.n - 1) * g, 0) + (rij.length - 1) * g;
+  const som = (rij: Groep[]) => rij.reduce((t, x) => t + x.s, 0);
+  const hoogte = (rij: Groep[]) => (W - vast(rij)) / som(rij);
+
+  const zet = (rij: Groep[], h: number) => {
+    for (const x of rij) x.el.style.setProperty('--b', `${Math.floor(x.s * h + (x.n - 1) * g)}px`);
+  };
+
+  let rij: Groep[] = [];
+  for (const groep of groepen) {
+    const met = [...rij, groep];
+    if (rij.length && hoogte(met) < H) {
+      // Vol: met of zonder deze groep, wat het dichtst bij de gewenste hoogte blijft.
+      const zonder = hoogte(rij);
+      if (Math.abs(Math.log(hoogte(met) / H)) < Math.abs(Math.log(zonder / H))) {
+        zet(met, hoogte(met));
+        rij = [];
+      } else {
+        zet(rij, Math.min(zonder, H * MAX_HOGER));
+        rij = [groep];
+      }
+    } else {
+      rij = met;
+    }
+  }
+  // De laatste rij: niet uitrekken, enkel kleiner maken als ze niet past.
+  if (rij.length) zet(rij, Math.min(hoogte(rij), H));
+}
+
+/** Klapt de reeks open, bv. omdat de fotoviewer een verborgen foto toont. */
+export function toonAlles(reeks: HTMLElement, focus = false) {
+  if (!reeks.classList.contains('ingeklapt')) return;
+  reeks.classList.remove('ingeklapt');
+  const meer = reeks.querySelector<HTMLButtonElement>('button.meer');
+  if (meer) meer.hidden = true;
+  reeks.dispatchEvent(new Event('opengeklapt'));
+  // Wie met het toetsenbord werkt, gaat verder bij de eerste foto die erbij kwam.
+  if (focus) reeks.querySelector<HTMLElement>('[data-later] a')?.focus();
+}

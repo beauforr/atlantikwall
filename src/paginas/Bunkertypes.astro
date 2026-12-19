@@ -1,0 +1,55 @@
+---
+import Schietgat from '../components/Schietgat.astro';
+import Basis from '../layouts/Basis.astro';
+import { bunkerHref, bunkertypes, laadBoom } from '../lib/boom';
+import { link } from '../lib/url';
+import { vertaler } from '../lib/vertalingen.mjs';
+
+interface Props {
+  taal: string;
+}
+const { taal } = Astro.props;
+const t = vertaler(taal);
+const types = bunkertypes((await laadBoom()).wortels);
+---
+
+<Basis
+  taal={taal}
+  pad="/bunkertypes/"
+  titel={t('bunkertypes')}
+  beschrijving={t('typesBeschrijving')}
+  omhoog={{ titel: t('overzicht'), href: link('/', taal) }}
+  huidig="bunkertypes"
+>
+  <header class="wand">
+    <Schietgat treden={1}>
+      <h1>{t('bunkertypes')}</h1>
+      <p>{t('kiesType')}</p>
+    </Schietgat>
+  </header>
+  <main id="inhoud">
+    {
+      types.length ? (
+        <ul class="planken">
+          {types.map((type) => (
+            <li>
+              <a href={bunkerHref(type.naam, taal)}>
+                <span class="plank-tekst">
+                  <span class="plank-naam">{type.naam}</span>
+                  <span class="plank-onder" lang="de">
+                    {type.eenheden.map((e) => e.titel).join(', ')}
+                  </span>
+                </span>
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M5 2l6 6-6 6" />
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="leeg">{t('geenTypes')}</p>
+      )
+    }
+  </main>
+</Basis>

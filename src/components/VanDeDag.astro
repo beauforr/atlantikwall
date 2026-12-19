@@ -1,0 +1,64 @@
+---
+import { eenheidHref, type Eenheid } from '../lib/boom';
+import { verklein } from '../lib/fotos';
+import { dagNummer, kiesVanDeDag } from '../lib/vandedag';
+import { vertaler } from '../lib/vertalingen.mjs';
+
+interface Props {
+  alle: Eenheid[];
+  taal: string;
+}
+const { alle, taal } = Astro.props;
+const t = vertaler(taal);
+const POSITIES = ['Stp.', 'WN', 'Batterie'];
+
+// Kandidaten voor "van de dag": posities met een foto. Voor "Verras me": alle posities.
+const posities = alle.filter((e) => POSITIES.includes(e.type));
+const kandidaten = await Promise.all(
+  posities
+    .filter((e) => e.fotos.length)
+    .map(async (e) => ({
+      titel: e.titel,
+      href: eenheidHref(e, taal),
+      ouder: [e.gebied, e.ouder?.titel].filter(Boolean).join(' · '),
+      foto: (await verklein(e.fotos[0].foto, 720)).src,
+    })),
+);
+const alleHrefs = posities.map((e) => eenheidHref(e, taal));
+
+// Dezelfde keuze als in de browser (src/lib/vandedag.ts), voor wie geen JavaScript heeft: die
+// ziet de positie van de dag waarop de site gebouwd werd.
+const vandaag = kandidaten[kiesVanDeDag(dagNummer(new Date()), kandidaten.length)];
+---
+
+{
+  vandaag && (
+    <section class="van-de-dag" aria-labelledby="van-de-dag" data-van-de-dag={JSON.stringify(kandidaten)}>
+      <h2 id="van-de-dag">{t('vanDeDag')}</h2>
+      <a class="dag-kaart" href={vandaag.href}>
+        <img src={vandaag.foto} alt="" width="360" height="240" loading="lazy" decoding="async" />
+        <span class="dag-tekst">
+          <span class="dag-naam" lang="de">
+            {vandaag.titel}
+          </span>
+          {vandaag.ouder && <span class="dag-onder">{vandaag.ouder}</span>}
+          <span class="dag-link">{t('bekijkPositie')}</span>
+        </span>
+      </a>
+      {alleHrefs.length > 1 && (
+        <button class="verras" type="button" data-verras={JSON.stringify(alleHrefs)} hidden>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M1 4h3l7 8h4M1 12h3l2-2.3M9 6.3L11 4h4M13 2l2 2-2 2M13 10l2 2-2 2" />
+          </svg>
+          {t('verras')}
+        </button>
+      )}
+    </section>
+  )
+}
+
+<script>
+  import { startVanDeDag, startVerras } from '../lib/vandedag';
+  startVanDeDag(document.querySelector('[data-van-de-dag]'));
+  startVerras(document.querySelector('[data-verras]'));
+</script>

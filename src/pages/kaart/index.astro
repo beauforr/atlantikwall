@@ -1,28 +1,5 @@
 ---
-import Kaart from '../../components/Kaart.astro';
-import Basis from '../../layouts/Basis.astro';
-import { laadBoom, posities } from '../../lib/boom';
-import { url } from '../../lib/url';
-
-const { wortels } = await laadBoom();
-const aantal = posities(wortels).length;
+import Pagina from '../../paginas/KaartPagina.astro';
 ---
 
-<Basis
-  titel="Kaart"
-  beschrijving="Alle Stützpunkte en Widerstandsnester op één kaart"
-  omhoog={{ titel: 'Overzicht', href: url('/') }}
-  opKaart
-  zonderVoet
->
-  <main id="inhoud" class="volle-kaart">
-    <h1 class="onzichtbaar">Kaart van alle posities</h1>
-    {
-      aantal ? (
-        <Kaart eenheden={wortels} titel="Alle posities" vol />
-      ) : (
-        <p class="leeg">Er staan nog geen posities op de kaart.</p>
-      )
-    }
-  </main>
-</Basis>
+<Pagina taal="nl" />

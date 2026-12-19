@@ -23,7 +23,9 @@ const VELDEN = {
   infopagina: 'Infopagina',
   tekst: 'Tekst',
   foto: 'Foto',
-  bijschrift: 'Bijschrift',
+  bijschrift: 'Bijschrift (Nederlands)',
+  bijschrift_en: 'Bijschrift (Engels)',
+  bijschrift_fr: 'Bijschrift (Frans)',
   ondertitel: 'Ondertitel',
   toestand: 'Toestand',
   toegang: 'Toegang',
@@ -34,20 +36,61 @@ const VELDEN = {
   afkorting: 'Afkorting',
   uitleg: 'Uitleg',
   verberg: 'Niet tonen op de site',
+  bezetting: 'Bezetting',
+  eenheid: 'Eenheid',
+  paginas: 'Pagina’s',
+  van: 'Van',
+  tot: 'Tot',
+  opmerking: 'Opmerking (Nederlands)',
+  opmerking_en: 'Opmerking (Engels)',
+  opmerking_fr: 'Opmerking (Frans)',
+  embleem: 'Embleem',
+  bewapening: 'Bewapening',
+  wapen: 'Wapen',
+  concept: 'Nog na te kijken vertaling',
+  tekst_en: 'Tekst (Engels)',
+  tekst_fr: 'Tekst (Frans)',
+  titel_en: 'Naam (Engels)',
+  titel_fr: 'Naam (Frans)',
+  ondertitel_en: 'Ondertitel (Engels)',
+  ondertitel_fr: 'Ondertitel (Frans)',
+  inleiding_en: 'Inleiding (Engels)',
+  inleiding_fr: 'Inleiding (Frans)',
+  uitleg_en: 'Uitleg (Engels)',
+  uitleg_fr: 'Uitleg (Frans)',
+  ook: 'Ook geschreven als',
 };
+
+/** Kleiner dan dit (langste zijde, in pixels) is een foto wazig op een groot scherm. */
+export const KLEINE_FOTO = 600;
 const veldnaam = (pad) =>
   pad.map((p) => (typeof p === 'number' ? `nr. ${p + 1}` : (VELDEN[p] ?? p))).join(' › ');
 
 /** 0 is het hoogste niveau; -1 voor types zonder vaste rang. */
 const rang = (type) => RANGORDE.findIndex((types) => types.includes(type));
 
+/** Alle lijsten "concept" in een bestand, hoe diep ook: het aantal open conceptvertalingen. */
+const telConcepten = (waarde) =>
+  Array.isArray(waarde)
+    ? waarde.reduce((n, w) => n + telConcepten(w), 0)
+    : waarde && typeof waarde === 'object'
+      ? Object.entries(waarde).reduce(
+          (n, [k, w]) => n + (k === 'concept' && Array.isArray(w) ? w.length : telConcepten(w)),
+          0,
+        )
+      : 0;
+
 /**
- * Controleert alle inhoud en geeft elke fout in gewone taal terug.
+ * Controleert alle inhoud en geeft elke fout in gewone taal terug, en apart wat beter kan maar de
+ * site niet tegenhoudt (waarschuwingen).
  * @param {string} wortel map van het project
  */
 export async function controleerInhoud(wortel = '.') {
   const fouten = [];
+  const waarschuwingen = [];
   const meld = (waar, wat) => fouten.push({ waar, wat });
+  const waarschuw = (waar, wat) => waarschuwingen.push({ waar, wat });
+  const namen = new Map(); // pad van een bestand -> naam in de meldingen
   const gebruikteFotos = new Map(); // "/uploads/x.jpg" -> plaatsen waar ze gebruikt wordt
   const gelezen = new Map(); // pad van een geldig bestand -> velden
 
@@ -66,6 +109,7 @@ export async function controleerInhoud(wortel = '.') {
       return;
     }
     gelezen.set(pad, uitkomst.data);
+    namen.set(pad, naam);
     // Verborgen onderdelen komen niet op de site, dus een ontbrekende foto daarin is geen probleem.
     const { fotos = [], infopagina, tekst } = zichtbaar(uitkomst.data, bestand.tekst);
     const paden = [
@@ -142,20 +186,20 @@ export async function controleerInhoud(wortel = '.') {
   }
 
   // 4. Geen twee eenheden met dezelfde naam op dezelfde plaats: bijna altijd een dubbele invoer
-  const namen = new Map();
+  const dubbel = new Map();
   // Gesorteerd staat "wn-9" voor "wn-9-1": de melding wijst dan naar de kopie.
   for (const map of [...mappen].sort()) {
     const { titel } = eenheid(map) ?? {};
     if (!titel) continue;
     const ouder = map.split('/').slice(0, -1).join('/');
     const sleutel = `${ouder}/${titel.toLowerCase().replace(/\s+/g, ' ')}`;
-    const eerder = namen.get(sleutel);
+    const eerder = dubbel.get(sleutel);
     if (eerder) {
       meld(
         `${titel} (${EENHEDEN}/${map}/index.md)`,
         `de naam "${titel}" bestaat al op deze plaats (${EENHEDEN}/${eerder}/index.md). Verwijder een van de twee of geef ze een andere naam`,
       );
-    } else namen.set(sleutel, map);
+    } else dubbel.set(sleutel, map);
   }
 
   // 5. Omleidingen van oude adressen: het nieuwe adres moet bestaan, het oude niet meer
@@ -167,6 +211,7 @@ export async function controleerInhoud(wortel = '.') {
   }
 
   // 6. Foto's: bestaan ze, en zijn ze leesbaar?
+  const klein = new Map(); // plaats -> aantal kleine foto's
   for (const [foto, plaatsen] of gebruikteFotos) {
     const bestand = join(wortel, foto.replace(/^\/uploads\//, `${UPLOADS}/`));
     const waar = plaatsen.join(', ');
@@ -178,7 +223,10 @@ export async function controleerInhoud(wortel = '.') {
       // Via een buffer, zodat het bestand onder Windows niet vergrendeld blijft.
       const beeld = sharp(readFileSync(bestand));
       try {
-        const { format } = await beeld.metadata();
+        const { format, width = 0, height = 0 } = await beeld.metadata();
+        if (Math.max(width, height) < KLEINE_FOTO) {
+          for (const p of plaatsen) klein.set(p, (klein.get(p) ?? 0) + 1);
+        }
         if (!FOTOFORMATEN.includes(format)) {
           meld(
             waar,
@@ -193,5 +241,34 @@ export async function controleerInhoud(wortel = '.') {
     }
   }
 
-  return { fouten, eenheden: mappen.size, fotos: gebruikteFotos.size };
+  // Waarschuwingen: houden de site niet tegen, maar zijn het nakijken waard.
+  for (const [waar, n] of klein) {
+    waarschuw(
+      waar,
+      `${n === 1 ? '1 foto is' : `${n} foto's zijn`} kleiner dan ${KLEINE_FOTO} pixels en ${n === 1 ? 'oogt' : 'ogen'} wazig op een groot scherm. Upload een grotere versie als die er is`,
+    );
+  }
+  for (const [pad, data] of gelezen) {
+    const naam = namen.get(pad);
+    const fotos = [...(data.fotos ?? []), ...(data.infopagina?.fotos ?? [])];
+    const enkelFrans = fotos.filter((f) => f.bijschrift_fr && !f.bijschrift && !f.bijschrift_en).length;
+    if (enkelFrans) {
+      waarschuw(
+        naam,
+        `${enkelFrans === 1 ? '1 foto heeft' : `${enkelFrans} foto's hebben`} enkel een Frans bijschrift; wie de site in het Nederlands of Engels leest, ziet dan Frans`,
+      );
+    }
+    if (['Stp.', 'WN', 'Batterie'].includes(data.type) && !data.locatie) {
+      waarschuw(naam, 'deze positie heeft geen locatie en staat dus niet op de kaart');
+    }
+    const concepten = telConcepten(data);
+    if (concepten) {
+      waarschuw(
+        naam,
+        `${concepten === 1 ? '1 conceptvertaling is' : `${concepten} conceptvertalingen zijn`} nog niet nagekeken (veld "Nog na te kijken vertaling")`,
+      );
+    }
+  }
+
+  return { fouten, waarschuwingen, eenheden: mappen.size, fotos: gebruikteFotos.size };
 }

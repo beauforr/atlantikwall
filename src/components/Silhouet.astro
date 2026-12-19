@@ -1,0 +1,14 @@
+---
+// Een getekende kazemat in het duin: staat waar nog geen foto is.
+interface Props {
+  klasse?: string;
+}
+---
+
+<svg class:list={['silhouet', Astro.props.klasse]} viewBox="0 0 120 64" aria-hidden="true">
+  <path class="duin" d="M0 50c14-7 26-9 40-6s28 4 44-2 26-4 36 1v21H0z" />
+  <path class="wand" d="M24 50l7-26h62l7 26z" />
+  <path class="dak" d="M27 24h70v-6H27z" />
+  <path class="gat" d="M49 31h26l-3 7H52z" />
+  <path class="duin" d="M0 56c20-5 38-5 58-1s40 3 62-2v11H0z" />
+</svg>

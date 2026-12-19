@@ -7,16 +7,29 @@ import '@fontsource/barlow-condensed/latin-ext-600.css';
 import '@fontsource/big-shoulders-stencil/latin-700.css';
 import '@fontsource/big-shoulders-stencil/latin-ext-700.css';
 import '../styles/site.css';
+import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
+import logo from '../assets/logo-donker.png';
+import Vergroot from '../components/Vergroot.astro';
 import Zoeken from '../components/Zoeken.astro';
-import { url } from '../lib/url';
+import { TAALSCRIPT } from '../lib/taalkeuze.mjs';
+import { STANDAARDTAAL, TALEN, vertaald } from '../lib/talen.mjs';
+import { url, link } from '../lib/url';
+import { locale, vertaler } from '../lib/vertalingen.mjs';
 
 interface Props {
+  taal: string;
+  /**
+   * Het pad zonder taal ("/kaart/"), voor de links naar de andere talen. Zonder dit (404) geen
+   * andere talen.
+   */
+  pad?: string;
   titel?: string;
   beschrijving?: string;
   /** Eén niveau hoger. Zonder dit staat de naam van de site in de balk. */
   omhoog?: { titel: string; href: string };
-  opKaart?: boolean;
+  /** Welk menu-item bij deze pagina hoort. */
+  huidig?: 'kaart' | 'bunkertypes' | 'troepen' | 'begrippen' | 'afkortingen';
   /** Pad van het deelbeeld onder /deel/; zonder dit het beeld van de startpagina. */
   deel?: string;
   /** Geen voettekst, voor de kaart die het hele venster vult. */
@@ -24,26 +37,36 @@ interface Props {
   /** Niet opnemen in zoekmachines. */
   verborgen?: boolean;
 }
-const { titel, beschrijving, omhoog, opKaart, deel = 'start', zonderVoet, verborgen } = Astro.props;
-const site = (await getEntry('startpagina', 'startpagina'))!.data;
+const { taal, pad, titel, beschrijving, omhoog, huidig, deel, zonderVoet, verborgen } = Astro.props;
+const t = vertaler(taal);
+const start = (await getEntry('startpagina', 'startpagina'))!.data;
+const siteTitel = vertaald(start, 'titel', taal)!.tekst;
 
 // Wie een link deelt, heeft volledige adressen nodig.
-const volledig = (pad: string) => new URL(pad, Astro.site ?? Astro.url).href;
-const thuis = url('/');
+const volledig = (p: string) => new URL(p, Astro.site ?? Astro.url).href;
+const thuis = link('/', taal);
+const deelbeeld = deel ?? (taal === STANDAARDTAAL ? 'start' : `${taal}/start`);
 // De redacteur ziet hieraan of een wijziging al online staat.
-const bijgewerkt = new Intl.DateTimeFormat('nl-BE', {
+const bijgewerkt = new Intl.DateTimeFormat(locale(taal), {
   dateStyle: 'long',
   timeStyle: 'short',
   timeZone: 'Europe/Brussels',
 }).format(new Date());
+// De naslagpagina's: in de balk, en onderaan elke pagina.
+const naslag = (['bunkertypes', 'troepen', 'begrippen', 'afkortingen'] as const).map((sleutel) => ({
+  naam: t(sleutel),
+  href: link(`/${sleutel}/`, taal),
+  huidig: huidig === sleutel,
+}));
+const talen = TALEN.map((tl) => ({ taal: tl, naam: vertaler(tl)('taalnaam'), href: pad && link(pad, tl) }));
 ---
 
 <!doctype html>
-<html lang="nl">
+<html lang={taal}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{titel ? `${titel} – ${site.titel}` : site.titel}</title>
+    <title>{titel ? `${titel} – ${siteTitel}` : siteTitel}</title>
     {beschrijving && <meta name="description" content={beschrijving} />}
     {
       verborgen ? (
@@ -52,30 +75,42 @@ const bijgewerkt = new Intl.DateTimeFormat('nl-BE', {
         <link rel="canonical" href={volledig(Astro.url.pathname)} />
       )
     }
+    {/* Vóór het script hieronder: dat leest deze links om een eerder gekozen taal te tonen. */}
+    {
+      pad &&
+        !verborgen &&
+        talen.map((tl) => <link rel="alternate" hreflang={tl.taal} href={volledig(tl.href!)} />)
+    }
+    {pad && !verborgen && <link rel="alternate" hreflang="x-default" href={volledig(link(pad, STANDAARDTAAL))} />}
+    <script is:inline set:html={TAALSCRIPT} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.titel} />
-    <meta property="og:title" content={titel ?? site.titel} />
+    <meta property="og:site_name" content={siteTitel} />
+    <meta property="og:locale" content={locale(taal).replace('-', '_')} />
+    <meta property="og:title" content={titel ?? siteTitel} />
     {beschrijving && <meta property="og:description" content={beschrijving} />}
     <meta property="og:url" content={volledig(Astro.url.pathname)} />
-    <meta property="og:image" content={volledig(url(`/deel/${deel}.jpg`))} />
+    <meta property="og:image" content={volledig(url(`/deel/${deelbeeld}.jpg`))} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={titel ?? site.titel} />
+    <meta property="og:image:alt" content={titel ?? siteTitel} />
     <meta name="twitter:card" content="summary_large_image" />
+    {/* De balk bovenaan is zwart, in het lichte en het donkere thema. */}
     <meta name="theme-color" content="#0d0d0c" />
+    <meta name="color-scheme" content="light dark" />
+    {/* De SVG bevat een lichte en een donkere versie; zie scripts/maak-logo.mjs. */}
+    <link rel="icon" href={url('/favicon-32.png')} sizes="32x32" type="image/png" />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
   </head>
   <body>
-    <a class="overslaan" href="#inhoud">Naar de inhoud</a>
-    <nav class="balk" aria-label="Hoofdmenu">
-      <a class="thuis" href={thuis} aria-label="Naar de startpagina">
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M1 8l7-6 7 6M3.500 6.500V14h9V6.500" />
-        </svg>
+    <a class="overslaan" href="#inhoud">{t('overslaan')}</a>
+    <nav class="balk" aria-label={t('hoofdmenu')}>
+      <a class="thuis" href={thuis} aria-label={t('naarStart')}>
+        <Image src={logo} alt="" width={34} height={34} densities={[1, 2]} loading="eager" />
       </a>
       {
         omhoog && omhoog.href !== thuis ? (
-          <a class="omhoog" href={omhoog.href} aria-label={`Eén niveau hoger: ${omhoog.titel}`}>
+          <a class="omhoog" href={omhoog.href} aria-label={t('niveauHoger', omhoog.titel)}>
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M8 14V3M3 8l5-5 5 5" />
             </svg>
@@ -83,32 +118,108 @@ const bijgewerkt = new Intl.DateTimeFormat('nl-BE', {
           </a>
         ) : (
           <a class="omhoog" href={thuis}>
-            <span>{site.titel}</span>
+            <span>{siteTitel}</span>
           </a>
         )
       }
       <div class="menu">
+        {
+          pad && (
+            <details class="taalkeuze">
+              <summary aria-label={`${t('taal')}: ${t('taalnaam')}`}>
+                <span aria-hidden="true">{taal.toUpperCase()}</span>
+              </summary>
+              <ul>
+                {talen.map((tl) => (
+                  <li>
+                    <a
+                      href={tl.href}
+                      hreflang={tl.taal}
+                      lang={tl.taal}
+                      data-taal={tl.taal}
+                      aria-current={tl.taal === taal ? 'true' : undefined}
+                    >
+                      {tl.naam}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )
+        }
+        {/* Zonder JavaScript werkt de knop niet, en volgt de site het thema van het systeem. */}
+        <button class="thema" type="button" aria-label={t('thema')} aria-pressed="false" hidden>
+          {/* Een maan die een zon wordt: de beet schuift weg, de stralen draaien erbij (site.css). */}
+          <svg class="maanzon" viewBox="0 0 16 16" aria-hidden="true">
+            <mask id="maanbeet">
+              <rect width="16" height="16" fill="#fff"></rect>
+              <circle class="beet" cx="12.5" cy="3.5" r="5" fill="#000"></circle>
+            </mask>
+            <circle class="kern" cx="8" cy="8" r="6.5" mask="url(#maanbeet)"></circle>
+            <path class="stralen" d="M8 .5V2M8 14v1.5M.5 8H2M14 8h1.5M2.7 2.7l1.1 1.1M12.2 12.2l1.1 1.1M2.7 13.3l1.1-1.1M12.2 3.8l1.1-1.1"></path>
+          </svg>
+        </button>
         {/* Zonder JavaScript leidt deze link gewoon naar de indeling op de startpagina. */}
-        <a href={url('/#indeling')} data-zoek>Zoeken</a>
-        <a href={url('/kaart/')} aria-current={opKaart ? 'page' : undefined}>Kaart</a>
-        <a
-          class="breed"
-          href={url('/begrippen/')}
-          aria-current={Astro.url.pathname.replace(/\/?$/, '/') === url('/begrippen/') ? 'page' : undefined}
-        >
-          Begrippen
+        <a href={`${thuis}#indeling`} data-zoek aria-label={t('zoeken')} aria-keyshortcuts="/">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l4 4M7 12A5 5 0 107 2a5 5 0 000 10z"></path></svg>
+          <span class="smal-weg">{t('zoeken')}</span>
         </a>
+        <a href={link('/kaart/', taal)} aria-current={huidig === 'kaart' ? 'page' : undefined}>{t('kaart')}</a>
+        {/* Breed: alles naast elkaar. Smaller: dezelfde links in het menu "Meer". */}
+        {
+          naslag.map((n) => (
+            <a class="breed" href={n.href} aria-current={n.huidig ? 'page' : undefined}>
+              {n.naam}
+            </a>
+          ))
+        }
+        <details class="naslag">
+          <summary class:list={{ huidig: naslag.some((n) => n.huidig) }}>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"></path></svg>
+            <span class="smal-weg">{t('meer')}</span>
+          </summary>
+          <ul>
+            {
+              naslag.map((n) => (
+                <li>
+                  <a href={n.href} aria-current={n.huidig ? 'page' : undefined}>
+                    {n.naam}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </details>
       </div>
     </nav>
     <slot />
     {
       !zonderVoet && (
         <footer class="voet">
-          <a href={url('/begrippen/')}>Begrippen</a>
-          <p>Laatst bijgewerkt op {bijgewerkt}</p>
+          <nav aria-label={t('naslag')}>
+            {naslag.map((n) => <a href={n.href}>{n.naam}</a>)}
+          </nav>
+          <p>{t('bijgewerkt', bijgewerkt)}</p>
         </footer>
       )
     }
-    <Zoeken />
+    <nav class="inhoudstafel" aria-label={t('opDezePagina')} data-fotos-label={t('fotos')} data-beschrijving-label={t('beschrijving')} hidden>
+      <p aria-hidden="true">{t('opDezePagina')}</p>
+      <ol></ol>
+    </nav>
+    <a class="naar-boven" href="#inhoud" aria-label={t('naarBoven')} hidden>
+      {/* De rand vult zich terwijl je leest (--gelezen, zie bediening.ts). */}
+      <svg class="gelezen" viewBox="0 0 54 54" aria-hidden="true">
+        <path class="spoor" d="M27 1.5h25.5v51h-51v-51z"></path>
+        <path class="vulling" d="M27 1.5h25.5v51h-51v-51z" pathLength="100"></path>
+      </svg>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M3 8l5-5 5 5"></path></svg>
+    </a>
+    <Zoeken taal={taal} />
+    <Vergroot taal={taal} />
+    <script>
+      import { startBediening } from '../lib/bediening';
+      startBediening();
+    </script>
   </body>
 </html>

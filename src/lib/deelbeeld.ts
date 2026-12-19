@@ -12,6 +12,8 @@ export interface Deelbeeld {
   treden: number;
   /** Pad onder src, bv. "/uploads/bunker.jpg" zoals het CMS het bewaart. */
   foto?: string;
+  /** Het hele beeld tonen, gecentreerd op zwart, in plaats van bij te snijden (voor het logo). */
+  passend?: boolean;
 }
 
 const BREED = 1200;
@@ -71,7 +73,7 @@ function lettergrootte(titel: string, breedte: number) {
 }
 
 // Verhoog dit als het ontwerp hieronder verandert: dan worden alle beelden opnieuw gemaakt.
-const VERSIE = 1;
+const VERSIE = 2;
 const BEWAARD = '.astro-cache/deel';
 
 /** Een beeld tekenen duurt even; wat niet veranderd is, komt uit de cache. */
@@ -86,7 +88,7 @@ export async function deelbeeld(velden: Deelbeeld) {
   return beeld;
 }
 
-async function maakDeelbeeld({ titel, boven, onder, treden, foto }: Deelbeeld) {
+async function maakDeelbeeld({ titel, boven, onder, treden, foto, passend }: Deelbeeld) {
   const m = RAND + treden * STAP;
   const [breed, hoog] = [BREED - 2 * m, HOOG - 2 * m];
   const fotobreedte = foto ? Math.round(breed * 0.48) : 0;
@@ -132,9 +134,12 @@ async function maakDeelbeeld({ titel, boven, onder, treden, foto }: Deelbeeld) {
     { input: Buffer.from(tekst), left: m, top: m },
   ];
   if (foto) {
+    const rand = passend ? Math.round(hoog * 0.1) : 0;
     const input = await sharp(`src${foto}`)
       .rotate()
-      .resize(fotobreedte, hoog, { fit: 'cover' })
+      .resize(fotobreedte - 2 * rand, hoog - 2 * rand, { fit: passend ? 'contain' : 'cover', background: '#0d0d0c' })
+      .extend({ top: rand, bottom: rand, left: rand, right: rand, background: '#0d0d0c' })
+      .flatten({ background: '#0d0d0c' })
       .toBuffer();
     lagen.push({ input, left: m + tekstbreedte, top: m });
   }

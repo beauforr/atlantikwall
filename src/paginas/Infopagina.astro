@@ -1,0 +1,62 @@
+---
+import Bezetting from '../components/Bezetting.astro';
+import Fotos from '../components/Fotos.astro';
+import Route from '../components/Route.astro';
+import Schietgat from '../components/Schietgat.astro';
+import Tekst from '../components/Tekst.astro';
+import Tijdlijn from '../components/Tijdlijn.astro';
+import Basis from '../layouts/Basis.astro';
+import { eenheidHref, metOnderliggende, troepHref, voorouders, type Eenheid, type Regel } from '../lib/boom';
+import { INFOPAGINA } from '../lib/schema.mjs';
+import { STANDAARDTAAL, vertaald } from '../lib/talen.mjs';
+import { link } from '../lib/url';
+import { vertaler } from '../lib/vertalingen.mjs';
+
+interface Props {
+  eenheid: Eenheid;
+  taal: string;
+}
+const { eenheid, taal } = Astro.props;
+const t = vertaler(taal);
+const route = [...voorouders(eenheid), eenheid];
+const hier = `${eenheidHref(eenheid, taal)}${INFOPAGINA}/`;
+const tekst = vertaald(eenheid.infopagina, 'tekst', taal);
+const periodes = (regels: Regel[]) =>
+  regels.map((r) => ({ van: r.van, tot: r.tot, titel: r.eenheid }));
+
+// De troepen van deze eenheid zelf, en daaronder de bezetting van elke positie.
+const eigen = eenheid.bezetting.map((r) => ({ naam: r.eenheid, periodes: periodes([r]) }));
+const posities = metOnderliggende(eenheid.kinderen)
+  .filter((e) => e.bezetting.length)
+  .map((e) => ({ naam: e.titel, href: eenheidHref(e, taal), periodes: periodes(e.bezetting) }));
+---
+
+<Basis
+  taal={taal}
+  pad={`/${eenheid.pad}/${INFOPAGINA}/`}
+  titel={`${t('bezettendeTroepen')}, ${eenheid.titel}`}
+  beschrijving={t('bezettendeTroepenIn', eenheid.titel)}
+  omhoog={{ titel: eenheid.titel, href: eenheidHref(eenheid, taal) }}
+  deel={`${taal === STANDAARDTAAL ? '' : `${taal}/`}${eenheid.pad}/${INFOPAGINA}`}
+>
+  <header class="wand">
+    <Route eenheden={route} taal={taal} />
+    <Schietgat treden={route.length + 1}>
+      <p class="soort" lang="de">{eenheid.titel}</p>
+      <h1>{t('bezettendeTroepen')}</h1>
+    </Schietgat>
+  </header>
+  <main id="inhoud">
+    {eenheid.bezetting.length > 0 && <Bezetting regels={eenheid.bezetting} taal={taal} />}
+    {tekst && <Tekst markdown={tekst.tekst} taal={taal} lang={tekst.taal} concept={tekst.concept} niet={hier} />}
+    {eigen.length > 1 && <Tijdlijn taal={taal} rijen={eigen} />}
+    {posities.length > 0 && <Tijdlijn taal={taal} rijen={posities} kop={t('bezettingPosities')} />}
+    <Fotos fotos={eenheid.infopagina.fotos} bij={t('troepenIn', eenheid.titel)} taal={taal} niet={hier} />
+    <a class="infoknop" href={link('/troepen/', taal)}>
+      <span>{t('troepen')}</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M5 2l6 6-6 6" />
+      </svg>
+    </a>
+  </main>
+</Basis>

@@ -11,7 +11,8 @@
     "verwerk": "node scripts/verklein-fotos.mjs && node scripts/korte-links.mjs",
     "controleer": "node scripts/controleer.mjs",
     "build": "npm run controleer && astro build --force",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "logo": "node scripts/maak-logo.mjs"
   },
   "dependencies": {
     "@fontsource/barlow": "^5.3.1",

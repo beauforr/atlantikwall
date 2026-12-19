@@ -1,0 +1,19 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { laadBoom, troepen, type Troep } from '../../../lib/boom';
+import { ANDERE_TALEN } from '../../../lib/url';
+import Pagina from '../../../paginas/Troep.astro';
+
+export const getStaticPaths = (async () => {
+  const lijst = troepen((await laadBoom()).alle);
+  return ANDERE_TALEN.flatMap((taal) =>
+    lijst.map((troep) => ({ params: { taal, troep: troep.slug }, props: { troep } })),
+  );
+}) satisfies GetStaticPaths;
+
+interface Props {
+  troep: Troep;
+}
+---
+
+<Pagina troep={Astro.props.troep} taal={Astro.params.taal!} />

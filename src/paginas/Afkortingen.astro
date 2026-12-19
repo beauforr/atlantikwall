@@ -1,0 +1,51 @@
+---
+import Schietgat from '../components/Schietgat.astro';
+import Basis from '../layouts/Basis.astro';
+import { AFKORTINGEN } from '../lib/afkortingen.mjs';
+import { link } from '../lib/url';
+import { vertaler } from '../lib/vertalingen.mjs';
+import { vereenvoudig } from '../lib/zoektekst.mjs';
+
+interface Props {
+  taal: string;
+}
+const { taal } = Astro.props;
+const t = vertaler(taal);
+---
+
+<Basis
+  taal={taal}
+  pad="/afkortingen/"
+  titel={t('afkortingen')}
+  beschrijving={t('afkortingenBeschrijving')}
+  omhoog={{ titel: t('overzicht'), href: link('/', taal) }}
+  huidig="afkortingen"
+>
+  <header class="wand">
+    <Schietgat treden={1}>
+      <h1>{t('afkortingen')}</h1>
+      <p>{t('afkortingenOnder')}</p>
+    </Schietgat>
+  </header>
+  <main id="inhoud">
+    {
+      AFKORTINGEN.map((groep) => (
+        <section class="afkortingen">
+          <h2>{groep.kop[taal]}</h2>
+          <p>{groep.uitleg[taal]}</p>
+          <dl class="begrippen">
+            {groep.termen.map(([kort, voluit, betekenis]) => (
+              <div id={vereenvoudig(kort.split(',')[0]).replaceAll(' ', '-') || undefined}>
+                <dt>
+                  <abbr lang="de">{kort}</abbr>
+                  {voluit !== kort && <span lang="de">{voluit}</span>}
+                </dt>
+                <dd>{betekenis[taal]}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))
+    }
+  </main>
+</Basis>

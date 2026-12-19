@@ -1,24 +1,37 @@
 ---
-import { voorouders, voorproef, type Eenheid } from '../lib/boom';
+import { eenheidHref, voorouders, voorproef, type Eenheid } from '../lib/boom';
 import { verklein } from '../lib/fotos';
+import { isNieuw } from '../lib/geschiedenis.mjs';
+import { vertaler } from '../lib/vertalingen.mjs';
+import Silhouet from './Silhouet.astro';
 
 interface Props {
   eenheden: Eenheid[];
+  taal: string;
   /** Toont waar de eenheid onder hangt, voor lijsten die dwars door de boom gaan. */
   metRoute?: boolean;
+  /** Een eigen regel onder de naam, per eenheid (bv. de datum van toevoegen). */
+  onder?: (e: Eenheid) => string | undefined;
 }
-const { eenheden, metRoute } = Astro.props;
+const { eenheden, taal, metRoute, onder } = Astro.props;
+const t = vertaler(taal);
 const rijen = await Promise.all(
   eenheden.map(async (e) => ({
-    ...e,
+    titel: e.titel,
+    href: eenheidHref(e, taal),
+    nieuw: isNieuw(e.pad),
     beeld: e.fotos[0] && (await verklein(e.fotos[0].foto, 176)),
-    onder: metRoute
-      ? voorouders(e)
-          .map((v) => v.titel)
-          .join(' › ')
-      : [e.gebied, voorproef(e)].filter(Boolean).join(' · '),
+    onder:
+      onder?.(e) ??
+      (metRoute
+        ? voorouders(e)
+            .map((v) => v.titel)
+            .join(' › ')
+        : [e.gebied, voorproef(e)].filter(Boolean).join(' · ')),
   })),
 );
+// Heeft een deel van de rijen een foto, dan krijgt de rest een tekening: zo blijft de kolom recht.
+const metBeelden = rijen.some((e) => e.beeld);
 ---
 
 <ul class="planken">
@@ -26,9 +39,18 @@ const rijen = await Promise.all(
     rijen.map((e) => (
       <li>
         <a href={e.href}>
-          {e.beeld && <img src={e.beeld.src} alt="" width="88" height="88" loading="lazy" />}
+          {e.beeld ? (
+            <span class="plank-beeld">
+              <img src={e.beeld.src} alt="" width="88" height="88" loading="lazy" decoding="async" />
+            </span>
+          ) : (
+            metBeelden && <Silhouet klasse="plank-leeg" />
+          )}
           <span class="plank-tekst">
-            <span class="plank-naam">{e.titel}</span>
+            <span class="plank-naam">
+              <span lang="de">{e.titel}</span>
+              {e.nieuw && <small class="nieuw">{t('nieuw')}</small>}
+            </span>
             {e.onder && <span class="plank-onder">{e.onder}</span>}
           </span>
           <svg viewBox="0 0 16 16" aria-hidden="true">

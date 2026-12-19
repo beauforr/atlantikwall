@@ -6,21 +6,72 @@ import letterExtUrl from '@fontsource/barlow-condensed/files/barlow-condensed-la
 export const BETON = 'beton';
 
 const absoluut = (pad: string) => new URL(pad, location.href).href;
-const zee = '#191918';
-const binnenwater = '#92908a';
-const krijt = '#dddbd4';
-const inkt = '#1d1c1b';
 
-// Nederlandse namen, behalve waar die nauwelijks nog gebruikt worden.
-const naam: ExpressionSpecification = [
+/** De kleuren van de kaart, licht en donker, zoals de rest van de site. */
+const PALET = {
+  licht: {
+    land: '#b5b3ad',
+    beton: 1,
+    zee: '#191918',
+    binnenwater: '#92908a',
+    kust: '#dddbd4',
+    tekst: '#1d1c1b',
+    halo: 'rgba(186,184,178,.9)',
+    landnaam: 'rgba(29,28,27,.5)',
+  },
+  donker: {
+    land: '#3a3936',
+    beton: 0.22,
+    zee: '#0b0b0a',
+    binnenwater: '#26302f',
+    kust: '#8f8d87',
+    tekst: '#dddbd4',
+    halo: 'rgba(20,20,19,.85)',
+    landnaam: 'rgba(221,219,212,.45)',
+  },
+};
+type Thema = keyof typeof PALET;
+
+/**
+ * Wat per thema verschilt, per laag. kaart.ts zet dit opnieuw bij een ander thema, zonder de hele
+ * kaart opnieuw te laden.
+ */
+export function kleuren(thema: Thema): Record<string, Record<string, unknown>> {
+  const p = PALET[thema];
+  const plaatsnaam = { 'text-color': p.tekst, 'text-halo-color': p.halo };
+  return {
+    'land-kleur': { 'background-color': p.land },
+    land: { 'background-opacity': p.beton },
+    meren: { 'fill-color': p.binnenwater },
+    rivieren: { 'fill-color': p.binnenwater },
+    zee: { 'fill-color': p.zee },
+    kustlijn: { 'line-color': p.kust },
+    landsgrenzen: { 'line-color': p.tekst },
+    landen: { 'text-color': p.landnaam },
+    steden: plaatsnaam,
+    stadjes: plaatsnaam,
+    dorpen: plaatsnaam,
+  };
+}
+
+/** Het thema van de site: de keuze van de bezoeker, anders dat van het systeem. */
+export const huidigThema = (): Thema => {
+  const keuze = document.documentElement.dataset.thema;
+  if (keuze === 'donker' || keuze === 'licht') return keuze;
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'donker' : 'licht';
+};
+
+// Namen in de taal van de pagina, behalve waar die nauwelijks nog gebruikt worden.
+const naamIn = (taal: string): ExpressionSpecification => [
   'match',
   ['get', 'name'],
   'Calais',
   'Calais',
-  ['coalesce', ['get', 'name:nl'], ['get', 'name:latin'], ['get', 'name']],
+  ['coalesce', ['get', `name:${taal}`], ['get', 'name:latin'], ['get', 'name']],
 ];
 
 const plaats = (
+  naam: ExpressionSpecification,
   id: string,
   klasse: string,
   minzoom: number,
@@ -44,11 +95,13 @@ const plaats = (
     'text-padding': 12,
     'symbol-sort-key': ['coalesce', ['get', 'rank'], 99],
   },
-  paint: { 'text-color': inkt, 'text-halo-color': 'rgba(186,184,178,.9)', 'text-halo-width': 1.6 },
+  paint: { 'text-halo-width': 1.6 },
 });
 
 /** Enkel land, water, kustlijn, landsgrenzen en een paar plaatsnamen, in de kleuren van de site. */
-export const stijl = (): StyleSpecification => ({
+export const stijl = (taal: string, thema: Thema): StyleSpecification => {
+  const naam = naamIn(taal);
+  const opmaak: StyleSpecification = {
   version: 8,
   'font-faces': {
     'Barlow Condensed': [
@@ -61,7 +114,7 @@ export const stijl = (): StyleSpecification => ({
     osm: { type: 'vector', url: 'https://tiles.openfreemap.org/planet' },
   },
   layers: [
-    { id: 'land-kleur', type: 'background', paint: { 'background-color': '#b5b3ad' } },
+    { id: 'land-kleur', type: 'background', paint: {} },
     { id: 'land', type: 'background', paint: { 'background-pattern': BETON } },
     // Meren en rivieren blijven rustig, zodat zee en kust het beeld bepalen.
     {
@@ -70,7 +123,7 @@ export const stijl = (): StyleSpecification => ({
       source: 'osm',
       'source-layer': 'water',
       filter: ['match', ['get', 'class'], ['lake', 'dock'], true, false],
-      paint: { 'fill-color': binnenwater },
+      paint: {},
     },
     {
       id: 'rivieren',
@@ -79,7 +132,7 @@ export const stijl = (): StyleSpecification => ({
       'source-layer': 'water',
       minzoom: 7,
       filter: ['==', ['get', 'class'], 'river'],
-      paint: { 'fill-color': binnenwater },
+      paint: {},
     },
     {
       id: 'zee',
@@ -87,7 +140,7 @@ export const stijl = (): StyleSpecification => ({
       source: 'osm',
       'source-layer': 'water',
       filter: ['==', ['get', 'class'], 'ocean'],
-      paint: { 'fill-color': zee },
+      paint: {},
     },
     {
       id: 'kustlijn',
@@ -96,7 +149,6 @@ export const stijl = (): StyleSpecification => ({
       'source-layer': 'water',
       filter: ['==', ['get', 'class'], 'ocean'],
       paint: {
-        'line-color': krijt,
         'line-width': ['interpolate', ['linear'], ['zoom'], 4, 0.8, 12, 2],
       },
     },
@@ -109,7 +161,6 @@ export const stijl = (): StyleSpecification => ({
       filter: ['all', ['==', ['get', 'admin_level'], 2], ['!=', ['get', 'maritime'], 1]],
       layout: { 'line-join': 'round' },
       paint: {
-        'line-color': inkt,
         'line-opacity': 0.75,
         'line-width': ['interpolate', ['linear'], ['zoom'], 4, 1.1, 12, 2.4],
         'line-dasharray': [6, 2],
@@ -130,10 +181,15 @@ export const stijl = (): StyleSpecification => ({
         'text-letter-spacing': 0.22,
         'text-max-width': 8,
       },
-      paint: { 'text-color': 'rgba(29,28,27,.5)' },
+      paint: {},
     },
-    plaats('steden', 'city', 4, 14, [14, 24], 8),
-    plaats('stadjes', 'town', 8, 15, [13, 20]),
-    plaats('dorpen', 'village', 11, 17, [13, 18]),
+    plaats(naam, 'steden', 'city', 4, 14, [14, 24], 8),
+    plaats(naam, 'stadjes', 'town', 8, 15, [13, 20]),
+    plaats(naam, 'dorpen', 'village', 11, 17, [13, 18]),
   ],
-});
+  };
+  // De kleuren van het thema in de lagen zetten.
+  const k = kleuren(thema);
+  for (const laag of opmaak.layers) Object.assign((laag as { paint: object }).paint, k[laag.id]);
+  return opmaak;
+};

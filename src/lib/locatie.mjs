@@ -122,3 +122,26 @@ export function leesLocatie(invoer) {
       'Controleer de cijfers; ten westen van Greenwich (bv. Bretagne) hoort er een min voor het tweede getal.',
   };
 }
+
+/**
+ * Afstand in meter tussen twee punten op aarde (haversine).
+ * @param {{ lat: number, lng: number }} a
+ * @param {{ lat: number, lng: number }} b
+ */
+export function meters(a, b) {
+  const rad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * rad;
+  const dLng = (b.lng - a.lng) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLng / 2) ** 2;
+  return 2 * 6_371_000 * Math.asin(Math.sqrt(h));
+}
+
+/**
+ * Een afstand om te lezen: "350 m", "1,2 km", "24 km".
+ * @param {number} m
+ * @param {string} locale
+ */
+export const toonAfstand = (m, locale) =>
+  m < 950
+    ? `${Math.max(10, Math.round(m / 10) * 10)} m`
+    : `${new Intl.NumberFormat(locale, { maximumFractionDigits: m < 20_000 ? 1 : 0 }).format(m / 1000)} km`;

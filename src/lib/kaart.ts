@@ -12,37 +12,37 @@ import {
 } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import beton from '../assets/beton-glad.webp';
-import { BETON, stijl } from './kaartstijl';
+import { BETON, huidigThema, kleuren, stijl } from './kaartstijl';
 import { tekens } from './kaarttekens';
 
 setWorkerUrl(workerUrl);
 
 interface Positie {
   pad: string;
-  href: string;
   titel: string;
   type: string;
   ouder?: string;
   foto?: string;
   toestand?: string;
   toegang?: string;
+  sector?: string;
+  /** Slugs van de bunkertypes. */
+  bunkers?: string[];
 }
 type Punt = GeoJSON.Feature<GeoJSON.Point, Positie>;
 
 const BRON = 'posities';
-const nederlands = {
-  'AttributionControl.ToggleAttribution': 'Bronvermelding tonen of verbergen',
-  'Map.Title': 'Kaart',
-  'NavigationControl.ZoomIn': 'Inzoomen',
-  'NavigationControl.ZoomOut': 'Uitzoomen',
-  'Popup.Close': 'Sluiten',
-  'CooperativeGesturesHandler.WindowsHelpText': 'Houd Ctrl ingedrukt en scrol om te zoomen',
-  'CooperativeGesturesHandler.MacHelpText': 'Houd ⌘ ingedrukt en scrol om te zoomen',
-  'CooperativeGesturesHandler.MobileHelpText': 'Gebruik twee vingers om de kaart te verplaatsen',
-};
+
+/** Vult {naam} in een tekst. */
+const vul = (tekst: string, waarden: Record<string, string | number>) =>
+  tekst.replace(/\{(\w+)\}/g, (_, k: string) => String(waarden[k] ?? ''));
 
 export async function maakKaart(vlak: HTMLElement) {
-  const { bron, grenzen, onder, vol, exact } = vlak.dataset;
+  const { bron, grenzen, onder, vol, exact, taal, thuis } = vlak.dataset;
+  // De teksten van de kaart, en de waarden van toestand en toegang, in de taal van de pagina.
+  const teksten = JSON.parse(vlak.dataset.teksten!) as Record<string, string>;
+  const keuzesVertaald = JSON.parse(vlak.dataset.keuzes!) as Record<string, string>;
+  const href = (p: Positie) => `${thuis}${p.pad.split('/').map(encodeURIComponent).join('/')}/`;
   const [alle, betonBeeld] = await Promise.all([
     haal(bron!).then((r) => r.json() as Promise<GeoJSON.FeatureCollection<GeoJSON.Point, Positie>>),
     haal(beton.src).then((r) => r.blob()).then(createImageBitmap),
@@ -56,7 +56,7 @@ export async function maakKaart(vlak: HTMLElement) {
   vlak.replaceChildren();
   const kaart = new Kaart({
     container: vlak,
-    style: stijl(),
+    style: stijl(taal!, huidigThema()),
     bounds: JSON.parse(grenzen!) as LngLatBoundsLike,
     fitBoundsOptions: { padding: 56, maxZoom: 12 },
     minZoom: 3,
@@ -67,8 +67,16 @@ export async function maakKaart(vlak: HTMLElement) {
     touchPitch: false,
     // Op een gewone pagina mag de kaart het scrollen niet vasthouden.
     cooperativeGestures: vol === undefined,
-    locale: nederlands,
+    locale: teksten,
   });
+  // Een ander thema: enkel de kleuren veranderen.
+  const kleur = () => {
+    if (!kaart.isStyleLoaded()) return;
+    for (const [laag, verf] of Object.entries(kleuren(huidigThema())))
+      for (const [eigenschap, waarde] of Object.entries(verf)) kaart.setPaintProperty(laag, eigenschap, waarde);
+  };
+  document.addEventListener('thema', kleur);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', kleur);
   kaart.touchZoomRotate.disableRotation();
   kaart.addControl(new AttributionControl({ compact: false }), 'bottom-right');
   kaart.addControl(new NavigationControl({ showCompass: false }), 'top-right');
@@ -87,7 +95,37 @@ export async function maakKaart(vlak: HTMLElement) {
     kaart.on('render', () => {
       if (kaart.isSourceLoaded(BRON)) toonMarkeringen();
     });
+    // Het zoekvenster mag nu posities op deze kaart tonen (zie zoeken.ts).
+    if (vol !== undefined) {
+      vlak.dataset.klaar = '';
+      // Via "Toon op de kaart" op de pagina van een positie: /kaart/?positie=<pad>.
+      const gevraagd = new URLSearchParams(location.search).get('positie');
+      if (gevraagd) vliegNaar(gevraagd);
+    }
   });
+
+  // Een keuze in het zoekvenster: erheen vliegen en het venster van de positie openen.
+  if (vol !== undefined)
+    document.addEventListener('naar-positie', (e) => {
+      const { pad, href: adres } = (e as CustomEvent<{ pad: string; href: string }>).detail;
+      if (!vliegNaar(pad, true)) location.assign(adres);
+    });
+
+  /** Vliegt naar een positie en opent haar venster. Onwaar als de positie niet op de kaart staat. */
+  function vliegNaar(pad: string, focus = false) {
+    const punt = alle.features.find((f) => f.properties.pad === pad);
+    if (!punt) return false;
+    const plek = punt.geometry.coordinates as [number, number];
+    venster.remove();
+    // MapLibre springt meteen bij prefers-reduced-motion.
+    kaart.flyTo({ center: plek, zoom: Math.max(kaart.getZoom(), 16), speed: 1.4, curve: 1.5 });
+    kaart.once('moveend', () => {
+      venster.setLngLat(plek).setDOMContent(inhoud(punt.properties)).addTo(kaart);
+      pasVensterIn();
+      if (focus) venster.getElement().querySelector('a')?.focus({ preventScroll: true });
+    });
+    return true;
+  }
 
   const bediening = vlak.parentElement!.querySelector<HTMLElement>('.kaart-bediening')!;
   const stand = bediening.querySelector<HTMLElement>('.kaart-stand')!;
@@ -102,8 +140,11 @@ export async function maakKaart(vlak: HTMLElement) {
   bediening.querySelector('[data-dichtbij]')!.addEventListener('click', toonDichtbij);
 
   function filter() {
+    // Het veld "bunker" heeft een lijst (bunkers), de andere één waarde.
+    const past = (p: Positie, veld: string, waarde: string) =>
+      veld === 'bunker' ? (p.bunkers ?? []).includes(waarde) : p[veld as 'toestand' | 'toegang' | 'sector'] === waarde;
     gekozen = punten.filter(({ properties }) =>
-      keuzes.every((k) => !k.value || properties[k.dataset.filter as 'toestand'] === k.value),
+      keuzes.every((k) => !k.value || past(properties, k.dataset.filter!, k.value)),
     );
     venster.remove();
     ik?.remove();
@@ -112,8 +153,8 @@ export async function maakKaart(vlak: HTMLElement) {
       ?.setData({ type: 'FeatureCollection', features: gekozen });
     stand.textContent = keuzes.some((k) => k.value)
       ? gekozen.length
-        ? `${gekozen.length} van ${punten.length} posities`
-        : 'Geen enkele positie past bij deze keuze.'
+        ? vul(teksten.gefilterd, { n: gekozen.length, van: punten.length })
+        : teksten.geenKeuze
       : '';
   }
 
@@ -122,7 +163,7 @@ export async function maakKaart(vlak: HTMLElement) {
   /** Zoekt de positie die het dichtst bij de bezoeker ligt, binnen de gekozen filters. */
   function toonDichtbij() {
     if (!gekozen.length) return;
-    stand.textContent = 'Uw locatie wordt bepaald…';
+    stand.textContent = teksten.zoekLocatie;
     if (!navigator.geolocation) return geenLocatie();
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
@@ -140,13 +181,13 @@ export async function maakKaart(vlak: HTMLElement) {
         const stip = document.createElement('div');
         stip.className = 'ik';
         stip.setAttribute('role', 'img');
-        stip.setAttribute('aria-label', 'Uw locatie');
+        stip.setAttribute('aria-label', teksten.uwLocatie);
         ik = new Marker({ element: stip }).setLngLat(hier).addTo(kaart);
 
         const naam = document.createElement('a');
-        naam.href = punt.properties.href;
+        naam.href = href(punt.properties);
         naam.textContent = punt.properties.titel;
-        stand.replaceChildren('Dichtstbij: ', naam, `, op ${afstand(meter)}`);
+        stand.replaceChildren(teksten.dichtstbij, naam, vul(teksten.op, { afstand: afstand(meter, taal!) }));
         kaart.fitBounds(
           new LngLatBounds(hier, hier).extend(punt.geometry.coordinates as [number, number]),
           { padding: 70, maxZoom: 14 },
@@ -160,8 +201,8 @@ export async function maakKaart(vlak: HTMLElement) {
   function geenLocatie(fout?: GeolocationPositionError) {
     stand.textContent =
       fout?.code === 1
-        ? 'Uw browser geeft uw locatie niet door. Geef deze site toestemming en probeer opnieuw.'
-        : 'Uw locatie kon niet bepaald worden. Probeer het later opnieuw.';
+        ? teksten.geenToestemming
+        : teksten.geenLocatie;
   }
 
   const inBeeld = new Map<string, Marker>();
@@ -201,7 +242,7 @@ export async function maakKaart(vlak: HTMLElement) {
   }
 
   function groep(id: number, aantal: number, plek: [number, number]) {
-    const el = knop('groep', `${aantal} posities, inzoomen`, async () => {
+    const el = knop('groep', vul(teksten.groep, { n: aantal }), async () => {
       const zoom = await kaart.getSource<GeoJSONSource>(BRON)!.getClusterExpansionZoom(id);
       kaart.easeTo({ center: plek, zoom });
     });
@@ -213,7 +254,7 @@ export async function maakKaart(vlak: HTMLElement) {
   }
 
   function positie({ properties }: Punt, plek: [number, number]) {
-    const el = knop('positie', `${properties.titel}, details tonen`, () => {
+    const el = knop('positie', vul(teksten.details, { naam: properties.titel }), () => {
       venster.setLngLat(plek).setDOMContent(inhoud(properties)).addTo(kaart);
       pasVensterIn();
     });
@@ -239,9 +280,10 @@ export async function maakKaart(vlak: HTMLElement) {
     if (x || y) kaart.panBy([x, y]);
   }
 
-  function inhoud({ titel, ouder, foto, href, toestand, toegang }: Positie) {
+  function inhoud(positie: Positie) {
+    const { titel, ouder, foto, toestand, toegang } = positie;
     const kader = document.createElement('a');
-    kader.href = href;
+    kader.href = href(positie);
     if (foto) {
       const img = document.createElement('img');
       img.src = foto;
@@ -256,17 +298,20 @@ export async function maakKaart(vlak: HTMLElement) {
     };
     regel('venster-titel', titel);
     if (ouder) regel('venster-ouder', ouder);
-    const gegevens = [toestand, toegang].filter(Boolean).join(', ');
+    const gegevens = [toestand, toegang]
+      .filter((w): w is string => Boolean(w))
+      .map((w) => keuzesVertaald[w] ?? w)
+      .join(', ');
     if (gegevens) regel('venster-gegevens', gegevens);
-    regel('venster-link', 'Bekijk deze positie');
+    regel('venster-link', teksten.bekijk);
     return kader;
   }
 }
 
-const afstand = (meter: number) =>
+const afstand = (meter: number, taal: string) =>
   meter < 950
     ? `${Math.max(10, Math.round(meter / 10) * 10)} m`
-    : `${new Intl.NumberFormat('nl', { maximumFractionDigits: meter < 20_000 ? 1 : 0 }).format(meter / 1000)} km`;
+    : `${new Intl.NumberFormat(taal, { maximumFractionDigits: meter < 20_000 ? 1 : 0 }).format(meter / 1000)} km`;
 
 async function haal(adres: string) {
   // no-cache: vraag na of er een nieuwere versie is. Anders blijft een wijziging 10 minuten onzichtbaar.

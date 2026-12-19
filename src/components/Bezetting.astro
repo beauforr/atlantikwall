@@ -1,0 +1,81 @@
+---
+import { laadBoom, troepen, troepenVan, troepHref, type Regel } from '../lib/boom';
+import { verklein } from '../lib/fotos';
+import { vertaald } from '../lib/talen.mjs';
+import { periode } from '../lib/tijd.mjs';
+import { vertaler } from '../lib/vertalingen.mjs';
+
+interface Props {
+  regels: Regel[];
+  taal: string;
+}
+const { regels, taal } = Astro.props;
+const t = vertaler(taal);
+const alleTroepen = troepen((await laadBoom()).alle);
+
+// Opeenvolgende regels met hetzelfde embleem: het embleem staat er één keer naast, zoals in de bron.
+const groepen: { embleem?: string; regels: Regel[] }[] = [];
+for (const regel of regels) {
+  const laatste = groepen.at(-1);
+  if (laatste && laatste.embleem === regel.embleem) laatste.regels.push(regel);
+  else groepen.push({ embleem: regel.embleem, regels: [regel] });
+}
+const rijen = await Promise.all(
+  groepen.map(async (g) => ({
+    // Tot 4.5rem breed: drie keer dat voor scherpe schermen.
+    embleem: g.embleem && (await verklein(g.embleem, 216, 90)),
+    regels: g.regels.map((regel) => ({
+      regel,
+      paginas: troepenVan(regel, alleTroepen).map((tr) => ({ naam: tr.naam, href: troepHref(tr.slug, taal) })),
+      opmerking: vertaald(regel, 'opmerking', taal),
+      periode: periode(regel, t),
+    })),
+  })),
+);
+---
+
+<div class="bezetting">
+  {
+    rijen.map((g) => (
+      <div class:list={['bezet-groep', { 'met-embleem': g.embleem }]}>
+        {g.embleem && (
+          <img
+            class="embleem"
+            src={g.embleem.src}
+            alt=""
+            width={g.embleem.attributes.width}
+            height={g.embleem.attributes.height}
+            loading="lazy"
+          />
+        )}
+        <ul>
+          {g.regels.map(({ regel, paginas, opmerking, periode }) => (
+            <li>
+              <span class="eenheid" lang="de">
+                {paginas[0] ? <a href={paginas[0].href}>{regel.eenheid}</a> : regel.eenheid}
+              </span>
+              <span class="periode">{periode}</span>
+              {paginas.length > 1 && (
+                <span class="ook" lang="de">
+                  {paginas.slice(1).map((p) => (
+                    <a href={p.href}>{p.naam}</a>
+                  ))}
+                </span>
+              )}
+              {opmerking && (
+                <span class="opmerking" lang={opmerking.taal}>
+                  {opmerking.tekst}
+                  {opmerking.concept && (
+                    <small class="concept" title={t('conceptUitleg')}>
+                      {t('concept')}
+                    </small>
+                  )}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>

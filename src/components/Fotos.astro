@@ -1,41 +1,119 @@
 ---
-import { responsief } from '../lib/fotos';
+import { laadKoppelaar } from '../lib/begrippen';
+import { foto, responsief, voorbeeld } from '../lib/fotos';
+import { escapeHtml } from '../lib/koppelingen.mjs';
+import { groepeer } from '../lib/fotogroepen.mjs';
+import { vertaald } from '../lib/talen.mjs';
+import { vertaler } from '../lib/vertalingen.mjs';
 
+type Foto = { foto: string; concept?: string[] } & Record<string, unknown>;
 interface Props {
-  fotos: { foto: string; bijschrift?: string }[];
+  fotos: Foto[];
   /** Waar de foto's bij horen; beschrijft een foto zonder bijschrift. */
   bij: string;
+  taal: string;
+  /** Adres van de pagina zelf: daar linkt een bijschrift niet naartoe. */
+  niet?: string;
 }
-const { fotos, bij } = Astro.props;
-const sizes = fotos.length > 1 ? '(min-width: 48rem) 30rem, 100vw' : '(min-width: 64rem) 60rem, 100vw';
-const beelden = await Promise.all(
-  fotos.map(async (f) => ({
-    ...f,
-    ...(await responsief(f.foto, sizes)),
-    alt: f.bijschrift ?? `Foto van ${bij}`,
-  })),
+const { fotos, bij, taal, niet } = Astro.props;
+const t = vertaler(taal);
+const koppel = await laadKoppelaar(taal);
+
+/** Zoveel foto's zijn meteen te zien; de rest na een klik (zonder JavaScript: alles). */
+const EERST = 12;
+
+// Opeenvolgende foto's met hetzelfde bijschrift in elke taal krijgen één bijschrift samen.
+const groepen = groepeer(fotos).map((g) => g.fotos as Foto[]);
+
+let nr = 0;
+let getoond = 0;
+const blokken = await Promise.all(
+  groepen.map(async (groep, g) => {
+    const bijschrift = vertaald(groep[0], 'bijschrift', taal);
+    const alt = bijschrift?.tekst ?? t('fotoVan', bij);
+    // Hele groepen tonen zolang er niet meer dan EERST foto's in beeld zijn; de eerste altijd.
+    const later = g > 0 && getoond + groep.length > EERST;
+    if (!later) getoond += groep.length;
+    const beelden = await Promise.all(
+      groep.map(async (f) => {
+        const { width, height } = foto(f.foto);
+        const r = width / height;
+        // Ongeveer zo breed als de foto in de rij komt (met wat ruimte om de rij te vullen).
+        const sizes =
+          fotos.length > 1
+            ? `(min-width: 40rem) ${Math.ceil(r * 18)}rem, min(100vw, ${Math.ceil(r * 12)}rem)`
+            : '(min-width: 64rem) 60rem, 100vw';
+        // Het nummer vóór het wachten: zo blijft het in de volgorde van de foto's.
+        const n = ++nr;
+        const [beeld, wazig] = await Promise.all([responsief(f.foto, sizes), voorbeeld(f.foto)]);
+        return { ...beeld, wazig, nr: n, r };
+      }),
+    );
+    return {
+      beelden,
+      alt,
+      later,
+      bijschrift: bijschrift && {
+        taal: bijschrift.taal,
+        html: koppel(escapeHtml(bijschrift.tekst), { niet }),
+        concept: bijschrift.concept,
+      },
+    };
+  }),
 );
+const totaal = nr;
 ---
 
 {
-  beelden.length > 0 && (
-    <div class:list={['fotos', { enkel: beelden.length === 1 }]}>
-      {beelden.map((b) => (
-        <figure>
-          <a href={b.src} aria-label={`Foto vergroten: ${b.alt}`}>
-            <img
-              src={b.src}
-              srcset={b.srcset}
-              sizes={b.sizes}
-              width={b.width}
-              height={b.height}
-              alt={b.alt}
-              loading="lazy"
-            />
-          </a>
-          {b.bijschrift && <figcaption>{b.bijschrift}</figcaption>}
+  totaal > 0 && (
+    <div class:list={['fotos', { enkel: totaal === 1 }]} data-fotos>
+      {blokken.map((blok) => (
+        <figure class="fotogroep" data-later={blok.later ? '' : undefined}>
+          <div class="beelden">
+            {blok.beelden.map((b) => (
+              <a
+                id={`foto-${b.nr}`}
+                href={b.src}
+                data-nr={b.nr}
+                data-r={b.r.toFixed(4)}
+                aria-label={t('vergroten', blok.alt)}
+              >
+                <img
+                  src={b.src}
+                  srcset={b.srcset}
+                  sizes={b.sizes}
+                  width={b.width}
+                  height={b.height}
+                  alt={blok.alt}
+                  loading="lazy"
+                  decoding="async"
+                  data-wazig={b.wazig}
+                />
+              </a>
+            ))}
+          </div>
+          {blok.bijschrift && (
+            <figcaption>
+              <span class="tekst" lang={blok.bijschrift.taal} set:html={blok.bijschrift.html} />
+              {blok.bijschrift.concept && (
+                <small class="concept" title={t('conceptUitleg')}>
+                  {t('concept')}
+                </small>
+              )}
+            </figcaption>
+          )}
         </figure>
       ))}
+      {blokken.some((b) => b.later) && (
+        <button class="meer" type="button" hidden>
+          {t('alleFotos', totaal)}
+        </button>
+      )}
     </div>
   )
 }
+
+<script>
+  import { startFotos } from '../lib/fotoreeks';
+  document.querySelectorAll<HTMLElement>('[data-fotos]').forEach(startFotos);
+</script>

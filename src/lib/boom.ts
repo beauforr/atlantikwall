@@ -1,15 +1,20 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { bunkerSlug } from './bunkers.mjs';
-import { zichtbaar } from './schema.mjs';
-import { url } from './url';
+import { meters } from './locatie.mjs';
+import { POSITIE_TYPES, zichtbaar } from './schema.mjs';
+import { bundelTroepen, paginaNamen, troepSleutel } from './troepen.mjs';
+import { link } from './url';
 
 type Velden = CollectionEntry<'eenheden'>['data'];
+export type Regel = Velden['bezetting'][number];
 
-export interface Eenheid extends Velden {
+export interface Eenheid extends Omit<Velden, 'tekst_en' | 'tekst_fr'> {
   /** Mappenpad, tegelijk het adres: "aok-15/kva-a1". */
   pad: string;
-  href: string;
+  /** De Nederlandse beschrijving (de tekst onder de velden). */
   tekst: string;
+  tekst_en?: string;
+  tekst_fr?: string;
   ouder?: Eenheid;
   kinderen: Eenheid[];
 }
@@ -21,7 +26,7 @@ const opVolgorde = (a: Eenheid, b: Eenheid) =>
 async function bouw() {
   const alle = new Map<string, Eenheid>();
   for (const { id, data, body } of await getCollection('eenheden')) {
-    alle.set(id, { ...zichtbaar(data, body ?? ''), pad: id, href: url(`/${id}/`), kinderen: [] });
+    alle.set(id, { ...(zichtbaar(data, body ?? '') as Omit<Eenheid, 'pad' | 'kinderen'>), pad: id, kinderen: [] });
   }
   const wortels: Eenheid[] = [];
   for (const eenheid of alle.values()) {
@@ -36,12 +41,22 @@ async function bouw() {
     ouder.kinderen.push(eenheid);
   }
   for (const lijst of [wortels, ...[...alle.values()].map((e) => e.kinderen)]) lijst.sort(opVolgorde);
-  return { wortels, alle: [...alle.values()] };
+  // In de volgorde van de boom, zoals in de lijsten op de site.
+  const opBoom: Eenheid[] = [];
+  const bezoek = (e: Eenheid) => {
+    opBoom.push(e);
+    e.kinderen.forEach(bezoek);
+  };
+  wortels.forEach(bezoek);
+  return { wortels, alle: opBoom };
 }
 
 let bewaard: ReturnType<typeof bouw> | undefined;
 /** De volledige hiërarchie. Tijdens `astro dev` telkens opnieuw, zodat wijzigingen zichtbaar zijn. */
 export const laadBoom = () => (import.meta.env.PROD ? (bewaard ??= bouw()) : bouw());
+
+/** Adres van een eenheid in een taal. */
+export const eenheidHref = (e: Pick<Eenheid, 'pad'>, taal: string) => link(`/${e.pad}/`, taal);
 
 /** Van de wortel tot net boven deze eenheid. */
 export function voorouders(eenheid: Eenheid): Eenheid[] {
@@ -71,12 +86,11 @@ export function voorproef({ kinderen }: Eenheid) {
 export interface Bunkertype {
   naam: string;
   slug: string;
-  href: string;
   /** Alle eenheden waar dit type voorkomt, in de volgorde van de boom. */
   eenheden: Eenheid[];
 }
 
-export const bunkerHref = (type: string) => url(`/bunkertypes/${bunkerSlug(type)}/`);
+export const bunkerHref = (type: string, taal: string) => link(`/bunkertypes/${bunkerSlug(type)}/`, taal);
 
 /** Alle bunkertypes die ergens ingevuld zijn, op naam en nummer. */
 export function bunkertypes(wortels: Eenheid[]): Bunkertype[] {
@@ -84,20 +98,31 @@ export function bunkertypes(wortels: Eenheid[]): Bunkertype[] {
   const bezoek = (e: Eenheid) => {
     for (const { type } of e.bunkers) {
       const slug = bunkerSlug(type);
-      const gevonden = types.get(slug) ?? { naam: type, slug, href: bunkerHref(type), eenheden: [] };
+      const gevonden = types.get(slug) ?? { naam: type, slug, eenheden: [] };
       types.set(slug, gevonden);
       if (!gevonden.eenheden.includes(e)) gevonden.eenheden.push(e);
     }
     e.kinderen.forEach(bezoek);
   };
   wortels.forEach(bezoek);
-  return [...types.values()].sort((a, b) =>
-    a.naam.localeCompare(b.naam, 'nl', { numeric: true }),
-  );
+  return [...types.values()].sort((a, b) => a.naam.localeCompare(b.naam, 'nl', { numeric: true }));
 }
 
-export const heeftInfopagina = ({ infopagina }: Eenheid) =>
-  Boolean(infopagina.tekst || infopagina.fotos.length);
+/**
+ * Een eigen pagina "Bezettende troepen": wie er iets over schreef, of een hogere eenheid (AOK, KVA)
+ * met een bezetting. Bij een Stp. of WN staat de bezetting gewoon op de pagina zelf.
+ */
+export const heeftInfopagina = ({ infopagina, bezetting, type }: Eenheid) =>
+  Boolean(
+    infopagina.tekst ||
+      infopagina.tekst_en ||
+      infopagina.tekst_fr ||
+      infopagina.fotos.length ||
+      (bezetting.length && !POSITIE_TYPES.includes(type)),
+  );
+
+/** De dichtste hogere eenheid met een pagina "Bezettende troepen", voor een verwijzing. */
+export const infopaginaBoven = (e: Eenheid) => voorouders(e).reverse().find(heeftInfopagina);
 
 /** Deze eenheid en alles eronder, voor zover ze een positie hebben. */
 export function posities(eenheden: Eenheid[]): (Eenheid & { locatie: { lat: number; lng: number } })[] {
@@ -105,4 +130,56 @@ export function posities(eenheden: Eenheid[]): (Eenheid & { locatie: { lat: numb
     ...(e.locatie ? [e as Eenheid & { locatie: { lat: number; lng: number } }] : []),
     ...posities(e.kinderen),
   ]);
+}
+
+/**
+ * De dichtste andere posities rond een eenheid met een locatie, voor "In de buurt". Wat eronder
+ * hangt telt niet mee: dat staat al bij "Onderliggend". Enkel binnen maxMeter.
+ */
+export function inDeBuurt(eenheid: Eenheid, wortels: Eenheid[], aantal = 5, maxMeter = 25_000) {
+  const hier = eenheid.locatie;
+  if (!hier) return [];
+  const eronder = `${eenheid.pad}/`;
+  return posities(wortels)
+    .filter((e) => e.pad !== eenheid.pad && !e.pad.startsWith(eronder))
+    .map((e) => ({ eenheid: e as Eenheid, meter: meters(hier, e.locatie) }))
+    .filter(({ meter }) => meter <= maxMeter)
+    .sort((a, b) => a.meter - b.meter)
+    .slice(0, aantal);
+}
+
+/** De KVA waaronder een eenheid valt (of zijzelf), voor het filter op de kaart. */
+export const sectorVan = (e: Eenheid) => [...voorouders(e), e].find((v) => v.type === 'KVA');
+
+/** Deze eenheden en alles eronder. */
+export const metOnderliggende = (eenheden: Eenheid[]): Eenheid[] =>
+  eenheden.flatMap((e) => [e, ...metOnderliggende(e.kinderen)]);
+
+export interface Vermelding {
+  positie: Eenheid;
+  regel: Regel;
+}
+export interface Troep {
+  naam: string;
+  sleutel: string;
+  slug: string;
+  schrijfwijzen: string[];
+  vermeldingen: Vermelding[];
+}
+
+export const troepHref = (slug: string, taal: string) => link(`/troepen/${slug}/`, taal);
+
+/** Alle militaire eenheden uit de velden "Bezetting", op naam. */
+export function troepen(alle: Eenheid[]): Troep[] {
+  const vermeldingen = alle.flatMap((positie) => positie.bezetting.map((regel) => ({ positie, regel })));
+  return (bundelTroepen(vermeldingen) as Troep[]).sort((a, b) =>
+    a.naam.localeCompare(b.naam, 'de', { numeric: true }),
+  );
+}
+
+/** De pagina's waarop een regel uit "Bezetting" staat. */
+export function troepenVan(regel: Regel, alleTroepen: Troep[]) {
+  return paginaNamen(regel)
+    .map((naam: string) => alleTroepen.find((t) => t.sleutel === troepSleutel(naam)))
+    .filter((t): t is Troep => Boolean(t));
 }

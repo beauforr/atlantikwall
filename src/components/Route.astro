@@ -1,21 +1,72 @@
 ---
-import type { Eenheid } from '../lib/boom';
-import { url } from '../lib/url';
+import { eenheidHref, type Eenheid } from '../lib/boom';
+import { link } from '../lib/url';
+import { uitleg } from '../lib/types.mjs';
+import { vertaler } from '../lib/vertalingen.mjs';
 
 interface Props {
   eenheden: Eenheid[];
+  taal: string;
+  /** De eenheid van deze pagina: achteraan een menu met de andere eenheden op haar niveau. */
+  huidig?: Eenheid;
 }
+const { eenheden, taal, huidig } = Astro.props;
+const t = vertaler(taal);
+// Elk niveau krijgt zijn type als kenteken: [KVA] B, [Stp.] Adolf. Begint de naam met het type,
+// dan staat dat enkel in het kenteken; anders is het kenteken een extra hint voor het oog.
+const treden = eenheden.map((e) => {
+  const inNaam = e.titel.startsWith(`${e.type} `);
+  return {
+    href: eenheidHref(e, taal),
+    type: e.type,
+    uitleg: uitleg[e.type],
+    naam: inNaam ? e.titel.slice(e.type.length + 1) : e.titel,
+    inNaam,
+  };
+});
+// Enkel als er iets te kiezen valt.
+const ouder = huidig?.ouder;
+const broers = ouder && ouder.kinderen.length > 1
+  ? ouder.kinderen.map((e) => ({ naam: e.titel, href: eenheidHref(e, taal), hier: e.pad === huidig!.pad }))
+  : [];
 ---
 
-<nav class="route" aria-label="Kruimelpad">
+<nav class="route" aria-label={t('kruimelpad')}>
   <ol>
-    <li><a href={url('/')}>Start</a></li>
+    <li><a href={link('/', taal)}>{t('start')}</a></li>
     {
-      Astro.props.eenheden.map((e) => (
+      treden.map((e) => (
         <li>
-          <a href={e.href}>{e.titel}</a>
+          <a href={e.href} lang="de">
+            <abbr class="rang" title={e.uitleg} aria-hidden={e.inNaam ? undefined : 'true'}>
+              {e.type}
+            </abbr>
+            {e.naam}
+          </a>
         </li>
       ))
+    }
+    {
+      broers.length > 0 && (
+        <li class="broers">
+          <details>
+            <summary aria-label={t('andereIn', ouder!.titel)} title={t('andereIn', ouder!.titel)}>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 6l5 5 5-5" />
+              </svg>
+            </summary>
+            <ul lang="de">
+              {broers.map((b) => (
+                <li>
+                  <a href={b.href} aria-current={b.hier ? 'page' : undefined}>
+                    {b.naam}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </li>
+      )
     }
   </ol>
 </nav>

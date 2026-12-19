@@ -34,7 +34,7 @@ test('"Niet tonen" haalt enkel de gekozen onderdelen weg', () => {
   };
   const z = zichtbaar(velden, 'Tekst');
   assert.equal(z.locatie, undefined);
-  assert.deepEqual([z.bunkers, z.infopagina, z.tekst], [[], { fotos: [] }, '']);
+  assert.deepEqual([z.bunkers, z.infopagina, z.tekst], [[], { fotos: [], concept: [] }, '']);
   assert.equal(z.toestand, 'Verdwenen');
   assert.equal(z.fotos.length, 1);
 });

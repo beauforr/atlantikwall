@@ -1,0 +1,30 @@
+---
+// Een foto groot bekijken: zoomen, bladeren door de reeks, en één klik of tik waar dan ook sluit
+// het weer. Zonder JavaScript opent de link de foto zelf. Zie src/lib/vergroot.ts.
+import { vertaler } from '../lib/vertalingen.mjs';
+
+interface Props {
+  taal: string;
+}
+const t = vertaler(Astro.props.taal);
+---
+
+<dialog class="groot" aria-label={t('fotoGroot')}>
+  <button class="sluit" type="button" aria-label={t('sluiten')}>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"></path></svg>
+  </button>
+  <p class="teller" aria-live="polite"></p>
+  <button class="vorige" type="button" aria-label={t('vorigeFoto')} hidden>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2L5 8l6 6"></path></svg>
+  </button>
+  <button class="volgende" type="button" aria-label={t('volgendeFoto')} hidden>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2l6 6-6 6"></path></svg>
+  </button>
+  <img alt="" />
+  <p class="bijschrift"></p>
+</dialog>
+
+<script>
+  import { startVergroot } from '../lib/vergroot';
+  startVergroot(document.querySelector<HTMLDialogElement>('dialog.groot')!);
+</script>

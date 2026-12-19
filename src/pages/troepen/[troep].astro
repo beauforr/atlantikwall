@@ -1,0 +1,17 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { laadBoom, troepen, type Troep } from '../../lib/boom';
+import Pagina from '../../paginas/Troep.astro';
+
+export const getStaticPaths = (async () =>
+  troepen((await laadBoom()).alle).map((troep) => ({
+    params: { troep: troep.slug },
+    props: { troep },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  troep: Troep;
+}
+---
+
+<Pagina troep={Astro.props.troep} taal="nl" />

@@ -1,19 +1,39 @@
 ---
-import { url } from '../lib/url';
+import { link } from '../lib/url';
+import { vertaler } from '../lib/vertalingen.mjs';
+
+interface Props {
+  taal: string;
+}
+const { taal } = Astro.props;
+const t = vertaler(taal);
+// De meldingen die het script zelf toont, in de taal van de pagina.
+const teksten = JSON.stringify({
+  fout: t('zoekFout'),
+  niets: t('zoekNiets'),
+  bijna: t('zoekBijna'),
+  plek: t('zoekPlek'),
+  geenPlek: t('zoekGeenPlek'),
+  meer: t('zoekMeer'),
+  onder: t('zoekOnder'),
+  foto: t('foto'),
+  recent: t('zoekRecent'),
+  wissen: t('zoekWissen'),
+});
 ---
 
-<dialog class="zoek" aria-label="Zoeken en indeling" data-bron={url('/indeling.json')}>
+<dialog class="zoek" aria-label={t('zoekVenster')} data-bron={link('/indeling.json', taal)} data-teksten={teksten}>
   <form>
     <input
       type="search"
-      aria-label="Zoek een eenheid"
-      placeholder="Zoek, bv. Breskens of WN 42"
+      aria-label={t('zoekLabel')}
+      placeholder={t('zoekVoorbeeld')}
       autocomplete="off"
       autocapitalize="off"
       spellcheck="false"
       enterkeyhint="go"
     />
-    <button type="button">Sluiten</button>
+    <button type="button">{t('sluiten')}</button>
   </form>
   <div class="zoek-vak"></div>
 </dialog>

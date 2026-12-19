@@ -14,9 +14,9 @@ export function foto(pad: string): ImageMetadata {
   return gevonden;
 }
 
-/** Eén verkleinde WebP. */
-export const verklein = (pad: string, width: number) =>
-  getImage({ src: foto(pad), width, format: 'webp', quality: 72 });
+/** Eén verkleinde WebP. Lijntekeningen (emblemen) willen een hogere kwaliteit dan foto's. */
+export const verklein = (pad: string, width: number, quality = 72) =>
+  getImage({ src: foto(pad), width, format: 'webp', quality });
 
 /** WebP in meerdere breedtes; de browser kiest zelf de kleinste die volstaat. */
 export async function responsief(pad: string, sizes: string) {
@@ -37,4 +37,22 @@ export async function responsief(pad: string, sizes: string) {
     width: beeld.attributes.width as number,
     height: beeld.attributes.height as number,
   };
+}
+
+const voorbeelden = new Map<string, Promise<string>>();
+
+/**
+ * Een piepklein voorbeeld (16 px breed) als data-URL: de browser rekt het wazig uit zolang de echte
+ * foto laadt. Zo staat er meteen iets met de juiste kleuren, in plaats van een leeg vlak.
+ */
+export function voorbeeld(pad: string) {
+  let gevonden = voorbeelden.get(pad);
+  if (!gevonden) {
+    gevonden = import('sharp').then(async ({ default: sharp }) => {
+      const buffer = await sharp(`src${pad}`).rotate().resize(16).webp({ quality: 50 }).toBuffer();
+      return `data:image/webp;base64,${buffer.toString('base64')}`;
+    });
+    voorbeelden.set(pad, gevonden);
+  }
+  return gevonden;
 }

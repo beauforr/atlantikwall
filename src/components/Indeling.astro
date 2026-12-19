@@ -1,0 +1,69 @@
+---
+import { eenheidHref, metOnderliggende, voorouders, type Eenheid } from '../lib/boom';
+import { uitleg } from '../lib/types.mjs';
+import { vertaler } from '../lib/vertalingen.mjs';
+
+interface Props {
+  eenheid: Eenheid;
+  taal: string;
+}
+const { eenheid, taal } = Astro.props;
+const t = vertaler(taal);
+
+// Van de wortel naar deze eenheid, elk niveau een trap dieper.
+const pad = [...voorouders(eenheid), eenheid].map((e) => ({
+  titel: e.titel,
+  type: e.type,
+  uitleg: uitleg[e.type],
+  href: eenheidHref(e, taal),
+}));
+const rij = eenheid.ouder?.kinderen ?? [];
+const plaats = rij.indexOf(eenheid) + 1;
+
+// Wat er in totaal onder deze eenheid hangt, per type: "3 Stp., 1 WN".
+const tellen = new Map<string, number>();
+for (const e of metOnderliggende(eenheid.kinderen)) tellen.set(e.type, (tellen.get(e.type) ?? 0) + 1);
+const onder = [...tellen].map(([type, n]) => ({ type, n, uitleg: uitleg[type] }));
+---
+
+{
+  pad.length > 1 && (
+    <section class="indeling" aria-labelledby="indeling-kop">
+      <h2 id="indeling-kop">{t('inDeIndeling')}</h2>
+      <ol class="stamboom">
+        {pad.map((e, i) => {
+          const hier = i === pad.length - 1;
+          return (
+            <li data-diepte={i} class:list={{ hier }}>
+              <abbr class="rang" title={e.uitleg} lang="de">
+                {e.type}
+              </abbr>
+              {hier ? (
+                <span lang="de" aria-current="page">
+                  {e.titel}
+                </span>
+              ) : (
+                <a href={e.href} lang="de">
+                  {e.titel}
+                </a>
+              )}
+              {hier && rij.length > 1 && <small>{t('plaatsIn', plaats, rij.length)}</small>}
+            </li>
+          );
+        })}
+        {onder.length > 0 && (
+          <li data-diepte={pad.length} class="eronder">
+            {onder.map((o) => (
+              <span>
+                <strong>{t.getal(o.n)}</strong>{' '}
+                <abbr title={o.uitleg} lang="de">
+                  {o.type}
+                </abbr>
+              </span>
+            ))}
+          </li>
+        )}
+      </ol>
+    </section>
+  )
+}

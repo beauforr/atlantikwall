@@ -24,7 +24,7 @@ Wat u leeg laat, verschijnt niet op de site.
 
 ## De plaats op de kaart
 
-Dit kan enkel bij een Stp. of WN.
+Dit kan enkel bij een Stp., WN of Batterie.
 
 1. Zoek de plek in Google Maps en klik er met de rechtermuisknop op.
 2. Klik op de twee getallen bovenaan het menu. Ze zijn nu gekopieerd.
@@ -36,16 +36,49 @@ Op de telefoon kunt u in Google Maps op **Delen** tikken en de link in dat veld 
 
 1. Open de eenheid en ga naar **Foto's**.
 2. Voeg een foto toe en kies een bestand van uw computer of telefoon (hoogstens 20 MB).
-3. Schrijf er een kort bijschrift bij: wat is er te zien?
+3. Schrijf er een kort bijschrift bij: wat is er te zien? Er zijn drie vakken: **Nederlands**, **Engels** en **Frans**. Vul in wat u hebt; één taal is genoeg.
 4. Klik op **Save**.
 
 Goed om te weten:
 
 - De foto's worden vanzelf verkleind. De eerste foto verschijnt ook in de lijsten en op de kaart.
+- Bezoekers kiezen bovenaan de site een taal. Ze zien het bijschrift in die taal; is dat er niet, dan het Engelse, en anders het Nederlandse of het Franse. Een foto met een bijschrift toont dus altijd iets.
+- Een woord dat in elke taal hetzelfde is, zoals **R 621** of **Gasschleuse**, zet u enkel bij **Nederlands**.
+- Duitse woorden blijven in elke taal Duits: schrijf **Munitionsunterstand**, ook in het Engelse en Franse bijschrift.
+- Krijgen enkele foto's na elkaar precies hetzelfde bijschrift (in alle talen), dan toont de site dat bijschrift één keer onder de hele groep. Geef ze dus gewoon allemaal hetzelfde bijschrift.
+- Een woord uit de **Begrippen** of de naam van een Stp. (bv. **Stp. Blei**) wordt op de site vanzelf een link.
 - Enkel JPG, PNG en WebP werken. Weigert het programma een foto van een iPhone, kies ze dan op de iPhone zelf: die zet ze meestal vanzelf om.
 - Vraagt het programma of een bestaande foto vervangen moet worden, kies dan **Keep Both**.
 - Verwijder of hernoem onder **Foto's** in het menu links geen foto's die nog op de site staan.
 - **Een foto van thuis of van bij iemand anders?** Uw telefoon bewaart in elke foto waar ze gemaakt is. De site haalt dat eruit, maar het originele bestand blijft in het archief zitten. Zet de locatie van uw camera dus liever uit voor u foto's maakt voor de site.
+
+## Drie talen
+
+De site bestaat in het Nederlands, het Engels en het Frans. Bezoekers kiezen bovenaan de taal; de site onthoudt die keuze.
+
+- Bij een foto, de beschrijving van een eenheid, de startpagina en de begrippen zijn er vakken per taal: **(Nederlands)**, **(Engels)** en **(Frans)**. Vul in wat u hebt.
+- Ontbreekt een taal, dan ziet de bezoeker de Engelse tekst, en anders de Nederlandse of de Franse.
+- De knoppen en titels van de site zelf zijn al vertaald; daar hoeft u niets voor te doen.
+
+### Conceptvertalingen
+
+Veel vertalingen zijn automatisch gemaakt en nog niet nagekeken. Ze staan in het vak **Nog na te kijken vertaling**, bij de foto of bij de eenheid. Op de site staat er dan een klein kadertje **conceptvertaling** naast.
+
+1. Lees de vertaling na en verbeter wat nodig is.
+2. Haal ze daarna weg uit **Nog na te kijken vertaling** (klik op het kruisje) en klik op **Save**.
+
+Het kadertje verdwijnt dan van de site.
+
+## Bezetting en bewapening
+
+Bij een Stp., WN of Batterie kunt u invullen welke troepen er lagen en welke wapens er stonden.
+
+- **Bezetting:** één regel per eenheid. Vul bij **Eenheid** de naam in zoals in uw bron, bv. *Inf. Rgt. 574 - I. / 574 - 3. Kp.* Vul **Van** en **Tot** in als u ze kent; één van beide mag ook. Een einddatum die vóór de begindatum ligt, weigert het programma.
+- **Op de pagina van:** bij welke troepen deze regel hoort, als dat iets anders is dan de naam, bv. *Inf. Rgt. 574*. Elke troep krijgt een eigen pagina onder **Troepen**, met alle plaatsen waar ze lag en een tijdlijn. Schrijfwijzen als *Rgt.* en *Regiment* komen vanzelf samen.
+- **Embleem:** enkel bij een KVA of AOK, voor het embleem van een divisie.
+- **Bewapening:** één regel per wapen, met het aantal. Schrijf het wapen zoals in de bron, bv. *sMg 34* of *7,5 cm Beutegeschütz (b)*. De site legt de afkortingen uit op de pagina **Afkortingen**.
+
+Heeft een KVA of AOK een **Bezetting**, dan krijgt ze een aparte pagina **Bezettende troepen**, met een tijdlijn van alle posities eronder.
 
 ## Iets aanpassen of verwijderen
 
@@ -69,5 +102,6 @@ Na het bewaren duurt het meestal enkele minuten. Onderaan elke pagina van de sit
 
 - **Eenheden:** alles van AOK tot WN, met foto's, bunkertypes en plaats op de kaart.
 - **Infopagina over de bezettende troepen:** een deel van het formulier van een AOK of KVA. Vult u het in, dan verschijnt er een aparte pagina.
-- **Startpagina:** de titel en de inleiding van de site.
-- **Begrippen:** de Duitse termen en hun uitleg.
+- **Bezetting en Bewapening:** in het formulier van elke eenheid, zie hierboven.
+- **Startpagina:** de titel en de inleiding van de site, in drie talen.
+- **Begrippen:** de Duitse termen en hun uitleg, in drie talen. Bij **Ook geschreven als** zet u andere vormen, zoals een meervoud (*Tobruks*): ook die worden een link.

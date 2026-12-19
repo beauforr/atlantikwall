@@ -11,6 +11,34 @@
   --smal: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --sjabloon: 'Big Shoulders Stencil', 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --balk: 3rem;
+
+  /*
+   * Kleuren met een betekenis, licht en donker. Zonder keuze volgt de site het systeem; de knop in
+   * de balk zet data-thema op <html> (src/lib/bediening.ts). De balk, de knoppen en de foto's
+   * blijven in beide thema's zwart.
+   */
+  color-scheme: light dark;
+  --pagina: light-dark(var(--licht), #1b1a19);
+  --tekst: light-dark(var(--inkt), #dddbd4);
+  --zacht: light-dark(var(--grijs-donker), #a9a7a0);
+  --vlak: light-dark(var(--beton), #2c2b28);
+  --vlak-hoog: light-dark(var(--krijt), #383734);
+  --vlak-hoger: light-dark(#fff, #45443f);
+  --lijn: light-dark(var(--grijs-donker), #5e5c58);
+  --lijn-zacht: light-dark(var(--grijs), #44433f);
+  --rand: light-dark(var(--zwart), #6f6d68);
+  --nadruk: light-dark(var(--inkt), var(--zwart));
+  --focus: light-dark(var(--zwart), var(--krijt));
+  --focus-rand: light-dark(var(--krijt), var(--zwart));
+  /* Betontextuur: vermenigvuldigd met wit blijft ze zoals ze is, met grijs wordt ze donker. */
+  --textuur: light-dark(#fff, #4f4e4a);
+  --textuur-licht: light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.07));
+}
+:root[data-thema='licht'] {
+  color-scheme: light;
+}
+:root[data-thema='donker'] {
+  color-scheme: dark;
 }
 
 *,
@@ -24,8 +52,8 @@ html {
 }
 body {
   margin: 0;
-  background: var(--licht);
-  color: var(--inkt);
+  background: var(--pagina);
+  color: var(--tekst);
   font: 400 1.0625rem/1.6 Barlow, 'Segoe UI', sans-serif;
   overflow-wrap: break-word;
 }
@@ -39,9 +67,9 @@ a {
   text-decoration-thickness: 1px;
 }
 :focus-visible {
-  outline: 3px solid var(--zwart);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--krijt);
+  box-shadow: 0 0 0 2px var(--focus-rand);
 }
 .onzichtbaar,
 .overslaan:not(:focus) {
@@ -55,7 +83,7 @@ a {
   position: fixed;
   z-index: 10;
   padding: 0.75rem 1rem;
-  background: var(--krijt);
+  background: var(--vlak-hoog);
 }
 
 /* Balk: altijd in beeld, met de weg terug omhoog */
@@ -81,6 +109,12 @@ a {
 .balk .thuis {
   flex: none;
   padding-right: 0.9rem;
+}
+/* Het logo als knop naar de startpagina: iets kleiner dan de balk hoog is. */
+.balk .thuis img {
+  display: block;
+  width: 2.125rem;
+  height: 2.125rem;
 }
 .balk .omhoog {
   margin-right: auto;
@@ -110,19 +144,23 @@ a {
   display: flex;
   flex: none;
 }
+
 .balk .menu a {
   padding-inline: clamp(0.75rem, 2vw, 1.25rem);
 }
-.balk .menu a:last-child {
+.balk .menu > a:last-child,
+.balk .naslag summary {
   padding-right: var(--marge);
 }
-/* Op een telefoon is er geen plaats naast de weg omhoog; daar staat Begrippen onderaan de pagina. */
-@media (max-width: 40rem) {
+/* Breed staan de naslagpagina's naast elkaar; smaller zitten ze in het menu "Meer". */
+@media (max-width: 64rem) {
   .balk .menu .breed {
     display: none;
   }
-  .balk .menu a:nth-last-child(2) {
-    padding-right: var(--marge);
+}
+@media (min-width: 64.01rem) {
+  .balk .naslag {
+    display: none;
   }
 }
 .balk a:hover,
@@ -152,7 +190,8 @@ svg[viewBox='0 0 16 16'] {
 
 /* Betonwand met getrapt schietgat */
 .wand {
-  background: var(--grijs) url('../assets/beton-bekisting.webp') center top / 720px;
+  background: var(--textuur) url('../assets/beton-bekisting.webp') center top / 720px;
+  background-blend-mode: multiply;
   padding: 0.5rem var(--marge) clamp(1rem, 3vw, 2rem);
 }
 .wand > * {
@@ -179,7 +218,7 @@ svg[viewBox='0 0 16 16'] {
   width: 0.4rem;
   height: 0.4rem;
   margin: 0 0.55rem 0 0.4rem;
-  border: solid var(--inkt);
+  border: solid currentColor;
   border-width: 2px 2px 0 0;
   rotate: 45deg;
 }
@@ -221,7 +260,30 @@ h1 {
   text-wrap: balance;
 }
 .start h1 {
-  font-size: clamp(2.75rem, 12vw, 8rem);
+  font-size: clamp(2.5rem, 10vw, 7rem);
+}
+/* Logo naast de titel; op een smal scherm erboven. */
+.merk {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3rem);
+}
+.merk img {
+  flex: none;
+  width: clamp(7rem, 26vw, 15rem);
+  height: auto;
+}
+.merk > div {
+  min-width: 0;
+}
+@media (max-width: 34rem) {
+  .merk {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .start h1 {
+    font-size: clamp(2.5rem, 15vw, 4.5rem);
+  }
 }
 
 /* Inhoud */
@@ -261,7 +323,7 @@ h2 {
 .tekst blockquote {
   margin-inline: 0;
   padding: 1rem 1.25rem;
-  background: var(--beton);
+  background: var(--vlak);
 }
 .tekst table {
   display: block;
@@ -271,7 +333,7 @@ h2 {
 .tekst th,
 .tekst td {
   padding: 0.4rem 0.75rem;
-  border: 1px solid var(--grijs-donker);
+  border: 1px solid var(--lijn);
   text-align: left;
 }
 .leeg {
@@ -309,12 +371,12 @@ h2 {
 }
 .buren a {
   padding: 0.75rem 1rem;
-  background: var(--beton);
+  background: var(--vlak);
   font: 600 1.25rem/1.2 var(--smal);
   text-decoration: none;
 }
 .buren a:hover {
-  background: var(--inkt);
+  background: var(--nadruk);
   color: var(--krijt);
 }
 .buren span {
@@ -334,12 +396,12 @@ h2 {
   max-width: 44rem;
   min-height: 3.25rem;
   padding: 0.5rem 1rem;
-  border: 2px solid var(--zwart);
-  background: var(--krijt);
+  border: 2px solid var(--rand);
+  background: var(--vlak-hoog);
   text-decoration: none;
 }
 .zoekveld:hover {
-  background: #fff;
+  background: var(--vlak-hoger);
 }
 .zoek {
   width: min(42rem, 100vw - 2rem);
@@ -348,8 +410,8 @@ h2 {
   max-height: none;
   margin: 1rem auto;
   padding: 0;
-  border: 2px solid var(--zwart);
-  background: var(--licht);
+  border: 2px solid var(--rand);
+  background: var(--pagina);
   color: inherit;
 }
 .zoek[open] {
@@ -373,7 +435,7 @@ h2 {
   padding: 0 0.9rem;
   border: 0;
   border-radius: 0;
-  background: var(--krijt);
+  background: var(--vlak-hoog);
   color: inherit;
   font: inherit;
 }
@@ -419,7 +481,7 @@ h2 {
 }
 .zoek-vak a:hover,
 .zoek-vak a[aria-current] {
-  background: var(--zwart);
+  background: var(--nadruk);
   color: var(--krijt);
 }
 .zoek-vak a span {
@@ -427,11 +489,11 @@ h2 {
   font: 400 0.9375rem/1.35 Barlow, sans-serif;
 }
 .resultaten li + li {
-  border-top: 1px solid var(--grijs);
+  border-top: 1px solid var(--lijn-zacht);
 }
 .takken .takken {
   margin-left: 1.3rem;
-  border-left: 2px solid var(--grijs);
+  border-left: 2px solid var(--lijn-zacht);
 }
 .tak-rij {
   display: flex;
@@ -450,7 +512,7 @@ h2 {
   cursor: pointer;
 }
 .tak-rij button:hover {
-  background: var(--beton);
+  background: var(--vlak);
 }
 .tak-rij button[aria-expanded='true'] svg {
   rotate: 90deg;
@@ -480,8 +542,9 @@ h2 {
   gap: 1rem;
   min-height: 4rem;
   padding: 0.6rem 1rem;
-  background: var(--beton) url('../assets/beton-glad.webp') 0 0 / 420px;
-  box-shadow: inset 0 1px rgb(255 255 255 / 0.4);
+  background: var(--textuur) url('../assets/beton-glad.webp') 0 0 / 420px;
+  background-blend-mode: multiply;
+  box-shadow: inset 0 1px var(--textuur-licht);
   text-decoration: none;
 }
 .planken li:nth-child(3n + 2) a {
@@ -492,7 +555,7 @@ h2 {
 }
 .planken a:hover {
   background-image: none;
-  background-color: var(--inkt);
+  background-color: var(--nadruk);
   color: var(--krijt);
   box-shadow: none;
 }
@@ -500,12 +563,19 @@ h2 {
   position: relative;
   outline-offset: -5px;
 }
-.planken img {
+.plank-beeld {
+  flex: none;
   width: 5.5rem;
   height: 4rem;
   margin: -0.6rem 0 -0.6rem -1rem;
-  object-fit: cover;
+  overflow: hidden;
   align-self: stretch;
+}
+.plank-beeld img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .plank-tekst {
   flex: 1;
@@ -562,7 +632,7 @@ h2 {
   max-width: 44rem;
   margin-bottom: 1.5rem;
   padding: 1.1rem 1.25rem 1.2rem;
-  background: var(--beton);
+  background: var(--vlak);
 }
 .opbouw h2 {
   margin: 0 0 0.6rem;
@@ -578,7 +648,7 @@ h2 {
   gap: 0.1rem 1rem;
   align-items: baseline;
   padding: 0.45rem 0;
-  border-top: 1px solid var(--grijs-donker);
+  border-top: 1px solid var(--lijn);
 }
 .opbouw .reeksen,
 .opbouw .reeks {
@@ -605,12 +675,12 @@ h2 {
 }
 .begrippen > div {
   padding: 0.9rem 0 1rem;
-  border-bottom: 1px solid var(--grijs-donker);
+  border-bottom: 1px solid var(--lijn);
 }
 .begrippen > div:target {
   margin-inline: -1rem;
   padding-inline: 1rem;
-  background: var(--krijt);
+  background: var(--vlak-hoog);
 }
 .begrippen dt {
   display: flex;
@@ -629,25 +699,194 @@ h2 {
   margin: 0.25rem 0 0;
 }
 
-/* Foto's */
+/*
+ * Foto's. Zonder JavaScript: een eenvoudig rooster, elke foto in haar eigen vorm.
+ * Met JavaScript (.rijen, src/lib/fotoreeks.ts): rijen die precies de breedte vullen, zoals een
+ * fotoboek. Elke foto krijgt --r (breedte / hoogte), elke groep --s (som van --r) en --n (aantal).
+ * Een groep met één bijschrift blijft samen; ze groeit even hard als haar foto's samen.
+ */
 .fotos {
+  --rij: 11rem;
+  --tussen: 0.75rem;
   display: grid;
   gap: 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   align-items: start;
+}
+@media (max-width: 40rem) {
+  .fotos {
+    --rij: 7.5rem;
+    --tussen: 0.5rem;
+  }
 }
 figure {
   margin: 0;
 }
-.fotos a {
+.beelden {
+  display: grid;
+  gap: var(--tussen);
+}
+.fotos.rijen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem var(--tussen);
+}
+/* De breedte van elke groep (--b) rekent fotoreeks.ts uit, per rij. */
+.rijen .fotogroep {
+  flex: none;
+  width: var(--b);
+  min-width: 0;
+}
+.rijen .beelden {
+  display: flex;
+}
+/* Groeien naar verhouding. Maal 1000: is de som van de groeifactoren kleiner dan 1 (één staande
+   foto, --r 0.42), dan deelt flexbox maar dat deel van de ruimte uit en wordt de foto te klein. */
+.rijen .beelden a {
+  flex: calc(var(--r) * 1000) 1 0;
+  min-width: 0;
+}
+.rijen .fotogroep img {
+  aspect-ratio: var(--r);
+}
+.fotos.ingeklapt [data-later] {
+  display: none;
+}
+.fotos .meer {
+  flex: 1 0 100%;
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 2px solid var(--rand);
+  background: var(--vlak-hoog);
+  color: inherit;
+  font: 600 1.25rem/1 var(--smal);
+  cursor: pointer;
+}
+.fotos .meer:hover {
+  background: var(--vlak-hoger);
+}
+.fotos .meer[hidden] {
+  display: none;
+}
+.beelden a {
   display: block;
+  overflow: hidden;
+  border-radius: 0.6rem;
   background: var(--zwart);
+  cursor: zoom-in;
+}
+/* Wie met #foto-12 binnenkomt, ziet waar die foto staat. */
+.beelden a:target {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.fotos.enkel .beelden a {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+.fotos img {
+  transition: scale 0.3s ease;
+}
+.beelden a:hover img {
+  scale: 1.03;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fotos img {
+    transition: none;
+  }
+}
+.tekst img {
+  border-radius: 0.4rem;
+}
+
+/* Een foto groot bekijken (src/lib/vergroot.ts) */
+.groot {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  /* Geen verduistering: de pagina blijft zichtbaar rond de foto. */
+  background: transparent;
+  color: var(--krijt);
+  /* Knijpen en slepen doet het script, niet de browser. */
+  touch-action: none;
+  overscroll-behavior: contain;
+  cursor: zoom-out;
+}
+.groot[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+}
+.groot::backdrop {
+  background: transparent;
+}
+.groot.ingezoomd {
+  cursor: grab;
+}
+.groot img {
+  display: block;
+  max-width: none;
+  border-radius: 0.6rem;
+  background: var(--inkt);
+  box-shadow: 0 0.75rem 2.5rem rgb(0 0 0 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.15);
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+.groot .bijschrift {
+  max-width: min(44rem, 92vw);
+  margin: 0;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.5rem;
+  background: rgb(13 13 12 / 0.88);
+  color: #c9c7c0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-align: center;
+  white-space: pre-line;
+  user-select: none;
+}
+.groot .bijschrift[hidden] {
+  display: none;
+}
+.groot .sluit {
+  position: absolute;
+  z-index: 1;
+  /* Onder de balk, zodat hij niet over het menu valt. */
+  top: calc(var(--balk) + 0.75rem);
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(13 13 12 / 0.85);
+  color: inherit;
+  cursor: pointer;
+}
+.groot .sluit:hover {
+  background: var(--zwart);
+}
+.groot .sluit:focus-visible {
+  outline-color: var(--krijt);
+}
+html:has(.groot[open]) {
+  overflow: hidden;
 }
 .fotos img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
 }
 .fotos.enkel {
   justify-items: start;
@@ -658,7 +897,10 @@ figure {
   aspect-ratio: auto;
 }
 figcaption {
+  max-width: 44rem;
   padding-top: 0.5rem;
+  /* Een bijschrift van meerdere regels blijft zo staan. */
+  white-space: pre-line;
   font-size: 0.9375rem;
   line-height: 1.4;
 }
@@ -703,7 +945,7 @@ figcaption {
 }
 .vol .legende {
   padding-inline: var(--marge);
-  background: var(--beton);
+  background: var(--vlak);
 }
 .legende li {
   display: flex;
@@ -725,12 +967,12 @@ figcaption {
 }
 .vol .kaart-bediening {
   padding: 0 var(--marge) 0.6rem;
-  background: var(--beton);
+  background: var(--vlak);
 }
 .kaart-bediening button,
 .kaart-bediening select {
   min-height: 2.75rem;
-  border: 2px solid var(--zwart);
+  border: 2px solid var(--rand);
   border-radius: 0;
   color: inherit;
   font: inherit;
@@ -751,7 +993,7 @@ figcaption {
   max-width: 100%;
   margin-left: 0.4rem;
   padding: 0 0.5rem;
-  background: var(--krijt);
+  background: var(--vlak-hoog);
 }
 @media (max-width: 40rem) {
   .kaart-bediening {
@@ -791,14 +1033,14 @@ figcaption {
   display: grid;
   gap: 1px;
   margin: 0;
-  background: var(--grijs-donker);
-  border-block: 1px solid var(--grijs-donker);
+  background: var(--lijn);
+  border-block: 1px solid var(--lijn);
 }
 .gegevens > div {
   display: grid;
   grid-template-columns: 8rem minmax(0, 1fr);
   padding: 0.5rem 0;
-  background: var(--licht);
+  background: var(--pagina);
 }
 .gegevens dt {
   font: 600 1.125rem/1.5 var(--smal);
@@ -807,6 +1049,11 @@ figcaption {
   margin: 0;
 }
 .gegevens ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gegevens .op-een-rij {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.25rem;
@@ -942,8 +1189,8 @@ figcaption {
 .venster .maplibregl-popup-content {
   padding: 0;
   border-radius: 0;
-  background: var(--krijt);
-  color: var(--inkt);
+  background: var(--vlak-hoog);
+  color: var(--tekst);
   box-shadow: 0 0 0 2px var(--zwart), 0 0.5rem 1.5rem rgb(0 0 0 / 0.5);
   font: 400 1rem/1.4 Barlow, sans-serif;
 }
@@ -1011,4 +1258,1129 @@ figcaption {
   .teken {
     transition: scale 0.15s;
   }
+}
+
+/* Taalmenu, thema en zoeken in de balk */
+.balk details {
+  position: relative;
+  display: flex;
+}
+.balk summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-inline: clamp(0.75rem, 2vw, 1.1rem);
+  list-style: none;
+  cursor: pointer;
+}
+.balk .taalkeuze summary {
+  letter-spacing: 0.04em;
+}
+.balk summary::-webkit-details-marker {
+  display: none;
+}
+.balk .taalkeuze summary::after {
+  content: '';
+  width: 0.35rem;
+  height: 0.35rem;
+  margin: -0.2rem 0 0 0.45rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+.balk summary:hover,
+.balk summary.huidig,
+.balk details[open] summary {
+  background: #2c2b29;
+}
+.balk details ul {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 6;
+  min-width: 10rem;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  background: var(--zwart);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.4);
+}
+.balk .menu details a {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+}
+.balk details a[aria-current]::after {
+  content: '';
+  width: 0.3rem;
+  height: 0.6rem;
+  margin-left: auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+.balk .thema {
+  display: grid;
+  place-items: center;
+  padding: 0 clamp(0.6rem, 1.6vw, 1rem);
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.balk .thema[hidden] {
+  display: none;
+}
+.balk .thema:hover {
+  background: #2c2b29;
+}
+@media (max-width: 40rem) {
+  .smal-weg {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+.voet nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+/* Conceptvertaling: klein, maar te zien */
+.concept {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0 0.35rem;
+  border: 1px dashed currentColor;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0.7;
+  cursor: help;
+}
+.concept-regel {
+  margin: 0.5rem 0 0;
+}
+
+/* Begrippen en posities in een tekst: een stippellijn, geen opvallende link */
+a.begrip {
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1.5px;
+}
+a.begrip:hover {
+  text-decoration-style: solid;
+}
+
+/* Bezetting, bewapening en verwijzingen bij de gegevens */
+.verwijzing {
+  margin: 0.35rem 0 0;
+  font-size: 0.9375rem;
+}
+.bewapening {
+  display: block;
+}
+.bewapening li {
+  padding: 0.05rem 0;
+}
+.bewapening .aantal {
+  display: inline-block;
+  min-width: 2.2rem;
+  font-weight: 600;
+}
+.bezetting {
+  display: grid;
+  gap: 0.75rem;
+}
+.bezet-groep.met-embleem {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+.bezetting .embleem {
+  width: 3rem;
+  height: auto;
+}
+.bezetting ul,
+.vermeldingen {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bezetting li,
+.vermeldingen li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  align-items: baseline;
+}
+.bezetting .eenheid,
+.vermeldingen li > a {
+  font: 600 1.1875rem/1.3 var(--smal);
+}
+.periode {
+  color: var(--zacht);
+  font-size: 0.9375rem;
+}
+.bezetting .ook,
+.vermeldingen .ook {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  font-size: 0.9375rem;
+}
+.opmerking {
+  flex-basis: 100%;
+  font-size: 0.9375rem;
+}
+main > .bezetting {
+  max-width: 44rem;
+}
+main > .bezetting .bezet-groep.met-embleem {
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  padding: 1rem;
+  background: var(--vlak);
+}
+main > .bezetting .embleem {
+  width: 4.5rem;
+}
+/* Op het grijze vlak is de gewone zachte kleur te licht om goed te lezen. */
+main > .bezetting .met-embleem .periode {
+  color: var(--tekst);
+}
+
+/* Tijdlijn: enkel de data van de site; zonder einddatum vervaagt de balk */
+.tijdlijn {
+  max-width: 52rem;
+}
+.tijdlijn-uitleg {
+  margin: -0.25rem 0 0.75rem;
+  color: var(--zacht);
+  font-size: 0.9375rem;
+}
+.tijdlijn .verloop {
+  position: absolute;
+}
+.tijdlijn .vol {
+  stop-color: var(--tekst);
+  stop-opacity: 0.85;
+}
+.tijdlijn .leeg {
+  stop-color: var(--tekst);
+  stop-opacity: 0;
+}
+.tijdlijn ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tijdlijn li {
+  display: grid;
+  grid-template-columns: minmax(7rem, 14rem) minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  border-top: 1px solid var(--lijn-zacht);
+}
+.tijdlijn li.as {
+  border-top: 0;
+}
+.tijdlijn .naam {
+  overflow: hidden;
+  padding: 0.2rem 0;
+  font: 600 1rem/1.25 var(--smal);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tijdlijn svg {
+  display: block;
+  overflow: visible;
+}
+.tijdlijn line {
+  stroke: var(--lijn-zacht);
+  stroke-width: 1;
+}
+.tijdlijn text {
+  fill: var(--zacht);
+  font: 400 0.8125rem Barlow, sans-serif;
+}
+.tijdlijn rect:not(.open) {
+  fill: var(--tekst);
+  fill-opacity: 0.85;
+}
+.zonder-datum {
+  margin: 0.6rem 0 0;
+  font-size: 0.9375rem;
+}
+@media (max-width: 34rem) {
+  .tijdlijn li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .tijdlijn li.as > span {
+    display: none;
+  }
+}
+
+/* Startpagina: cijfers en recent toegevoegd */
+.cijfers ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cijfers li {
+  font: 600 1.1875rem/1.2 var(--smal);
+}
+.cijfers li > a,
+.cijfers li:not(:has(a)) {
+  display: block;
+  padding: 0.55rem 0.9rem;
+  background: var(--vlak);
+}
+.cijfers a {
+  text-decoration: none;
+}
+.cijfers a:hover {
+  background: var(--nadruk);
+  color: var(--krijt);
+}
+.cijfers strong {
+  font: 700 1.6rem/1 var(--sjabloon);
+}
+
+/* Afkortingen */
+.afkortingen > p {
+  max-width: 44rem;
+  margin: 0 0 0.5rem;
+}
+.begrippen dt .ook {
+  font: 400 0.9375rem/1.4 Barlow, sans-serif;
+}
+.begrippen dd .tekst p {
+  margin: 0;
+}
+
+/* Zoeken: een treffer in een bijschrift */
+.zoek-vak a small {
+  display: inline-block;
+  margin-right: 0.5rem;
+  padding: 0 0.35rem;
+  border: 1px solid currentColor;
+  font: 400 0.8125rem/1.4 Barlow, sans-serif;
+  vertical-align: 0.1em;
+}
+.zoek-vak .foto-treffer {
+  font: 400 1rem/1.35 Barlow, sans-serif;
+}
+
+/* Fotoviewer: bladeren en tellen */
+.groot .vorige,
+.groot .volgende {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-top: -1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(13 13 12 / 0.85);
+  color: inherit;
+  cursor: pointer;
+}
+.groot .vorige {
+  left: 0.75rem;
+}
+.groot .volgende {
+  right: 0.75rem;
+}
+.groot .vorige[hidden],
+.groot .volgende[hidden],
+.groot .teller[hidden] {
+  display: none;
+}
+.groot .vorige:disabled,
+.groot .volgende:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.groot .vorige:not(:disabled):hover,
+.groot .volgende:not(:disabled):hover {
+  background: var(--zwart);
+}
+.groot .vorige:focus-visible,
+.groot .volgende:focus-visible {
+  outline-color: var(--krijt);
+}
+.groot .teller {
+  position: absolute;
+  top: calc(var(--balk) + 0.75rem);
+  left: 0.75rem;
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 1rem;
+  background: rgb(13 13 12 / 0.85);
+  font: 600 1rem/1.2 var(--smal);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+/* Op een telefoon veeg je; de pijlen staan dan onderaan, uit de weg van de foto. */
+@media (max-width: 40rem) {
+  .groot .vorige,
+  .groot .volgende {
+    top: auto;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    margin-top: 0;
+  }
+}
+
+/* Naar boven: rechtsonder, niet zolang een foto groot open staat */
+.naar-boven {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  background: var(--zwart);
+  color: var(--krijt);
+}
+.naar-boven[hidden],
+html:has(.groot[open]) .naar-boven,
+html:has(.zoek[open]) .naar-boven {
+  display: none;
+}
+.naar-boven:hover {
+  background: var(--grijs-donker);
+}
+
+/* Een smalle telefoon: minder lucht tussen de knoppen, zodat de weg omhoog leesbaar blijft. */
+@media (max-width: 26rem) {
+  .balk .menu a,
+  .balk summary,
+  .balk .thema {
+    padding-inline: 0.6rem;
+  }
+  .balk .thuis {
+    padding-left: 0.75rem;
+  }
+}
+
+/* Kruimelpad: het type van elk niveau als klein kenteken */
+.route .rang {
+  margin-right: 0.35rem;
+  padding: 0.1rem 0.3rem 0.05rem;
+  border: 1px solid currentColor;
+  font-size: 0.8125rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  vertical-align: 0.08em;
+  opacity: 0.85;
+}
+
+/* Plaats in de indeling: elk niveau een trap dieper, met een hoeklijn naar het niveau erboven */
+.stamboom {
+  --trap: clamp(1.25rem, 3vw, 1.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 600 1.125rem/1.25 var(--smal);
+}
+.stamboom li {
+  --d: 0;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.5rem;
+  margin: 0.3rem 0 0 calc(var(--d) * var(--trap));
+  padding: 0.35rem 0.5rem;
+}
+.stamboom li[data-diepte='1'] { --d: 1; }
+.stamboom li[data-diepte='2'] { --d: 2; }
+.stamboom li[data-diepte='3'] { --d: 3; }
+.stamboom li[data-diepte='4'] { --d: 4; }
+.stamboom li[data-diepte='5'] { --d: 5; }
+.stamboom li[data-diepte='6'] { --d: 6; }
+.stamboom li[data-diepte='7'] { --d: 7; }
+.stamboom li:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  top: -0.65rem;
+  left: calc(-1 * var(--trap) + 1.1rem);
+  width: calc(var(--trap) - 1.1rem);
+  height: 1.55rem;
+  border: solid var(--lijn-zacht);
+  border-width: 0 0 2px 2px;
+}
+.stamboom a {
+  text-decoration: none;
+}
+.stamboom a:hover {
+  text-decoration: underline;
+}
+.stamboom .rang {
+  padding: 0.1rem 0.3rem 0.05rem;
+  border: 1px solid var(--lijn);
+  font-size: 0.8125rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+}
+.stamboom .hier {
+  background: var(--vlak-hoog);
+  box-shadow: inset 3px 0 var(--rand);
+}
+.stamboom .hier .rang {
+  border-color: var(--nadruk);
+  background: var(--nadruk);
+  color: var(--krijt);
+}
+.stamboom small {
+  color: var(--zacht);
+  font: 400 0.9375rem/1.3 Barlow, sans-serif;
+}
+.stamboom .eronder {
+  gap: 0.2rem 1rem;
+  color: var(--zacht);
+  font-weight: 400;
+}
+.stamboom .eronder::before {
+  border-style: dashed;
+}
+.stamboom .eronder abbr {
+  text-decoration: none;
+}
+
+/* Getekende kazemat waar nog geen foto is */
+.silhouet .duin {
+  fill: currentColor;
+  opacity: 0.35;
+}
+.silhouet .wand {
+  fill: currentColor;
+  opacity: 0.6;
+}
+.silhouet .dak {
+  fill: currentColor;
+  opacity: 0.8;
+}
+.silhouet .gat {
+  fill: var(--zwart);
+}
+.planken .plank-leeg {
+  width: 5.5rem;
+  height: 4rem;
+  margin: -0.6rem 0 -0.6rem -1rem;
+  padding: 0.6rem 0.5rem 0;
+  align-self: stretch;
+  background: rgb(0 0 0 / 0.12);
+  color: var(--grijs-donker);
+}
+.planken a:hover .plank-leeg {
+  color: var(--grijs);
+}
+.geen-fotos {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 2px dashed var(--lijn-zacht);
+  color: var(--zacht);
+}
+.geen-fotos svg {
+  width: 7.5rem;
+  height: auto;
+}
+.geen-fotos p {
+  margin: 0;
+}
+
+/* Nieuw toegevoegd, en wanneer een pagina het laatst wijzigde */
+.nieuw {
+  display: inline-block;
+  margin-left: 0.5rem;
+  padding: 0.15rem 0.4rem 0.1rem;
+  background: var(--nadruk);
+  color: var(--krijt);
+  font: 600 0.75rem/1 var(--smal);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: 0.2em;
+}
+.planken a:hover .nieuw {
+  background: var(--krijt);
+  color: var(--zwart);
+}
+.gewijzigd {
+  margin: 0;
+  color: var(--zacht);
+  font-size: 0.9375rem;
+}
+
+/* Startpagina: bunker van de dag en "Verras me" */
+.van-de-dag {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+.van-de-dag h2 {
+  margin: 0;
+}
+.dag-kaart {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  width: 100%;
+  background: var(--zwart);
+  color: var(--krijt);
+  text-decoration: none;
+}
+.dag-kaart img {
+  width: 100%;
+  height: 100%;
+  min-height: 12rem;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.dag-tekst {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.dag-naam {
+  font: 700 clamp(1.75rem, 4vw, 2.75rem) / 1 var(--sjabloon);
+}
+.dag-onder {
+  color: #c9c7c0;
+}
+.dag-link {
+  margin-top: 0.75rem;
+  font: 600 1.125rem/1.2 var(--smal);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.dag-kaart:hover .dag-link {
+  text-decoration-thickness: 2px;
+}
+@media (max-width: 40rem) {
+  .dag-kaart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dag-kaart img {
+    min-height: 0;
+  }
+}
+.verras {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 2px solid var(--rand);
+  background: var(--vlak-hoog);
+  color: inherit;
+  font: 600 1.125rem/1.2 var(--smal);
+  cursor: pointer;
+}
+.verras:hover {
+  background: var(--nadruk);
+  color: var(--krijt);
+}
+.verras[hidden] {
+  display: none;
+}
+
+/*
+ * Startpagina: het schietgat gaat trede per trede open, het logo draait in en de titel wordt
+ * als met een sjabloon gespoten. Kort, eenmalig bij het laden, en niet voor wie minder beweging wil.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .start .trede {
+    animation: trede-open 0.6s ease-out both;
+  }
+  .start .trede .trede {
+    animation-delay: 0.1s;
+  }
+  .start .trede .trede .trede {
+    animation-delay: 0.2s;
+  }
+  .start .trede .trede .trede .trede {
+    animation-delay: 0.3s;
+  }
+  .start .merk img {
+    animation: logo-in 0.7s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .start .opening h1 {
+    animation: gespoten 0.8s 0.45s steps(9, jump-none) both;
+  }
+  .start .opening h1 + p {
+    animation: opdoemen 0.5s 1.05s ease-out both;
+  }
+}
+/* Enkel de schaduwen verschijnen: de maten blijven gelijk, zodat de pagina niet verspringt. */
+@keyframes trede-open {
+  from {
+    border-color: transparent;
+    background-color: transparent;
+  }
+}
+@keyframes logo-in {
+  from {
+    opacity: 0;
+    rotate: -30deg;
+    scale: 0.85;
+  }
+}
+@keyframes gespoten {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes opdoemen {
+  from {
+    opacity: 0;
+    translate: 0 0.4em;
+  }
+}
+
+/* Inhoudstafel naast de tekst: enkel waar er naast de inhoud plaats is */
+.inhoudstafel {
+  display: none;
+}
+@media (min-width: 92rem) {
+  .inhoudstafel:not([hidden]) {
+    position: fixed;
+    top: calc(var(--balk) + 2rem);
+    left: calc(50% + var(--breed) / 2 + 1.5rem);
+    z-index: 2;
+    display: block;
+    width: 12rem;
+    opacity: 0;
+    translate: 0.5rem 0;
+    pointer-events: none;
+    transition:
+      opacity 0.25s,
+      translate 0.25s;
+  }
+  .inhoudstafel.zichtbaar {
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+  }
+}
+.inhoudstafel p {
+  margin: 0 0 0.5rem;
+  color: var(--zacht);
+  font: 600 0.875rem/1.2 var(--smal);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.inhoudstafel ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 2px solid var(--lijn-zacht);
+}
+.inhoudstafel a {
+  display: block;
+  margin-left: -2px;
+  padding: 0.35rem 0 0.35rem 0.8rem;
+  border-left: 2px solid transparent;
+  color: var(--zacht);
+  font: 600 1rem/1.25 var(--smal);
+  text-decoration: none;
+  transition:
+    color 0.15s,
+    border-color 0.15s;
+}
+.inhoudstafel a:hover {
+  color: var(--tekst);
+}
+.inhoudstafel a[aria-current] {
+  border-left-color: var(--rand);
+  color: var(--tekst);
+}
+
+/* Uitleg bij een begrip, als kaartje bij de link */
+.begripkaart {
+  position: absolute;
+  z-index: 8;
+  max-width: min(22rem, calc(100vw - 1rem));
+  padding: 0.75rem 1rem;
+  background: var(--zwart);
+  color: var(--krijt);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.35);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  pointer-events: auto;
+}
+.begripkaart[hidden] {
+  display: none;
+}
+.begripkaart strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font: 600 1.25rem/1.1 var(--smal);
+}
+.begripkaart p {
+  margin: 0;
+  color: #c9c7c0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .begripkaart {
+    opacity: 0;
+    translate: 0 0.3rem;
+    transition:
+      opacity 0.15s,
+      translate 0.15s;
+  }
+  .begripkaart[data-kant='boven'] {
+    translate: 0 -0.3rem;
+  }
+  .begripkaart.open {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Een foto die nog laadt: haar wazige voorbeeld vult het vlak */
+img.laadt {
+  background-size: cover;
+  background-position: center;
+}
+
+/* Zoeken: de gevonden letters, en de laatste zoekopdrachten */
+.zoek-vak mark {
+  background: none;
+  color: inherit;
+  text-decoration: underline 0.14em;
+  text-decoration-color: var(--grijs);
+  text-underline-offset: 0.18em;
+}
+.zoek-vak .recent {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--lijn-zacht);
+}
+.zoek-vak .recent p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0.25rem 0 0.5rem;
+  color: var(--zacht);
+  font-size: 0.9375rem;
+}
+.zoek-vak .recent ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.zoek-vak .recent button {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--lijn);
+  background: none;
+  color: inherit;
+  font: 600 1.0625rem/1.2 var(--smal);
+  cursor: pointer;
+}
+.zoek-vak .recent button:hover {
+  background: var(--nadruk);
+  border-color: var(--nadruk);
+  color: var(--krijt);
+}
+.zoek-vak .recent .wis {
+  padding: 0.2rem 0.4rem;
+  border: 0;
+  font: 400 0.9375rem/1.2 Barlow, sans-serif;
+  text-decoration: underline;
+}
+
+/* Coördinaten, met een knop om ze te kopiëren */
+.coordinaten {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.kopieer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--lijn);
+  background: none;
+  color: inherit;
+  font: 600 1rem/1.3 var(--smal);
+  cursor: pointer;
+}
+.kopieer[hidden] {
+  display: none;
+}
+.kopieer:hover,
+.kopieer.gekopieerd {
+  background: var(--nadruk);
+  border-color: var(--nadruk);
+  color: var(--krijt);
+}
+.kopieer svg[viewBox='0 0 16 16'] {
+  width: 0.85rem;
+  height: 0.85rem;
+  stroke-width: 1.6;
+}
+
+/* Kruimelpad: de andere eenheden op hetzelfde niveau */
+.route .broers details {
+  position: relative;
+}
+.route .broers summary {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-block: 0.3rem;
+  list-style: none;
+  cursor: pointer;
+}
+.route .broers summary::-webkit-details-marker {
+  display: none;
+}
+.route .broers summary:hover,
+.route .broers details[open] summary {
+  background: color-mix(in srgb, currentColor 15%, transparent);
+}
+.route .broers summary svg {
+  transition: rotate 0.2s;
+}
+.route .broers details[open] summary svg {
+  rotate: 180deg;
+}
+.route .broers ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 6;
+  min-width: 13rem;
+  max-width: min(22rem, 80vw);
+  max-height: min(60vh, 24rem);
+  margin: 0;
+  padding: 0.25rem 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  background: var(--zwart);
+  color: var(--krijt);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.4);
+}
+.route .broers li::before {
+  display: none;
+}
+.route .broers ul a {
+  display: block;
+  padding: 0.5rem 1rem;
+}
+.route .broers ul a:hover {
+  background: #2c2b29;
+  text-decoration: none;
+}
+.route .broers ul a[aria-current] {
+  box-shadow: inset 4px 0 var(--krijt);
+  background: #2c2b29;
+}
+
+/* Vorige en volgende: de sneltoets, enkel waar er een toetsenbord is */
+.buren kbd {
+  display: none;
+  padding: 0 0.3rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font: 600 0.75rem/1.3 Barlow, sans-serif;
+  opacity: 0.6;
+}
+@media (hover: hover) and (pointer: fine) {
+  .buren kbd {
+    display: inline-block;
+  }
+}
+
+/* 404: wat er misschien bedoeld was */
+.suggesties h2 {
+  margin-top: 0;
+}
+.suggesties {
+  margin-bottom: 2rem;
+}
+
+/* Thema: de maan wordt een zon */
+.balk .thema .maanzon {
+  width: 1.15rem;
+  height: 1.15rem;
+  overflow: visible;
+}
+.maanzon .kern {
+  fill: currentColor;
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.maanzon .stralen {
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  transform-box: view-box;
+  transform-origin: 8px 8px;
+  transform: rotate(-90deg) scale(0.4);
+  opacity: 0;
+}
+.thema[aria-pressed='true'] .kern {
+  transform: scale(0.52);
+}
+.thema[aria-pressed='true'] .beet {
+  transform: translate(7px, -7px);
+}
+.thema[aria-pressed='true'] .stralen {
+  transform: none;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .maanzon .kern {
+    transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .maanzon .beet {
+    transition: transform 0.5s ease;
+  }
+  .maanzon .stralen {
+    transition:
+      transform 0.55s cubic-bezier(0.3, 1.3, 0.5, 1),
+      opacity 0.3s ease;
+  }
+}
+/* Het wisselen van thema: een rustige overvloeiing van de hele pagina (bediening.ts) */
+.themawissel::view-transition-old(root),
+.themawissel::view-transition-new(root) {
+  animation-duration: 0.45s;
+}
+
+/* Naar boven: de rand vult zich terwijl je naar beneden leest */
+.naar-boven .gelezen {
+  position: absolute;
+  inset: -3px;
+  width: calc(100% + 6px);
+  height: calc(100% + 6px);
+  fill: none;
+  stroke-width: 3;
+  pointer-events: none;
+}
+.naar-boven .spoor {
+  stroke: rgb(241 239 233 / 0.35);
+}
+.naar-boven .vulling {
+  stroke: var(--krijt);
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--gelezen, 0) * 100);
+}
+
+/* Lijsten: de foto zoomt wat in, de pijl schuift op */
+@media (prefers-reduced-motion: no-preference) {
+  .plank-beeld img {
+    transition: scale 0.4s ease;
+  }
+  .planken a > svg {
+    transition: translate 0.2s ease;
+  }
+  .planken a:hover .plank-beeld img {
+    scale: 1.1;
+  }
+  .planken a:hover > svg {
+    translate: 0.3rem 0;
+  }
+}
+
+/* De balken van een tijdlijn groeien open als ze in beeld komen (bediening.ts) */
+.tijdlijn rect {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+}
+.tijdlijn.wacht rect {
+  scale: 0 1;
+}
+.tijdlijn.groei rect {
+  transition: scale 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* In cijfers: de getallen tellen op, zonder dat de tekst ernaast verspringt */
+.cijfers strong[data-tel] {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Kaart: je eigen plek klopt als een hart; het laden in sjabloonletters */
+.ik::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ik::after {
+    animation: klop 2s ease-out infinite;
+  }
+}
+@keyframes klop {
+  0% {
+    scale: 1;
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    scale: 2.6;
+    opacity: 0;
+  }
+}
+.kaart-melding.laden {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 1.5rem;
+  color: var(--grijs);
+  font: 700 clamp(1.75rem, 5vw, 3rem)/1 var(--sjabloon);
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kaart-melding.laden {
+    animation: laden 1.4s ease-in-out infinite alternate;
+  }
+}
+@keyframes laden {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Onder de gegevens: naar de grote kaart en de route */
+.plek-knoppen {
+  margin-top: 1rem;
 }

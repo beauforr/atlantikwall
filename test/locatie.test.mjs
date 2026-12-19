@@ -62,3 +62,14 @@ const fout = {
 for (const [naam, [invoer, melding]] of Object.entries(fout)) {
   test(`weigert: ${naam}`, () => assert.match(leesLocatie(invoer).fout, melding));
 }
+
+test('afstand tussen twee punten, leesbaar', async () => {
+  const { meters, toonAfstand } = await import('../src/lib/locatie.mjs');
+  // Oostende – Brugge: ongeveer 21 km.
+  const m = meters({ lat: 51.2154, lng: 2.9286 }, { lat: 51.2093, lng: 3.2247 });
+  assert.ok(m > 20_000 && m < 22_000, String(m));
+  assert.equal(toonAfstand(344, 'nl-BE'), '340 m');
+  assert.equal(toonAfstand(3, 'nl-BE'), '10 m');
+  assert.equal(toonAfstand(1234, 'nl-BE'), '1,2 km');
+  assert.equal(toonAfstand(24_400, 'en-GB'), '24 km');
+});

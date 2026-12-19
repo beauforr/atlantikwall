@@ -29,6 +29,7 @@ export const TEKSTEN = {
   afkortingen: { nl: 'Afkortingen', en: 'Abbreviations', fr: 'Abréviations' },
   meer: { nl: 'Meer', en: 'More', fr: 'Plus' },
   naslag: { nl: 'Naslag', en: 'Reference', fr: 'Références' },
+  contact: { nl: 'Contact', en: 'Contact', fr: 'Contact' },
   bijgewerkt: {
     nl: (d) => `Laatst bijgewerkt op ${d}`,
     en: (d) => `Last updated on ${d}`,

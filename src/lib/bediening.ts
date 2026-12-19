@@ -30,6 +30,20 @@ export function startBediening() {
   startVerschijnen();
   startStempels();
   startBalktitel();
+  startContact();
+}
+
+/**
+ * De contactlink onderaan. Het adres staat in stukken en achterstevoren, zodat robots die de HTML
+ * afschuimen naar e-mailadressen het niet vinden. Zonder JavaScript blijft de link verborgen.
+ */
+function startContact() {
+  const domein = ['be', 'belgianatlantikwallbunkersite'].reverse().join('.');
+  const adres = ['info', domein].join(String.fromCharCode(64));
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-contact]')) {
+    link.href = `mailto:${adres}`;
+    link.closest<HTMLElement>('.contact')?.removeAttribute('hidden');
+  }
 }
 
 const rustig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

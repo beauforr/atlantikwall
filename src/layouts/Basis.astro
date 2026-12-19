@@ -209,7 +209,11 @@ const talen = TALEN.map((tl) => ({ taal: tl, naam: vertaler(tl)('taalnaam'), hre
           <nav aria-label={t('naslag')}>
             {naslag.map((n) => <a href={n.href}>{n.naam}</a>)}
           </nav>
-          <p>{t('bijgewerkt', bijgewerkt)}</p>
+          <p>
+            {t('bijgewerkt', bijgewerkt)}
+            {/* Het adres staat niet in de HTML: bediening.ts zet het pas in de browser in elkaar. */}
+            <span class="contact" hidden> · <a data-contact>{t('contact')}</a></span>
+          </p>
         </footer>
       )
     }

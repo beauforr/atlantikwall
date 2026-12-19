@@ -1,0 +1,61 @@
+/*
+ * Foto's laden en verschijnen. Zolang een foto laadt, staat haar wazige voorbeeld er (bediening.ts)
+ * en glijdt er een lichtstreep over, als teken dat er iets komt. Eens geladen ontwikkelt ze zich als
+ * een oude afdruk: van wazig, vergeeld en korrelig naar scherp.
+ */
+
+/* Een klein beeld zonder wazig voorbeeld: een donker vlak in plaats van niets. */
+.plank-beeld {
+  background: rgb(0 0 0 / 0.18);
+}
+.beelden a {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .beelden a:has(img.laadt)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.16) 50%, transparent 70%) 0 0 / 300% 100% no-repeat;
+    animation: glans 1.4s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .beelden img.ontwikkelt {
+    animation: ontwikkelen 1.2s cubic-bezier(0.3, 0.6, 0.3, 1) both;
+  }
+  /* Korrel over de foto die net verschijnt; ze trekt weg terwijl de foto scherp wordt. */
+  .beelden a:has(img.ontwikkelt)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--korrel) 0 0 / 180px;
+    mix-blend-mode: overlay;
+    animation: korrel-weg 1.2s ease-out both;
+    pointer-events: none;
+  }
+}
+@keyframes glans {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes ontwikkelen {
+  from {
+    filter: blur(8px) sepia(0.6) contrast(0.7) brightness(1.3);
+  }
+  55% {
+    filter: blur(1px) sepia(0.3) contrast(0.9) brightness(1.08);
+  }
+  to {
+    filter: none;
+  }
+}
+@keyframes korrel-weg {
+  to {
+    opacity: 0;
+  }
+}

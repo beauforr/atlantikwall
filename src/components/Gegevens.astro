@@ -4,102 +4,100 @@ import { INFOPAGINA } from '../lib/schema.mjs';
 import { link } from '../lib/url';
 import { vertaler } from '../lib/vertalingen.mjs';
 import Bezetting from './Bezetting.astro';
+import WapenSilhouet from './WapenSilhouet.astro';
 
 interface Props {
   eenheid: Eenheid;
   taal: string;
 }
 const { eenheid, taal } = Astro.props;
-const { toestand, toegang, bunkers, bezetting, bewapening, route, locatie } = eenheid;
+// Toestand en toegang staan bovenaan de pagina, in de kernstrook (Eenheid.astro).
+const { bunkers, bezetting, bewapening, route, locatie } = eenheid;
 const t = vertaler(taal);
 // De troepen van heel de KVA staan op diens pagina "Bezettende troepen".
 const boven = bezetting.length ? infopaginaBoven(eenheid) : undefined;
 // Vijf cijfers na de komma: op een meter na. Zo plak je ze in elke kaart-app.
 const coordinaten = locatie && `${locatie.lat.toFixed(5)}, ${locatie.lng.toFixed(5)}`;
+// De stempel staat op elke kaart een beetje anders scheef, maar op dezelfde pagina altijd even scheef.
+let h = 0;
+for (const teken of eenheid.pad) h = (h * 31 + teken.charCodeAt(0)) >>> 0;
+const kanteling = -2 - (h % 70) / 10;
 ---
 
 {
-  (toestand || toegang || coordinaten || bunkers.length > 0 || bezetting.length > 0 || bewapening.length > 0) && (
-    <dl class="gegevens" data-akte={eenheid.pad.toUpperCase()} data-stempel={eenheid.type}>
-      {toestand && (
-        <div>
-          <dt>{t('toestand')}</dt>
-          <dd>{t.keuze(toestand)}</dd>
-        </div>
-      )}
-      {toegang && (
-        <div>
-          <dt>{t('toegang')}</dt>
-          <dd>{t.keuze(toegang)}</dd>
-        </div>
-      )}
-      {coordinaten && (
-        <div>
-          <dt>{t('coordinaten')}</dt>
-          <dd class="coordinaten">
-            <span>{coordinaten}</span>
-            {/* Zonder JavaScript (of klembord) blijft de knop weg; selecteren en kopiëren kan altijd. */}
-            <button
-              type="button"
-              class="kopieer"
-              data-kopieer={coordinaten}
-              data-gekopieerd={t('gekopieerd')}
-              aria-label={t('kopieerCoordinaten')}
-              hidden
-            >
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5V2h9v9h-3M2 5h9v9H2z" /></svg>
-              <span>{t('kopieer')}</span>
-            </button>
-          </dd>
-        </div>
-      )}
-      {bunkers.length > 0 && (
-        <div>
-          <dt>{t('bunkertypes')}</dt>
-          <dd>
-            <ul class="op-een-rij">
-              {bunkers.map(({ type, aantal }) => (
-                <li>
-                  {aantal && `${aantal} × `}
-                  <a href={bunkerHref(type, taal)}>{type}</a>
-                </li>
-              ))}
-            </ul>
-          </dd>
-        </div>
-      )}
-      {bezetting.length > 0 && (
-        <div>
-          <dt>{t('bezetting')}</dt>
-          <dd>
-            <Bezetting regels={bezetting} taal={taal} />
-            {boven && (
+  (coordinaten || bunkers.length > 0 || bezetting.length > 0 || bewapening.length > 0) && (
+    <div class="archiefkaart" style={`--kanteling: ${kanteling}deg`}>
+      {eenheid.type && <span class="stempel" aria-hidden="true" lang="de">{eenheid.type}</span>}
+      <dl class="gegevens" data-akte={eenheid.pad.toUpperCase()}>
+        {coordinaten && (
+          <div>
+            <dt>{t('coordinaten')}</dt>
+            <dd class="coordinaten">
+              <span>{coordinaten}</span>
+              {/* Zonder JavaScript (of klembord) blijft de knop weg; selecteren en kopiëren kan altijd. */}
+              <button
+                type="button"
+                class="kopieer"
+                data-kopieer={coordinaten}
+                data-gekopieerd={t('gekopieerd')}
+                aria-label={t('kopieerCoordinaten')}
+                hidden
+              >
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5V2h9v9h-3M2 5h9v9H2z" /></svg>
+                <span>{t('kopieer')}</span>
+              </button>
+            </dd>
+          </div>
+        )}
+        {bunkers.length > 0 && (
+          <div>
+            <dt>{t('bunkertypes')}</dt>
+            <dd>
+              <ul class="op-een-rij">
+                {bunkers.map(({ type, aantal }) => (
+                  <li>
+                    {aantal && `${aantal} × `}
+                    <a href={bunkerHref(type, taal)}>{type}</a>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        )}
+        {bezetting.length > 0 && (
+          <div>
+            <dt>{t('bezetting')}</dt>
+            <dd>
+              <Bezetting regels={bezetting} taal={taal} />
+              {boven && (
+                <p class="verwijzing">
+                  {t('heelGebied', boven.titel)}{' '}
+                  <a href={`${eenheidHref(boven, taal)}${INFOPAGINA}/`}>{t('bezettendeTroepen')}</a>
+                </p>
+              )}
+            </dd>
+          </div>
+        )}
+        {bewapening.length > 0 && (
+          <div>
+            <dt>{t('bewapening')}</dt>
+            <dd>
+              <ul class="bewapening" lang="de">
+                {bewapening.map(({ aantal, wapen }) => (
+                  <li>
+                    {aantal && <span class="aantal">{t.getal(aantal)} ×</span>} <WapenSilhouet wapen={wapen} />
+                    <span class="wapen-naam">{wapen}</span>
+                  </li>
+                ))}
+              </ul>
               <p class="verwijzing">
-                {t('heelGebied', boven.titel)}{' '}
-                <a href={`${eenheidHref(boven, taal)}${INFOPAGINA}/`}>{t('bezettendeTroepen')}</a>
+                <a href={link('/afkortingen/', taal)}>{t('watBetekent')}</a>
               </p>
-            )}
-          </dd>
-        </div>
-      )}
-      {bewapening.length > 0 && (
-        <div>
-          <dt>{t('bewapening')}</dt>
-          <dd>
-            <ul class="bewapening" lang="de">
-              {bewapening.map(({ aantal, wapen }) => (
-                <li>
-                  {aantal && <span class="aantal">{t.getal(aantal)} ×</span>} {wapen}
-                </li>
-              ))}
-            </ul>
-            <p class="verwijzing">
-              <a href={link('/afkortingen/', taal)}>{t('watBetekent')}</a>
-            </p>
-          </dd>
-        </div>
-      )}
-    </dl>
+            </dd>
+          </div>
+        )}
+      </dl>
+    </div>
   )
 }
 {

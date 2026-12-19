@@ -14,8 +14,10 @@ interface Props {
   taal: string;
   /** Adres van de pagina zelf: daar linkt een bijschrift niet naartoe. */
   niet?: string;
+  /** Anker van het blok, om ernaartoe te springen. */
+  id?: string;
 }
-const { fotos, bij, taal, niet } = Astro.props;
+const { fotos, bij, taal, niet, id } = Astro.props;
 const t = vertaler(taal);
 const koppel = await laadKoppelaar(taal);
 
@@ -66,7 +68,7 @@ const totaal = nr;
 
 {
   totaal > 0 && (
-    <div class:list={['fotos', { enkel: totaal === 1 }]} data-fotos>
+    <div class:list={['fotos', { enkel: totaal === 1 }]} data-fotos id={id}>
       {blokken.map((blok) => (
         <figure class="fotogroep" data-later={blok.later ? '' : undefined}>
           <div class="beelden">

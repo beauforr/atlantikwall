@@ -1,0 +1,23 @@
+---
+// Een klein zijaanzicht van het soort wapen (src/lib/wapens.mjs). Onzeker: een lege plaats, zodat
+// de namen eronder netjes onder elkaar blijven staan.
+import { SILHOUETTEN, soortWapen } from '../lib/wapens.mjs';
+
+interface Props {
+  wapen: string;
+}
+const soort = soortWapen(Astro.props.wapen);
+const paden: string[] | undefined = soort && SILHOUETTEN[soort];
+---
+
+{
+  paden ? (
+    <svg class="wapen-silhouet" viewBox="0 0 64 24" width="58" height="22" data-soort={soort} aria-hidden="true">
+      {paden.map((d) => (
+        <path d={d} fill-rule="evenodd" />
+      ))}
+    </svg>
+  ) : (
+    <span class="wapen-silhouet" aria-hidden="true" />
+  )
+}

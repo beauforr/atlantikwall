@@ -1,0 +1,89 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parse } from 'yaml';
+import { SILHOUETTEN, soortWapen } from '../src/lib/wapens.mjs';
+
+/** Elke schrijfwijze die op de site staat, met het silhouet dat erbij hoort (undefined: geen). */
+const VERWACHT = {
+  '10 cm Haubitze (t)': 'houwitser',
+  '10cm. (t)': undefined,
+  '15 mm SK C/28': undefined,
+  '15.5 cm 418 (f)': 'kanon',
+  '15.5 cm sFH 414 (f)': 'houwitser',
+  '155 mm s.F.H. 414 (f)': 'houwitser',
+  '2,5 cm PaK (f)': 'pak',
+  '20 mm FlaK 30': 'flak-licht',
+  '28 cm. L/40 Kurze Bruno': 'spoorkanon',
+  '3,7 cm Pak': 'pak',
+  '5 cm KwK': 'kwk',
+  '7,5 cm Beutegeschütz (b)': 'kanon',
+  '7,6 cm Beutegeschütz (b)': 'kanon',
+  '7,62 cm Fk 39 (r)': 'kanon',
+  '7.5 cm FK (b)': 'kanon',
+  '7.62 cm Fk 39 (r)': 'kanon',
+  '88 mm M31 (r)': 'flak-zwaar',
+  'FlaK M31 (r)': 'flak-zwaar',
+  Flammenwerfer: 'vlammenwerper',
+  'Gew.': 'geweer',
+  Gewehre: 'geweer',
+  'Gr. Wfr.': 'mortier',
+  'Kar.': 'geweer',
+  'KwK 5 cm': 'kwk',
+  'l Inf. Geschütze': 'houwitser',
+  'l. F.H.14/19 (t)': 'houwitser',
+  'leichter Granatwerfer': 'mortier',
+  'lGrWfr 36': 'mortier',
+  'lGrwfr. (f)': 'mortier',
+  'lGrwfr. 36': 'mortier',
+  lMg: 'lmg',
+  'lMg (p)': 'lmg',
+  'lMg (t)': 'lmg',
+  'lMg 34': 'lmg',
+  MG: 'mg',
+  Mp: 'mp',
+  MP: 'mp',
+  'Pak 3,7 cm': 'pak',
+  'Pak 4,7 cm (t)': 'pak',
+  'PaK 4.7 cm (t)': 'pak',
+  'Panzer-Büchse': 'pantserbuks',
+  'Panzer-Büchsen': 'pantserbuks',
+  Panzerbüchsen: 'pantserbuks',
+  'Pist.': 'pistool',
+  Pistole: 'pistool',
+  Pistolen: 'pistool',
+  'schwere Granatwerfer': 'mortier',
+  'sFH 15,5 cm 414 (f)': 'houwitser',
+  'sGrwfr (f)': 'mortier',
+  'sGrWfr (f)': 'mortier',
+  'sGrwfr.': 'mortier',
+  'sGrwrfr (f)': 'mortier',
+  'Skoda 100 mm houfnice vz 14 and houfnice vz 14/19': 'houwitser',
+  sMg: 'smg',
+  'sMg 34': 'smg',
+};
+
+test('elk wapen krijgt het juiste silhouet, of geen', () => {
+  for (const [wapen, soort] of Object.entries(VERWACHT)) assert.equal(soortWapen(wapen), soort, wapen);
+});
+
+test('elk soort heeft een tekening', () => {
+  for (const soort of new Set(Object.values(VERWACHT).filter(Boolean))) assert.ok(SILHOUETTEN[soort]?.length, soort);
+});
+
+test('een nieuwe schrijfwijze in de inhoud staat ook hierboven', () => {
+  const wapens = new Set();
+  const bezoek = (map) => {
+    for (const e of readdirSync(map, { withFileTypes: true })) {
+      const pad = join(map, e.name);
+      if (e.isDirectory()) bezoek(pad);
+      else if (e.name === 'index.md') {
+        const kop = parse(readFileSync(pad, 'utf8').split(/^---$/m)[1]) ?? {};
+        for (const { wapen } of kop.bewapening ?? []) wapens.add(String(wapen).trim());
+      }
+    }
+  };
+  bezoek('src/content/eenheden');
+  for (const wapen of wapens) assert.ok(wapen in VERWACHT, `"${wapen}": voeg toe aan VERWACHT met het juiste soort`);
+});

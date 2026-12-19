@@ -1,0 +1,73 @@
+/*
+ * De stempel op de archiefkaart komt neer zodra je de kaart in beeld scrolt (startStempels in
+ * bediening.ts): van boven, met een kleine terugvering, een spatje inkt rondom en een tik op de kaart.
+ * Zonder JavaScript, of voor wie minder beweging wil, staat de stempel er gewoon.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .archiefkaart.wacht .stempel {
+    opacity: 0;
+  }
+  .archiefkaart.gestempeld .stempel {
+    animation: stempel-neer 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+  /* Opspattende inkt: losse spatjes in de kleur van de stempel, die even opvliegen en vervagen. */
+  .archiefkaart.gestempeld .stempel::before {
+    content: '';
+    position: absolute;
+    inset: -0.9rem -1.2rem;
+    background:
+      radial-gradient(circle at 4% 30%, currentColor 0 1.5px, transparent 2px),
+      radial-gradient(circle at 96% 22%, currentColor 0 1px, transparent 1.5px),
+      radial-gradient(circle at 10% 86%, currentColor 0 2px, transparent 2.5px),
+      radial-gradient(circle at 88% 92%, currentColor 0 1.5px, transparent 2px),
+      radial-gradient(circle at 50% 4%, currentColor 0 1px, transparent 1.5px),
+      radial-gradient(circle at 34% 97%, currentColor 0 1.2px, transparent 1.7px),
+      radial-gradient(circle at 71% 3%, currentColor 0 1.8px, transparent 2.3px),
+      radial-gradient(circle at 2% 62%, currentColor 0 1px, transparent 1.5px),
+      radial-gradient(circle at 99% 56%, currentColor 0 2px, transparent 2.5px);
+    animation: inktstof 0.8s 0.2s ease-out both;
+    pointer-events: none;
+  }
+  /* De tik: de kaart zakt een halve pixel in en veert terug. */
+  .archiefkaart.gestempeld .gegevens {
+    animation: tik 0.25s 0.24s ease-out;
+  }
+}
+@keyframes stempel-neer {
+  from {
+    opacity: 0;
+    scale: 1.9;
+    rotate: calc(var(--kanteling, -6deg) - 10deg);
+    filter: blur(2px);
+  }
+  50% {
+    opacity: 1;
+    scale: 0.92;
+    rotate: var(--kanteling, -6deg);
+    filter: none;
+  }
+  72% {
+    scale: 1.04;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes inktstof {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+    scale: 1.15;
+  }
+}
+@keyframes tik {
+  40% {
+    translate: 0 1px;
+  }
+}

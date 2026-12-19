@@ -1,0 +1,39 @@
+/*
+ * Bewapening: een klein zijaanzicht van het soort wapen vóór de naam (WapenSilhouet.astro). Een wapen
+ * zonder zekere tekening krijgt een lege plaats van dezelfde breedte: de namen blijven uitgelijnd.
+ */
+.bewapening li {
+  display: flex;
+  align-items: center;
+  gap: 0 0.5rem;
+}
+.bewapening .aantal {
+  flex: none;
+}
+/* Een regel zonder aantal tussen regels met een aantal: dezelfde inspringing. */
+.bewapening:has(.aantal) li:not(:has(.aantal))::before {
+  content: '';
+  flex: none;
+  min-width: 2.2rem;
+}
+.wapen-silhouet {
+  flex: none;
+  display: block;
+  width: 3.6rem;
+  height: 1.35rem;
+  fill: currentColor;
+  opacity: 0.72;
+}
+/* Een lange naam ("Beutegeschütz") breekt af in plaats van uit de kaart te lopen. */
+.wapen-naam {
+  min-width: 0;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+/* Op een smal scherm een kleiner silhouet, zodat er plaats blijft voor de naam. */
+@media (width <= 40rem) {
+  .wapen-silhouet {
+    width: 2.8rem;
+    height: 1.05rem;
+  }
+}

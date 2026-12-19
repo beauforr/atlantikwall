@@ -1,0 +1,48 @@
+/*
+ * Lijsten van eenheden (de bekistingsplanken). Wie een plank aanwijst, ziet het donker van links
+ * over het beton schuiven in plaats van in één keer te verspringen. Planken die later in beeld
+ * scrollen, schuiven één voor één op hun plaats (startVerschijnen in bediening.ts).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .planken a {
+    position: relative;
+    isolation: isolate;
+  }
+  /* Het donker: onder de tekst, boven het beton. De kleurstreep van de KVA blijft staan. */
+  .planken a::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--nadruk);
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .planken a[data-kleur]::before {
+    left: 4px;
+  }
+  /* Het beton blijft liggen tot het donker eroverheen geschoven is. */
+  .planken a:hover {
+    background-image: var(--korrel), url('../assets/beton-glad.webp');
+    background-color: var(--textuur);
+    transition:
+      scale 0.12s ease,
+      color 0.22s 0.06s ease;
+  }
+  .planken a:hover::before {
+    scale: 1 1;
+  }
+
+  .planken li.verschijnt {
+    opacity: 0;
+    translate: -1.5rem 0;
+    transition:
+      opacity 0.4s ease,
+      translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .planken li.verschijnt.in {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

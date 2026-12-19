@@ -51,6 +51,12 @@ const dichtbij = inDeBuurt(eenheid, (await laadBoom()).wortels);
 const afstandVan = new Map(dichtbij.map(({ eenheid: e, meter }) => [e.pad, toonAfstand(meter, locale(taal))]));
 // De KVA als tab aan de rand van de kop, in haar eigen kleur (zie .tab en [data-kleur] in site.css).
 const sector = await sectorKenteken(eenheid);
+// De kernstrook: wat je in één oogopslag wilt weten, vóór de lijst en de beschrijving.
+const NIVEAU: Record<string, number> = { 'Goed bewaard': 4, Beschadigd: 3, Ruïne: 2, Verdwenen: 1 };
+const niveau = eenheid.toestand ? NIVEAU[eenheid.toestand] : undefined;
+// Een sprong naar de foto's, als er eerst nog een lijst of een tekst staat.
+const fotoSprong = eenheid.fotos.length > 0 && Boolean(tekst || kinderen.length);
+const heeftKern = Boolean(eenheid.toestand || eenheid.toegang || fotoSprong);
 const isLeeg = !heeftInhoud && !kinderen.length && !heeftInfopagina(eenheid) && !eenheid.locatie;
 ---
 
@@ -76,6 +82,42 @@ const isLeeg = !heeftInhoud && !kinderen.length && !heeftInfopagina(eenheid) && 
     </Schietgat>
   </header>
   <main id="inhoud">
+    {
+      heeftKern && (
+        <dl class="kern" data-kleur={sector?.kleur}>
+          {eenheid.toestand && (
+            <div>
+              <dt>{t('toestand')}</dt>
+              <dd>
+                {niveau && (
+                  <span class="meter" data-niveau={niveau} aria-hidden="true">
+                    <i /><i /><i /><i />
+                  </span>
+                )}
+                {t.keuze(eenheid.toestand)}
+              </dd>
+            </div>
+          )}
+          {eenheid.toegang && (
+            <div>
+              <dt>{t('toegang')}</dt>
+              <dd>{t.keuze(eenheid.toegang)}</dd>
+            </div>
+          )}
+          {fotoSprong && (
+            <div class="kern-fotos">
+              <dt>{t('fotos')}</dt>
+              <dd>
+                <a href="#fotos">
+                  {t('aantalFotos', eenheid.fotos.length)}
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" /></svg>
+                </a>
+              </dd>
+            </div>
+          )}
+        </dl>
+      )
+    }
     {
       heeftInfopagina(eenheid) && (
         <a class="infoknop" href={`${hier}${INFOPAGINA}/`}>
@@ -106,7 +148,7 @@ const isLeeg = !heeftInhoud && !kinderen.length && !heeftInfopagina(eenheid) && 
           <div id="beschrijving" class="beschrijving">
             <Gegevens eenheid={eenheid} taal={taal} />
             {tekst && <Tekst markdown={tekst.tekst} taal={taal} lang={tekst.taal} concept={tekst.concept} niet={hier} />}
-            <Fotos fotos={eenheid.fotos} bij={eenheid.titel} taal={taal} niet={hier} />
+            <Fotos fotos={eenheid.fotos} bij={eenheid.titel} taal={taal} niet={hier} id="fotos" />
             {geenFotos && (
               <div class="geen-fotos">
                 <Silhouet />

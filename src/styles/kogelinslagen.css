@@ -1,0 +1,42 @@
+/*
+ * 404: kogelinslagen in de betonnen omlijsting. Elke inslag is een donker gat in een trechter, met
+ * daarrond een lichtere vlek waar het beton afsprong, en een tweede, verschoven vlek zodat ze niet
+ * perfect rond is. Ze liggen achter het schietgat (z-index -1 binnen de kop), dus nooit over de tekst.
+ */
+header.wand.zoeklicht {
+  position: relative;
+  isolation: isolate;
+}
+header.wand.zoeklicht::after {
+  --gat: rgb(14 13 12 / 0.85);
+  --trechter: rgb(40 38 35 / 0.45);
+  --afgesprongen: rgb(255 255 255 / 0.2);
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    /* links boven */
+    radial-gradient(ellipse 9px 7px at calc(4% + 4px) calc(22% - 3px), var(--afgesprongen), transparent),
+    radial-gradient(circle at 4% 22%, var(--gat) 0 2.5px, var(--trechter) 3.5px, rgb(40 38 35 / 0.2) 6px, var(--afgesprongen) 7px, transparent 13px),
+    /* links midden */
+    radial-gradient(ellipse 7px 9px at calc(8.5% - 3px) calc(70% + 4px), var(--afgesprongen), transparent),
+    radial-gradient(circle at 8.5% 70%, var(--gat) 0 2px, var(--trechter) 3px, rgb(40 38 35 / 0.2) 5px, var(--afgesprongen) 6px, transparent 11px),
+    /* links onder, klein */
+    radial-gradient(circle at 2.5% 88%, var(--gat) 0 1.5px, var(--trechter) 2.5px, var(--afgesprongen) 4.5px, transparent 8px),
+    /* rechts boven, de grootste */
+    radial-gradient(ellipse 12px 9px at calc(93% + 4px) calc(18% + 3px), var(--afgesprongen), transparent),
+    radial-gradient(circle at 93% 18%, var(--gat) 0 3px, var(--trechter) 4.5px, rgb(40 38 35 / 0.2) 7px, var(--afgesprongen) 8.5px, transparent 15px),
+    /* rechts midden */
+    radial-gradient(circle at 96.5% 55%, var(--gat) 0 2px, var(--trechter) 3px, var(--afgesprongen) 5.5px, transparent 10px),
+    /* rechts onder */
+    radial-gradient(ellipse 8px 10px at calc(90% - 3px) calc(84% - 2px), var(--afgesprongen), transparent),
+    radial-gradient(circle at 90% 84%, var(--gat) 0 2px, var(--trechter) 3px, rgb(40 38 35 / 0.2) 5px, var(--afgesprongen) 6px, transparent 11px),
+    /* in de randen boven en onder het schietgat */
+    radial-gradient(circle at 31% 7%, var(--gat) 0 2px, var(--trechter) 3px, var(--afgesprongen) 5px, transparent 9px),
+    radial-gradient(ellipse 10px 7px at calc(77% + 4px) 6%, var(--afgesprongen), transparent),
+    radial-gradient(circle at 77% 6%, var(--gat) 0 2.5px, var(--trechter) 3.5px, rgb(40 38 35 / 0.2) 6px, var(--afgesprongen) 7px, transparent 12px),
+    radial-gradient(circle at 63% 94%, var(--gat) 0 1.5px, var(--trechter) 2.5px, var(--afgesprongen) 4.5px, transparent 8px);
+  background-repeat: no-repeat;
+  pointer-events: none;
+}

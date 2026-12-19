@@ -1,0 +1,19 @@
+/*
+ * 404 in het donkere thema: over de betonnen kop valt het zwakke rode licht van een
+ * verduisteringslamp. Via light-dark(): in het lichte thema verandert er niets. Het licht ligt achter
+ * het schietgat (z-index -1 binnen de kop), dus nooit over de tekst.
+ */
+header.wand.zoeklicht {
+  position: relative;
+  isolation: isolate;
+}
+header.wand.zoeklicht::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 22% 30% at 50% 0, light-dark(transparent, rgb(255 80 55 / 0.16)), transparent),
+    radial-gradient(ellipse 60% 95% at 50% 0, light-dark(transparent, rgb(175 30 20 / 0.2)), transparent 75%);
+  pointer-events: none;
+}

@@ -1,0 +1,26 @@
+/*
+ * Sjabloonletters als gespoten verf: de verf ligt niet overal even dik (een masker van ruis, zie
+ * --verf) en er hangt een waas van nevel rond de letters. De stempel op de archiefkaart krijgt
+ * dezelfde ongelijke inkt, met een eigen stuk van het masker.
+ */
+:root {
+  /* Ruis in het alfakanaal: meestal dekkend, hier en daar dunner, zoals verf door een sjabloon. */
+  --verf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='v'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 0 0 0 .2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23v)'/%3E%3C/svg%3E");
+}
+header.wand h1,
+.dag-naam,
+.cijfers strong {
+  -webkit-mask: var(--verf) 0 0 / 220px;
+  mask: var(--verf) 0 0 / 220px;
+  /* De nevel: een zachte rand in de kleur van de letters zelf, op zwart en op beton. */
+  text-shadow:
+    0 0 1px color-mix(in srgb, currentColor 40%, transparent),
+    0 0 0.14em color-mix(in srgb, currentColor 18%, transparent);
+}
+/* De stempel: ongelijk gedrukt. no-clip, zodat de opspattende inkt (stempel.css) buiten de rand zichtbaar blijft. */
+.stempel {
+  -webkit-mask: var(--verf) 37px 11px / 150px;
+  mask: var(--verf) 37px 11px / 150px;
+  -webkit-mask-clip: no-clip;
+  mask-clip: no-clip;
+}

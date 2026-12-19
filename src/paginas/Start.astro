@@ -100,6 +100,8 @@ const knoppen = [
       <h2>{t('indeling')}</h2>
       <Lijst eenheden={wortels} taal={taal} />
     </section>
+    {/* Eerst wat er is en waar het ligt; daarna wat nieuw is en de naslag. */}
+    <Kaart eenheden={wortels} titel={t('allePosities')} taal={taal} />
     {
       toonRecent && recent.length > 0 && (
         <section class="recent">
@@ -120,6 +122,5 @@ const knoppen = [
         ))
       }
     </div>
-    <Kaart eenheden={wortels} titel={t('allePosities')} taal={taal} />
   </main>
 </Basis>

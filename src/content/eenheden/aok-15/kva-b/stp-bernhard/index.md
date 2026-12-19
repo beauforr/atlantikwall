@@ -18,7 +18,7 @@ bewapening:
   - aantal: 1
     wapen: 10 cm Haubitze (t)
   - aantal: 2
-    wapen: sGwfr (f)
+    wapen: sGrwfr (f)
   - aantal: 1
     wapen: 5 cm KwK
   - aantal: 2

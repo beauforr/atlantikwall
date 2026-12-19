@@ -28,6 +28,8 @@ export function startBediening() {
   startRichting();
   startVegen();
   startVerschijnen();
+  startStempels();
+  startBalktitel();
 }
 
 const rustig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -127,8 +129,9 @@ function startVegen() {
 }
 
 /**
- * Foto's lager op de pagina komen één voor één tevoorschijn als ze in beeld scrollen. Wat bij het
- * laden al in beeld is, blijft gewoon staan; zonder JavaScript is alles meteen zichtbaar.
+ * Foto's en de planken van een lijst komen lager op de pagina één voor één tevoorschijn als ze in
+ * beeld scrollen. Wat bij het laden al in beeld is, blijft gewoon staan; zonder JavaScript is alles
+ * meteen zichtbaar.
  */
 function startVerschijnen() {
   if (rustig()) return;
@@ -147,7 +150,7 @@ function startVerschijnen() {
     },
     { rootMargin: '0px 0px -8% 0px' },
   );
-  for (const a of document.querySelectorAll<HTMLElement>('.fotos a[data-nr]')) {
+  for (const a of document.querySelectorAll<HTMLElement>('.fotos a[data-nr], .planken > li')) {
     const { top } = a.getBoundingClientRect();
     // Al in beeld: laten staan. Verborgen achter "Alle foto's" (geen offsetParent) wel volgen: die
     // verschijnen zodra ze getoond worden.
@@ -281,9 +284,13 @@ function startVoorbeelden() {
     if (img.complete && img.naturalWidth) continue;
     img.style.backgroundImage = `url("${img.dataset.wazig}")`;
     img.classList.add('laadt');
-    const klaar = () => {
+    const klaar = (e: Event) => {
       img.classList.remove('laadt');
       img.style.backgroundImage = '';
+      // Geladen: de foto ontwikkelt zich even, als een oude afdruk (ontwikkelen.css).
+      if (e.type !== 'load' || rustig()) return;
+      img.classList.add('ontwikkelt');
+      img.addEventListener('animationend', () => img.classList.remove('ontwikkelt'), { once: true });
     };
     img.addEventListener('load', klaar, { once: true });
     img.addEventListener('error', klaar, { once: true });
@@ -445,4 +452,53 @@ function startNaarBoven() {
     // Voor wie met het toetsenbord werkt: verder bovenaan, bij de link naar de startpagina.
     document.querySelector<HTMLElement>('.balk .thuis')?.focus({ preventScroll: true });
   });
+}
+
+/**
+ * De stempel op de archiefkaart komt neer zodra hij in beeld is (stempel.css). Zonder JavaScript,
+ * of voor wie minder beweging wil, staat hij er meteen.
+ */
+function startStempels() {
+  const kaarten = [...document.querySelectorAll<HTMLElement>('.archiefkaart')].filter((k) => k.querySelector('.stempel'));
+  if (!kaarten.length || rustig()) return;
+  const kijker = new IntersectionObserver(
+    (items) => {
+      for (const { isIntersecting, target } of items) {
+        if (!isIntersecting) continue;
+        kijker.unobserve(target);
+        target.closest('.archiefkaart')!.classList.replace('wacht', 'gestempeld');
+      }
+    },
+    // Helemaal in beeld, en niet net onderaan het scherm: dan zie je hem ook neerkomen.
+    { threshold: 1, rootMargin: '0px 0px -15% 0px' },
+  );
+  for (const kaart of kaarten) {
+    kaart.classList.add('wacht');
+    kijker.observe(kaart.querySelector('.stempel')!);
+  }
+}
+
+/**
+ * Is de grote titel van een pagina weggescrold, dan staat ze klein in de balk, zodat je weet waar
+ * je bent. Niet op de startpagina: daar staat de naam van de site al in de balk.
+ */
+function startBalktitel() {
+  const balk = document.querySelector<HTMLElement>('.balk');
+  const h1 = document.querySelector<HTMLElement>('header.wand:not(.start) h1');
+  const omhoog = balk?.querySelector('.omhoog');
+  if (!balk || !h1 || !omhoog) return;
+  const titel = document.createElement('span');
+  titel.className = 'balk-titel';
+  // Schermlezers hebben de titel al: de h1.
+  titel.setAttribute('aria-hidden', 'true');
+  titel.lang = h1.lang;
+  titel.textContent = h1.textContent!.trim();
+  omhoog.after(titel);
+  const hoogte = balk.offsetHeight;
+  new IntersectionObserver(
+    ([{ isIntersecting, boundingClientRect }]) => {
+      balk.classList.toggle('met-titel', !isIntersecting && boundingClientRect.top < hoogte);
+    },
+    { rootMargin: `-${hoogte}px 0px 0px 0px` },
+  ).observe(h1);
 }

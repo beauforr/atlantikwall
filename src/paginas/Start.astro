@@ -9,11 +9,13 @@ import Tekst from '../components/Tekst.astro';
 import VanDeDag from '../components/VanDeDag.astro';
 import Basis from '../layouts/Basis.astro';
 import { bunkertypes, eenheidHref, laadBoom, troepen } from '../lib/boom';
+import { verklein } from '../lib/fotos';
 import { toegevoegdOp } from '../lib/geschiedenis.mjs';
 import { POSITIE_TYPES } from '../lib/schema.mjs';
+import { golflijn, helmpol, schuimkoppen } from '../lib/strand.mjs';
 import { vertaald } from '../lib/talen.mjs';
 import { link } from '../lib/url';
-import { vertaler } from '../lib/vertalingen.mjs';
+import { bouwmoment, vertaler } from '../lib/vertalingen.mjs';
 
 interface Props {
   taal: string;
@@ -29,7 +31,20 @@ const inleiding = vertaald(start, 'inleiding', taal);
 
 const { wortels, alle } = await laadBoom();
 const types = bunkertypes(wortels);
-const aantalTroepen = troepen(alle).length;
+const alleTroepen = troepen(alle);
+const aantalTroepen = alleTroepen.length;
+// Voorbeelden die het zoekveld voortypt (startVoorbeeldzoeken in bediening.ts): de meest voorkomende
+// bunkertypes, de posities met de meeste foto's en de vaakst vermelde troep.
+const meest = <T,>(lijst: T[], gewicht: (x: T) => number) => [...lijst].sort((a, b) => gewicht(b) - gewicht(a));
+const vaakst = meest(types, (b) => b.eenheden.length);
+const fotoRijk = meest(alle.filter((e) => POSITIE_TYPES.includes(e.type)), (e) => e.fotos.length);
+const voorbeelden = [
+  vaakst[0]?.naam,
+  fotoRijk[0]?.titel,
+  meest(alleTroepen, (tr) => tr.vermeldingen.length)[0]?.naam,
+  vaakst[1]?.naam,
+  fotoRijk[1]?.titel,
+].filter((v): v is string => Boolean(v));
 
 // Enkel wat de site echt heeft: posities en foto's tellen in de inhoud zelf.
 const cijfers = [
@@ -52,6 +67,26 @@ const recent = alle
   .slice(0, 6);
 // Niet tonen als alles op dezelfde dag kwam (de eerste versie van de site): dat zegt niets.
 const toonRecent = new Set(alle.map((e) => datums.get(e.pad)?.slice(0, 10))).size > 1;
+// De nieuwste foto's, als een rij die langzaam voorbijschuift: twee per positie, de nieuwste eerst.
+const recenteFotos = toonRecent
+  ? await Promise.all(
+      alle
+        .filter((e) => datums.has(e.pad) && e.fotos.length)
+        .sort((a, b) => datums.get(b.pad)!.localeCompare(datums.get(a.pad)!))
+        .slice(0, 8)
+        .flatMap((e) => e.fotos.slice(0, 2).map((f, i) => ({ e, f, nr: i + 1 })))
+        .map(async ({ e, f, nr }) => {
+          const beeld = await verklein(f.foto, 360);
+          return {
+            href: `${eenheidHref(e, taal)}#foto-${nr}`,
+            titel: e.titel,
+            src: beeld.src,
+            breed: beeld.attributes.width as number,
+            hoog: beeld.attributes.height as number,
+          };
+        }),
+    )
+  : [];
 
 const knoppen = [
   types.length > 0 && { naam: t('bunkertypes'), pad: '/bunkertypes/' },
@@ -59,9 +94,31 @@ const knoppen = [
   { naam: t('afkortingen'), pad: '/afkortingen/' },
   { naam: t('begrippen'), pad: '/begrippen/' },
 ].filter((k): k is { naam: string; pad: string } => Boolean(k));
+
+// Drie rijen golven voor het strand onderaan, elk met een andere golflengte (strand.mjs): ze drijven
+// elk op hun eigen tempo, achteraan het traagst, en samen herhaalt het beeld zich pas na heel lang.
+// Het schuim ligt als sikkeltjes op de kammen, in drie groepen die elk apart opkomen en vergaan.
+const golven = [
+  { naam: 'achter', y: 96, periode: 120, hoogte: 3, zaad: 3, dikte: 1.2 },
+  { naam: 'midden', y: 109, periode: 144, hoogte: 3.5, zaad: 7, dikte: 1.6 },
+  { naam: 'voor', y: 123, periode: 180, hoogte: 4.5, zaad: 11, dikte: 2.1 },
+].map((g) => ({ ...g, vlak: golflijn({ ...g, dicht: true }), schuim: schuimkoppen(g) }));
+// Pollen helmgras in groepjes: [x, y van de voet (net in het zand), grootte]. Elke pol een eigen vorm
+// (helmpol: sprieten, lichtere sprieten en brede bladen), een eigen tempo (startStrand) en een zachte schaduw op het zand.
+const helm = [
+  [100, 158.5, 0.8], [112, 157.5, 1.05], [128, 156, 0.6],
+  [176, 151.5, 0.9], [190, 150.5, 0.55],
+  [250, 148, 1.1], [262, 148, 0.7], [276, 147.5, 0.85],
+  [850, 140, 0.9], [862, 139, 0.55],
+  [1072, 137.5, 1], [1084, 139.5, 0.65],
+  [1180, 150, 0.8], [1196, 150.5, 1],
+  [1280, 155, 1.1], [1296, 156.5, 0.7], [1310, 157.5, 0.5],
+  [1346, 160, 0.9], [1362, 161.5, 0.6],
+].map(([x, y, s], i) => ({ x, y, s, pol: helmpol(x, y, s, i + 1) }));
 ---
 
-<Basis taal={taal} pad="/" beschrijving={ondertitel?.tekst}>
+{/* Geen gewone voet: de naslag, "bijgewerkt" en contact staan hier in de platen, het strand sluit af. */}
+<Basis taal={taal} pad="/" beschrijving={ondertitel?.tekst} zonderVoet>
   <header class="wand start">
     <Schietgat treden={4}>
       <div class="merk">
@@ -77,7 +134,8 @@ const knoppen = [
     {inleiding && <Tekst markdown={inleiding.tekst} taal={taal} lang={inleiding.taal} concept={inleiding.concept} />}
     <a class="zoekveld" href="#indeling" data-zoek>
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l4 4M7 12A5 5 0 107 2a5 5 0 000 10z"></path></svg>
-      {t('zoekveld')}
+      {/* Het zoekveld typt voorbeelden voor (bediening.ts); de naam van de link blijft dit. */}
+      <span class="zoek-label" data-voorbeelden={JSON.stringify(voorbeelden)}>{t('zoekveld')}</span>
     </a>
     <section class="cijfers" aria-labelledby="cijfers">
       <h2 id="cijfers" class="onzichtbaar">{t('cijfers')}</h2>
@@ -106,11 +164,25 @@ const knoppen = [
       toonRecent && recent.length > 0 && (
         <section class="recent">
           <h2>{t('recent')}</h2>
+          {recenteFotos.length > 3 && (
+            <div class="fotorij" data-fotorij>
+              <ul>
+                {recenteFotos.map((f) => (
+                  <li>
+                    <a href={f.href}>
+                      <img src={f.src} alt="" width={f.breed} height={f.hoog} loading="lazy" decoding="async" />
+                      <span lang="de">{f.titel}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <Lijst eenheden={recent} taal={taal} onder={(e) => t('toegevoegd', t.datum(datums.get(e.pad)!, 'long'))} />
         </section>
       )
     }
-    <div class="knoppen">
+    <footer class="knoppen platen">
       {
         knoppen.map((k) => (
           <a class="infoknop" href={link(k.pad, taal)}>
@@ -121,6 +193,171 @@ const knoppen = [
           </a>
         ))
       }
-    </div>
+      {/* Het adres staat niet in de HTML: bediening.ts zet het pas in de browser in elkaar en toont de plaat. */}
+      <a class="infoknop contact" data-contact hidden>
+        <span>
+          {t('contact')}
+          <small>{t('contactUitleg')}</small>
+        </span>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M2 4h12v8H2zM2 4l6 5 6-5" />
+        </svg>
+      </a>
+      <p class="infoknop plaat-stil">
+        <span>
+          {t('bijgewerktKort')}
+          <small>{bouwmoment(taal)}</small>
+        </span>
+      </p>
+    </footer>
   </main>
+  {/* Onderaan de startpagina: de zee, het natte strand, en een duin met prikkeldraad, een
+     R 612-kazemat en helmgras (site.css). Enkel versiering; de kleuren komen uit de variabelen, ook
+     in de verlopen (stop-color in de CSS). Het tempo van alles wat beweegt verschilt per bezoek
+     (startStrand in bediening.ts). De lagen (lucht, zee, duin) komen bij het scrollen elk op hun
+     eigen tempo in beeld. */}
+  <div class="strand" aria-hidden="true">
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" focusable="false">
+      <defs>
+        {/* De omtrek van de kazemat: de camouflagevlekken blijven op het beton. */}
+        <clipPath id="strand-kazemat">
+          <path d="M864 87 H1046 V104 H1032 L1066 132 L1070 138 V160 H838 V140 L842 134 L878 108 V104 H864 Z" />
+        </clipPath>
+        {/* De verre zee loopt naar de horizon uit in de lucht, in plaats van met een harde rand. */}
+        <linearGradient id="strand-horizon" x1="0" y1="0" x2="0" y2="1">
+          <stop class="horizon-weg" offset="0" />
+          <stop class="horizon-nevel" offset="0.17" />
+          <stop class="horizon-zee" offset="0.32" />
+        </linearGradient>
+        {/* De duinen: de verre donkerder aan de voet, de voorste licht op de kam. */}
+        <linearGradient id="strand-duin-ver" x1="0" y1="0" x2="0" y2="1">
+          <stop class="zand-ver" offset="0" />
+          <stop class="zand-diep" offset="0.75" />
+        </linearGradient>
+        <linearGradient id="strand-duin" x1="0" y1="0" x2="0" y2="1">
+          <stop class="zand-licht" offset="0" />
+          <stop class="zand" offset="0.45" />
+        </linearGradient>
+        {/* Een zachte schaduw waar iets op het zand staat. */}
+        <radialGradient id="strand-schaduw">
+          <stop class="schaduw-kern" offset="0" />
+          <stop class="schaduw-rand" offset="1" />
+        </radialGradient>
+        {/* Nevel en opspattend water: een wolkje dat naar de rand toe wegvalt. */}
+        <radialGradient id="strand-nevel">
+          <stop class="nevel-kern" offset="0" />
+          <stop class="nevel-rand" offset="1" />
+        </radialGradient>
+        {/* Het licht van het zoeklicht: sterk bij de lamp, weg in de verte. */}
+        <linearGradient id="strand-bundel" x1="0" y1="0" x2="1" y2="0">
+          <stop class="bundel-lamp" offset="0" />
+          <stop class="bundel-verte" offset="1" />
+        </linearGradient>
+        <radialGradient id="strand-gloed">
+          <stop class="gloed-kern" offset="0" />
+          <stop class="gloed-rand" offset="1" />
+        </radialGradient>
+        {/* Zee en zoeklicht vloeien bovenaan over in de pagina, langs een S-bocht: geen zichtbare rand waar
+           het begint of ophoudt. De kazemat en de duinen niet: die staan tegen de lucht. */}
+        <linearGradient id="strand-vervaag" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0.25" stop-color="#fff" stop-opacity="0" />
+          <stop offset="0.297" stop-color="#fff" stop-opacity="0.043" />
+          <stop offset="0.344" stop-color="#fff" stop-opacity="0.156" />
+          <stop offset="0.391" stop-color="#fff" stop-opacity="0.316" />
+          <stop offset="0.439" stop-color="#fff" stop-opacity="0.5" />
+          <stop offset="0.486" stop-color="#fff" stop-opacity="0.684" />
+          <stop offset="0.533" stop-color="#fff" stop-opacity="0.844" />
+          <stop offset="0.58" stop-color="#fff" stop-opacity="0.957" />
+          <stop offset="0.627" stop-color="#fff" stop-opacity="1" />
+        </linearGradient>
+        <mask id="strand-vervaging" maskUnits="userSpaceOnUse" x="0" y="0" width="1440" height="220">
+          <rect width="1440" height="220" fill="url(#strand-vervaag)" />
+        </mask>
+      </defs>
+      <g class="laag laag-zee" mask="url(#strand-vervaging)">
+        <rect class="zee-ver" x="0" y="40" width="1440" height="180" />
+        {golven.map((g) => (
+          <g class={`deining deining-${g.naam}`}>
+            <g class={`rol rol-${g.naam}`}>
+              <path class={`golven golven-${g.naam}`} d={g.vlak} />
+              {g.schuim.map((d, i) => <path class={`schuim schuim-${g.naam} schuim-${i + 1}`} d={d} />)}
+            </g>
+          </g>
+        ))}
+        <path class="nat" d="M0 150 C 240 140 480 146 720 142 S 1200 136 1440 146 V220 H0 Z" />
+        {/* Lage nevel net boven de waterlijn, die traag voorbijdrijft. */}
+        <g class="nevel nevel-1"><ellipse class="nevelbank" rx="260" ry="9" /></g>
+        <g class="nevel nevel-2"><ellipse class="nevelbank" rx="200" ry="7" /></g>
+        <g class="nevel nevel-3"><ellipse class="nevelbank" rx="300" ry="10" /></g>
+        {/* Water dat opspat waar de golven breken, telkens als de windvlaag langskomt (startStrand). */}
+        {[170, 470, 760, 1120, 1330].map((x) => <ellipse class="spat" data-x={x} cx={x} cy="142" rx="10" ry="5" />)}
+      </g>
+      <g class="laag laag-lucht" mask="url(#strand-vervaging)">
+        {/* Een zoeklicht achter het duin dat langzaam over zee zwaait en even blijft staan. Enkel in
+           het donker te zien: overdag is de kleur doorzichtig (--bundel). */}
+        <g transform="translate(1150 134)">
+          <g class="zoeklicht">
+            <path class="bundel bundel-halo" d="M0 -3 L760 -72 L760 72 L0 3 Z" />
+            <path class="bundel" d="M0 -1.2 L760 -30 L760 30 L0 1.2 Z" />
+          </g>
+        </g>
+      </g>
+      <g class="laag laag-duin">
+        {/* Begint laag achter het voorste duin en rijst er geleidelijk uit op: geen naad. */}
+        <path class="duin-ver" d="M300 220 V196 C 420 190 520 172 620 146 C 720 120 830 106 960 112 C 1080 118 1180 136 1260 158 L1300 220 Z" />
+        {/* Een R 612 (Schartenstand für Lande- und Sturmabwehrgeschütze) van voren, zoals op de foto's
+           van Stp. Ruth en Wn. Luise: een dikke dakplaat die overhangt, een getrapt schietgat in het
+           midden en schuine vleugelmuren, half onder het stuifzand. */}
+        <g class="kazemat">
+          <path class="vleugel" d="M878 108 L842 134 L838 140 V160 H878 Z" />
+          <path class="zij" d="M1032 108 L1066 132 L1070 138 V160 H1032 Z" />
+          <path class="voor" d="M878 104 H1032 V160 H878 Z" />
+          <path class="naden" d="M878 113 H1032 M878 122 H906 M1004 122 H1032 M878 131 H906 M1004 131 H1032 M878 140 H906 M1004 140 H1032 M878 149 H1032" />
+          <path class="trede" d="M906 116 H1004 V146 H906 Z" />
+          <path class="trede-diep" d="M918 121 H992 V142 H918 Z" />
+          <path class="gat" d="M930 125 H980 V137 H930 Z" />
+          {/* Diep in het schietgat een zwak lampje dat flakkert. */}
+          <ellipse class="gloed" cx="966" cy="133" rx="10" ry="3.2" />
+          <path class="dorpel" d="M906 146 H1004 M918 142 H992" />
+          <path class="onderdak" d="M878 104 H1032 V109 H878 Z" />
+          <path class="dakrand" d="M864 92 H1046 V104 H864 Z" />
+          <path class="dak" d="M864 92 H1046 L1040 87 H870 Z" />
+          <g clip-path="url(#strand-kazemat)">
+            <path class="camo" d="M872 94 c5 -3 12 -2 14 1 c2 3 -3 5 0 8 c3 3 -1 7 -6 6 c-4 -1 -3 -5 -8 -6 c-3 -1 -3 -6 0 -9 z M952 89 c7 -2 15 0 18 3 c2 3 -4 4 -9 5 c-6 1 -13 -4 -9 -8 z M1014 116 c4 -2 9 1 9 5 c0 5 -4 7 -3 11 c1 3 -5 3 -7 0 c-3 -4 -3 -14 1 -16 z M844 142 c3 -3 8 -2 9 2 c1 4 -4 6 -8 5 c-3 -1 -3 -5 -1 -7 z M1046 130 c4 -1 8 3 9 7 c1 3 -4 4 -6 1 c-3 -3 -6 -8 -3 -8 z" />
+            <path class="camo-donker" d="M902 92 c4 -2 10 -1 11 2 c1 2 -3 3 -7 3 c-4 0 -6 -3 -4 -5 z M1022 91 c3 -1 7 0 8 2 c1 2 -4 3 -7 2 c-2 -1 -3 -3 -1 -4 z M885 125 c3 -1 6 1 6 4 c0 4 -3 5 -5 8 c-2 2 -4 0 -4 -3 c0 -4 0 -8 3 -9 z M968 90 c3 -1 6 1 5 3 c-1 2 -5 2 -6 0 z" />
+          </g>
+          <path class="vlek" d="M890 104 v10 M938 146 v8 M960 146 v11 M986 146 v6 M1022 104 v8" />
+          <path class="putten" d="M892 117 h0 M897 136 h0 M1016 118 h0 M1022 138 h0 M1011 128 h0 M932 112 h0" />
+          {/* Verweerde letters, met sjabloon op het beton geschilderd. */}
+          <text class="sjabloon" x="1018" y="125">Wn</text>
+          <text class="sjabloon" x="1018" y="134">12</text>
+          {/* Een periscoop op het dak, die af en toe een andere kant op kijkt. */}
+          <g class="kijker">
+            <rect class="buis" x="921.7" y="79" width="2.6" height="8.5" />
+            <rect class="buis" x="919" y="77" width="8" height="3" />
+            <rect class="lens" x="925.2" y="77.6" width="1.6" height="1.8" />
+          </g>
+        </g>
+        <path class="stuif" d="M796 182 C 818 156 836 142 852 138 C 866 135 880 143 892 150 C 930 155 990 153 1020 150 C 1040 147 1056 138 1072 136 C 1088 136 1100 146 1112 158 L1112 182 Z" />
+        <ellipse class="schaduw" cx="955" cy="152" rx="128" ry="7" />
+      </g>
+      <path class="duin" d="M0 220 V170 C 140 150 260 140 380 150 C 520 162 640 176 780 170 C 900 165 980 150 1100 148 C 1240 146 1340 160 1440 166 V220 Z" />
+      {/* Prikkeldraad op palen, half onder het zand gewaaid; de laatste paal steekt er nog net uit. */}
+      <g class="draad">
+        <path class="palen" d="M590 169 L589 157 M650 172 L651 160 M710 173 L709 161 M770 172 L770 166" />
+        <path class="lijn" d="M589 159 Q620 165 651 162 Q680 167 709 163 Q740 168 770 167 Q782 169 792 172 M589 163 Q620 169 651 166 Q680 171 709 167 Q735 171 758 172" />
+        <path class="weerhaken" d="M603.5 159.9 l3 3 m0 -3 l-3 3 M618.5 161.3 l3 3 m0 -3 l-3 3 M633.5 161.4 l3 3 m0 -3 l-3 3 M663.5 162.4 l3 3 m0 -3 l-3 3 M678.5 163.3 l3 3 m0 -3 l-3 3 M693.5 162.9 l3 3 m0 -3 l-3 3 M723.5 163.3 l3 3 m0 -3 l-3 3 M738.5 164.2 l3 3 m0 -3 l-3 3 M753.5 165.2 l3 3 m0 -3 l-3 3" />
+      </g>
+      {helm.map((p) => <ellipse class="schaduw" cx={p.x} cy={p.y} rx={10 * p.s} ry={2.2 * p.s} />)}
+      {helm.map((p) => (
+        <g class="windstoot" data-x={p.x}>
+          <g class="helm">
+            <path class="blad" d={p.pol.bladen} />
+            <path class="spriet" d={p.pol.gewoon} />
+            <path class="spriet spriet-licht" d={p.pol.licht} />
+          </g>
+        </g>
+      ))}
+    </svg>
+  </div>
 </Basis>

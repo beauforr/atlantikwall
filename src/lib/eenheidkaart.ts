@@ -1,3 +1,4 @@
+import { bunkerVan } from './bunkerkaart';
 import { TALEN } from './talen.mjs';
 
 /**
@@ -36,7 +37,8 @@ export function startEenheidkaart() {
   const hier = padVan(Object.assign(document.createElement('a'), { href: location.pathname }));
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.tekst a[href]:not(.begrip)')].filter((a) => {
     const pad = padVan(a);
-    return pad && pad !== hier;
+    // Een link naar een bunkertype krijgt haar eigen kaartje (bunkerkaart.ts).
+    return pad && pad !== hier && !bunkerVan(a);
   });
   if (!links.length) return;
 
@@ -48,6 +50,7 @@ export function startEenheidkaart() {
   const beeld = document.createElement('img');
   beeld.alt = '';
   beeld.decoding = 'async';
+  beeld.className = 'vervaagt';
   const soort = document.createElement('small');
   soort.lang = 'de';
   const naam = document.createElement('strong');
@@ -66,8 +69,11 @@ export function startEenheidkaart() {
     // Intussen naar een andere link gegaan, of de eenheid bestaat niet (meer).
     if (huidig !== link || !v) return;
     beeld.hidden = !v.foto;
-    if (v.foto) beeld.src = v.foto;
-    else beeld.removeAttribute('src');
+    // Een andere foto: opnieuw laten invloeien (startBeeldenIn in bediening.ts).
+    if (v.foto && beeld.getAttribute('src') !== v.foto) {
+      beeld.classList.remove('geladen');
+      beeld.src = v.foto;
+    } else if (!v.foto) beeld.removeAttribute('src');
     soort.textContent = [v.type, v.bunkers].filter(Boolean).join(' · ');
     soort.hidden = !soort.textContent;
     naam.textContent = v.titel;

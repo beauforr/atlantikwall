@@ -26,9 +26,11 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-kurt-03.jpg
-    bijschrift: |-
-      Unknown type
-      Type inconnu
+    bijschrift: Onbekend type
+    bijschrift_en: Unknown type
+    bijschrift_fr: Type inconnu
+    concept:
+      - bijschrift
   - foto: /uploads/kva-b/stp-kurt-04.jpg
     bijschrift: R 502?
   - foto: /uploads/kva-b/stp-kurt-05.jpg

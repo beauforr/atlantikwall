@@ -28,6 +28,11 @@ const niveaus = [
   },
   { naam: t('stellingen'), reeksen: [['Stp. Gruppe', 'Stp.', 'WN'], ['Batterie']] },
 ];
+// A tot Z boven de lijst: elke letter springt naar het eerste begrip ermee; een letter zonder begrip staat er grijs.
+const eersteMet = new Map<string, string>();
+for (const b of begrippen) if (!eersteMet.has(b.anker[0])) eersteMet.set(b.anker[0], b.anker);
+const alfabet = [...'abcdefghijklmnopqrstuvwxyz'].map((l) => ({ letter: l.toUpperCase(), anker: eersteMet.get(l) }));
+const letterVan = (anker: string) => anker[0].toUpperCase();
 const links = Object.fromEntries(
   await Promise.all(niveaus.flatMap((n) => n.reeksen.flat()).map(async (s) => [s, await begripHref(s, taal)])),
 );
@@ -76,10 +81,26 @@ const links = Object.fromEntries(
       </ol>
       <p>{t('nietElkNiveau')}</p>
     </section>
+    <nav class="letters" aria-label={t('naarLetter')}>
+      {/* Een eigen rij die opzij schuift: zo vervagen haar randen (bediening.ts) en niet de achtergrond van de balk. */}
+      <div class="rij">
+        {
+          alfabet.map(({ letter, anker }) =>
+            anker ? (
+              <a href={`#${anker}`} data-letter={letter}>
+                {letter}
+              </a>
+            ) : (
+              <span aria-hidden="true">{letter}</span>
+            ),
+          )
+        }
+      </div>
+    </nav>
     <dl class="begrippen">
       {
         begrippen.map((b) => (
-          <div id={b.anker}>
+          <div id={b.anker} data-letter={letterVan(b.anker)}>
             <dt>
               <span lang="de">{b.naam}</span>
               {b.afkorting && <abbr lang="de">{b.afkorting}</abbr>}

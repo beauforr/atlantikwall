@@ -206,8 +206,10 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-norbert-37.jpg
-    bijschrift: |-
-      German constructions?
-      Construction allemande?
+    bijschrift: Duitse constructies?
+    bijschrift_en: German constructions?
+    bijschrift_fr: Constructions allemandes ?
+    concept:
+      - bijschrift
   - foto: /uploads/kva-b/stp-norbert-38.jpg
 ---

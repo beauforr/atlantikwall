@@ -9,6 +9,7 @@ controle-rapport.md
 *.htm
 desktop.ini
 
-# Bronmap van de KVA B-import: de inhoud staat nu in src/content en src/uploads
+# Bronmappen van de Word-imports: de inhoud staat nu in src/content en src/uploads
 KVA B deel/
 KVA B deel2/
+KV Gruppe Calais 1/

@@ -13,7 +13,11 @@ const t = vertaler(Astro.props.taal);
   <button class="sluit" type="button" aria-label={t('sluiten')}>
     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"></path></svg>
   </button>
-  <p class="teller" aria-live="polite"></p>
+  <p class="teller">
+    {/* Schermlezers horen het nummer één keer, uit de verborgen tekst; de cijfers die rollen zijn enkel voor het oog. */}
+    <span class="onzichtbaar" aria-live="polite"></span>
+    <span class="rol" aria-hidden="true"></span>
+  </p>
   <button class="vorige" type="button" aria-label={t('vorigeFoto')} hidden>
     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2L5 8l6 6"></path></svg>
   </button>
@@ -22,6 +26,12 @@ const t = vertaler(Astro.props.taal);
   </button>
   <img alt="" />
   <p class="bijschrift"></p>
+  {/* Kleine versies van alle foto's van de reeks: meteen naar een andere springen (vergroot.ts). */}
+  <div class="strook" role="group" aria-label={t('fotoStrook')} data-foto-nr={t('fotoNr')} hidden></div>
+  <a class="verder" hidden>
+    <span>{t('volgende')} <span aria-hidden="true">→</span></span>
+    <strong></strong>
+  </a>
 </dialog>
 
 <script>

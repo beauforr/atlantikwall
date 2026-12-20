@@ -13,6 +13,10 @@ const VEEG = 60;
  * om te verschuiven; pijlen, pijltjestoetsen of vegen voor de vorige en volgende foto van dezelfde
  * reeks. Eén klik of tik sluit.
  *
+ * Bij de laatste foto staat er een kaartje naar de volgende eenheid op hetzelfde niveau, als die
+ * foto's heeft: dat opent haar pagina met de eerste foto meteen groot, zodat je door een hele
+ * groep kunt blijven bladeren.
+ *
  * Openen zet #foto-12 in het adres, met een eigen stap in de geschiedenis: de terugknop van een
  * telefoon sluit de foto weer. Een adres met #foto-12 opent die foto meteen.
  */
@@ -20,8 +24,23 @@ export function startVergroot(venster: HTMLDialogElement) {
   const img = venster.querySelector('img')!;
   const bijschrift = venster.querySelector<HTMLElement>('.bijschrift')!;
   const teller = venster.querySelector<HTMLElement>('.teller')!;
+  const tellerTekst = teller.querySelector<HTMLElement>('[aria-live]')!;
+  const tellerRol = teller.querySelector<HTMLElement>('.rol')!;
   const vorige = venster.querySelector<HTMLButtonElement>('.vorige')!;
   const volgende = venster.querySelector<HTMLButtonElement>('.volgende')!;
+  const verder = venster.querySelector<HTMLAnchorElement>('.verder')!;
+  const strook = venster.querySelector<HTMLElement>('.strook')!;
+  /** De link naar de volgende eenheid onderaan de pagina, als die foto's heeft. */
+  const buur = document.querySelector<HTMLAnchorElement>('.buren a[rel="next"][data-met-fotos]');
+  if (buur) {
+    verder.href = `${buur.pathname}${buur.search}#foto-1`;
+    // De naam, zonder het "Volgende →" ervoor.
+    verder.querySelector('strong')!.textContent = [...buur.childNodes]
+      .filter((n) => n.nodeType === Node.TEXT_NODE)
+      .map((n) => n.textContent)
+      .join('')
+      .trim();
+  }
   let breed = 0;
   let hoog = 0;
   let schaal = 1;
@@ -40,7 +59,12 @@ export function startVergroot(venster: HTMLDialogElement) {
   /** Zo groot mogelijk binnen het scherm, maar een kleine foto niet eindeloos uitrekken. */
   const pas = () => {
     const ruimte = bijschrift.hidden ? 0.84 : 0.72;
-    const f = Math.min((innerWidth * 0.94) / breed, (innerHeight * ruimte) / hoog, MAX_OPROKKEN);
+    // De strook met kleine foto's eronder neemt haar eigen hoogte in, plus de tussenruimte.
+    // Vóór het openen is ze nog niet opgemeten: dan haar hoogte uit site.css (4,5rem). Open en
+    // toch 0: verborgen op een lage telefoon (site.css).
+    const hoogte = venster.open ? strook.offsetHeight : 72;
+    const onder = strook.hidden || !hoogte ? 0 : hoogte + 16;
+    const f = Math.min((innerWidth * 0.94) / breed, (innerHeight * ruimte - onder) / hoog, MAX_OPROKKEN);
     img.style.width = `${Math.round(breed * f)}px`;
     img.style.height = `${Math.round(hoog * f)}px`;
   };
@@ -68,8 +92,122 @@ export function startVergroot(venster: HTMLDialogElement) {
   const nummer = (link: HTMLAnchorElement) => link.dataset.nr ?? '';
   const adres = (hash: string) => `${location.pathname}${location.search}${hash}`;
 
-  /** Toont foto nr. n van de huidige reeks. */
-  const laad = (n: number) => {
+  /**
+   * De teller: elk cijfer dat verandert, rolt op (verder bladeren) of neer (terug), zoals een
+   * telwerk. Zonder richting, of voor wie minder beweging wil, staat het nieuwe getal er meteen.
+   */
+  const rol = (nr: number, totaal: number, richting: number) => {
+    const oud = tellerRol.dataset.nr ?? '';
+    const nieuw = String(nr);
+    tellerRol.dataset.nr = nieuw;
+    const zacht = richting !== 0 && oud.length === nieuw.length && !rustig();
+    const vakken = [...nieuw].map((cijfer, i) => {
+      const vak = document.createElement('span');
+      vak.className = 'cijfer';
+      if (!zacht || oud[i] === cijfer) {
+        vak.textContent = cijfer;
+        return vak;
+      }
+      // Het oude en het nieuwe cijfer onder elkaar; het vak toont er één, de strook schuift.
+      const strook = document.createElement('span');
+      for (const c of richting > 0 ? [oud[i], cijfer] : [cijfer, oud[i]])
+        strook.append(Object.assign(document.createElement('span'), { textContent: c }));
+      vak.append(strook);
+      const [van, naar] = richting > 0 ? ['0', '-50%'] : ['-50%', '0'];
+      strook
+        .animate([{ translate: `0 ${van}` }, { translate: `0 ${naar}` }], {
+          duration: 280,
+          easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+          fill: 'forwards',
+        })
+        .finished.then(() => vak.replaceChildren(cijfer))
+        .catch(() => {});
+      return vak;
+    });
+    tellerRol.replaceChildren(...vakken, ` / ${totaal}`);
+  };
+
+  /**
+   * Bij het bladeren: de vorige foto blijft even op haar plaats staan en vervaagt, terwijl de nieuwe
+   * erdoor verschijnt en een klein stukje uit de richting van het bladeren komt.
+   */
+  const vervaag = (richting: number) => {
+    if (!richting || rustig() || !img.getAttribute('src')) return;
+    const r = img.getBoundingClientRect();
+    if (!r.width) return;
+    const spook = img.cloneNode() as HTMLImageElement;
+    spook.classList.add('spook');
+    spook.removeAttribute('alt');
+    spook.setAttribute('aria-hidden', 'true');
+    for (const [naam, waarde] of Object.entries({ left: r.left, top: r.top, width: r.width, height: r.height }))
+      spook.style.setProperty(naam, `${waarde}px`);
+    spook.style.transform = 'none';
+    venster.append(spook);
+    spook
+      .animate([{ opacity: 1 }, { opacity: 0, translate: `${-richting * 1.5}rem 0` }], { duration: 260, easing: 'ease-out' })
+      .finished.catch(() => {})
+      .finally(() => spook.remove());
+    img.animate([{ opacity: 0, translate: `${richting * 1.5}rem 0` }, { opacity: 1, translate: '0 0' }], {
+      duration: 300,
+      easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+    });
+  };
+
+  /** Een kleine versie van een foto op de pagina: de kleinste breedte uit haar srcset. */
+  const kleinste = (klein: HTMLImageElement) =>
+    klein.getAttribute('srcset')?.split(',')[0]?.trim().split(/\s+/)[0] || klein.currentSrc || klein.src;
+
+  /** Bouwt de strook met kleine foto's voor de huidige reeks; enkel bij een reeks van meer dan één. */
+  const vulStrook = () => {
+    strook.hidden = reeks.length < 2;
+    if (strook.hidden) return strook.replaceChildren();
+    const label = strook.dataset.fotoNr!;
+    strook.replaceChildren(
+      ...reeks.map((link, i) => {
+        const knop = document.createElement('button');
+        knop.type = 'button';
+        // Eén tabstop: de pijltjestoetsen bladeren al; Tab springt over de strook heen naar wat erna komt.
+        knop.tabIndex = -1;
+        knop.setAttribute('aria-label', label.replace('{n}', String(i + 1)));
+        const klein = link.querySelector('img');
+        const beeld = document.createElement('img');
+        beeld.alt = '';
+        beeld.loading = 'lazy';
+        beeld.decoding = 'async';
+        beeld.className = 'vervaagt';
+        if (klein) {
+          beeld.src = kleinste(klein);
+          // Het wazige voorbeeld onder de kleine foto, tot die geladen is en invloeit.
+          if (klein.dataset.wazig) knop.style.backgroundImage = `url("${klein.dataset.wazig}")`;
+        }
+        knop.append(beeld);
+        knop.addEventListener('click', () => ga(i));
+        return knop;
+      }),
+    );
+  };
+
+  /** De huidige foto aangeduid in de strook, en in beeld geschoven. */
+  const kiesInStrook = (n: number) => {
+    if (strook.hidden) return;
+    [...strook.children].forEach((knop, i) => {
+      if (i === n) {
+        knop.setAttribute('aria-current', 'true');
+        (knop as HTMLElement).tabIndex = 0;
+      } else {
+        knop.removeAttribute('aria-current');
+        (knop as HTMLElement).tabIndex = -1;
+      }
+    });
+    const knop = strook.children[n] as HTMLElement | undefined;
+    if (!knop) return;
+    const links = knop.offsetLeft - strook.clientWidth / 2 + knop.offsetWidth / 2;
+    strook.scrollTo({ left: links, behavior: rustig() || !venster.open ? 'instant' : 'smooth' });
+  };
+
+  /** Toont foto nr. n van de huidige reeks; richting (-1 of 1) als je bladert, voor de teller. */
+  const laad = (n: number, richting = 0) => {
+    vervaag(richting);
     nu = n;
     const link = reeks[n];
     const klein = link.querySelector('img')!;
@@ -91,35 +229,45 @@ export function startVergroot(venster: HTMLDialogElement) {
     bijschrift.textContent = tekst?.textContent ?? '';
     bijschrift.lang = tekst?.getAttribute('lang') ?? '';
     bijschrift.hidden = !tekst;
-    teller.textContent = reeks.length > 1 ? `${n + 1} / ${reeks.length}` : '';
+    tellerTekst.textContent = reeks.length > 1 ? `${n + 1} / ${reeks.length}` : '';
+    if (reeks.length > 1) rol(n + 1, reeks.length, richting);
     teller.hidden = reeks.length < 2;
     vorige.hidden = volgende.hidden = reeks.length < 2;
     vorige.disabled = n === 0;
     volgende.disabled = n === reeks.length - 1;
+    verder.hidden = !buur || n !== reeks.length - 1;
     schaal = 1;
     x = y = 0;
     toon();
     pas();
-    // De volgende alvast ophalen, zodat bladeren vlot gaat.
-    const verder = reeks[n + 1];
-    if (verder) new Image().src = verder.href;
+    kiesInStrook(n);
+    // De volgende en de vorige alvast ophalen, zodat bladeren in beide richtingen vlot gaat.
+    for (const buur of [reeks[n + 1], reeks[n - 1]]) if (buur) new Image().src = buur.href;
   };
 
   const open = (link: HTMLAnchorElement, stap: boolean) => {
     const container = link.closest<HTMLElement>('[data-fotos]');
-    reeks = container ? [...container.querySelectorAll<HTMLAnchorElement>('a[data-nr]')] : [link];
+    const nieuw = container ? [...container.querySelectorAll<HTMLAnchorElement>('a[data-nr]')] : [link];
+    // Een andere reeks: een nieuwe strook. Dezelfde reeks (bv. de terugknop): de strook blijft.
+    if (nieuw.length !== reeks.length || nieuw.some((a, i) => a !== reeks[i])) {
+      reeks = nieuw;
+      vulStrook();
+    }
     laad(Math.max(0, reeks.indexOf(link)));
     if (stap) history.pushState({ foto: true }, '', adres(`#foto-${nummer(link)}`));
     eigenStap = stap;
     if (venster.open) return;
     venster.showModal();
+    // Pas nu is de strook opgemeten: de foto passend maken en de huidige foto in de strook in beeld.
+    pas();
+    kiesInStrook(nu);
     // Na een klik groeit de foto uit haar plaats op de pagina; bij een adres met #foto-12 niet.
     if (stap) groei(link, 'open');
   };
 
   const rustig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   /** Alles in het venster behalve de foto: knoppen, teller, bijschrift. */
-  const rest = () => [...venster.children].filter((el) => el !== img) as HTMLElement[];
+  const rest = () => [...venster.children].filter((el) => el !== img && !el.classList.contains('spook')) as HTMLElement[];
 
   /**
    * Laat de grote foto groeien uit het kleine beeld op de pagina, of er weer in krimpen. Geeft
@@ -151,12 +299,24 @@ export function startVergroot(venster: HTMLDialogElement) {
       });
   };
 
-  const blader = (richting: number) => {
-    const n = nu + richting;
-    if (!venster.open || n < 0 || n >= reeks.length) return;
-    laad(n);
+  /** Voorbij de laatste foto: het kaartje naar de volgende eenheid wijst zichzelf aan. */
+  const duw = () => {
+    if (verder.hidden) return;
+    verder.focus({ preventScroll: true });
+    if (!rustig()) verder.animate([{ translate: '0' }, { translate: '-0.6rem' }, { translate: '0' }], { duration: 320, easing: 'ease-out' });
+  };
+
+  /** Naar foto nr. n van de reeks (pijl, vegen of een klik in de strook). */
+  function ga(n: number) {
+    if (!venster.open || n < 0 || n >= reeks.length || n === nu) return;
+    laad(n, Math.sign(n - nu));
     // Geen nieuwe stap: terug sluit de foto, het bladert niet terug.
     history.replaceState(history.state, '', adres(`#foto-${nummer(reeks[n])}`));
+  }
+
+  const blader = (richting: number) => {
+    if (venster.open && nu + richting === reeks.length) duw();
+    ga(nu + richting);
   };
 
   /** Sluit zonder iets aan de geschiedenis te doen; bv. na de terugknop. */
@@ -217,7 +377,10 @@ export function startVergroot(venster: HTMLDialogElement) {
   addEventListener('popstate', volgHash);
   volgHash();
 
-  venster.addEventListener('close', () => img.removeAttribute('src'));
+  venster.addEventListener('close', () => {
+    img.removeAttribute('src');
+    venster.querySelectorAll('.spook').forEach((el) => el.remove());
+  });
   // Escape: zelf sluiten, zodat ook de geschiedenis klopt.
   venster.addEventListener('cancel', (e) => {
     e.preventDefault();
@@ -243,6 +406,11 @@ export function startVergroot(venster: HTMLDialogElement) {
     'wheel',
     (e) => {
       e.preventDefault();
+      // Op de strook: opzij schuiven in plaats van zoomen.
+      if ((e.target as Element).closest('.strook')) {
+        strook.scrollLeft += e.deltaX || e.deltaY;
+        return;
+      }
       // Een trackpad geeft kleine stappen, een muiswiel grote: beide even vlot.
       zoom(schaal * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)), e.clientX, e.clientY);
     },
@@ -262,7 +430,7 @@ export function startVergroot(venster: HTMLDialogElement) {
   };
 
   venster.addEventListener('pointerdown', (e) => {
-    if ((e.target as Element).closest('button')) return;
+    if ((e.target as Element).closest('button, a, .strook')) return;
     venster.setPointerCapture(e.pointerId);
     punten.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (punten.size === 1) {
@@ -318,14 +486,17 @@ export function startVergroot(venster: HTMLDialogElement) {
     const richting = dx < -VEEG ? 1 : dx > VEEG ? -1 : 0;
     x = 0;
     if (richting && reeks[nu + richting]) blader(richting);
-    else toon();
+    else {
+      if (richting === 1) duw();
+      toon();
+    }
   };
   venster.addEventListener('pointerup', los);
   venster.addEventListener('pointercancel', los);
   // Een gewone klik of tik, zonder slepen of knijpen: sluiten. Op de klik zelf, niet al bij het
   // loslaten: anders komt de klik op de foto eronder terecht en gaat die meteen weer open.
   venster.addEventListener('click', (e) => {
-    if ((e.target as Element).closest('button')) return;
+    if ((e.target as Element).closest('button, a, .strook')) return;
     if (!bewogen) sluit();
   });
 }

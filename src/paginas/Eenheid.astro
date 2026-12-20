@@ -10,6 +10,7 @@ import Silhouet from '../components/Silhouet.astro';
 import Tekst from '../components/Tekst.astro';
 import Basis from '../layouts/Basis.astro';
 import { begripHref } from '../lib/begrippen';
+import { verklein } from '../lib/fotos';
 import { gewijzigdOp } from '../lib/geschiedenis.mjs';
 import { buren, eenheidHref, heeftInfopagina, inDeBuurt, laadBoom, sectorKenteken, voorouders, type Eenheid } from '../lib/boom';
 import { toonAfstand } from '../lib/locatie.mjs';
@@ -28,6 +29,12 @@ const t = vertaler(taal);
 const boven = voorouders(eenheid);
 const { kinderen, ouder } = eenheid;
 const { vorige, volgende } = buren(eenheid);
+// Een kleine foto op de kaartjes naar de vorige en volgende eenheid, als ze er een heeft.
+const buurFoto = async (e?: Eenheid) => {
+  const eerste = e && (e.fotos[0] ?? e.infopagina.fotos[0]);
+  return eerste && (await verklein(eerste.foto, 160)).src;
+};
+const [vorigeFoto, volgendeFoto] = await Promise.all([buurFoto(vorige), buurFoto(volgende)]);
 const hier = eenheidHref(eenheid, taal);
 const tekst = vertaald(eenheid, 'tekst', taal);
 const heeftInhoud = Boolean(
@@ -180,6 +187,7 @@ const isLeeg = !heeftInhoud && !kinderen.length && !heeftInfopagina(eenheid) && 
         <nav class="buren" aria-label={t('andereIn', ouder!.titel)}>
           {vorige && (
             <a href={eenheidHref(vorige, taal)} rel="prev" aria-keyshortcuts="ArrowLeft">
+              {vorigeFoto && <img src={vorigeFoto} alt="" loading="lazy" decoding="async" />}
               <span>
                 <kbd aria-hidden="true">←</kbd> {t('vorige')}
               </span>
@@ -187,7 +195,13 @@ const isLeeg = !heeftInhoud && !kinderen.length && !heeftInfopagina(eenheid) && 
             </a>
           )}
           {volgende && (
-            <a href={eenheidHref(volgende, taal)} rel="next" aria-keyshortcuts="ArrowRight">
+            <a
+              href={eenheidHref(volgende, taal)}
+              rel="next"
+              aria-keyshortcuts="ArrowRight"
+              data-met-fotos={volgende.fotos.length > 0 ? '' : undefined}
+            >
+              {volgendeFoto && <img src={volgendeFoto} alt="" loading="lazy" decoding="async" />}
               <span>
                 {t('volgende')} <kbd aria-hidden="true">→</kbd>
               </span>

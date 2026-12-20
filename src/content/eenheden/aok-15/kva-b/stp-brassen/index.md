@@ -191,9 +191,12 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-26.jpg
-    bijschrift: |-
-      15 Tage habe ich gesessen
-      I did 15 days
+    bijschrift: 15 Tage habe ich gesessen (15 dagen heb ik gezeten)
+    bijschrift_en: 15 Tage habe ich gesessen (I did 15 days)
+    bijschrift_fr: 15 Tage habe ich gesessen (j’ai fait 15 jours)
+    concept:
+      - bijschrift
+      - bijschrift_fr
   - foto: /uploads/kva-b/stp-brassen-27.jpg
     bijschrift: Wat betekent het?
     bijschrift_en: What does it mean?

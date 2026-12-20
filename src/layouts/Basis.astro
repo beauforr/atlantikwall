@@ -23,7 +23,7 @@ import Zoeken from '../components/Zoeken.astro';
 import { TAALSCRIPT } from '../lib/taalkeuze.mjs';
 import { STANDAARDTAAL, TALEN, vertaald } from '../lib/talen.mjs';
 import { url, link } from '../lib/url';
-import { locale, vertaler } from '../lib/vertalingen.mjs';
+import { bouwmoment, locale, vertaler } from '../lib/vertalingen.mjs';
 
 interface Props {
   taal: string;
@@ -54,12 +54,7 @@ const siteTitel = vertaald(start, 'titel', taal)!.tekst;
 const volledig = (p: string) => new URL(p, Astro.site ?? Astro.url).href;
 const thuis = link('/', taal);
 const deelbeeld = deel ?? (taal === STANDAARDTAAL ? 'start' : `${taal}/start`);
-// De redacteur ziet hieraan of een wijziging al online staat.
-const bijgewerkt = new Intl.DateTimeFormat(locale(taal), {
-  dateStyle: 'long',
-  timeStyle: 'short',
-  timeZone: 'Europe/Brussels',
-}).format(new Date());
+const bijgewerkt = bouwmoment(taal);
 // De naslagpagina's: in de balk, en onderaan elke pagina.
 const naslag = (['bunkertypes', 'troepen', 'begrippen', 'afkortingen'] as const).map((sleutel) => ({
   naam: t(sleutel),

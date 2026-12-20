@@ -123,14 +123,34 @@ export async function maakKaart(vlak: HTMLElement) {
     if (!punt) return false;
     const plek = punt.geometry.coordinates as [number, number];
     venster.remove();
-    // MapLibre springt meteen bij prefers-reduced-motion.
-    kaart.flyTo({ center: plek, zoom: Math.max(kaart.getZoom(), 16), speed: 1.4, curve: 1.5 });
+    // Rustig uitzoomen, overvliegen en weer inzoomen; nooit langer dan drie seconden, ook niet van
+    // de ene kant van de kust naar de andere. MapLibre springt meteen bij prefers-reduced-motion.
+    kaart.flyTo({ center: plek, zoom: Math.max(kaart.getZoom(), 16), speed: 1.1, curve: 1.42, maxDuration: 3000 });
     kaart.once('moveend', () => {
-      venster.setLngLat(plek).setDOMContent(inhoud(punt.properties)).addTo(kaart);
-      pasVensterIn();
-      if (focus) venster.getElement().querySelector('a')?.focus({ preventScroll: true });
+      // Even landen: eerst licht de markering op, dan pas komt het venster erboven.
+      lichtOp(pad);
+      setTimeout(
+        () => {
+          venster.setLngLat(plek).setDOMContent(inhoud(punt.properties)).addTo(kaart);
+          pasVensterIn();
+          if (focus) venster.getElement().querySelector('a')?.focus({ preventScroll: true });
+        },
+        rustig() ? 0 : 220,
+      );
     });
     return true;
+  }
+
+  const rustig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /** De markering van een positie licht even op, zodat het oog haar vindt. */
+  function lichtOp(pad: string) {
+    const el = inBeeld.get(pad)?.getElement();
+    if (!el || rustig()) return;
+    el.classList.remove('oplichten');
+    void el.offsetWidth;
+    el.classList.add('oplichten');
+    el.addEventListener('animationend', () => el.classList.remove('oplichten'), { once: true });
   }
 
   /**
@@ -159,14 +179,7 @@ export async function maakKaart(vlak: HTMLElement) {
     venster.remove();
     // Ver genoeg ingezoomd dat de positie niet in een groep zit (zie clusterMaxZoom).
     kaart.easeTo({ center: punt.geometry.coordinates as [number, number], zoom: Math.max(kaart.getZoom(), 15.5), duration: 700 });
-    kaart.once('idle', () => {
-      const el = inBeeld.get(pad)?.getElement();
-      if (!el) return;
-      el.classList.remove('oplichten');
-      void el.offsetWidth;
-      el.classList.add('oplichten');
-      el.addEventListener('animationend', () => el.classList.remove('oplichten'), { once: true });
-    });
+    kaart.once('idle', () => lichtOp(pad));
   }
 
   const bediening = vlak.parentElement!.querySelector<HTMLElement>('.kaart-bediening')!;
@@ -304,7 +317,7 @@ export async function maakKaart(vlak: HTMLElement) {
   function groep(id: number, aantal: number, plek: [number, number]) {
     const el = knop('groep', vul(teksten.groep, { n: aantal }), async () => {
       const zoom = await kaart.getSource<GeoJSONSource>(BRON)!.getClusterExpansionZoom(id);
-      kaart.easeTo({ center: plek, zoom });
+      kaart.easeTo({ center: plek, zoom, duration: 650, easing: zacht });
     });
     const getal = document.createElement('span');
     getal.textContent = String(aantal);
@@ -317,12 +330,15 @@ export async function maakKaart(vlak: HTMLElement) {
     const el = knop('positie', vul(teksten.details, { naam: properties.titel }), () => {
       venster.setLngLat(plek).setDOMContent(inhoud(properties)).addTo(kaart);
       // De kaart glijdt naar de positie, iets onder het midden: zo past het venster erboven.
-      kaart.easeTo({ center: plek, offset: [0, kaart.getContainer().clientHeight * 0.22], duration: 450 });
+      kaart.easeTo({ center: plek, offset: [0, kaart.getContainer().clientHeight * 0.22], duration: 550, easing: zacht });
       kaart.once('moveend', pasVensterIn);
     });
     el.innerHTML = tekens[properties.type] ?? '';
     return el;
   }
+
+  /** Snel vertrekken en zacht landen, zoals de rest van de site (cubic-bezier 0.2, 0.8, 0.2, 1). */
+  const zacht = (t: number) => 1 - (1 - t) ** 3;
 
   // Altijd boven de markering; pasVensterIn() zorgt dat het in beeld past.
   const venster = new Popup({
@@ -350,6 +366,8 @@ export async function maakKaart(vlak: HTMLElement) {
       const img = document.createElement('img');
       img.src = foto;
       img.alt = '';
+      // Vloeit in zodra ze geladen is (startBeeldenIn in bediening.ts).
+      img.className = 'vervaagt';
       kader.append(img);
     }
     const regel = (klasse: string, tekst: string) => {

@@ -57,7 +57,7 @@ export function startFotos(reeks: HTMLElement) {
   if (!meer) return;
   reeks.classList.add('ingeklapt');
   meer.hidden = false;
-  meer.addEventListener('click', () => toonAlles(reeks, true));
+  meer.addEventListener('click', () => toonAlles(reeks, true, true));
 }
 
 /** Verdeelt de zichtbare groepen over rijen en geeft elke groep haar breedte. */
@@ -124,15 +124,34 @@ function verdeel(reeks: HTMLElement, alle: Groep[]) {
   if (meer && ingeklapt) meer.hidden = reserve.every((x) => x.el.hasAttribute('data-aanvulling'));
 }
 
-/** Klapt de reeks open, bv. omdat de fotoviewer een verborgen foto toont. */
-export function toonAlles(reeks: HTMLElement, focus = false) {
+/**
+ * Klapt de reeks open, bv. omdat de fotoviewer een verborgen foto toont. Met zacht (een klik op
+ * "Alle foto's tonen") groeit de reeks naar haar nieuwe hoogte in plaats van te verspringen.
+ */
+export function toonAlles(reeks: HTMLElement, focus = false, zacht = false) {
   if (!reeks.classList.contains('ingeklapt')) return;
   // De eerste foto die er echt bij komt (niet een die de laatste rij al aanvulde).
   const eerste = reeks.querySelector<HTMLElement>('[data-later]:not([data-aanvulling]) a');
+  const voor = reeks.offsetHeight;
   reeks.classList.remove('ingeklapt');
   const meer = reeks.querySelector<HTMLButtonElement>('button.meer');
   if (meer) meer.hidden = true;
   reeks.dispatchEvent(new Event('opengeklapt'));
+  if (zacht) groei(reeks, voor);
   // Wie met het toetsenbord werkt, gaat verder bij de eerste foto die erbij kwam.
   if (focus) eerste?.focus();
+}
+
+/**
+ * Van de oude naar de nieuwe hoogte; wat eronder komt, glijdt mee in plaats van te springen. Hoogstens
+ * één scherm ver: de rest ligt toch buiten beeld, en zo blijft het even vlot bij honderd foto's.
+ */
+function groei(reeks: HTMLElement, voor: number) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const na = Math.min(reeks.offsetHeight, voor + innerHeight);
+  if (Math.abs(na - voor) < 2) return;
+  reeks.animate([{ height: `${voor}px`, overflow: 'clip' }, { height: `${na}px`, overflow: 'clip' }], {
+    duration: Math.min(500, 250 + (na - voor) / 4),
+    easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+  });
 }

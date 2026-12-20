@@ -71,21 +71,29 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-werft-09.jpg
-    bijschrift: |-
-      485 P 2 Schartenplatte fur 3,7 cm PaK or FPzK 2308, weight 18 tons
-      485 P 2 Schartenplatte fur 3,7 cm PaK or FPzK 2308, poids 18 t.
+    bijschrift: Schartenplatte 485 P 2 für 3,7 cm PaK of FPzK 2308, gewicht 18 ton
+    bijschrift_en: 485 P 2 Schartenplatte für 3,7 cm PaK or FPzK 2308, weight 18 tons
+    bijschrift_fr: 485 P 2 Schartenplatte für 3,7 cm PaK ou FPzK 2308, poids 18 t
+    concept:
+      - bijschrift
   - foto: /uploads/kva-b/stp-werft-10.png
-    bijschrift: |-
-      485 P 2 Schartenplatte fur 3,7 cm PaK or FPzK 2308, weight 18 tons
-      485 P 2 Schartenplatte fur 3,7 cm PaK or FPzK 2308, poids 18 t.
+    bijschrift: Schartenplatte 485 P 2 für 3,7 cm PaK of FPzK 2308, gewicht 18 ton
+    bijschrift_en: 485 P 2 Schartenplatte für 3,7 cm PaK or FPzK 2308, weight 18 tons
+    bijschrift_fr: 485 P 2 Schartenplatte für 3,7 cm PaK ou FPzK 2308, poids 18 t
+    concept:
+      - bijschrift
   - foto: /uploads/kva-b/stp-werft-11.jpg
-    bijschrift: |-
-      485 P 2 Schartenplatte fur 3,7 cm PaK or FPzK 2308, weight 18 tons
-      485 P 2 Schartenplatte fur 3,7 cm PaK or FPzK 2308, poids 18 t.
+    bijschrift: Schartenplatte 485 P 2 für 3,7 cm PaK of FPzK 2308, gewicht 18 ton
+    bijschrift_en: 485 P 2 Schartenplatte für 3,7 cm PaK or FPzK 2308, weight 18 tons
+    bijschrift_fr: 485 P 2 Schartenplatte für 3,7 cm PaK ou FPzK 2308, poids 18 t
+    concept:
+      - bijschrift
   - foto: /uploads/kva-b/stp-werft-12.jpg
-    bijschrift: |-
-      485 P 2 Schartenplatte fur 3,7 cm PaK or FPzK 2308, weight 18 tons
-      485 P 2 Schartenplatte fur 3,7 cm PaK or FPzK 2308, poids 18 t.
+    bijschrift: Schartenplatte 485 P 2 für 3,7 cm PaK of FPzK 2308, gewicht 18 ton
+    bijschrift_en: 485 P 2 Schartenplatte für 3,7 cm PaK or FPzK 2308, weight 18 tons
+    bijschrift_fr: 485 P 2 Schartenplatte für 3,7 cm PaK ou FPzK 2308, poids 18 t
+    concept:
+      - bijschrift
   - foto: /uploads/kva-b/stp-werft-13.jpg
     bijschrift: Detail van de observatiespleet
     bijschrift_en: Detail on the observation slit

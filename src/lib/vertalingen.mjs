@@ -30,6 +30,8 @@ export const TEKSTEN = {
   meer: { nl: 'Meer', en: 'More', fr: 'Plus' },
   naslag: { nl: 'Naslag', en: 'Reference', fr: 'Références' },
   contact: { nl: 'Contact', en: 'Contact', fr: 'Contact' },
+  contactUitleg: { nl: 'Een vraag, een fout of een foto?', en: 'A question, a mistake or a photo?', fr: 'Une question, une erreur ou une photo ?' },
+  bijgewerktKort: { nl: 'Laatst bijgewerkt', en: 'Last updated', fr: 'Dernière mise à jour' },
   bijgewerkt: {
     nl: (d) => `Laatst bijgewerkt op ${d}`,
     en: (d) => `Last updated on ${d}`,
@@ -74,6 +76,9 @@ export const TEKSTEN = {
   vanDeDag: { nl: 'Bunker van de dag', en: 'Bunker of the day', fr: 'Bunker du jour' },
   bekijkPositie: { nl: 'Bekijk deze positie', en: 'View this position', fr: 'Voir cette position' },
   verras: { nl: 'Verras me: een willekeurige positie', en: 'Surprise me: a random position', fr: 'Surprenez-moi : une position au hasard' },
+  terugVanDeDag: { nl: 'Terug naar bunker van de dag', en: 'Back to the bunker of the day', fr: 'Retour au bunker du jour' },
+  // Voor schermlezers, gevolgd door de naam van de positie (vandedag.ts).
+  weerVanDeDag: { nl: 'Weer de bunker van de dag:', en: 'Bunker of the day again:', fr: 'De nouveau le bunker du jour :' },
   nieuw: { nl: 'Nieuw', en: 'New', fr: 'Nouveau' },
   paginaGewijzigd: {
     nl: (d) => `Deze pagina werd het laatst gewijzigd op ${d}.`,
@@ -177,6 +182,8 @@ export const TEKSTEN = {
   sluiten: { nl: 'Sluiten', en: 'Close', fr: 'Fermer' },
   vorigeFoto: { nl: 'Vorige foto', en: 'Previous photo', fr: 'Photo précédente' },
   volgendeFoto: { nl: 'Volgende foto', en: 'Next photo', fr: 'Photo suivante' },
+  fotoNr: { nl: 'Foto {n}', en: 'Photo {n}', fr: 'Photo {n}' },
+  fotoStrook: { nl: 'Alle foto’s van deze reeks', en: 'All photos in this series', fr: 'Toutes les photos de cette série' },
 
   // Kaart
   kaartVan: { nl: (n) => `Kaart: ${n}`, en: (n) => `Map: ${n}`, fr: (n) => `Carte : ${n}` },
@@ -244,6 +251,8 @@ export const TEKSTEN = {
   foto: { nl: 'Foto', en: 'Photo', fr: 'Photo' },
   zoekRecent: { nl: 'Recent gezocht', en: 'Recent searches', fr: 'Recherches récentes' },
   zoekWissen: { nl: 'Wissen', en: 'Clear', fr: 'Effacer' },
+  zoekBekeken: { nl: 'Laatst bekeken', en: 'Recently viewed', fr: 'Consultés récemment' },
+  naarLetter: { nl: 'Naar letter', en: 'Jump to letter', fr: 'Aller à la lettre' },
 
   // 404
   nietGevonden: { nl: 'Pagina niet gevonden', en: 'Page not found', fr: 'Page introuvable' },
@@ -383,6 +392,12 @@ export const KEUZES = {
 /** Datums zoals een bezoeker ze in zijn taal leest: "10 dec 1941". */
 const LOCALE = { nl: 'nl-BE', en: 'en-GB', fr: 'fr-BE' };
 export const locale = (taal) => LOCALE[taal];
+
+/** Wanneer de site gebouwd werd: zo ziet de redacteur of een wijziging al online staat. */
+export const bouwmoment = (taal) =>
+  new Intl.DateTimeFormat(LOCALE[taal], { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Brussels' }).format(
+    new Date(),
+  );
 
 /**
  * De vertaler voor één taal: t('kaart'), t('positiesIn', 'KVA B'), t.keuze('Ruïne'),

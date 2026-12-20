@@ -78,13 +78,16 @@ function leesRegels(pad) {
 // ---------- Herkennen ----------
 
 const KOP = {
-  bezetting: /^(region|stp\.?|wn\.?|battery|btte\.?)\s+occupied by\s*:?$|^einheit\s*:?$/i,
+  bezetting: /^(region|stp\.?|wn\.?|battery|btte\.?)\s*occupied by\s*:?$|^einheit\s*:?$/i,
   kva: /^kva\s+occupied by\s*:?$/i,
   bewapening: /^ar[mn][ae][mn]ent\s*:?$/i, // Armament, Armement, Arnement
 };
 const SCHEIDING = /^-{2,}$/;
 const ONDERDEEL = /^(?:wn\.?|widerstandsnest)\s+([a-z])$/i;
-const DIVISIE = /^(304\.|182\.|18\.\s*luftwaffe|226\b)/i;
+// KVA B: 304., 182., 18. Luftwaffe, 226; KVA C: "340 Inf. Div.", "156 Res. Div.".
+const DIVISIE = /^(304\.|182\.|18\.\s*luftwaffe|226\b|\d{2,3}\.?\s*(inf|res)\.?\s*div)/i;
+/** "Stp . occupied by :" → "Stp. occupied by:", zodat de koppen herkend worden. */
+const kopVorm = (t) => t.replace(/\s+([.:])/g, '$1');
 // "4 x sFH", "4 sFH", "1943 : 4 x Fk"; niet "2,5 cm PaK" (dat is een kaliber, geen aantal).
 const WAPEN = /^(?:\d{4}\s*:\s*)?(\d+)(?:\s*x\s*|\s+)(.+)$/i;
 const DATUM = /(\d{1,2})\.(\d{1,2})\.(\d{4})/;
@@ -94,17 +97,31 @@ const isEmbleem = (f) => Math.max(f.b, f.h) < 80;
 
 const FR = /\b(le|la|les|du|des|de|d’|d'|l’|l'|un|une|et|à|avec|vers|sur|dans|pour|est|sont|au|aux|encore|toujours|même|deux|vue|pièce|entrée|arrière|premier|deuxième|bâtiment|porte|que|il|elle|nous|ou|pas|très|texte|abri)\b|[éèêàçùû]/gi;
 const EN = /\b(the|of|and|on|with|in|is|are|was|were|to|an|towards|from|one|this|that|inside|view|side|back|first|second|seen|built|room|entrance|door|another|some|remains|small|still|there|its|it’s|which|what|does|it|mean|we|has|have|not|found|text|picture|remains)\b/gi;
+const NL = /\b(de|het|een|van|en|in|op|met|naar|zijn|werd|werden|was|is|bij|uit|voor|achter|tot|ze|hun|dit|deze|die|dat|binnenin|één|zulke|totaal|lang|muren|dikte|gang|ingang)\b/gi;
 const taal = (t) => {
-  const fr = (t.match(FR) ?? []).length;
-  const en = (t.match(EN) ?? []).length;
-  if (!fr && !en) return 'neutraal';
-  return fr > en ? 'fr' : 'en';
+  const tel = { fr: (t.match(FR) ?? []).length, en: (t.match(EN) ?? []).length, nl: (t.match(NL) ?? []).length };
+  // "in", "is", "de" … horen bij meer talen: Nederlands enkel als het duidelijk wint.
+  const best = Object.entries(tel).sort((a, b) => b[1] - a[1])[0];
+  if (!best[1]) return 'neutraal';
+  if (best[0] === 'nl' && tel.nl <= Math.max(tel.fr, tel.en)) return tel.fr > tel.en ? 'fr' : 'en';
+  return best[0];
 };
 
 /** Splitst tekstregels in Engels, Frans en taalloos (typenummers, Duitse opschriften). */
 function splitsTalen(regels) {
-  const i = regels.findIndex((r) => SCHEIDING.test(r));
-  if (i >= 0) return { en: regels.slice(0, i), fr: regels.slice(i + 1), neutraal: [] };
+  if (regels.some((r) => SCHEIDING.test(r))) {
+    // Blokken tussen "---": elk blok krijgt de taal van de meeste van zijn regels.
+    const blokken = [[]];
+    for (const r of regels) SCHEIDING.test(r) ? blokken.push([]) : blokken.at(-1).push(r);
+    const uit = { en: [], fr: [], nl: [], neutraal: [] };
+    let vorige = 'en';
+    for (const blok of blokken.filter((b) => b.length)) {
+      const t = taal(blok.join(' '));
+      vorige = t === 'neutraal' ? vorige : t;
+      uit[vorige].push(...blok);
+    }
+    return uit;
+  }
   const talen = regels.map(taal);
   // Meestal staat het Engels er eerst en het Frans eronder, even veel regels: "R 134 Ammunition
   // bunker" / "R 134 bunker de Munitions". De eerste regel heeft dan vaak geen herkenbare woorden.
@@ -114,7 +131,7 @@ function splitsTalen(regels) {
     if (!eerst.includes('fr') && !dan.includes('en') && (eerst.includes('en') || dan.includes('fr')))
       return { en: regels.slice(0, helft), fr: regels.slice(helft), neutraal: [] };
   }
-  const uit = { en: [], fr: [], neutraal: [] };
+  const uit = { en: [], fr: [], nl: [], neutraal: [] };
   const vooraan = [];
   let vorige = null;
   for (const [i, r] of regels.entries()) {
@@ -128,8 +145,8 @@ function splitsTalen(regels) {
     }
   }
   // Taalloze regels vooraan (een Duits opschrift) horen bij elke taal die er is.
-  if (!uit.en.length && !uit.fr.length) uit.neutraal = vooraan;
-  else for (const t of ['en', 'fr']) if (uit[t].length) uit[t].unshift(...vooraan);
+  if (!uit.en.length && !uit.fr.length && !uit.nl.length) uit.neutraal = vooraan;
+  else for (const t of ['en', 'fr', 'nl']) if (uit[t].length) uit[t].unshift(...vooraan);
   return uit;
 }
 
@@ -145,7 +162,8 @@ const netjes = (t) =>
     .trim();
 
 /** Velden in drie talen voor een tekst; gebruikt de vertalingen en noteert wat ontbreekt. */
-function drieTalen(basis, { en, fr, neutraal }, waar) {
+function drieTalen(basis, { en, fr, nl: nlBron = [], neutraal }, waar) {
+  const nlT = nlBron.map(netjes).join('\n');
   const enT = en.map(netjes).join('\n');
   const frT = fr.map(netjes).join('\n');
   const neuT = neutraal.map(netjes).join('\n');
@@ -154,8 +172,9 @@ function drieTalen(basis, { en, fr, neutraal }, waar) {
   const v = vertalingen[sleutel];
   const velden = {};
   const concept = [];
-  const nl = v?.nl;
-  if (nl) {
+  const nl = nlT || v?.nl;
+  if (nlT) velden[basis] = nlT;
+  else if (nl) {
     velden[basis] = nl;
     if (v.concept !== false) concept.push(basis);
   }
@@ -164,7 +183,7 @@ function drieTalen(basis, { en, fr, neutraal }, waar) {
   if (!enT && v?.en) concept.push(`${basis}_en`);
   if (!frT && v?.fr) concept.push(`${basis}_fr`);
   if (!nl || (!velden[`${basis}_en`]) || (!velden[`${basis}_fr`])) {
-    todo[sleutel] ??= { waar: [], en: enT || undefined, fr: frT || undefined, nl: v?.nl };
+    todo[sleutel] ??= { waar: [], en: enT || undefined, fr: frT || undefined, nl };
     todo[sleutel].waar.push(waar);
   }
   for (const k of Object.keys(velden)) if (velden[k] === undefined) delete velden[k];
@@ -285,7 +304,7 @@ function verwerk(bestand) {
       }
       continue;
     }
-    const t = r.tekst;
+    const t = kopVorm(r.tekst);
     if (i === regels.indexOf(regels.find((x) => x.tekst))) continue; // de kop
     if (KOP.kva.test(t)) { sectie = 'kva'; continue; }
     if (KOP.bezetting.test(t)) {
@@ -317,6 +336,7 @@ function verwerk(bestand) {
       continue;
     }
     if (!fotoGezien) {
+      if (DIVISIE.test(t) && (sectie === null || sectie === 'kva')) continue;
       if (sectie === 'kva') {
         if (!DIVISIE.test(t)) meldingen.push(`${bestand}: regel bij de KVA-bezetting nakijken: "${t}"`);
         continue;

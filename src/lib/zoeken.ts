@@ -24,7 +24,7 @@ interface Bron {
   fotos: { bij: string; nr: number; titel: string; info?: 1 }[];
 }
 type Teksten = Record<
-  'fout' | 'niets' | 'bijna' | 'plek' | 'geenPlek' | 'meer' | 'onder' | 'foto' | 'recent' | 'wissen',
+  'fout' | 'niets' | 'bijna' | 'plek' | 'geenPlek' | 'meer' | 'onder' | 'foto' | 'recent' | 'wissen' | 'bekeken',
   string
 >;
 /** Vult {naam} in een tekst uit de vertalingen. */
@@ -54,6 +54,104 @@ const bewaarRecent = (lijst: string[]) => {
   }
 };
 
+/** Zoveel pagina's onthoudt het venster als "Laatst bekeken" (in localStorage, enkel op dit toestel). */
+const BEKEKEN = 6;
+const leesLijst = (sleutel: string): string[] => {
+  try {
+    const lijst: unknown = JSON.parse(localStorage.getItem(sleutel) ?? '[]');
+    return Array.isArray(lijst) ? lijst.filter((v): v is string => typeof v === 'string') : [];
+  } catch {
+    return [];
+  }
+};
+const bewaarLijst = (sleutel: string, lijst: string[]) => {
+  try {
+    if (lijst.length) localStorage.setItem(sleutel, JSON.stringify(lijst));
+    else localStorage.removeItem(sleutel);
+  } catch {
+    // Opslag uitgeschakeld: dan geen lijst.
+  }
+};
+
+/**
+ * Na een klik op een treffer: de zoekterm even oplichten op de pagina die opent. De vraag gaat via
+ * sessionStorage mee naar die pagina (enkel voor die ene keer). Met de CSS Custom Highlight API:
+ * niets in de pagina verandert, en zonder die API gebeurt er gewoon niets.
+ */
+const MARKEER = 'zoekterm';
+/** Zo lang licht de zoekterm op; het laatste stuk bleker, als uitdoven. */
+const MARKEER_DUUR = 3000;
+const MARKEER_BLEEK = 500;
+
+function onthoudZoekterm(vraag: string, href: string) {
+  try {
+    sessionStorage.setItem(MARKEER, JSON.stringify({ vraag, pad: new URL(href, location.href).pathname }));
+  } catch {
+    // Geen opslag: geen markering.
+  }
+}
+
+function markeerZoekterm() {
+  let bewaard: { vraag?: string; pad?: string } | null = null;
+  try {
+    bewaard = JSON.parse(sessionStorage.getItem(MARKEER) ?? 'null');
+    sessionStorage.removeItem(MARKEER);
+  } catch {
+    return;
+  }
+  if (!bewaard?.vraag || bewaard.pad !== location.pathname || !('highlights' in CSS)) return;
+  // Vergelijkbare vorm per teken, zoals vereenvoudig in zoektekst.mjs: accenten weg, ß wordt ss.
+  const eenvoudig = (c: string) => c.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').toLowerCase();
+  const woorden = eenvoudig(bewaard.vraag)
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w.length >= 2);
+  if (!woorden.length) return;
+  const main = document.querySelector('main');
+  const kop = document.querySelector('header h1');
+  const bereiken: Range[] = [];
+  for (const wortel of [kop, main]) {
+    if (!wortel) continue;
+    const loper = document.createTreeWalker(wortel, NodeFilter.SHOW_TEXT);
+    for (let knoop = loper.nextNode() as Text | null; knoop; knoop = loper.nextNode() as Text | null) {
+      if (knoop.parentElement?.closest('script, style, svg, [hidden], .buren')) continue;
+      // De vereenvoudigde tekst, met voor elk teken waar het in de echte tekst staat.
+      const echt = knoop.data;
+      let tekst = '';
+      const plaats: number[] = [];
+      for (let i = 0; i < echt.length; i++) {
+        const e = eenvoudig(echt[i]);
+        for (const c of e) {
+          tekst += c;
+          plaats.push(i);
+        }
+      }
+      for (const w of woorden) {
+        // Enkel aan het begin van een woord, zoals bij het zoeken zelf.
+        for (let i = tekst.indexOf(w); i >= 0; i = tekst.indexOf(w, i + 1)) {
+          if (i > 0 && /[a-z0-9]/.test(tekst[i - 1])) continue;
+          const r = new Range();
+          r.setStart(knoop, plaats[i]);
+          r.setEnd(knoop, plaats[i + w.length - 1] + 1);
+          bereiken.push(r);
+        }
+      }
+    }
+  }
+  if (!bereiken.length) return;
+  CSS.highlights.set(MARKEER, new Highlight(...bereiken));
+  // Staat er niets in beeld (en opent er geen foto), dan naar de eerste treffer.
+  const inBeeld = bereiken.some((r) => {
+    const b = r.getBoundingClientRect();
+    return b.bottom > 0 && b.top < innerHeight;
+  });
+  if (!inBeeld && !location.hash) bereiken[0].startContainer.parentElement?.scrollIntoView({ block: 'center' });
+  setTimeout(() => {
+    CSS.highlights.delete(MARKEER);
+    CSS.highlights.set(`${MARKEER}-bleek`, new Highlight(...bereiken));
+  }, MARKEER_DUUR - MARKEER_BLEEK);
+  setTimeout(() => CSS.highlights.delete(`${MARKEER}-bleek`), MARKEER_DUUR);
+}
+
 const PIJL =
   '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2l6 6-6 6"/></svg>';
 
@@ -64,6 +162,11 @@ export function startZoeken(venster: HTMLDialogElement) {
   const teksten = JSON.parse(venster.dataset.teksten!) as Teksten;
   let alles: Treffer[] | undefined;
   const opNaam = new Map<string, Eenheid>();
+  const opHref = new Map<string, Eenheid>();
+
+  markeerZoekterm();
+  // Deze pagina bovenaan "Laatst bekeken"; of het een eenheid is, blijkt pas bij het tonen.
+  bewaarLijst('bekeken', [location.pathname, ...leesLijst('bekeken').filter((h) => h !== location.pathname)].slice(0, BEKEKEN + 1));
   const onder = new Map<string, Eenheid[]>();
 
   document.querySelectorAll('[data-zoek]').forEach((knop) =>
@@ -77,12 +180,13 @@ export function startZoeken(venster: HTMLDialogElement) {
   venster.querySelector('button')!.addEventListener('click', () => venster.close());
   // Een klik naast het venster sluit het.
   venster.addEventListener('click', (e) => e.target === venster && venster.close());
-  invoer.addEventListener('input', toon);
+  invoer.addEventListener('input', () => glijdend(toon));
   // Een treffer op dezelfde pagina (een foto, #foto-12) laadt geen nieuwe pagina: zelf sluiten.
   vak.addEventListener('click', (e) => {
     const a = (e.target as Element).closest<HTMLAnchorElement>('a');
     if (!a) return;
     onthoud(invoer.value);
+    if (invoer.value.trim() && !('lat' in leesLocatie(invoer.value))) onthoudZoekterm(invoer.value, a.href);
     // Op de grote kaart: naar de positie vliegen in plaats van haar pagina te openen.
     const nieuwTabblad = e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0;
     if (a.dataset.pad && !nieuwTabblad && document.querySelector('[data-kaart][data-vol][data-klaar]')) {
@@ -116,6 +220,7 @@ export function startZoeken(venster: HTMLDialogElement) {
       eenheden = bron.eenheden;
       for (const e of eenheden) {
         opNaam.set(e.pad, e);
+        opHref.set(e.href, e);
         const ouder = e.pad.split('/').slice(0, -1).join('/');
         onder.set(ouder, [...(onder.get(ouder) ?? []), e]);
       }
@@ -134,10 +239,29 @@ export function startZoeken(venster: HTMLDialogElement) {
     toon();
   }
 
+  let groei: Animation | undefined;
+  /**
+   * Typen: het venster groeit of krimpt zacht naar de hoogte van de nieuwe lijst, in plaats van te
+   * verspringen (enkel waar het venster zich naar de lijst schikt, zie .zoek in site.css). Wie snel
+   * typt, gaat verder vanaf de hoogte van dat moment.
+   */
+  function glijdend(doe: () => void) {
+    const voor = venster.offsetHeight;
+    groei?.cancel();
+    doe();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const na = venster.offsetHeight;
+    if (Math.abs(na - voor) < 2) return;
+    groei = venster.animate([{ height: `${voor}px` }, { height: `${na}px` }], {
+      duration: 220,
+      easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+    });
+  }
+
   function toon() {
     if (!alles) return;
     if (!invoer.value.trim()) {
-      const eerder = recent();
+      const eerder = [...recent(), ...bekeken()];
       vak.replaceChildren(...eerder, takken(''));
       // De huidige pagina in beeld, tenzij er eerdere zoekopdrachten bovenaan staan.
       if (eerder.length) vak.scrollTop = 0;
@@ -172,17 +296,7 @@ export function startZoeken(venster: HTMLDialogElement) {
         label.textContent = teksten.foto;
         a.prepend(label);
       }
-      // Namen komen meermaals voor (KVA A1): toon altijd waar de eenheid onder hangt. Bij een
-      // bijschrift hoort de eenheid zelf erbij.
-      const delen = e.bij?.split('/') ?? e.pad?.split('/') ?? [];
-      const tot = e.bij ? delen.length : delen.length - 1;
-      const route = delen.slice(0, tot).map((_, n) => opNaam.get(delen.slice(0, n + 1).join('/')));
-      const regel = [e.bij ? '' : e.gebied, route.map((r) => r?.titel).join(' › ')].filter(Boolean).join(' · ');
-      if (regel) {
-        const span = document.createElement('span');
-        span.textContent = regel;
-        a.append(span);
-      }
+      zetRoute(a, e);
       li.append(a);
       lijst.append(li);
     }
@@ -199,6 +313,56 @@ export function startZoeken(venster: HTMLDialogElement) {
       vak.append(p);
     }
     vak.scrollTop = 0;
+  }
+
+  /**
+   * Onder de naam: waar de eenheid onder hangt. Namen komen meermaals voor (KVA A1). Bij een
+   * bijschrift hoort de eenheid zelf erbij.
+   */
+  function zetRoute(a: HTMLAnchorElement, e: Treffer) {
+    const delen = e.bij?.split('/') ?? e.pad?.split('/') ?? [];
+    const tot = e.bij ? delen.length : delen.length - 1;
+    const route = delen.slice(0, tot).map((_, n) => opNaam.get(delen.slice(0, n + 1).join('/')));
+    const regel = [e.bij ? '' : e.gebied, route.map((r) => r?.titel).join(' › ')].filter(Boolean).join(' · ');
+    if (!regel) return;
+    const span = document.createElement('span');
+    span.textContent = regel;
+    a.append(span);
+  }
+
+  /** Onder de eerdere zoekopdrachten: de eenheden die je laatst opende, behalve deze pagina. */
+  function bekeken(): HTMLElement[] {
+    const eenheden = leesLijst('bekeken')
+      .filter((h) => h !== location.pathname)
+      .map((h) => opHref.get(h))
+      .filter((e): e is Eenheid => Boolean(e))
+      .slice(0, BEKEKEN - 1);
+    if (!eenheden.length) return [];
+    const blok = document.createElement('div');
+    blok.className = 'recent bekeken';
+    const kop = document.createElement('p');
+    kop.textContent = teksten.bekeken;
+    const wis = document.createElement('button');
+    wis.type = 'button';
+    wis.className = 'wis';
+    wis.textContent = teksten.wissen;
+    wis.addEventListener('click', () => {
+      bewaarLijst('bekeken', [location.pathname]);
+      blok.remove();
+      invoer.focus();
+    });
+    kop.append(wis);
+    const lijst = document.createElement('ul');
+    lijst.className = 'resultaten';
+    for (const e of eenheden) {
+      const li = document.createElement('li');
+      const a = link(e);
+      zetRoute(a, e);
+      li.append(a);
+      lijst.append(li);
+    }
+    blok.append(kop, lijst);
+    return [blok];
   }
 
   function toonDichtbij(plek: { lat: number; lng: number }) {

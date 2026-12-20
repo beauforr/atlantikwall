@@ -1,5 +1,7 @@
 import { startBegripkaart } from './begripkaart';
+import { startBunkerkaart } from './bunkerkaart';
 import { startEenheidkaart } from './eenheidkaart';
+import { startVanDeDag, startVerras } from './vandedag';
 
 /** De knoppen in de balk en de knop "Naar boven". Zelfde sleutels als src/lib/taalkeuze.mjs. */
 
@@ -15,15 +17,20 @@ const bewaar = (sleutel: string, waarde: string | null) => {
 export function startBediening() {
   startMenus();
   startTaalkeuze();
+  startPlek();
   startThema();
   startNaarBoven();
   startInhoudstafel();
   startBegripkaart();
   startEenheidkaart();
+  startBunkerkaart();
   startVoorbeelden();
+  startBeeldenIn();
   startSneltoetsen();
   startKopieren();
   startTellers();
+  startVoorbeeldzoeken();
+  startFotorij();
   startTijdlijnen();
   startRichting();
   startVegen();
@@ -31,6 +38,19 @@ export function startBediening() {
   startStempels();
   startBalktitel();
   startContact();
+  startLetters();
+  startRanden();
+  startKoppen();
+  startLaadstreep();
+  startDagkaart();
+  startStrand();
+}
+
+/** Bunker van de dag en "Verras me" op de startpagina (vandedag.ts). Elders staat het kaartje er niet en gebeurt er niets. */
+function startDagkaart() {
+  // Eerst de keuze van vandaag, want startVerras onthoudt wat er dan op het kaartje staat.
+  startVanDeDag(document.querySelector('[data-van-de-dag]'));
+  startVerras(document.querySelector('[data-verras]'));
 }
 
 /**
@@ -143,8 +163,8 @@ function startVegen() {
 }
 
 /**
- * Foto's en de planken van een lijst komen lager op de pagina één voor één tevoorschijn als ze in
- * beeld scrollen. Wat bij het laden al in beeld is, blijft gewoon staan; zonder JavaScript is alles
+ * Foto's, de planken van een lijst en de kaartjes naar de vorige en volgende eenheid komen lager op
+ * de pagina één voor één tevoorschijn als ze in beeld scrollen. Wat bij het laden al in beeld is, blijft gewoon staan; zonder JavaScript is alles
  * meteen zichtbaar.
  */
 function startVerschijnen() {
@@ -164,7 +184,7 @@ function startVerschijnen() {
     },
     { rootMargin: '0px 0px -8% 0px' },
   );
-  for (const a of document.querySelectorAll<HTMLElement>('.fotos a[data-nr], .planken > li')) {
+  for (const a of document.querySelectorAll<HTMLElement>('.fotos a[data-nr], .planken > li, .buren a')) {
     const { top } = a.getBoundingClientRect();
     // Al in beeld: laten staan. Verborgen achter "Alle foto's" (geen offsetParent) wel volgen: die
     // verschijnen zodra ze getoond worden.
@@ -229,41 +249,262 @@ function startKopieren() {
   }
 }
 
-/** De getallen onder "In cijfers" tellen op zodra ze in beeld komen. */
+/**
+ * De getallen onder "In cijfers" rollen als een telwerk zodra ze in beeld komen: elk cijfer op een
+ * eigen rol, die van rechts naar links langer doordraait en zacht op zijn cijfer stopt. Daarna een
+ * stempel op het getal (.cijfers strong.gestempeld). Schermlezers lezen het getal zelf, niet de rollen.
+ */
 function startTellers() {
   const getallen = [...document.querySelectorAll<HTMLElement>('[data-tel]')];
   if (!getallen.length || rustig()) return;
-  const opmaak = new Intl.NumberFormat(document.documentElement.lang);
-  const tel = (el: HTMLElement) => {
-    const doel = Number(el.dataset.tel);
-    const duur = 900 + Math.min(600, doel / 4);
-    const begin = performance.now();
-    const stap = (nu: number) => {
-      const t = Math.min(1, (nu - begin) / duur);
-      // Snel vertrekken, zacht landen.
-      el.textContent = opmaak.format(Math.round(doel * (1 - (1 - t) ** 3)));
-      // Aan het eind een stempel op het getal (zie .cijfers strong.gestempeld).
-      if (t < 1) requestAnimationFrame(stap);
-      else el.classList.add('gestempeld');
-    };
-    requestAnimationFrame(stap);
+  const rol = (el: HTMLElement) => {
+    const tekst = el.textContent!;
+    const zicht = document.createElement('span');
+    zicht.className = 'rollen';
+    zicht.setAttribute('aria-hidden', 'true');
+    const cijfers = [...tekst].filter((c) => /\d/.test(c)).length;
+    let plaats = 0;
+    const klaar: Promise<unknown>[] = [];
+    for (const teken of tekst) {
+      if (!/\d/.test(teken)) {
+        zicht.append(teken);
+        continue;
+      }
+      // Hoe verder naar rechts, hoe meer rondjes: zoals een echt telwerk, waar de eenheden het snelst gaan.
+      const vanRechts = cijfers - 1 - plaats++;
+      const rondes = 1 + Math.max(0, 2 - vanRechts);
+      const vak = document.createElement('span');
+      vak.className = 'rol';
+      const strook = document.createElement('span');
+      const reeks = Array.from({ length: rondes * 10 + Number(teken) + 1 }, (_, i) => String(i % 10));
+      strook.textContent = reeks.join('\n');
+      vak.append(strook);
+      zicht.append(vak);
+      const stap = (reeks.length - 1) / reeks.length;
+      klaar.push(
+        strook.animate([{ translate: '0 0' }, { translate: `0 ${-stap * 100}%` }], {
+          duration: 900 + (cijfers - vanRechts) * 140,
+          easing: 'cubic-bezier(0.15, 0.6, 0.2, 1)',
+          fill: 'forwards',
+        }).finished,
+      );
+    }
+    const echt = document.createElement('span');
+    echt.className = 'onzichtbaar';
+    echt.textContent = tekst;
+    el.replaceChildren(echt, zicht);
+    void Promise.all(klaar)
+      .catch(() => {})
+      .then(() => {
+        el.textContent = tekst;
+        el.classList.add('gestempeld');
+      });
   };
   const kijker = new IntersectionObserver(
     (items) => {
       for (const { isIntersecting, target } of items) {
         if (!isIntersecting) continue;
         kijker.unobserve(target);
-        tel(target as HTMLElement);
+        rol(target as HTMLElement);
       }
     },
     { threshold: 0.6 },
   );
-  for (const el of getallen) {
-    // De breedte van het eindgetal: de tekst ernaast verschuift niet tijdens het tellen.
-    el.style.minWidth = `${el.getBoundingClientRect().width}px`;
-    el.textContent = opmaak.format(0);
-    kijker.observe(el);
+  for (const el of getallen) kijker.observe(el);
+}
+
+/**
+ * Het zoekveld op de startpagina typt voorbeelden voor ("Oostende", "R622", de naam van een
+ * Stützpunkt), letter per letter, en wist ze weer: zo zie je wat je erin kunt zoeken. Tussendoor
+ * staat de gewone tekst er weer. Stopt onder de muis, bij focus en buiten beeld; de naam van de link
+ * blijft de gewone tekst.
+ */
+function startVoorbeeldzoeken() {
+  const label = document.querySelector<HTMLElement>('.zoekveld .zoek-label[data-voorbeelden]');
+  const veld = label?.closest<HTMLElement>('.zoekveld');
+  if (!label || !veld || rustig()) return;
+  const voorbeelden = JSON.parse(label.dataset.voorbeelden!) as string[];
+  if (!voorbeelden.length) return;
+  const gewoon = label.textContent!;
+  veld.setAttribute('aria-label', gewoon);
+  const typ = document.createElement('span');
+  typ.className = 'zoek-typt';
+  typ.setAttribute('aria-hidden', 'true');
+  typ.hidden = true;
+  label.after(typ);
+
+  let klok: ReturnType<typeof setTimeout> | undefined;
+  let n = 0;
+  let zichtbaar = false;
+  let stil = false;
+  const wacht = (ms: number, dan: () => void) => (klok = setTimeout(dan, ms));
+  const toonGewoon = () => {
+    typ.hidden = true;
+    label.hidden = false;
+  };
+  /** Eén voorbeeld: typen, even laten staan, wissen; dan het volgende of weer de gewone tekst. */
+  const voorbeeld = () => {
+    const woord = voorbeelden[n++ % voorbeelden.length];
+    label.hidden = true;
+    typ.hidden = false;
+    let i = 0;
+    const erbij = () => {
+      typ.textContent = woord.slice(0, ++i);
+      if (i < woord.length) wacht(70 + Math.random() * 60, erbij);
+      else wacht(1600, eraf);
+    };
+    const eraf = () => {
+      typ.textContent = woord.slice(0, --i);
+      if (i > 0) wacht(35, eraf);
+      else if (n % 2 === 0) {
+        // Na twee voorbeelden even de gewone tekst.
+        toonGewoon();
+        wacht(4000, volgende);
+      } else wacht(400, volgende);
+    };
+    typ.textContent = '';
+    wacht(300, erbij);
+  };
+  const volgende = () => {
+    if (zichtbaar && !stil) voorbeeld();
+  };
+  const stop = () => {
+    stil = true;
+    clearTimeout(klok);
+    toonGewoon();
+  };
+  const verder = () => {
+    stil = false;
+    clearTimeout(klok);
+    wacht(2500, volgende);
+  };
+  veld.addEventListener('pointerenter', stop);
+  veld.addEventListener('focus', stop);
+  veld.addEventListener('pointerleave', () => !veld.matches(':focus') && verder());
+  veld.addEventListener('blur', verder);
+  new IntersectionObserver(([item]) => {
+    zichtbaar = item.isIntersecting;
+    clearTimeout(klok);
+    if (!zichtbaar) toonGewoon();
+    else if (!stil) wacht(3000, volgende);
+  }).observe(veld);
+}
+
+/**
+ * De rij met de nieuwste foto's schuift langzaam voorbij, als een filmstrook. Ze stopt onder de muis,
+ * bij een vinger of focus, en buiten beeld; je kunt ze ook zelf opzij schuiven. De foto's staan er
+ * twee keer in (de tweede keer verborgen voor schermlezers), zodat de rij rond kan blijven gaan.
+ */
+function startFotorij() {
+  const rij = document.querySelector<HTMLElement>('[data-fotorij]');
+  const lijst = rij?.querySelector('ul');
+  if (!rij || !lijst) return;
+  if (rustig()) return;
+  const kopie = lijst.cloneNode(true) as HTMLElement;
+  kopie.setAttribute('aria-hidden', 'true');
+  kopie.querySelectorAll('a').forEach((a) => (a.tabIndex = -1));
+  lijst.after(kopie);
+  rij.classList.add('loopt');
+
+  const SNELHEID = 22; // pixels per seconde
+  let pos = rij.scrollLeft;
+  let vorige = 0;
+  let beeld = 0;
+  let wacht = false;
+  let zichtbaar = false;
+  const stap = (nu: number) => {
+    const dt = vorige ? Math.min(100, nu - vorige) : 0;
+    vorige = nu;
+    // Iemand schoof zelf: verder vanaf daar.
+    if (Math.abs(rij.scrollLeft - pos) > 2) pos = rij.scrollLeft;
+    pos += (SNELHEID * dt) / 1000;
+    // De tweede reeks begint waar de eerste eindigde: dan terug, zonder dat je het ziet.
+    const half = kopie.offsetLeft - lijst.offsetLeft;
+    if (half > 0 && pos >= half) pos -= half;
+    rij.scrollLeft = pos;
+    beeld = requestAnimationFrame(stap);
+  };
+  const zet = () => {
+    cancelAnimationFrame(beeld);
+    vorige = 0;
+    if (zichtbaar && !wacht) beeld = requestAnimationFrame(stap);
+  };
+  const pauze = (aan: boolean) => () => {
+    wacht = aan;
+    if (!aan) pos = rij.scrollLeft;
+    zet();
+  };
+  rij.addEventListener('pointerenter', pauze(true));
+  rij.addEventListener('pointerleave', pauze(false));
+  rij.addEventListener('focusin', pauze(true));
+  rij.addEventListener('focusout', pauze(false));
+  rij.addEventListener('touchstart', pauze(true), { passive: true });
+  // Na het vegen even laten uitlopen, dan weer verder.
+  rij.addEventListener('touchend', () => setTimeout(pauze(false), 2500), { passive: true });
+  new IntersectionObserver(([item]) => {
+    zichtbaar = item.isIntersecting;
+    zet();
+  }).observe(rij);
+}
+
+/**
+ * Het strand onderaan de startpagina (Start.astro, site.css). De CSS heeft vaste tempo's; hier krijgt
+ * elke golf, schuimlijn, nevelbank en pol helmgras er bij elk bezoek eigen, zodat het beeld niet
+ * telkens hetzelfde rondje draait. Enkel eigenschappen die de CSS-animaties lezen, één keer gezet:
+ * het werk zelf blijft bij transform en opacity. Buiten beeld of in een verborgen tabblad: stil.
+ */
+function startStrand() {
+  const strand = document.querySelector<HTMLElement>('.strand');
+  if (!strand || rustig()) return;
+  const tussen = (min: number, max: number) => min + Math.random() * (max - min);
+  // [welke, kortste en langste duur in seconden]
+  const tempo: [string, number, number][] = [
+    ['.rol-achter', 38, 56],
+    ['.rol-midden', 28, 42],
+    ['.rol-voor', 20, 31],
+    ['.deining', 5.5, 11],
+    ['.schuim', 7, 16],
+    ['.helm', 3.4, 7.5],
+    ['.nevel', 120, 220],
+    ['.nevelbank', 14, 30],
+    ['.zoeklicht', 22, 36],
+    ['.gloed', 5, 9],
+    ['.kijker', 20, 45],
+  ];
+  for (const [welke, min, max] of tempo) {
+    for (const el of strand.querySelectorAll<SVGElement>(welke)) {
+      const duur = tussen(min, max);
+      el.style.setProperty('--duur', `${duur.toFixed(2)}s`);
+      // Een negatieve vertraging: elk begint ergens middenin, niet allemaal op nul.
+      el.style.setProperty('--vertraging', `${(-Math.random() * duur).toFixed(2)}s`);
+    }
   }
+  for (const pol of strand.querySelectorAll<SVGElement>('.helm')) {
+    pol.style.setProperty('--uitslag', `${tussen(2.5, 6.5).toFixed(1)}deg`);
+  }
+  for (const rij of strand.querySelectorAll<SVGElement>('.deining')) {
+    rij.style.setProperty('--uitslag', `${tussen(1.5, 3.5).toFixed(1)}px`);
+  }
+  // Eén windvlaag voor het hele duin: hetzelfde tempo, maar elke pol buigt later naarmate hij verder
+  // naar rechts staat, zodat je de vlaag ziet overtrekken. Hoe ver een pol buigt, verschilt. Het water
+  // spat op hetzelfde ritme op, zodat je de vlaag ook op zee ziet.
+  const vlaag = tussen(13, 22);
+  const begin = Math.random() * vlaag;
+  for (const pol of strand.querySelectorAll<SVGElement>('.windstoot, .spat')) {
+    const x = Number(pol.dataset.x) || 0;
+    pol.style.setProperty('--duur', `${vlaag.toFixed(2)}s`);
+    pol.style.setProperty('--vertraging', `${(x / 600 - begin).toFixed(2)}s`);
+    pol.style.setProperty('--uitslag', `${tussen(4, 9).toFixed(1)}deg`);
+  }
+
+  let inBeeld = false;
+  const zet = () => strand.classList.toggle('stil', !inBeeld || document.hidden);
+  zet();
+  new IntersectionObserver(([item]) => {
+    inBeeld = item.isIntersecting;
+    zet();
+  }).observe(strand);
+  document.addEventListener('visibilitychange', zet);
 }
 
 /** De balken van een tijdlijn groeien van links naar rechts als de tijdlijn in beeld komt. */
@@ -292,6 +533,21 @@ function startTijdlijnen() {
   }
 }
 
+/**
+ * Beelden die het script zelf maakt (de kaartjes bij een link, het venster op de kaart, de strook in
+ * de fotoviewer) vloeien in zodra ze geladen zijn, in plaats van regel per regel op te bouwen. Enkel
+ * voor img.vervaagt (site.css): een beeld uit de HTML zelf blijft zonder JavaScript zichtbaar.
+ */
+function startBeeldenIn() {
+  const klaar = (e: Event) => {
+    const img = e.target;
+    if (img instanceof HTMLImageElement && img.classList.contains('vervaagt')) img.classList.add('geladen');
+  };
+  // Capture: load en error borrelen niet op.
+  document.addEventListener('load', klaar, true);
+  document.addEventListener('error', klaar, true);
+}
+
 /** Zolang een foto laadt, staat haar wazige voorbeeld (data-wazig, zie fotos.ts) als achtergrond. */
 function startVoorbeelden() {
   for (const img of document.querySelectorAll<HTMLImageElement>('img[data-wazig]')) {
@@ -312,7 +568,15 @@ function startVoorbeelden() {
 }
 
 /** Het taalmenu: een gewone link naar dezelfde pagina in een andere taal, die onthouden wordt. */
+/**
+ * Ijkpunten om dezelfde plek terug te vinden in een andere taal: dezelfde pagina heeft in elke taal
+ * dezelfde opbouw. Niet in vrije tekst: een vertaling kan meer of minder alinea's hebben.
+ */
+const IJKPUNTEN = 'main :is(section, h2, h3, figure, dt, tr, li):not(.tekst *)';
+const balkOnder = () => document.querySelector('.balk')?.getBoundingClientRect().bottom ?? 0;
+
 function startTaalkeuze() {
+  zetTaalplek();
   const menu = document.querySelector<HTMLDetailsElement>('.taalkeuze');
   if (!menu) return;
   menu.addEventListener('click', (e) => {
@@ -321,6 +585,205 @@ function startTaalkeuze() {
     bewaar('taal', keuze.dataset.taal!);
     // Een foto die open staat, blijft open in de andere taal.
     if (location.hash) keuze.href = keuze.href.split('#')[0] + location.hash;
+    else onthoudTaalplek(keuze);
+  });
+}
+
+/** Het eerste ijkpunt in beeld, en hoe ver het onder de bovenrand staat. Niets bovenaan de pagina. */
+function ijkpunt() {
+  if (scrollY < innerHeight / 3) return;
+  const grens = balkOnder();
+  const punten = [...document.querySelectorAll(IJKPUNTEN)];
+  const n = punten.findIndex((el) => el.getBoundingClientRect().bottom > grens + 4);
+  if (n < 0) return;
+  return { n, dy: punten[n].getBoundingClientRect().top };
+}
+
+/** Wie halverwege een pagina van taal wisselt, komt op dezelfde plek uit: het eerste ijkpunt in beeld. */
+function onthoudTaalplek(keuze: HTMLAnchorElement) {
+  const punt = ijkpunt();
+  if (!punt) return;
+  try {
+    sessionStorage.setItem('taalplek', JSON.stringify({ pad: keuze.pathname, ...punt }));
+  } catch {
+    // Geen opslag: dan bovenaan, zoals voordien.
+  }
+}
+
+/** Gezet door zetTaalplek: dan houdt startPlek zich erbuiten. */
+let plekGezet = false;
+
+function zetTaalplek() {
+  let plek: { pad?: string; n?: number; dy?: number } | null = null;
+  try {
+    plek = JSON.parse(sessionStorage.getItem('taalplek') ?? 'null');
+    sessionStorage.removeItem('taalplek');
+  } catch {
+    return;
+  }
+  if (!plek || plek.pad !== location.pathname || location.hash || typeof plek.n !== 'number') return;
+  plekGezet = true;
+  herstelPlek(plek.n, plek.dy ?? 0);
+}
+
+/**
+ * Terug op een pagina (terugknop, vooruitknop of herladen): op dezelfde plek uitkomen, ook als de
+ * foto's in rijen de pagina intussen anders schikten dan de browser onthield. Per pagina in deze
+ * sessie, met hetzelfde ijkpunt als bij het wisselen van taal. Een nieuw bezoek begint gewoon bovenaan.
+ */
+function startPlek() {
+  const sleutel = `plek:${location.pathname}${location.search}`;
+  addEventListener('pagehide', () => {
+    try {
+      const punt = ijkpunt();
+      if (punt) sessionStorage.setItem(sleutel, JSON.stringify(punt));
+      else sessionStorage.removeItem(sleutel);
+    } catch {
+      // Geen opslag: dan doet de browser het zelf, zoals voordien.
+    }
+  });
+  const soort = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
+  if (plekGezet || location.hash || (soort !== 'back_forward' && soort !== 'reload')) return;
+  let plek: { n?: number; dy?: number } | null = null;
+  try {
+    plek = JSON.parse(sessionStorage.getItem(sleutel) ?? 'null');
+  } catch {
+    return;
+  }
+  if (!plek || typeof plek.n !== 'number') return;
+  // Wij zetten de plek: de browser moet er niet later nog overheen springen.
+  history.scrollRestoration = 'manual';
+  herstelPlek(plek.n, plek.dy ?? 0);
+}
+
+/** Zet ijkpunt n weer op dy onder de bovenrand, en nog eens als de pagina nog verschuift. */
+function herstelPlek(n: number, dy: number) {
+  const zet = () => {
+    const el = document.querySelectorAll(IJKPUNTEN)[n];
+    if (el) scrollTo({ top: scrollY + el.getBoundingClientRect().top - dy, behavior: 'instant' });
+  };
+  zet();
+  // Foto's in rijen en lettertypes kunnen de pagina nog verschuiven: nog eens zetten, tenzij de
+  // bezoeker intussen zelf scrolt.
+  let zelf = false;
+  for (const soort of ['wheel', 'touchstart', 'keydown', 'pointerdown'])
+    addEventListener(soort, () => (zelf = true), { once: true, passive: true });
+  requestAnimationFrame(() => !zelf && zet());
+  addEventListener('load', () => !zelf && zet(), { once: true });
+}
+
+/** Begrippen: de letter waar je nu bent, staat aangeduid in de balk A tot Z. */
+function startLetters() {
+  const balk = document.querySelector<HTMLElement>('.letters');
+  const rij = balk?.querySelector<HTMLElement>('.rij');
+  if (!balk || !rij) return;
+  const links = new Map([...balk.querySelectorAll<HTMLAnchorElement>('a[data-letter]')].map((a) => [a.dataset.letter!, a]));
+  const begrippen = [...document.querySelectorAll<HTMLElement>('.begrippen > div[data-letter]')];
+  let nu: HTMLAnchorElement | undefined;
+  const kies = () => {
+    const vast = balk.getBoundingClientRect();
+    // Pas als de balk blijft plakken; daarvoor ben je nog niet in de lijst.
+    let huidig: HTMLElement | undefined;
+    if (vast.top <= balkOnder() + 1)
+      for (const b of begrippen) {
+        if (b.getBoundingClientRect().top > vast.bottom + 8) break;
+        huidig = b;
+      }
+    const a = huidig && links.get(huidig.dataset.letter!);
+    if (a === nu) return;
+    nu?.removeAttribute('aria-current');
+    a?.setAttribute('aria-current', 'true');
+    nu = a;
+    // Op een telefoon schuift de rij mee, zodat de letter in beeld blijft.
+    if (a) rij.scrollTo({ left: a.offsetLeft - rij.clientWidth / 2 + a.offsetWidth / 2, behavior: rustig() ? 'instant' : 'smooth' });
+  };
+  let wacht = false;
+  addEventListener(
+    'scroll',
+    () => {
+      if (wacht) return;
+      wacht = true;
+      requestAnimationFrame(() => {
+        wacht = false;
+        kies();
+      });
+    },
+    { passive: true },
+  );
+  kies();
+}
+
+/**
+ * Een rij die opzij schuift (A tot Z, het kruimelpad op een telefoon) vervaagt aan de kant waar er
+ * nog meer staat: zo zie je dat er te schuiven valt. data-meer zegt welke kant (site.css).
+ */
+function startRanden() {
+  const route = document.querySelector<HTMLElement>('.route ol');
+  const rijen = [document.querySelector<HTMLElement>('.letters .rij'), route].filter((r): r is HTMLElement => Boolean(r));
+  for (const rij of rijen) {
+    const kijk = () => {
+      const rest = rij.scrollWidth - rij.clientWidth - rij.scrollLeft;
+      const kanten = [rij.scrollLeft > 1 && 'links', rest > 1 && 'rechts'].filter(Boolean).join(' ');
+      if (kanten) rij.dataset.meer = kanten;
+      else delete rij.dataset.meer;
+    };
+    rij.addEventListener('scroll', kijk, { passive: true });
+    new ResizeObserver(kijk).observe(rij);
+  }
+  // Het kruimelpad begint aan het eind: de pagina waar je bent, staat in beeld.
+  if (route && route.scrollWidth > route.clientWidth) route.scrollLeft = route.scrollWidth;
+}
+
+/**
+ * Koppen in de pagina worden opgespoten zodra ze voor het eerst in beeld scrollen, één keer. Wat bij
+ * het laden al in beeld staat, blijft gewoon staan; zonder JavaScript of beweging zijn ze er meteen.
+ */
+function startKoppen() {
+  if (rustig()) return;
+  const kijker = new IntersectionObserver(
+    (items) => {
+      for (const { isIntersecting, target } of items) {
+        if (!isIntersecting) continue;
+        kijker.unobserve(target);
+        target.classList.replace('spuit-wacht', 'spuit');
+        target.addEventListener('animationend', () => target.classList.remove('spuit'), { once: true });
+      }
+    },
+    { rootMargin: '0px 0px -12% 0px' },
+  );
+  for (const kop of document.querySelectorAll<HTMLElement>('main h2')) {
+    if (kop.closest('.onzichtbaar, [hidden], dialog') || kop.classList.contains('onzichtbaar')) continue;
+    if (kop.getBoundingClientRect().top < innerHeight) continue;
+    kop.classList.add('spuit-wacht');
+    kijker.observe(kop);
+  }
+}
+
+/**
+ * Een dun streepje onder de balk als een nieuwe pagina even op zich laat wachten (een trage
+ * verbinding op het strand). Pas na 0,3 s: een vlotte pagina toont het nooit.
+ */
+function startLaadstreep() {
+  const streep = document.createElement('div');
+  streep.className = 'laadstreep';
+  streep.hidden = true;
+  streep.setAttribute('aria-hidden', 'true');
+  document.body.append(streep);
+  let klok: ReturnType<typeof setTimeout> | undefined;
+  // Op window: de klik komt hier pas na de scripts die hem zelf afhandelen (een foto, het zoekvenster).
+  addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[href]');
+    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download') || a.origin !== location.origin) return;
+    // Enkel een anker op dezelfde pagina: er laadt niets.
+    if (a.pathname === location.pathname && a.search === location.search) return;
+    clearTimeout(klok);
+    klok = setTimeout(() => (streep.hidden = false), 300);
+  });
+  // Terug naar deze pagina (ook uit het geheugen van de browser): geen streep.
+  addEventListener('pageshow', () => {
+    clearTimeout(klok);
+    streep.hidden = true;
   });
 }
 

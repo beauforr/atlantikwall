@@ -24,3 +24,85 @@ header.wand h1,
   -webkit-mask-clip: no-clip;
   mask-clip: no-clip;
 }
+
+/*
+ * Links in lopende tekst en bijschriften: onder de muis spuit er een streep verf onder, van links naar
+ * rechts, met wat nevel. Een onderste opvulling geeft de verf plaats; bij een inline element duwt die
+ * niets opzij. Het masker maakt enkel die strook onder de letters korrelig, de letters blijven scherp.
+ * Niet bij focus: het masker zou de focusrand afknippen. Zonder beweging wordt de streep gewoon dikker
+ * (site.css).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.tekst, figcaption, .verwijzing) a:not(:has(img)) {
+    padding-bottom: 0.1em;
+    background:
+      linear-gradient(currentColor 0 0) 0 100% / 0 0.14em no-repeat,
+      linear-gradient(transparent, color-mix(in srgb, currentColor 28%, transparent) 55%, transparent) 0 100% / 0 0.38em
+        no-repeat;
+    transition:
+      background-size 0.38s cubic-bezier(0.3, 0.7, 0.2, 1),
+      text-decoration-color 0.15s ease;
+  }
+  :is(.tekst, figcaption, .verwijzing) a:not(:has(img)):hover {
+    background-size:
+      100% 0.14em,
+      100% 0.38em;
+    text-decoration-color: transparent;
+  }
+  :is(.tekst, figcaption, .verwijzing) a:not(:has(img)):hover:not(:focus-visible) {
+    -webkit-mask:
+      linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 0.24em) no-repeat,
+      var(--verf) 0 0 / 110px;
+    mask:
+      linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 0.24em) no-repeat,
+      var(--verf) 0 0 / 110px;
+  }
+}
+
+/*
+ * Koppen in de pagina worden opgespoten als ze voor het eerst in beeld scrollen (startKoppen in
+ * bediening.ts): de verf komt van links door het sjabloon, korrelig en met nevel, en zet zich dan.
+ * Enkel de zichtbaarheid verandert, niet de plaats. Zonder JavaScript of beweging: gewoon de kop.
+ */
+@media screen and (prefers-reduced-motion: no-preference) {
+  main h2.spuit-wacht {
+    opacity: 0;
+  }
+  main h2.spuit {
+    -webkit-mask:
+      linear-gradient(to right, #000 50%, transparent 60%) 100% 0 / 250% 100% no-repeat,
+      var(--verf) 0 0 / 220px;
+    -webkit-mask-composite: source-in;
+    mask:
+      linear-gradient(to right, #000 50%, transparent 60%) 100% 0 / 250% 100% no-repeat,
+      var(--verf) 0 0 / 220px;
+    mask-composite: intersect;
+    animation: opspuiten 0.8s cubic-bezier(0.3, 0.6, 0.3, 1) both;
+  }
+}
+@keyframes opspuiten {
+  from {
+    -webkit-mask-position:
+      100% 0,
+      0 0;
+    mask-position:
+      100% 0,
+      0 0;
+    filter: blur(1.5px);
+    text-shadow: 0 0 0.3em color-mix(in srgb, currentColor 55%, transparent);
+  }
+  70% {
+    filter: blur(0.3px);
+    text-shadow: 0 0 0.14em color-mix(in srgb, currentColor 25%, transparent);
+  }
+  to {
+    -webkit-mask-position:
+      0 0,
+      -18px 0;
+    mask-position:
+      0 0,
+      -18px 0;
+    filter: none;
+    text-shadow: none;
+  }
+}

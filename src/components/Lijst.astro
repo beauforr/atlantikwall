@@ -1,7 +1,8 @@
 ---
-import { eenheidHref, sectorKenteken, voorouders, voorproef, type Eenheid } from '../lib/boom';
+import { eenheidHref, metOnderliggende, sectorKenteken, voorouders, voorproef, type Eenheid } from '../lib/boom';
 import { verklein } from '../lib/fotos';
 import { isNieuw } from '../lib/geschiedenis.mjs';
+import { POSITIE_TYPES } from '../lib/schema.mjs';
 import { vertaler } from '../lib/vertalingen.mjs';
 import Silhouet from './Silhouet.astro';
 
@@ -15,13 +16,22 @@ interface Props {
 }
 const { eenheden, taal, metRoute, onder } = Astro.props;
 const t = vertaler(taal);
+/** Hoeveel posities er onder een eenheid hangen, en hoeveel daarvan foto's hebben. */
+const telling = (e: Eenheid) => {
+  const posities = metOnderliggende(e.kinderen).filter((v) => POSITIE_TYPES.includes(v.type));
+  return posities.length ? t('positieTelling', posities.length, posities.filter((v) => v.fotos.length).length) : '';
+};
 const rijen = await Promise.all(
-  eenheden.map(async (e) => ({
+  eenheden.map(async (e) => {
+    const sector = await sectorKenteken(e);
+    return {
     titel: e.titel,
     pad: e.pad,
     href: eenheidHref(e, taal),
     nieuw: isNieuw(e.pad),
-    kleur: (await sectorKenteken(e))?.kleur,
+    kleur: sector?.kleur,
+    // De letter enkel bij een positie: een KVA draagt haar letter al in de naam.
+    sector: e.type === 'KVA' ? undefined : sector,
     beeld: e.fotos[0] && (await verklein(e.fotos[0].foto, 176)),
     onder:
       onder?.(e) ??
@@ -29,9 +39,13 @@ const rijen = await Promise.all(
         ? voorouders(e)
             .map((v) => v.titel)
             .join(' › ')
-        : [e.gebied, voorproef(e)].filter(Boolean).join(' · ')),
-  })),
+        : [telling(e), e.gebied, voorproef(e)].filter(Boolean).join(' · ')),
+    };
+  }),
 );
+// De letter van de sector vóór de naam, enkel als de lijst door meer sectoren loopt: in één sector
+// staat ze er op elke rij en zegt ze niets (de kleurstreep en de kop doen dat dan al).
+const metLetters = new Set(rijen.map((e) => e.kleur).filter((k) => k !== undefined)).size > 1;
 // Heeft een deel van de rijen een foto, dan krijgt de rest een tekening: zo blijft de kolom recht.
 const metBeelden = rijen.some((e) => e.beeld);
 ---
@@ -50,6 +64,11 @@ const metBeelden = rijen.some((e) => e.beeld);
           )}
           <span class="plank-tekst">
             <span class="plank-naam">
+              {metLetters && e.sector && (
+                <span class="sector-letter" data-kleur={e.sector.kleur} role="img" aria-label={e.sector.titel} title={e.sector.titel}>
+                  {e.sector.letter}
+                </span>
+              )}
               <span lang="de">{e.titel}</span>
               {e.nieuw && <small class="nieuw">{t('nieuw')}</small>}
             </span>

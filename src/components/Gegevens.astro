@@ -18,6 +18,15 @@ const t = vertaler(taal);
 const boven = bezetting.length ? infopaginaBoven(eenheid) : undefined;
 // Vijf cijfers na de komma: op een meter na. Zo plak je ze in elke kaart-app.
 const coordinaten = locatie && `${locatie.lat.toFixed(5)}, ${locatie.lng.toFixed(5)}`;
+// Dezelfde plek in graden, minuten en seconden (51°02′35.4″N 2°22′37.2″E): zoals een wandelkaart of een GPS ze toont.
+const graden = (waarde: number, plus: string, min: string) => {
+  const tienden = Math.round(Math.abs(waarde) * 36000);
+  const g = Math.floor(tienden / 36000);
+  const m = Math.floor((tienden % 36000) / 600);
+  const s = (tienden % 600) / 10;
+  return `${g}°${String(m).padStart(2, '0')}′${s.toFixed(1).padStart(4, '0')}″${waarde < 0 ? min : plus}`;
+};
+const coordinatenGraden = locatie && `${graden(locatie.lat, 'N', 'S')} ${graden(locatie.lng, 'E', 'W')}`;
 // De stempel staat op elke kaart een beetje anders scheef, maar op dezelfde pagina altijd even scheef.
 let h = 0;
 for (const teken of eenheid.pad) h = (h * 31 + teken.charCodeAt(0)) >>> 0;
@@ -33,7 +42,20 @@ const kanteling = -2 - (h % 70) / 10;
           <div>
             <dt>{t('coordinaten')}</dt>
             <dd class="coordinaten">
-              <span>{coordinaten}</span>
+              <span data-decimaal={coordinaten} data-graden={coordinatenGraden}>{coordinaten}</span>
+              {/* Wisselt de weergave (en wat de kopieerknop kopieert); zonder JavaScript blijft de knop weg. */}
+              <button
+                type="button"
+                class="kopieer wissel"
+                data-wissel
+                data-label-graden={t('plekGraden')}
+                data-label-decimaal={t('plekDecimaal')}
+                aria-label={t('plekGraden')}
+                aria-pressed="false"
+                hidden
+              >
+                <span aria-hidden="true">°′″</span>
+              </button>
               {/* Zonder JavaScript (of klembord) blijft de knop weg; selecteren en kopiëren kan altijd. */}
               <button
                 type="button"

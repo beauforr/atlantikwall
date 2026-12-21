@@ -29,6 +29,11 @@ const perTaal = JSON.stringify(
       <h2></h2>
       <ul class="planken"></ul>
     </section>
+    {/* Niets gevonden bij het adres? Dan zoeken op de naam: het zoekvenster van de balk. */}
+    <a class="zoekveld" href={`${link('/', 'nl')}#indeling`} data-zoek>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l4 4M7 12A5 5 0 107 2a5 5 0 000 10z"></path></svg>
+      <span class="zoek-label">{t('zoekveld')}</span>
+    </a>
     <div class="knoppen">
       {
         talen.map(({ taal, t }) => (

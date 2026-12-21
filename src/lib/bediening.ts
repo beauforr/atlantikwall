@@ -28,6 +28,7 @@ export function startBediening() {
   startBeeldenIn();
   startSneltoetsen();
   startKopieren();
+  startCoordinaten();
   startTellers();
   startVoorbeeldzoeken();
   startFotorij();
@@ -44,6 +45,58 @@ export function startBediening() {
   startLaadstreep();
   startDagkaart();
   startStrand();
+  startRelatief();
+  startVooruitladen();
+}
+
+/**
+ * "Bijgewerkt" als "3 dagen geleden": de pagina is bij het bouwen vastgelegd, dit rekent in de browser
+ * uit hoe lang dat is. De volledige datum staat in de tooltip; zonder JavaScript blijft ze de tekst.
+ */
+function startRelatief() {
+  // De grootste eenheid die nog minstens één keer past, en hoeveel seconden die telt.
+  const eenheden = [
+    ['year', 365 * 86400],
+    ['month', 30 * 86400],
+    ['week', 7 * 86400],
+    ['day', 86400],
+    ['hour', 3600],
+    ['minute', 60],
+  ] as const;
+  for (const tijd of document.querySelectorAll<HTMLTimeElement>('time[data-relatief]')) {
+    const toen = Date.parse(tijd.dateTime);
+    if (Number.isNaN(toen)) continue;
+    const seconden = (toen - Date.now()) / 1000;
+    const [eenheid, lengte] = eenheden.find(([, s]) => Math.abs(seconden) >= s) ?? (['second', 1] as const);
+    tijd.title = tijd.textContent ?? '';
+    tijd.textContent = new Intl.RelativeTimeFormat(document.documentElement.lang, { numeric: 'auto' }).format(
+      Math.round(seconden / lengte),
+      eenheid,
+    );
+  }
+}
+
+/**
+ * De vorige en volgende eenheid alvast ophalen als de browser niets te doen heeft: bladeren (pijltjes,
+ * vegen) voelt dan meteen. Niet bij databesparing of een trage verbinding. Boven op wat Astro al doet
+ * bij hoveren (astro.config.mjs).
+ */
+function startVooruitladen() {
+  const verbinding = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (verbinding?.saveData || /(^|-)2g$/.test(verbinding?.effectiveType ?? '')) return;
+  const links = document.querySelectorAll<HTMLAnchorElement>('a[rel="prev"], a[rel="next"]');
+  if (!links.length) return;
+  const laad = () => {
+    for (const a of links) {
+      if (document.head.querySelector(`link[rel="prefetch"][href="${CSS.escape(a.href)}"]`)) continue;
+      const l = document.createElement('link');
+      l.rel = 'prefetch';
+      l.href = a.href;
+      document.head.append(l);
+    }
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(laad, { timeout: 4000 });
+  else setTimeout(laad, 2000);
 }
 
 /** Bunker van de dag en "Verras me" op de startpagina (vandedag.ts). Elders staat het kaartje er niet en gebeurt er niets. */
@@ -215,6 +268,27 @@ function startSneltoetsen() {
       buur.click();
     }
   });
+}
+
+/** Coördinaten wisselen tussen decimaal en graden, minuten en seconden; de kopieerknop volgt wat er staat. */
+function startCoordinaten() {
+  for (const knop of document.querySelectorAll<HTMLButtonElement>('button[data-wissel]')) {
+    const dd = knop.closest('dd');
+    const tekst = dd?.querySelector<HTMLElement>('[data-decimaal]');
+    if (!dd || !tekst) continue;
+    const kopieer = dd.querySelector<HTMLElement>('[data-kopieer]');
+    const teken = knop.querySelector('span')!;
+    let graden = false;
+    knop.hidden = false;
+    knop.addEventListener('click', () => {
+      graden = !graden;
+      tekst.textContent = graden ? tekst.dataset.graden! : tekst.dataset.decimaal!;
+      if (kopieer) kopieer.dataset.kopieer = tekst.textContent;
+      knop.setAttribute('aria-pressed', String(graden));
+      knop.setAttribute('aria-label', graden ? knop.dataset.labelDecimaal! : knop.dataset.labelGraden!);
+      teken.textContent = graden ? '0.00' : '°′″';
+    });
+  }
 }
 
 /** De knop naast de coördinaten: kopiëren, en even "Gekopieerd ✓". */
@@ -448,7 +522,7 @@ function startFotorij() {
 }
 
 /**
- * Het strand onderaan de startpagina (Start.astro, site.css). De CSS heeft vaste tempo's; hier krijgt
+ * Het strand onderaan elke pagina (Voet.astro, site.css). De CSS heeft vaste tempo's; hier krijgt
  * elke golf, schuimlijn, nevelbank en pol helmgras er bij elk bezoek eigen, zodat het beeld niet
  * telkens hetzelfde rondje draait. Enkel eigenschappen die de CSS-animaties lezen, één keer gezet:
  * het werk zelf blijft bij transform en opacity. Buiten beeld of in een verborgen tabblad: stil.
@@ -672,13 +746,13 @@ function herstelPlek(n: number, dy: number) {
   addEventListener('load', () => !zelf && zet(), { once: true });
 }
 
-/** Begrippen: de letter waar je nu bent, staat aangeduid in de balk A tot Z. */
+/** Begrippen en posities: de letter waar je nu bent, staat aangeduid in de balk A tot Z. */
 function startLetters() {
   const balk = document.querySelector<HTMLElement>('.letters');
   const rij = balk?.querySelector<HTMLElement>('.rij');
   if (!balk || !rij) return;
   const links = new Map([...balk.querySelectorAll<HTMLAnchorElement>('a[data-letter]')].map((a) => [a.dataset.letter!, a]));
-  const begrippen = [...document.querySelectorAll<HTMLElement>('.begrippen > div[data-letter]')];
+  const begrippen = [...document.querySelectorAll<HTMLElement>('.begrippen > div[data-letter], .az > section[data-letter]')];
   let nu: HTMLAnchorElement | undefined;
   const kies = () => {
     const vast = balk.getBoundingClientRect();
@@ -862,7 +936,8 @@ function startInhoudstafel() {
   if (!nav || !main) return;
   const delen: { doel: HTMLElement; naam: string }[] = [];
   for (const el of main.querySelectorAll<HTMLElement>('h2, #beschrijving, [data-fotos]')) {
-    if (el.closest('.onzichtbaar, [hidden], dialog') || el.classList.contains('onzichtbaar')) continue;
+    // De letterkoppen van A tot Z (.az) niet: de balk met letters bovenaan doet dat al.
+    if (el.closest('.onzichtbaar, [hidden], dialog, .az') || el.classList.contains('onzichtbaar')) continue;
     if (el.matches('[data-fotos]')) {
       el.id ||= 'fotos';
       delen.push({ doel: el, naam: nav.dataset.fotosLabel! });

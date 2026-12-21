@@ -17,6 +17,7 @@ export const GET: APIRoute = async ({ site, url: adres }) => {
     '/kaart/',
     '/begrippen/',
     '/afkortingen/',
+    '/posities/',
     ...(types.length ? ['/bunkertypes/'] : []),
     ...types.map((t) => `/bunkertypes/${t.slug}/`),
     ...(lijst.length ? ['/troepen/'] : []),

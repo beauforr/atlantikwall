@@ -11,7 +11,8 @@ const eenheden = [
   { titel: 'Stp. Gruppe Dieppe' },
   { titel: 'WN 4' },
   { titel: 'WN 42' },
-  { titel: 'R621', gebied: 'Bunkertype, Regelbau 621, 2 plaatsen' },
+  { titel: 'R621', soort: 'Bunkertype', gebied: 'Regelbau 621, 2 plaatsen' },
+  { titel: 'Infanterie-Regiment 919', soort: 'Troep' },
 ];
 const titels = (vraag) => zoek(eenheden, vraag).map((e) => e.titel);
 
@@ -79,4 +80,11 @@ test('markeert het begin van de gevonden woorden', async () => {
   assert.deepEqual(deel('Straße 4', 'strass'), ['Straß']);
   assert.deepEqual(deel('Stp. Arnika', 'arnica', true), ['Arnika']);
   assert.deepEqual(deel('WN 42', 'x'), []);
+});
+
+test('het soort (bunkertype, troep) is te vinden zoals een gebied', () => {
+  assert.deepEqual(titels('troep'), ['Infanterie-Regiment 919']);
+  assert.deepEqual(titels('bunkertype'), ['R621']);
+  // Een tikfout in het soort telt ook mee.
+  assert.deepEqual(zoekBijna(eenheden, 'bunkertpye').map((e) => e.titel), ['R621']);
 });

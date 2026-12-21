@@ -148,6 +148,51 @@ export function inDeBuurt(eenheid: Eenheid, wortels: Eenheid[], aantal = 5, maxM
     .slice(0, aantal);
 }
 
+/**
+ * Andere posities die op deze lijken, voor "Meer zoals dit": eerst die met hetzelfde bunkertype (de
+ * meeste gedeelde types voorop, dan die met foto's, dan uit een andere sector: afwisseling), daarna
+ * van hetzelfde soort uit dezelfde sector. Wat al elders op de pagina staat (de buurt) telt niet mee,
+ * en ook niet wat erboven of eronder hangt. Alleen posities met iets te zien (foto's of tekst).
+ */
+export function lijktOp(eenheid: Eenheid, alle: Eenheid[], uitsluiten: Set<string>, aantal = 4) {
+  if (!POSITIE_TYPES.includes(eenheid.type)) return [];
+  const hier = new Set(eenheid.bunkers.map((b) => bunkerSlug(b.type)));
+  const sector = sectorVan(eenheid)?.pad;
+  const boven = new Set(voorouders(eenheid).map((v) => v.pad));
+  const kandidaten = alle
+    .filter(
+      (e) =>
+        POSITIE_TYPES.includes(e.type) &&
+        e.pad !== eenheid.pad &&
+        !uitsluiten.has(e.pad) &&
+        !boven.has(e.pad) &&
+        !e.pad.startsWith(`${eenheid.pad}/`) &&
+        (e.fotos.length || e.tekst.trim()),
+    )
+    .map((e) => {
+      const gedeeld = [...new Map(e.bunkers.filter((b) => hier.has(bunkerSlug(b.type))).map((b) => [bunkerSlug(b.type), b.type]))].map(
+        ([, naam]) => naam,
+      );
+      return { eenheid: e, gedeeld, ander: sectorVan(e)?.pad !== sector, zelfde: sectorVan(e)?.pad === sector && e.type === eenheid.type };
+    });
+  const metFoto = (r: { eenheid: Eenheid }) => Number(r.eenheid.fotos.length > 0);
+  const opBunker = kandidaten
+    .filter((r) => r.gedeeld.length)
+    .sort((a, b) => b.gedeeld.length - a.gedeeld.length || metFoto(b) - metFoto(a) || Number(b.ander) - Number(a.ander));
+  // Eén sector mag niet alle plaatsen innemen: hoogstens twee per sector, zolang er genoeg anderen zijn.
+  const perSector = new Map<string | undefined, number>();
+  const gekozen: typeof kandidaten = [];
+  for (const r of opBunker) {
+    const s = sectorVan(r.eenheid)?.pad;
+    if ((perSector.get(s) ?? 0) >= 2) continue;
+    perSector.set(s, (perSector.get(s) ?? 0) + 1);
+    gekozen.push(r);
+    if (gekozen.length === aantal) return gekozen;
+  }
+  const rest = kandidaten.filter((r) => r.zelfde && !gekozen.includes(r)).sort((a, b) => metFoto(b) - metFoto(a));
+  return [...gekozen, ...rest].slice(0, aantal);
+}
+
 /** De KVA waaronder een eenheid valt (of zijzelf), voor het filter op de kaart. */
 export const sectorVan = (e: Eenheid) => [...voorouders(e), e].find((v) => v.type === 'KVA');
 

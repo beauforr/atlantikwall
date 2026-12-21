@@ -12,7 +12,7 @@ import Basis from '../layouts/Basis.astro';
 import { begripHref } from '../lib/begrippen';
 import { verklein } from '../lib/fotos';
 import { gewijzigdOp } from '../lib/geschiedenis.mjs';
-import { buren, eenheidHref, heeftInfopagina, inDeBuurt, laadBoom, sectorKenteken, voorouders, type Eenheid } from '../lib/boom';
+import { buren, eenheidHref, heeftInfopagina, inDeBuurt, laadBoom, lijktOp, sectorKenteken, voorouders, type Eenheid } from '../lib/boom';
 import { toonAfstand } from '../lib/locatie.mjs';
 import { INFOPAGINA, POSITIE_TYPES } from '../lib/schema.mjs';
 import { vertaald } from '../lib/talen.mjs';
@@ -29,6 +29,9 @@ const t = vertaler(taal);
 const boven = voorouders(eenheid);
 const { kinderen, ouder } = eenheid;
 const { vorige, volgende } = buren(eenheid);
+// De plaats in de rij: "3 van 17", zodat je weet hoe ver je bent bij het bladeren.
+const broers = ouder?.kinderen ?? [];
+const nummer = broers.findIndex((e) => e.pad === eenheid.pad) + 1;
 // Een kleine foto op de kaartjes naar de vorige en volgende eenheid, als ze er een heeft.
 const buurFoto = async (e?: Eenheid) => {
   const eerste = e && (e.fotos[0] ?? e.infopagina.fotos[0]);
@@ -56,6 +59,9 @@ const gewijzigd = gewijzigdOp().get(eenheid.pad);
 // De dichtste andere posities, met hun afstand en gebied.
 const dichtbij = inDeBuurt(eenheid, (await laadBoom()).wortels);
 const afstandVan = new Map(dichtbij.map(({ eenheid: e, meter }) => [e.pad, toonAfstand(meter, locale(taal))]));
+// Meer zoals dit: hetzelfde bunkertype elders, of hetzelfde soort in deze sector. De buurt staat al hierboven.
+const lijkt = lijktOp(eenheid, (await laadBoom()).alle, new Set(dichtbij.map((d) => d.eenheid.pad)));
+const gedeeldBij = new Map(lijkt.map((l) => [l.eenheid.pad, l.gedeeld.join(', ')]));
 // De KVA als tab aan de rand van de kop, in haar eigen kleur (zie .tab en [data-kleur] in site.css).
 const sector = await sectorKenteken(eenheid);
 // De kernstrook: wat je in één oogopslag wilt weten, vóór de lijst en de beschrijving.
@@ -180,11 +186,24 @@ const isLeeg = !heeftInhoud && !kinderen.length && !heeftInfopagina(eenheid) && 
         </section>
       )
     }
+    {
+      lijkt.length > 0 && (
+        <section class="in-de-buurt lijkt-op">
+          <h2>{t('meerZoalsDit')}</h2>
+          <Lijst
+            eenheden={lijkt.map((l) => l.eenheid)}
+            taal={taal}
+            onder={(e) => [gedeeldBij.get(e.pad), e.gebied].filter(Boolean).join(' · ')}
+          />
+        </section>
+      )
+    }
     <Indeling eenheid={eenheid} taal={taal} />
     {gewijzigd && <p class="gewijzigd">{t('paginaGewijzigd', t.datum(gewijzigd, 'long'))}</p>}
     {
       (vorige || volgende) && (
         <nav class="buren" aria-label={t('andereIn', ouder!.titel)}>
+          {broers.length > 1 && <p class="buren-nummer">{t('nummerVan', nummer, broers.length)}</p>}
           {vorige && (
             <a href={eenheidHref(vorige, taal)} rel="prev" aria-keyshortcuts="ArrowLeft">
               {vorigeFoto && <img src={vorigeFoto} alt="" loading="lazy" decoding="async" />}

@@ -1,0 +1,99 @@
+---
+import Schietgat from '../components/Schietgat.astro';
+import Basis from '../layouts/Basis.astro';
+import { eenheidHref, laadBoom, sectorKenteken } from '../lib/boom';
+import { POSITIE_TYPES } from '../lib/schema.mjs';
+import { link } from '../lib/url';
+import { vertaler } from '../lib/vertalingen.mjs';
+import { vereenvoudig } from '../lib/zoektekst.mjs';
+
+interface Props {
+  taal: string;
+}
+const { taal } = Astro.props;
+const t = vertaler(taal);
+const { alle } = await laadBoom();
+
+// Elke Stp. en WN op haar naam, zonder het voorvoegsel ("Stp. Arnika" staat onder de A): zo vind je er
+// een als je de naam kent maar niet de sector.
+const naamZonderType = (titel: string) => titel.replace(/^(Stp\.|WN|Wn\.?)\s+/i, '');
+const posities = await Promise.all(
+  alle
+    .filter((e) => POSITIE_TYPES.includes(e.type))
+    .map(async (e) => {
+      const naam = naamZonderType(e.titel);
+      const eerste = vereenvoudig(naam)[0] ?? '#';
+      return {
+        naam,
+        // Cijfers en tekens (WN 12) staan samen vóór de A.
+        letter: /[a-z]/.test(eerste) ? eerste.toUpperCase() : '#',
+        href: eenheidHref(e, taal),
+        type: e.type,
+        gebied: e.gebied,
+        sector: await sectorKenteken(e),
+      };
+    }),
+);
+posities.sort((a, b) => a.naam.localeCompare(b.naam, 'de', { numeric: true }));
+
+const groepen = new Map<string, typeof posities>();
+for (const p of posities) groepen.set(p.letter, [...(groepen.get(p.letter) ?? []), p]);
+const anker = (letter: string) => (letter === '#' ? 'cijfers' : letter.toLowerCase());
+// A tot Z boven de lijst, zoals bij de begrippen; een letter zonder positie staat er grijs.
+const alfabet = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].filter((l) => l !== '#' || groepen.has('#')).map((letter) => ({
+  letter,
+  heeft: groepen.has(letter),
+}));
+---
+
+<Basis
+  taal={taal}
+  pad="/posities/"
+  titel={t('allePosities')}
+  beschrijving={t('positiesBeschrijving')}
+  omhoog={{ titel: t('overzicht'), href: link('/', taal) }}
+  huidig="posities"
+>
+  <header class="wand">
+    <Schietgat treden={1}>
+      <h1>{t('allePosities')}</h1>
+      <p>{t('positiesOnder', posities.length)}</p>
+    </Schietgat>
+  </header>
+  <main id="inhoud">
+    <nav class="letters" aria-label={t('naarLetter')}>
+      <div class="rij">
+        {
+          alfabet.map(({ letter, heeft }) =>
+            heeft ? (
+              <a href={`#${anker(letter)}`} data-letter={letter}>
+                {letter}
+              </a>
+            ) : (
+              <span aria-hidden="true">{letter}</span>
+            ),
+          )
+        }
+      </div>
+    </nav>
+    <div class="az">
+      {
+        [...groepen].map(([letter, lijst]) => (
+          <section id={anker(letter)} data-letter={letter}>
+            <h2>{letter}</h2>
+            <ul>
+              {lijst.map((p) => (
+                <li>
+                  <a href={p.href} data-kleur={p.sector?.kleur}>
+                    <span lang="de">{p.naam}</span>
+                    <small>{[p.type, p.sector?.titel, p.gebied].filter(Boolean).join(' · ')}</small>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </main>
+</Basis>

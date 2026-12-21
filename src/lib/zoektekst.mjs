@@ -12,7 +12,7 @@ export const vereenvoudig = (tekst) =>
  * Elk woord van de vraag moet het begin van een woord zijn. Eerst in de naam, dan in naam en
  * gebied, dan in wat er nog bij hoort (bunkertypes, bewapening); een bijschrift (achter = true)
  * komt na de eenheden. Binnen dezelfde rang gaan kortere namen (hogere eenheden) voor.
- * @template {{ titel: string, gebied?: string, extra?: string, achter?: boolean }} T
+ * @template {{ titel: string, gebied?: string, soort?: string, extra?: string, achter?: boolean }} T
  * @param {T[]} items
  * @param {string} vraag
  * @returns {T[]}
@@ -24,7 +24,8 @@ export function zoek(items, vraag) {
   return items
     .map((item) => {
       const naam = vereenvoudig(item.titel);
-      const metGebied = `${naam} ${vereenvoudig(item.gebied ?? '')}`;
+      // Het soort ("Bunkertype", "Troep") telt als gebied: "troep" vindt dan de troepen.
+      const metGebied = `${naam} ${vereenvoudig(`${item.gebied ?? ''} ${item.soort ?? ''}`)}`;
       const score = past(naam)
         ? 0
         : past(metGebied)
@@ -83,7 +84,7 @@ export function zoekBijna(items, vraag) {
     .map((item) => {
       const naam = vereenvoudig(item.titel);
       const inNaam = naam.split(' ').filter(Boolean);
-      const inGebied = vereenvoudig(item.gebied ?? '').split(' ').filter(Boolean);
+      const inGebied = vereenvoudig(`${item.gebied ?? ''} ${item.soort ?? ''}`).split(' ').filter(Boolean);
       let fouten = 0;
       let enkelNaam = true;
       for (const w of woorden) {

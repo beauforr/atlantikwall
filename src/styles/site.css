@@ -53,7 +53,8 @@
   color-scheme: light dark;
   --pagina: light-dark(var(--licht), #1b1a19);
   --tekst: light-dark(var(--inkt), #dddbd4);
-  --zacht: light-dark(var(--grijs-donker), #a9a7a0);
+  /* Minstens 4,5 : 1 op de pagina en op elk vlak (beton, krijt, donker vlak). */
+  --zacht: light-dark(#42413e, #b6b4ad);
   --vlak: light-dark(var(--beton), #2c2b28);
   --vlak-hoog: light-dark(var(--krijt), #383734);
   --vlak-hoger: light-dark(#fff, #45443f);
@@ -178,22 +179,11 @@ a {
 .balk .thuis + .omhoog {
   border-left: 1px solid var(--grijs-donker);
 }
-.voet {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--r-1) var(--r-5);
+/* De voet van elke pagina (Voet.astro): de platen in dezelfde kolom als de inhoud, het strand over de volle breedte. */
+.afsluiting > .platen {
   max-width: calc(var(--breed) + 2 * var(--marge));
   margin-inline: auto;
-  padding: 1rem var(--marge) 1.5rem;
-  font-size: var(--t-m);
-}
-.voet a {
-  padding-block: 0.3rem;
-}
-.voet p {
-  margin: 0;
-  padding-block: 0.3rem;
+  padding-inline: var(--marge);
 }
 .balk .menu {
   display: flex;
@@ -521,6 +511,78 @@ h2 {
   display: grid;
   gap: 2px;
   grid-template-columns: 1fr 1fr;
+}
+/* A tot Z van alle posities: per letter een kolom namen, met eronder waar ze liggen */
+.az section {
+  scroll-margin-top: 3rem;
+}
+.az section + section {
+  margin-top: var(--r-5);
+}
+.az h2 {
+  margin: 0 0 var(--r-2);
+}
+.az ul {
+  columns: 2 16rem;
+  column-gap: var(--r-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.az li {
+  break-inside: avoid;
+}
+.az a {
+  display: block;
+  padding: 0.4rem 0 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--lijn-zacht);
+  border-left: 4px solid var(--sector, var(--lijn-zacht));
+  font: 600 var(--t-l)/1.25 var(--smal);
+  text-decoration: none;
+}
+.az a:hover {
+  background: var(--nadruk);
+  color: var(--krijt);
+}
+.az small {
+  display: block;
+  font: 400 var(--t-s)/1.4 Barlow, sans-serif;
+}
+/* Laatst bekeken, op de startpagina */
+.bekeken-start[hidden] {
+  display: none;
+}
+
+/* De sneltoets naast "Zoeken": enkel waar er een toetsenbord is en de balk er plaats voor heeft */
+.balk kbd {
+  display: none;
+  padding: 0 0.3rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font: 600 var(--t-xs)/1.25 Barlow, sans-serif;
+  opacity: 0.6;
+}
+@media (hover: hover) and (pointer: fine) and (width > 40rem) {
+  .balk kbd {
+    display: inline-block;
+  }
+}
+.coordinaten .wissel[aria-pressed='true'] {
+  background: var(--nadruk);
+  border-color: var(--nadruk);
+  color: var(--krijt);
+}
+
+/* De knop die de coördinaten wisselt: even groot als de kopieerknop ernaast */
+.coordinaten .wissel {
+  margin-right: var(--r-1);
+}
+.buren-nummer {
+  grid-column: 1 / -1;
+  margin: 0 0 var(--r-1);
+  color: var(--zacht);
+  font-size: var(--t-s);
+  text-align: center;
 }
 .buren a {
   box-shadow: var(--bovenlicht), var(--schaduw-1);
@@ -1989,10 +2051,6 @@ figcaption {
   html:has(.kaart.vol) .naar-boven {
     right: max(1rem, env(safe-area-inset-right));
   }
-  /* De laatste regel onderaan blijft leesbaar naast de knoppen. */
-  .voet {
-    padding-bottom: 5.5rem;
-  }
 }
 
 /* Aanraakscherm: kleine knoppen krijgen een groter raakvlak. */
@@ -2006,16 +2064,6 @@ figcaption {
   .zoek-vak .recent button {
     min-height: 2.75rem;
   }
-  .voet a {
-    display: inline-block;
-    padding-block: 0.6rem;
-  }
-}
-
-.voet nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--r-5);
 }
 
 /* Conceptvertaling: klein, maar te zien */
@@ -2249,6 +2297,49 @@ main > .bezetting .met-embleem .periode {
 }
 .zoek-vak .foto-treffer {
   font: 400 var(--t-m)/1.4 Barlow, sans-serif;
+}
+/* Een treffer met een kleine foto ervoor */
+.zoek-vak a.met-beeld {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.zoek-vak a.met-beeld img {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--vlak);
+  object-fit: cover;
+}
+.zoek-vak .treffer-tekst {
+  flex: 1;
+  min-width: 0;
+}
+/* Het aantal resultaten en de knoppen om één soort te kiezen (Posities, Troepen, ...) */
+.zoek-vak .zoek-teller {
+  margin: 0.25rem 0 0.4rem;
+  color: var(--zacht);
+  font-size: var(--t-s);
+}
+.zoek-vak .zoek-soorten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r-2);
+  margin-bottom: 0.5rem;
+}
+.zoek-vak .zoek-soorten button {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--lijn);
+  background: none;
+  color: inherit;
+  font: 600 var(--t-m)/1.25 var(--smal);
+  cursor: pointer;
+}
+.zoek-vak .zoek-soorten button:hover,
+.zoek-vak .zoek-soorten button[aria-pressed='true'] {
+  background: var(--nadruk);
+  border-color: var(--nadruk);
+  color: var(--krijt);
 }
 
 /* Fotoviewer: bladeren en tellen */
@@ -3557,6 +3648,22 @@ header.wand[data-kleur] {
   margin-left: calc(4px - 1rem);
 }
 
+/* De letter van de KVA als klein sjabloon vóór de naam in een lijst die door meer sectoren loopt
+   (recent, in de buurt): zo zie je in welke sector je belandt. */
+.sector-letter {
+  display: inline-block;
+  min-width: 1.9rem;
+  margin-right: 0.5rem;
+  padding: 0.1rem 0.4rem 0;
+  /* Iets donkerder dan de sectorkleur: de krijtkleurige letter haalt zo bij elke kleur 4,5 : 1. */
+  background: color-mix(in srgb, var(--sector) 78%, black);
+  color: var(--krijt);
+  font: 700 var(--t-m)/1.35 var(--sjabloon);
+  letter-spacing: 0.04em;
+  text-align: center;
+  vertical-align: 0.08em;
+}
+
 /* De letter van de KVA als tab van een dossiermap, rechtsboven aan de kop */
 .tab {
   display: none;
@@ -3890,11 +3997,12 @@ header.wand[data-kleur] {
 }
 
 /*
- * De knoppen onderaan de startpagina als metalen platen, met een klinknagel in elke hoek en de naam
+ * De knoppen onderaan elke pagina als metalen platen, met een klinknagel in elke hoek en de naam
  * gesjabloneerd. Onder de muis zwaaien ze even, als een bord aan een muur; indrukken klinkt erin.
  */
 .platen .infoknop {
-  --metaal: light-dark(#5d5f5c, #3c3e3c);
+  /* Donker genoeg dat ook de kleine tekst op de lichtste plek (de glans linksboven) 4,5 : 1 haalt. */
+  --metaal: light-dark(#3e403d, #343634);
   position: relative;
   min-height: 4rem;
   padding-inline: 1.6rem;
@@ -3921,7 +4029,7 @@ header.wand[data-kleur] {
 .platen .infoknop small {
   display: block;
   margin: 0.3rem 0 0;
-  color: #d6d4cd;
+  color: #ece9e2;
   font: 400 var(--t-s)/1.3 Barlow, sans-serif;
   letter-spacing: 0;
   text-transform: none;
@@ -3930,13 +4038,52 @@ header.wand[data-kleur] {
 .platen .contact[hidden] {
   display: none;
 }
+/*
+ * Het rooster van platen: één kolom op een telefoon, twee op een tablet, drie breed (zes platen: altijd
+ * een volle rij). Contact is de dunne plaat over de volle breedte eronder, met de uitleg naast de naam.
+ */
+.afsluiting > .platen {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (width >= 34rem) {
+  .afsluiting > .platen {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (width >= 56rem) {
+  .afsluiting > .platen {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.platen .plaat-breed {
+  grid-column: 1 / -1;
+  min-height: 3rem;
+  padding-block: 0.4rem;
+  font-size: var(--t-l);
+}
+.platen .plaat-breed > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--r-4);
+}
+.platen .plaat-breed small {
+  display: inline;
+  margin: 0;
+}
+/* De pagina waar je bent: een dunne gele rand binnen de plaat, zoals een streepje verf op het metaal. */
+.platen a.infoknop[aria-current='page'] {
+  box-shadow:
+    inset 0 0 0 2px var(--signaal),
+    var(--schaduw-1);
+}
 /* "Bijgewerkt": een plaat zonder link, dus niets dat zwaait of indrukt. */
 .platen .plaat-stil {
   margin: 0;
   cursor: default;
 }
 .platen a.infoknop:hover {
-  --metaal: light-dark(#6b6d69, #474a47);
+  --metaal: light-dark(#444642, #3e403d);
 }
 .platen a.infoknop:active {
   translate: 0 1px;
@@ -3962,10 +4109,10 @@ header.wand[data-kleur] {
 }
 
 /*
- * Onderaan de startpagina, als laatste van de pagina: de zee met drie rijen golven die elk op hun
+ * Onderaan elke pagina, als laatste van de pagina: de zee met drie rijen golven die elk op hun
  * eigen tempo aanrollen en deinen, het natte strand, en een duin met een R 612, prikkeldraad en
  * helmgras dat wiegt.
- * Een getekende SVG in de pagina zelf (Start.astro): de kleuren komen uit deze variabelen, zodat het
+ * Een getekende SVG in de pagina zelf (Voet.astro): de kleuren komen uit deze variabelen, zodat het
  * licht en donker klopt. Smal: de randen vallen weg, de kazemat blijft in beeld.
  */
 .strand {
@@ -3999,10 +4146,14 @@ header.wand[data-kleur] {
      de lucht tot het strand), en valt de kazemat op een breed scherm niet half weg. Smal geldt het
      minimum en vallen de zijkanten weg. */
   height: clamp(7rem, 12.5vw, 20rem);
+  /* Pas tekenen als ze in de buurt van het scherm komt: de tekening is zwaar en staat helemaal onderaan.
+     De hoogte staat vast, dus de pagina verspringt niet. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto clamp(7rem, 12.5vw, 20rem);
   margin-top: var(--r-6);
   overflow: clip;
   /* Bovenaan vloeien zee en zoeklicht over in de pagina: een masker in de tekening zelf (strand-vervaging
-     in Start.astro), zodat de kazemat er niet mee vervaagt. */
+     in Voet.astro), zodat de kazemat er niet mee vervaagt. */
   pointer-events: none;
 }
 .strand svg {
@@ -4010,7 +4161,7 @@ header.wand[data-kleur] {
   width: 100%;
   height: 100%;
 }
-/* De verre zee loopt via een nevel uit in de lucht (het verloop strand-horizon in Start.astro). */
+/* De verre zee loopt via een nevel uit in de lucht (het verloop strand-horizon in Voet.astro). */
 .strand .zee-ver {
   fill: url(#strand-horizon);
 }
@@ -4549,5 +4700,53 @@ header.wand[data-kleur] {
   }
   to {
     translate: 0 0;
+  }
+}
+
+/*
+ * Windows-contrastthema (forced-colors): de browser zet alle kleuren om naar die van het systeem. Wat
+ * enkel door een achtergrond of schaduw te zien was (planken, platen, knoppen, de huidige pagina) krijgt
+ * daarom een rand of een onderlijning, de betontextuur en het metaal vallen weg, en het strand ook.
+ */
+@media (forced-colors: active) {
+  .strand {
+    display: none;
+  }
+  .wand,
+  .planken a,
+  .platen .infoknop {
+    background-image: none;
+  }
+  .planken a,
+  .infoknop,
+  .buren a,
+  .zoekveld,
+  .cijfers li > a,
+  .cijfers li:not(:has(a)),
+  .letters a,
+  .az a,
+  .sector-letter,
+  .zoek-vak .zoek-soorten button,
+  .zoek-vak .recent button {
+    border: 1px solid ButtonText;
+  }
+  .planken a:hover,
+  .infoknop:hover,
+  .buren a:hover,
+  .az a:hover,
+  .letters a:hover {
+    background: Highlight;
+    color: HighlightText;
+  }
+  a[aria-current],
+  .balk .menu > a[aria-current],
+  .letters a[aria-current],
+  .zoek-vak .zoek-soorten button[aria-pressed='true'] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+  :focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
   }
 }

@@ -134,6 +134,7 @@ export const TEKSTEN = {
   coordinaten: { nl: 'Coördinaten', en: 'Coordinates', fr: 'Coordonnées' },
   toonOpKaart: { nl: 'Toon op de kaart', en: 'Show on the map', fr: 'Voir sur la carte' },
   inDeBuurt: { nl: 'In de buurt', en: 'Nearby', fr: 'À proximité' },
+  meerZoalsDit: { nl: 'Meer zoals dit', en: 'More like this', fr: 'Plus de positions comme celle-ci' },
   kopieer: { nl: 'Kopiëren', en: 'Copy', fr: 'Copier' },
   kopieerCoordinaten: { nl: 'Coördinaten kopiëren', en: 'Copy coordinates', fr: 'Copier les coordonnées' },
   gekopieerd: { nl: 'Gekopieerd', en: 'Copied', fr: 'Copié' },
@@ -249,6 +250,39 @@ export const TEKSTEN = {
     fr: 'Il n’y a pas encore de positions avec un emplacement sur le site.',
   },
   foto: { nl: 'Foto', en: 'Photo', fr: 'Photo' },
+  // Het soort treffer in het zoekvenster, voor wat geen positie is.
+  soortTroep: { nl: 'Troep', en: 'Unit', fr: 'Troupe' },
+  soortBegrip: { nl: 'Begrip', en: 'Term', fr: 'Terme' },
+  posities: { nl: 'Posities', en: 'Positions', fr: 'Positions' },
+  positiesBeschrijving: {
+    nl: 'Alle Stützpunkte en Widerstandsnester op naam, van A tot Z.',
+    en: 'All Stützpunkte and Widerstandsnester by name, from A to Z.',
+    fr: 'Tous les Stützpunkte et Widerstandsnester par nom, de A à Z.',
+  },
+  positiesOnder: {
+    nl: (n) => `Alle ${n} Stützpunkte en Widerstandsnester op naam, van A tot Z.`,
+    en: (n) => `All ${n} Stützpunkte and Widerstandsnester by name, from A to Z.`,
+    fr: (n) => `Les ${n} Stützpunkte et Widerstandsnester par nom, de A à Z.`,
+  },
+  // Onder een eenheid met posities: hoeveel er zijn, en hoeveel daarvan foto's hebben.
+  positieTelling: {
+    nl: (n, m) => `${n} ${n === 1 ? 'positie' : 'posities'}${m ? `, ${m} met ${m === 1 ? 'foto' : 'foto’s'}` : ''}`,
+    en: (n, m) => `${n} ${n === 1 ? 'position' : 'positions'}${m ? `, ${m} with ${m === 1 ? 'photo' : 'photos'}` : ''}`,
+    fr: (n, m) => `${n} position${n === 1 ? '' : 's'}${m ? `, ${m} avec ${m === 1 ? 'photo' : 'photos'}` : ''}`,
+  },
+  // Bij de kaartjes naar de vorige en volgende eenheid: de plaats in de rij.
+  nummerVan: {
+    nl: (n, totaal) => `${n} van ${totaal}`,
+    en: (n, totaal) => `${n} of ${totaal}`,
+    fr: (n, totaal) => `${n} sur ${totaal}`,
+  },
+  plekGraden: { nl: 'Toon in graden, minuten en seconden', en: 'Show as degrees, minutes and seconds', fr: 'Afficher en degrés, minutes et secondes' },
+  plekDecimaal: { nl: 'Toon als decimale getallen', en: 'Show as decimal numbers', fr: 'Afficher en nombres décimaux' },
+  // Het zoekvenster: de soorten treffers als filter, en hoeveel er zijn.
+  zoekAlles: { nl: 'Alles', en: 'All', fr: 'Tout' },
+  zoekSoort: { nl: 'Soort treffer', en: 'Kind of result', fr: 'Type de résultat' },
+  zoekAantalEen: { nl: '1 resultaat', en: '1 result', fr: '1 résultat' },
+  zoekAantalMeer: { nl: '{n} resultaten', en: '{n} results', fr: '{n} résultats' },
   zoekRecent: { nl: 'Recent gezocht', en: 'Recent searches', fr: 'Recherches récentes' },
   zoekWissen: { nl: 'Wissen', en: 'Clear', fr: 'Effacer' },
   zoekBekeken: { nl: 'Laatst bekeken', en: 'Recently viewed', fr: 'Consultés récemment' },

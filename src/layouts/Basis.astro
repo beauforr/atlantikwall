@@ -19,11 +19,12 @@ import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import logo from '../assets/logo-donker.png';
 import Vergroot from '../components/Vergroot.astro';
+import Voet from '../components/Voet.astro';
 import Zoeken from '../components/Zoeken.astro';
 import { TAALSCRIPT } from '../lib/taalkeuze.mjs';
 import { STANDAARDTAAL, TALEN, vertaald } from '../lib/talen.mjs';
 import { url, link } from '../lib/url';
-import { bouwmoment, locale, vertaler } from '../lib/vertalingen.mjs';
+import { locale, vertaler } from '../lib/vertalingen.mjs';
 
 interface Props {
   taal: string;
@@ -37,10 +38,10 @@ interface Props {
   /** Eén niveau hoger. Zonder dit staat de naam van de site in de balk. */
   omhoog?: { titel: string; href: string };
   /** Welk menu-item bij deze pagina hoort. */
-  huidig?: 'kaart' | 'bunkertypes' | 'troepen' | 'begrippen' | 'afkortingen';
+  huidig?: 'kaart' | 'bunkertypes' | 'troepen' | 'begrippen' | 'afkortingen' | 'posities';
   /** Pad van het deelbeeld onder /deel/; zonder dit het beeld van de startpagina. */
   deel?: string;
-  /** Geen voettekst, voor de kaart die het hele venster vult. */
+  /** Geen voet (platen en strand), voor de kaart die het hele venster vult. */
   zonderVoet?: boolean;
   /** Niet opnemen in zoekmachines. */
   verborgen?: boolean;
@@ -54,8 +55,7 @@ const siteTitel = vertaald(start, 'titel', taal)!.tekst;
 const volledig = (p: string) => new URL(p, Astro.site ?? Astro.url).href;
 const thuis = link('/', taal);
 const deelbeeld = deel ?? (taal === STANDAARDTAAL ? 'start' : `${taal}/start`);
-const bijgewerkt = bouwmoment(taal);
-// De naslagpagina's: in de balk, en onderaan elke pagina.
+// De naslagpagina's: in de balk (en onderaan elke pagina, als platen: Voet.astro).
 const naslag = (['bunkertypes', 'troepen', 'begrippen', 'afkortingen'] as const).map((sleutel) => ({
   naam: t(sleutel),
   href: link(`/${sleutel}/`, taal),
@@ -168,6 +168,8 @@ const talen = TALEN.map((tl) => ({ taal: tl, naam: vertaler(tl)('taalnaam'), hre
         <a href={`${thuis}#indeling`} data-zoek aria-label={t('zoeken')} aria-keyshortcuts="/">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l4 4M7 12A5 5 0 107 2a5 5 0 000 10z"></path></svg>
           <span class="smal-weg">{t('zoeken')}</span>
+          {/* De sneltoets, enkel waar er een toetsenbord is en de balk breed genoeg is (site.css). */}
+          <kbd aria-hidden="true">/</kbd>
         </a>
         <a href={link('/kaart/', taal)} aria-current={huidig === 'kaart' ? 'page' : undefined}>{t('kaart')}</a>
         {/* Breed: alles naast elkaar. Smaller: dezelfde links in het menu "Meer". */}
@@ -199,18 +201,7 @@ const talen = TALEN.map((tl) => ({ taal: tl, naam: vertaler(tl)('taalnaam'), hre
     </nav>
     <slot />
     {
-      !zonderVoet && (
-        <footer class="voet">
-          <nav aria-label={t('naslag')}>
-            {naslag.map((n) => <a href={n.href}>{n.naam}</a>)}
-          </nav>
-          <p>
-            {t('bijgewerkt', bijgewerkt)}
-            {/* Het adres staat niet in de HTML: bediening.ts zet het pas in de browser in elkaar. */}
-            <span class="contact" hidden> · <a data-contact>{t('contact')}</a></span>
-          </p>
-        </footer>
-      )
+      !zonderVoet && <Voet taal={taal} huidig={huidig} />
     }
     <nav class="inhoudstafel" aria-label={t('opDezePagina')} data-fotos-label={t('fotos')} data-beschrijving-label={t('beschrijving')} hidden>
       <p aria-hidden="true">{t('opDezePagina')}</p>

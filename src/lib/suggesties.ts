@@ -5,6 +5,7 @@ interface Treffer {
   href: string;
   titel: string;
   gebied?: string;
+  soort?: string;
   pad?: string;
 }
 /** Zoveel suggesties toont de 404-pagina. */
@@ -28,11 +29,14 @@ export async function startSuggesties(blok: HTMLElement) {
   if (!delen.length) return;
 
   let alles: Treffer[];
+  // Waar een eenheid onder hangt, voor de naam die vaker voorkomt (KVA B staat bij elke AOK).
+  const titelVan = new Map<string, string>();
   try {
     const antwoord = await fetch(talen[taal].bron);
     if (!antwoord.ok) return;
     const bron = (await antwoord.json()) as { eenheden: Treffer[]; types: Treffer[]; troepen: Treffer[] };
     alles = [...bron.eenheden, ...bron.types, ...bron.troepen];
+    for (const e of bron.eenheden) if (e.pad) titelVan.set(e.pad, e.titel);
   } catch {
     return;
   }
@@ -80,11 +84,19 @@ export async function startSuggesties(blok: HTMLElement) {
   const kop = blok.querySelector('h2')!;
   kop.textContent = talen[taal].kop;
   kop.lang = taal;
-  blok.querySelector('ul')!.replaceChildren(...gevonden.map(rij));
+  const route = (t: Treffer) => {
+    const delen = t.pad?.split('/') ?? [];
+    return delen
+      .slice(0, -1)
+      .map((_, n) => titelVan.get(delen.slice(0, n + 1).join('/')))
+      .filter(Boolean)
+      .join(' › ');
+  };
+  blok.querySelector('ul')!.replaceChildren(...gevonden.map((t) => rij(t, route(t))));
   blok.hidden = false;
 }
 
-function rij(t: Treffer) {
+function rij(t: Treffer, route: string) {
   const li = document.createElement('li');
   const a = document.createElement('a');
   a.href = t.href;
@@ -97,10 +109,11 @@ function rij(t: Treffer) {
   duits.textContent = t.titel;
   naam.append(duits);
   tekst.append(naam);
-  if (t.gebied) {
+  const regel = [t.soort, t.gebied, route].filter(Boolean).join(' · ');
+  if (regel) {
     const onder = document.createElement('span');
     onder.className = 'plank-onder';
-    onder.textContent = t.gebied;
+    onder.textContent = regel;
     tekst.append(onder);
   }
   a.append(tekst);

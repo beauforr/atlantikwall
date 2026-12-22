@@ -1,5 +1,5 @@
 import { getEntry } from 'astro:content';
-import { eenheidHref, laadBoom, voorouders } from './boom';
+import { eenheidHref, laadBoom, volleNaam, voorouders } from './boom';
 import { verklein } from './fotos';
 import { toegevoegdOp } from './geschiedenis.mjs';
 import { vertaald } from './talen.mjs';
@@ -52,7 +52,7 @@ export async function maakFeed(taal: string, site: URL) {
         .filter(Boolean)
         .join('');
       return `<item>
-<title>${xml(e.titel)}</title>
+<title>${xml(volleNaam(e))}</title>
 <link>${xml(adres)}</link>
 <guid isPermaLink="true">${xml(adres)}</guid>
 <pubDate>${new Date(datums.get(e.pad)!).toUTCString()}</pubDate>

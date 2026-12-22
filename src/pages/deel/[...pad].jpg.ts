@@ -30,7 +30,7 @@ export const getStaticPaths = (async () => {
         beeld(`${voor}${e.pad}/${INFOPAGINA}`, {
           titel: t('bezettendeTroepen'),
           boven: e.titel,
-          onder: e.gebied,
+          onder: e.plek,
           foto: e.infopagina.fotos[0]?.foto,
           treden: Math.min(voorouders(e).length + 3, 5),
         }),
@@ -53,7 +53,7 @@ export const getStaticPaths = (async () => {
       beeld(e.pad, {
         titel: e.titel,
         boven: uitleg[e.type],
-        onder: e.gebied,
+        onder: e.plek,
         foto: e.fotos[0]?.foto,
         treden: Math.min(voorouders(e).length + 2, 5),
       }),

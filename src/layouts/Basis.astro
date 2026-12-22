@@ -6,15 +6,9 @@ import '@fontsource/barlow-condensed/latin-600.css';
 import '@fontsource/barlow-condensed/latin-ext-600.css';
 import '@fontsource/big-shoulders-stencil/latin-700.css';
 import '@fontsource/big-shoulders-stencil/latin-ext-700.css';
-import '../styles/site.css';
-// Losse onderdelen van de vormgeving, elk in een eigen bestand: wie er een niet wil, haalt de regel weg.
-import '../styles/wapensilhouet.css';
-import '../styles/kogelinslagen.css';
-import '../styles/verduisteringslamp.css';
-import '../styles/sjabloonverf.css';
-import '../styles/stempel.css';
-import '../styles/ontwikkelen.css';
-import '../styles/plankbeweging.css';
+import '../styles/basis.css';
+import letterTekst from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
+import letterTitel from '@fontsource/big-shoulders-stencil/files/big-shoulders-stencil-latin-700-normal.woff2?url';
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import logo from '../assets/logo-donker.png';
@@ -41,12 +35,16 @@ interface Props {
   huidig?: 'kaart' | 'bunkertypes' | 'troepen' | 'begrippen' | 'afkortingen' | 'posities';
   /** Pad van het deelbeeld onder /deel/; zonder dit het beeld van de startpagina. */
   deel?: string;
+  /** De weg naar deze pagina, met de pagina zelf achteraan: zo tonen zoekmachines ze. */
+  kruimels?: { naam: string; href: string }[];
+  /** Een positie met een locatie: naam en coördinaten, voor zoekmachines. */
+  plaats?: { naam: string; lat: number; lng: number };
   /** Geen voet (platen en strand), voor de kaart die het hele venster vult. */
   zonderVoet?: boolean;
   /** Niet opnemen in zoekmachines. */
   verborgen?: boolean;
 }
-const { taal, pad, titel, beschrijving, omhoog, huidig, deel, zonderVoet, verborgen } = Astro.props;
+const { taal, pad, titel, beschrijving, omhoog, huidig, deel, zonderVoet, verborgen, kruimels, plaats } = Astro.props;
 const t = vertaler(taal);
 const start = (await getEntry('startpagina', 'startpagina'))!.data;
 const siteTitel = vertaald(start, 'titel', taal)!.tekst;
@@ -56,11 +54,30 @@ const volledig = (p: string) => new URL(p, Astro.site ?? Astro.url).href;
 const thuis = link('/', taal);
 const deelbeeld = deel ?? (taal === STANDAARDTAAL ? 'start' : `${taal}/start`);
 // De naslagpagina's: in de balk (en onderaan elke pagina, als platen: Voet.astro).
-const naslag = (['bunkertypes', 'troepen', 'begrippen', 'afkortingen'] as const).map((sleutel) => ({
+const naslag = (['posities', 'bunkertypes', 'troepen', 'begrippen', 'afkortingen'] as const).map((sleutel) => ({
   naam: t(sleutel),
   href: link(`/${sleutel}/`, taal),
   huidig: huidig === sleutel,
 }));
+// Gegevens voor zoekmachines (schema.org). "<" gecodeerd: zo kan een naam het script nooit afsluiten.
+const schemaOrg = [
+  pad === '/' && { '@type': 'WebSite', name: siteTitel, url: volledig(thuis), inLanguage: taal },
+  kruimels && {
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ naam: t('start'), href: thuis }, ...kruimels].map((k, n) => ({
+      '@type': 'ListItem',
+      position: n + 1,
+      name: k.naam,
+      item: volledig(k.href),
+    })),
+  },
+  plaats && {
+    '@type': 'LandmarksOrHistoricalBuildings',
+    name: plaats.naam,
+    url: volledig(Astro.url.pathname),
+    geo: { '@type': 'GeoCoordinates', latitude: plaats.lat, longitude: plaats.lng },
+  },
+].filter(Boolean);
 const talen = TALEN.map((tl) => ({ taal: tl, naam: vertaler(tl)('taalnaam'), href: pad && link(pad, tl) }));
 ---
 
@@ -102,6 +119,17 @@ const talen = TALEN.map((tl) => ({ taal: tl, naam: vertaler(tl)('taalnaam'), hre
     {/* Feedlezers vinden zo de nieuwste eenheden (src/lib/feed.ts). */}
     <link rel="alternate" type="application/rss+xml" title={`${siteTitel} – ${t('recent')}`} href={link('/rss.xml', taal)} />
     <meta name="color-scheme" content="light dark" />
+    {/* De letter van de titel en van de tekst meteen ophalen, niet pas als de opmaak binnen is. */}
+    {[letterTitel, letterTekst].map((l) => <link rel="preload" as="font" type="font/woff2" href={l} crossorigin />)}
+    {
+      schemaOrg.length > 0 && !verborgen && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': schemaOrg }).replaceAll('<', '\\u003c')}
+        />
+      )
+    }
     {/* De SVG bevat een lichte en een donkere versie; zie scripts/maak-logo.mjs. */}
     <link rel="icon" href={url('/favicon-32.png')} sizes="32x32" type="image/png" />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
@@ -131,7 +159,7 @@ const talen = TALEN.map((tl) => ({ taal: tl, naam: vertaler(tl)('taalnaam'), hre
         {
           pad && (
             <details class="taalkeuze">
-              <summary aria-label={`${t('taal')}: ${t('taalnaam')}`}>
+              <summary aria-label={`${taal.toUpperCase()}, ${t('taal')}: ${t('taalnaam')}`}>
                 <span aria-hidden="true">{taal.toUpperCase()}</span>
               </summary>
               <ul>
@@ -171,7 +199,7 @@ const talen = TALEN.map((tl) => ({ taal: tl, naam: vertaler(tl)('taalnaam'), hre
           {/* De sneltoets, enkel waar er een toetsenbord is en de balk breed genoeg is (site.css). */}
           <kbd aria-hidden="true">/</kbd>
         </a>
-        <a href={link('/kaart/', taal)} aria-current={huidig === 'kaart' ? 'page' : undefined}>{t('kaart')}</a>
+        <a class="kaartlink" href={link('/kaart/', taal)} aria-current={huidig === 'kaart' ? 'page' : undefined}>{t('kaart')}</a>
         {/* Breed: alles naast elkaar. Smaller: dezelfde links in het menu "Meer". */}
         {
           naslag.map((n) => (
@@ -215,10 +243,38 @@ const talen = TALEN.map((tl) => ({ taal: tl, naam: vertaler(tl)('taalnaam'), hre
       </svg>
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M3 8l5-5 5 5"></path></svg>
     </a>
-    {/* Op een telefoon: zoeken onderaan, onder de duim (site.css). Breder staat het enkel in de balk. */}
-    <a class="zoek-duim" href={`${thuis}#indeling`} data-zoek aria-label={t('zoeken')}>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l4 4M7 12A5 5 0 107 2a5 5 0 000 10z"></path></svg>
-    </a>
+    {/* Op een telefoon: de vier belangrijkste plekken onder de duim (site.css). Breder staat alles in de balk. */}
+    <nav class="onderbalk" aria-label={t('snelmenu')}>
+      <a href={thuis} aria-current={pad === '/' ? 'page' : undefined}>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8L8 2l6.5 6M3.5 6.5V14h9V6.5"></path></svg>
+        {t('start')}
+      </a>
+      <a href={`${thuis}#indeling`} data-zoek>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l4 4M7 12A5 5 0 107 2a5 5 0 000 10z"></path></svg>
+        {t('zoeken')}
+      </a>
+      <a href={link('/kaart/', taal)} aria-current={huidig === 'kaart' ? 'page' : undefined}>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5a5 5 0 00-10 0C3 10.4 8 15 8 15zM8 8.5a2 2 0 100-4 2 2 0 000 4z"></path></svg>
+        {t('kaart')}
+      </a>
+      <details>
+        <summary class:list={{ huidig: naslag.some((n) => n.huidig) }}>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"></path></svg>
+          {t('menu')}
+        </summary>
+        <ul>
+          {
+            naslag.map((n) => (
+              <li>
+                <a href={n.href} aria-current={n.huidig ? 'page' : undefined}>
+                  {n.naam}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+    </nav>
     <Zoeken taal={taal} />
     <Vergroot taal={taal} />
     <script>

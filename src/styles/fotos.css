@@ -1,0 +1,435 @@
+/*
+ * Foto's. Zonder JavaScript: een eenvoudig rooster, elke foto in haar eigen vorm.
+ * Met JavaScript (.rijen, src/lib/fotoreeks.ts): rijen die precies de breedte vullen, zoals een
+ * fotoboek. Elke foto krijgt --r (breedte / hoogte), elke groep --s (som van --r) en --n (aantal).
+ * Een groep met één bijschrift blijft samen; ze groeit even hard als haar foto's samen.
+ */
+.fotos {
+  --rij: 11rem;
+  --tussen: 0.75rem;
+  display: grid;
+  gap: var(--r-5);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  align-items: start;
+}
+@media (width <= 40rem) {
+  .fotos {
+    --rij: 7.5rem;
+    --tussen: 0.5rem;
+  }
+}
+figure {
+  margin: 0;
+}
+.beelden {
+  display: grid;
+  gap: var(--tussen);
+}
+.fotos.rijen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r-4) var(--tussen);
+}
+/* De breedte van elke groep (--b) rekent fotoreeks.ts uit, per rij. */
+.rijen .fotogroep {
+  flex: none;
+  width: var(--b);
+  min-width: 0;
+}
+.rijen .beelden {
+  display: flex;
+}
+/* Groeien naar verhouding. Maal 1000: is de som van de groeifactoren kleiner dan 1 (één staande
+   foto, --r 0.42), dan deelt flexbox maar dat deel van de ruimte uit en wordt de foto te klein. */
+.rijen .beelden a {
+  flex: calc(var(--r) * 1000) 1 0;
+  min-width: 0;
+}
+.rijen .fotogroep img {
+  aspect-ratio: var(--r);
+}
+/*
+ * Een groep die op één rij te klein zou worden (altijd op een telefoon, zie fotoreeks.ts), loopt over
+ * meer rijen door. Elke foto krijgt dan haar eigen breedte (--fb); het bijschrift staat onder de hele groep.
+ */
+.rijen .meerrij .beelden {
+  flex-wrap: wrap;
+}
+.rijen .meerrij .beelden a {
+  flex: 0 0 var(--fb);
+}
+/* Verborgen tot "Alle foto's tonen", behalve wat de laatste rij aanvult (fotoreeks.ts). */
+.fotos.ingeklapt [data-later]:not([data-aanvulling]) {
+  display: none;
+}
+.fotos .meer {
+  flex: 1 0 100%;
+  justify-self: start;
+}
+.fotos .meer[hidden] {
+  display: none;
+}
+.beelden a {
+  box-shadow: var(--schaduw-1);
+  display: block;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  background: var(--zwart);
+  cursor: zoom-in;
+}
+/* Wie met #foto-12 binnenkomt, ziet waar die foto staat. */
+.beelden a:target {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.fotos.enkel .beelden a {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+.fotos img {
+  transition: scale 0.3s ease;
+}
+.beelden a:hover img {
+  scale: 1.03;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fotos img {
+    transition: none;
+  }
+}
+
+/* Een foto groot bekijken (src/lib/vergroot.ts) */
+.groot {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  /* Geen verduistering: de pagina blijft zichtbaar rond de foto. */
+  background: transparent;
+  color: var(--krijt);
+  /* Knijpen en slepen doet het script, niet de browser. */
+  touch-action: none;
+  overscroll-behavior: contain;
+  cursor: zoom-out;
+}
+.groot[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--r-4);
+}
+.groot::backdrop {
+  background: transparent;
+}
+.groot.ingezoomd {
+  cursor: grab;
+}
+.groot img {
+  display: block;
+  max-width: none;
+  border-radius: 0.6rem;
+  background: var(--inkt);
+  box-shadow: var(--schaduw-3);
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+.groot .bijschrift {
+  max-width: min(44rem, 92vw);
+  margin: 0;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.5rem;
+  /* Bijna dekkend en krijtwit: ook boven een lichte foto goed leesbaar. */
+  background: rgb(13 13 12 / 0.96);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), var(--schaduw-2);
+  color: var(--krijt);
+  font-size: var(--t-m);
+  line-height: 1.45;
+  text-align: center;
+  white-space: pre-line;
+  user-select: none;
+}
+.groot .bijschrift[hidden] {
+  display: none;
+}
+/* De vorige foto die vervaagt terwijl de volgende verschijnt (vervaag in vergroot.ts). */
+.groot img.spook {
+  position: fixed;
+  margin: 0;
+  pointer-events: none;
+}
+/*
+ * De strook met alle foto's van de reeks, onder de foto: de huidige omkaderd in signaalgeel. Ze
+ * schuift opzij met het wiel, een trackpad of de vinger.
+ */
+.groot .strook {
+  position: relative;
+  display: flex;
+  flex: none;
+  gap: 0.35rem;
+  max-width: min(60rem, 94vw);
+  height: 4.5rem;
+  padding: 0.35rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border-radius: 0.6rem;
+  background: rgb(13 13 12 / 0.8);
+  scrollbar-width: none;
+  touch-action: pan-x;
+  cursor: default;
+}
+.groot .strook[hidden] {
+  display: none;
+}
+.groot .strook button {
+  flex: none;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0.3rem;
+  background: var(--inkt) center / cover;
+  opacity: 0.55;
+  cursor: pointer;
+}
+.groot .strook img {
+  width: auto;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.3rem;
+  object-fit: cover;
+  background: none;
+  box-shadow: none;
+  will-change: auto;
+}
+.groot .strook button:hover,
+.groot .strook button[aria-current] {
+  opacity: 1;
+}
+.groot .strook button[aria-current] {
+  outline: 2px solid var(--signaal);
+  outline-offset: 1px;
+}
+.groot .strook button:focus-visible {
+  outline: 3px solid var(--signaal);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .groot .strook button {
+    transition: opacity 0.15s ease;
+  }
+}
+/* Op een lage telefoon in liggende stand: geen plaats voor de strook. */
+@media (height <= 30rem) {
+  .groot .strook {
+    display: none;
+  }
+}
+.groot .sluit {
+  position: absolute;
+  z-index: 1;
+  /* Onder de balk, zodat hij niet over het menu valt. */
+  top: calc(var(--balk) + 0.75rem);
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(13 13 12 / 0.85);
+  color: inherit;
+  cursor: pointer;
+}
+.groot .sluit:hover {
+  background: var(--zwart);
+}
+.groot .sluit:focus-visible {
+  outline-color: var(--signaal);
+}
+html:has(.groot[open]) {
+  overflow: hidden;
+}
+.fotos img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fotos.enkel {
+  justify-items: start;
+}
+.fotos.enkel img {
+  width: auto;
+  max-height: 80vh;
+  aspect-ratio: auto;
+}
+figcaption {
+  max-width: 44rem;
+  padding-top: 0.5rem;
+  /* Een bijschrift van meerdere regels blijft zo staan. */
+  white-space: pre-line;
+  font-size: var(--t-s);
+  line-height: 1.4;
+}
+
+/* Fotoviewer: bladeren en tellen */
+.groot .vorige,
+.groot .volgende {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-top: -1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(13 13 12 / 0.85);
+  color: inherit;
+  cursor: pointer;
+}
+.groot .vorige {
+  left: 0.75rem;
+}
+.groot .volgende {
+  right: 0.75rem;
+}
+.groot .vorige[hidden],
+.groot .volgende[hidden],
+.groot .teller[hidden] {
+  display: none;
+}
+.groot .vorige:disabled,
+.groot .volgende:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.groot .vorige:not(:disabled):hover,
+.groot .volgende:not(:disabled):hover {
+  background: var(--zwart);
+}
+.groot .vorige:focus-visible,
+.groot .volgende:focus-visible {
+  outline-color: var(--signaal);
+}
+/* Bij de laatste foto: door naar de volgende eenheid op hetzelfde niveau (vergroot.ts) */
+.groot .verder {
+  position: absolute;
+  z-index: 1;
+  right: 0.75rem;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  display: grid;
+  max-width: min(20rem, 60vw);
+  padding: 0.55rem 1rem;
+  border-radius: 0.6rem;
+  background: rgb(13 13 12 / 0.88);
+  box-shadow: var(--schaduw-2);
+  color: inherit;
+  text-align: right;
+  text-decoration: none;
+  cursor: pointer;
+}
+.groot .verder[hidden] {
+  display: none;
+}
+.groot .verder span {
+  color: #c9c7c0;
+  font-size: var(--t-s);
+}
+.groot .verder strong {
+  overflow: hidden;
+  font: 600 var(--t-l)/1.25 var(--smal);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.groot .verder:hover {
+  background: var(--zwart);
+}
+.groot .verder:hover strong {
+  color: var(--signaal);
+}
+.groot .verder:focus-visible {
+  outline-color: var(--signaal);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .groot .verder:not([hidden]) {
+    animation: verder-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+@keyframes verder-in {
+  from {
+    opacity: 0;
+    translate: 1.5rem 0;
+  }
+}
+/* Op een telefoon staan de pijlen onderaan in de hoeken: het kaartje komt ertussen. */
+@media (width <= 40rem) {
+  .groot .verder {
+    right: 4.5rem;
+    left: 4.5rem;
+    max-width: none;
+    text-align: center;
+  }
+}
+.groot .teller {
+  position: absolute;
+  top: calc(var(--balk) + 0.75rem);
+  left: 0.75rem;
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border-radius: 1rem;
+  background: rgb(13 13 12 / 0.85);
+  font: 600 var(--t-m)/1.25 var(--smal);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+/* De cijfers van de teller rollen bij het bladeren (rol in vergroot.ts): elk vak toont één regel. */
+.groot .teller .cijfer {
+  display: inline-block;
+  height: 1lh;
+  overflow: clip;
+  vertical-align: top;
+}
+.groot .teller .cijfer > span,
+.groot .teller .cijfer > span > span {
+  display: block;
+}
+/* Op een telefoon veeg je; de pijlen staan dan onderaan, uit de weg van de foto. */
+@media (width <= 40rem) {
+  .groot .vorige,
+  .groot .volgende {
+    top: auto;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Foto's die in beeld scrollen (zie startVerschijnen in bediening.ts). */
+  .fotos a.verschijnt {
+    opacity: 0;
+    translate: 0 0.75rem;
+    transition:
+      opacity 0.45s ease,
+      translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .fotos a.verschijnt.in {
+    opacity: 1;
+    translate: 0 0;
+  }
+  figcaption a {
+    transition: text-decoration-thickness 0.15s ease, text-decoration-color 0.15s ease;
+  }
+  figcaption a:hover {
+    text-decoration-thickness: 2px;
+  }
+}

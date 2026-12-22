@@ -1,0 +1,36 @@
+/* 404: wat er misschien bedoeld was */
+.suggesties h2 {
+  margin-top: 0;
+}
+.suggesties {
+  margin-bottom: 2rem;
+}
+
+/* 404: een zoeklicht zwaait over de muur en vindt de tekst */
+.zoeklicht .opening {
+  position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .zoeklicht .opening::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 9rem 7rem at var(--licht-x) 55%,
+      transparent 0 45%,
+      rgb(13 13 12 / 0.55) 70%,
+      rgb(13 13 12 / 0.88) 100%
+    );
+    animation: zwaai 7s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+}
+@keyframes zwaai {
+  from {
+    --licht-x: 8%;
+  }
+  to {
+    --licht-x: 92%;
+  }
+}

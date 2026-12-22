@@ -1,0 +1,249 @@
+.zoek {
+  width: min(42rem, 100vw - 2rem);
+  max-width: none;
+  /* Zo hoog als de lijst, tot aan de rand: bij een korte lijst krimpt het venster (zoeken.ts). Niet
+     auto: een modaal venster staat boven en onder vast en zou dan het hele scherm vullen. */
+  height: fit-content;
+  min-height: min(16rem, 100dvh - 2rem);
+  max-height: min(44rem, 100dvh - 2rem);
+  margin: 1rem auto;
+  padding: 0;
+  border: 2px solid var(--rand);
+  background: var(--pagina);
+  color: inherit;
+}
+.zoek[open] {
+  display: flex;
+  flex-direction: column;
+}
+.zoek::backdrop {
+  background: rgb(13 13 12 / 0.75);
+}
+.zoek form {
+  display: flex;
+  flex: none;
+  gap: var(--r-2);
+  padding: 0.5rem;
+  background: var(--zwart);
+}
+.zoek input {
+  flex: 1;
+  min-width: 0;
+  height: 3rem;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--vlak-hoog);
+  color: inherit;
+  font: inherit;
+}
+.zoek input::-webkit-search-cancel-button {
+  filter: grayscale(1) brightness(0.3);
+}
+.zoek form button {
+  padding: 0 0.9rem;
+  border: 0;
+  background: none;
+  color: var(--krijt);
+  font: 600 var(--t-l)/1 var(--smal);
+  cursor: pointer;
+}
+.zoek form button:hover {
+  background: #2c2b29;
+}
+.zoek form :focus-visible {
+  outline-color: var(--signaal);
+  box-shadow: none;
+}
+.zoek-vak {
+  /* Zo hoog als wat erin staat; bij te veel krimpt het vak en schuift het. */
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem 1rem 1.5rem;
+}
+.zoek-vak p {
+  margin: 0.75rem 0;
+}
+.zoek-vak ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.zoek-vak a {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.5rem;
+  font: 600 var(--t-l)/1.25 var(--smal);
+  text-decoration: none;
+}
+.zoek-vak a:hover,
+.zoek-vak a[aria-current] {
+  background: var(--nadruk);
+  color: var(--krijt);
+}
+.zoek-vak a span {
+  display: block;
+  font: 400 var(--t-s)/1.4 Barlow, sans-serif;
+}
+.resultaten li + li {
+  border-top: 1px solid var(--lijn-zacht);
+}
+.takken .takken {
+  margin-left: 1.3rem;
+  border-left: 2px solid var(--lijn-zacht);
+}
+.tak-rij {
+  display: flex;
+}
+.tak-rij button,
+.tak-rij i {
+  flex: none;
+  width: 2.75rem;
+}
+.tak-rij button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.tak-rij button:hover {
+  background: var(--vlak);
+}
+.tak-rij button[aria-expanded='true'] svg {
+  rotate: 90deg;
+}
+@media (width <= 40rem) {
+  .zoek {
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    border: 0;
+  }
+}
+
+/* Een treffer: een kleine foto of een teken, de naam, en eronder wat het is en waar het hangt. */
+.zoek-vak .resultaten a {
+  display: flex;
+  align-items: center;
+  gap: var(--r-3);
+}
+.zoek-vak .treffer-tekst {
+  flex: 1;
+  min-width: 0;
+}
+.zoek-vak .treffer-naam {
+  font: 600 var(--t-l)/1.25 var(--smal);
+}
+.zoek-vak .treffer-onder {
+  color: var(--zacht);
+}
+.zoek-vak a:is(:hover, [aria-current]) .treffer-onder {
+  color: inherit;
+}
+.zoek-vak .treffer-beeld {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.5rem;
+  height: 2.75rem;
+  background: var(--grijs-donker);
+  color: var(--krijt);
+  font: 700 var(--t-xs)/1 var(--sjabloon);
+  object-fit: cover;
+}
+.zoek-vak .treffer-beeld svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  stroke-width: 1.4;
+}
+/* Een bijschrift is een zin: gewone letters, geen smalle kop, en hoogstens twee regels. */
+.zoek-vak a[href*='#foto-'] .treffer-naam {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font: 400 var(--t-m)/1.35 Barlow, sans-serif;
+}
+/* Per soort een kop; ze blijft staan terwijl je door die soort schuift. */
+.zoek-groep + .zoek-groep {
+  margin-top: var(--r-5);
+}
+.zoek-groep h2 {
+  position: sticky;
+  top: -0.5rem;
+  z-index: 1;
+  margin: 0;
+  padding: var(--r-2) 0 var(--r-1);
+  border-bottom: 2px solid var(--rand);
+  background: var(--pagina);
+  font-size: var(--t-l);
+}
+.zoek-alles {
+  margin-top: var(--r-2);
+}
+
+/* Het aantal resultaten en de knoppen om één soort te kiezen (Posities, Troepen, ...) */
+.zoek-vak .zoek-teller {
+  margin: 0.25rem 0 0.4rem;
+  color: var(--zacht);
+  font-size: var(--t-s);
+}
+.zoek-vak .zoek-soorten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r-2);
+  margin-bottom: 0.5rem;
+}
+
+/* Zoeken: de gevonden letters, en de laatste zoekopdrachten */
+.zoek-vak mark {
+  background: var(--signaal);
+  color: var(--zwart);
+}
+.zoek-vak .recent {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--lijn-zacht);
+}
+.zoek-vak .recent p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0.25rem 0 0.5rem;
+  color: var(--zacht);
+  font-size: var(--t-s);
+}
+.zoek-vak .recent ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r-2);
+}
+/* Laatst bekeken: gewone regels zoals de treffers, geen knopjes */
+.zoek-vak .bekeken ul {
+  display: block;
+}
+/* Na een klik op een treffer licht de zoekterm even op op de nieuwe pagina (zoeken.ts) */
+::highlight(zoekterm) {
+  background-color: var(--signaal);
+  color: var(--zwart);
+}
+/* Het uitdoven: een highlight kan niet overgaan, dus een bleke tussenstap */
+::highlight(zoekterm-bleek) {
+  background-color: rgb(242 194 48 / 0.35);
+}
+.zoek-vak .recent .wis {
+  min-height: 2rem;
+  padding: 0 0.4rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: 400 var(--t-s)/1.25 Barlow, sans-serif;
+  text-decoration: underline;
+}

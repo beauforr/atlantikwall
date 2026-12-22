@@ -2,7 +2,7 @@
 import Schietgat from '../components/Schietgat.astro';
 import Tijdlijn from '../components/Tijdlijn.astro';
 import Basis from '../layouts/Basis.astro';
-import { laadBoom, troepen, troepHref } from '../lib/boom';
+import { laadBoom, troepen, troepHref, volleNaam } from '../lib/boom';
 import { link } from '../lib/url';
 import { vertaler } from '../lib/vertalingen.mjs';
 
@@ -50,7 +50,7 @@ const rijen = lijst.map((tr) => {
                       {tr.naam}
                     </span>
                     <span class="plank-onder" lang="de">
-                      {[...new Set(tr.vermeldingen.map((v) => v.positie.titel))].join(', ')}
+                      {[...new Set(tr.vermeldingen.map((v) => volleNaam(v.positie)))].join(', ')}
                     </span>
                   </span>
                   <svg viewBox="0 0 16 16" aria-hidden="true">

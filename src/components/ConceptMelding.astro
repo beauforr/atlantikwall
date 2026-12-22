@@ -1,0 +1,17 @@
+---
+import { conceptIn } from '../lib/talen.mjs';
+import { vertaler } from '../lib/vertalingen.mjs';
+
+/**
+ * Eén regel bovenaan een pagina waarop minstens één tekst een vertaling is die nog niet nagekeken is.
+ * Welke dat zijn, staat per tekst in het veld "concept" (in het CMS: "Nog na te kijken vertaling").
+ */
+interface Props {
+  /** Elke tekst op de pagina: het object waar ze in staat, en de naam van het veld. */
+  teksten: [object | undefined, string][];
+  taal: string;
+}
+const { teksten, taal } = Astro.props;
+---
+
+{conceptIn(teksten, taal) && <p class="conceptmelding">{vertaler(taal)('conceptMelding')}</p>}

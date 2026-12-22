@@ -1,7 +1,9 @@
 ---
+import '../styles/kaart.css';
 import Kaart from '../components/Kaart.astro';
 import Basis from '../layouts/Basis.astro';
 import { laadBoom, posities } from '../lib/boom';
+import { POSITIE_TYPES } from '../lib/schema.mjs';
 import { link } from '../lib/url';
 import { vertaler } from '../lib/vertalingen.mjs';
 
@@ -10,7 +12,8 @@ interface Props {
 }
 const { taal } = Astro.props;
 const t = vertaler(taal);
-const { wortels } = await laadBoom();
+const { wortels, alle } = await laadBoom();
+const totaal = alle.filter((e) => POSITIE_TYPES.includes(e.type)).length;
 const aantal = posities(wortels).length;
 ---
 
@@ -25,6 +28,14 @@ const aantal = posities(wortels).length;
 >
   <main id="inhoud" class="volle-kaart">
     <h1 class="onzichtbaar">{t('kaartTitel')}</h1>
+    {/* Zolang de meeste posities nog geen locatie hebben: zeggen dat de rest elders staat. */}
+    {
+      aantal < totaal && (
+        <p class="kaart-telling">
+          {aantal > 0 && t('kaartTelling', aantal, totaal)} <a href={link('/posities/', taal)}>{t('kaartAlle')}</a>
+        </p>
+      )
+    }
     {aantal ? <Kaart eenheden={wortels} titel={t('allePosities')} taal={taal} vol /> : <p class="leeg">{t('geenPosities')}</p>}
   </main>
 </Basis>

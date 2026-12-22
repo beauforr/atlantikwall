@@ -43,7 +43,7 @@ const blokken = await Promise.all(
         // Ongeveer zo breed als de foto in de rij komt (met wat ruimte om de rij te vullen).
         const sizes =
           fotos.length > 1
-            ? `(min-width: 40rem) ${Math.ceil(r * 18)}rem, min(100vw, ${Math.ceil(r * 12)}rem)`
+            ? `(min-width: 40rem) ${Math.ceil(r * 18)}rem, min(100vw, ${Math.ceil(r * 14)}rem)`
             : '(min-width: 64rem) 60rem, 100vw';
         // Het nummer vóór het wachten: zo blijft het in de volgorde van de foto's.
         const n = ++nr;
@@ -58,7 +58,6 @@ const blokken = await Promise.all(
       bijschrift: bijschrift && {
         taal: bijschrift.taal,
         html: koppel(escapeHtml(bijschrift.tekst), { niet }),
-        concept: bijschrift.concept,
       },
     };
   }),
@@ -97,17 +96,12 @@ const totaal = nr;
           {blok.bijschrift && (
             <figcaption>
               <span class="tekst" lang={blok.bijschrift.taal} set:html={blok.bijschrift.html} />
-              {blok.bijschrift.concept && (
-                <small class="concept" title={t('conceptUitleg')}>
-                  {t('concept')}
-                </small>
-              )}
             </figcaption>
           )}
         </figure>
       ))}
       {blokken.some((b) => b.later) && (
-        <button class="meer" type="button" hidden>
+        <button class="knop meer" type="button" hidden>
           {t('alleFotos', totaal)}
         </button>
       )}

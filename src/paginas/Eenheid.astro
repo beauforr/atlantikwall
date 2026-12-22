@@ -1,4 +1,6 @@
 ---
+import '../styles/eenheid.css';
+import ConceptMelding from '../components/ConceptMelding.astro';
 import Fotos from '../components/Fotos.astro';
 import Gegevens from '../components/Gegevens.astro';
 import Indeling from '../components/Indeling.astro';
@@ -12,10 +14,11 @@ import Basis from '../layouts/Basis.astro';
 import { begripHref } from '../lib/begrippen';
 import { verklein } from '../lib/fotos';
 import { gewijzigdOp } from '../lib/geschiedenis.mjs';
-import { buren, eenheidHref, heeftInfopagina, inDeBuurt, laadBoom, lijktOp, sectorKenteken, voorouders, type Eenheid } from '../lib/boom';
+import { buren, eenheidHref, heeftInfopagina, inDeBuurt, kaartZinvol, laadBoom, lijktOp, sectorKenteken, volleNaam, voorouders, type Eenheid } from '../lib/boom';
 import { toonAfstand } from '../lib/locatie.mjs';
 import { INFOPAGINA, POSITIE_TYPES } from '../lib/schema.mjs';
 import { vertaald } from '../lib/talen.mjs';
+import { eersteZin } from '../lib/tekst.mjs';
 import { uitleg } from '../lib/types.mjs';
 import { link } from '../lib/url';
 import { locale, vertaler } from '../lib/vertalingen.mjs';
@@ -52,7 +55,7 @@ const heeftInhoud = Boolean(
 );
 const uitlegHref = await begripHref(eenheid.type, taal);
 // Een positie in het terrein zonder foto's: een tekening in plaats van niets.
-const geenFotos = ['Stp.', 'WN', 'Batterie'].includes(eenheid.type) && !eenheid.fotos.length && !kinderen.length;
+const geenFotos = POSITIE_TYPES.includes(eenheid.type) && !eenheid.fotos.length && !kinderen.length;
 // Het blok met de beschrijving: ook om de tekening te tonen bij een positie zonder foto's.
 const toonBeschrijving = heeftInhoud || geenFotos;
 const gewijzigd = gewijzigdOp().get(eenheid.pad);
@@ -62,24 +65,41 @@ const afstandVan = new Map(dichtbij.map(({ eenheid: e, meter }) => [e.pad, toonA
 // Meer zoals dit: hetzelfde bunkertype elders, of hetzelfde soort in deze sector. De buurt staat al hierboven.
 const lijkt = lijktOp(eenheid, (await laadBoom()).alle, new Set(dichtbij.map((d) => d.eenheid.pad)));
 const gedeeldBij = new Map(lijkt.map((l) => [l.eenheid.pad, l.gedeeld.join(', ')]));
-// De KVA als tab aan de rand van de kop, in haar eigen kleur (zie .tab en [data-kleur] in site.css).
+// De KVA als tab aan de rand van de kop, in haar eigen kleur (zie .tab in eenheid.css en [data-kleur] in site.css).
 const sector = await sectorKenteken(eenheid);
 // De kernstrook: wat je in één oogopslag wilt weten, vóór de lijst en de beschrijving.
 const NIVEAU: Record<string, number> = { 'Goed bewaard': 4, Beschadigd: 3, Ruïne: 2, Verdwenen: 1 };
 const niveau = eenheid.toestand ? NIVEAU[eenheid.toestand] : undefined;
-// Een sprong naar de foto's, als er eerst nog een lijst of een tekst staat.
-const fotoSprong = eenheid.fotos.length > 0 && Boolean(tekst || kinderen.length);
-const heeftKern = Boolean(eenheid.toestand || eenheid.toegang || fotoSprong);
+const heeftKern = Boolean(eenheid.toestand || eenheid.toegang);
+const toonKaart = kaartZinvol([eenheid]);
+// De tabs bovenaan (startDelen in bediening.ts): enkel wat deze pagina heeft, en pas vanaf twee delen.
+const heeftInfo = Boolean(
+  tekst || eenheid.locatie || eenheid.bunkers.length || eenheid.bezetting.length || eenheid.bewapening.length,
+);
+const delen = [
+  kinderen.length > 0 && { anker: 'eenheden', naam: t('deelEenheden'), aantal: kinderen.length },
+  heeftInfo && toonBeschrijving && { anker: 'beschrijving', naam: t('deelInfo') },
+  eenheid.fotos.length > 0 && { anker: 'fotos', naam: t('fotos'), aantal: eenheid.fotos.length },
+  toonKaart && { anker: 'ligging', naam: t('ligging') },
+  dichtbij.length > 0 && { anker: 'in-de-buurt', naam: t('inDeBuurt') },
+  lijkt.length > 0 && { anker: 'vergelijkbaar', naam: t('deelVergelijkbaar') },
+].filter((d): d is { anker: string; naam: string; aantal?: number } => Boolean(d));
 const isLeeg = !heeftInhoud && !kinderen.length && !heeftInfopagina(eenheid) && !eenheid.locatie;
 ---
 
 <Basis
   taal={taal}
   pad={`/${eenheid.pad}/`}
-  titel={eenheid.titel}
-  beschrijving={[[uitleg[eenheid.type], eenheid.gebied].filter(Boolean).join(', '), boven.map((e) => e.titel).join(' › ')]
+  titel={volleNaam(eenheid)}
+  beschrijving={[
+    [uitleg[eenheid.type], eenheid.plek].filter(Boolean).join(', '),
+    boven.map((e) => e.titel).join(' › '),
+    eersteZin(tekst?.tekst),
+  ]
     .filter(Boolean)
     .join(' · ')}
+  kruimels={[...boven, eenheid].map((e) => ({ naam: volleNaam(e), href: eenheidHref(e, taal) }))}
+  plaats={eenheid.locatie && { naam: volleNaam(eenheid), ...eenheid.locatie }}
   deel={eenheid.pad}
   omhoog={ouder ? { titel: ouder.titel, href: eenheidHref(ouder, taal) } : { titel: t('overzicht'), href: link('/', taal) }}
 >
@@ -91,10 +111,33 @@ const isLeeg = !heeftInhoud && !kinderen.length && !heeftInfopagina(eenheid) && 
         {uitlegHref ? <a href={uitlegHref}>{uitleg[eenheid.type]}</a> : uitleg[eenheid.type]}
       </p>
       <h1 lang="de">{eenheid.titel}</h1>
-      {eenheid.gebied && <p>{eenheid.gebied}</p>}
+      {eenheid.plek && <p>{eenheid.plek}</p>}
     </Schietgat>
   </header>
   <main id="inhoud">
+    {
+      delen.length > 1 && (
+        <nav class="delen" aria-label={t('delenLabel')}>
+          <ul>
+            {delen.map((d) => (
+              <li>
+                <a href={`#${d.anker}`}>
+                  {d.naam} {d.aantal && <small>{d.aantal}</small>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+    <ConceptMelding
+      teksten={[
+        [eenheid, 'tekst'],
+        ...eenheid.bezetting.map((r) => [r, 'opmerking'] as [object, string]),
+        ...eenheid.fotos.map((f) => [f, 'bijschrift'] as [object, string]),
+      ]}
+      taal={taal}
+    />
     {
       heeftKern && (
         <dl class="kern" data-kleur={sector?.kleur}>
@@ -117,17 +160,6 @@ const isLeeg = !heeftInhoud && !kinderen.length && !heeftInfopagina(eenheid) && 
               <dd>{t.keuze(eenheid.toegang)}</dd>
             </div>
           )}
-          {fotoSprong && (
-            <div class="kern-fotos">
-              <dt>{t('fotos')}</dt>
-              <dd>
-                <a href="#fotos">
-                  {t('aantalFotos', eenheid.fotos.length)}
-                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8l5 5 5-5" /></svg>
-                </a>
-              </dd>
-            </div>
-          )}
         </dl>
       )
     }
@@ -145,13 +177,8 @@ const isLeeg = !heeftInhoud && !kinderen.length && !heeftInfopagina(eenheid) && 
     <div class:list={['inhoud', { naast: heeftInhoud && kinderen.length > 0 }]}>
       {
         kinderen.length > 0 && (
-          <section>
+          <section id="eenheden">
             <h2>{t('onderliggend')}</h2>
-            {heeftInhoud && kinderen.length > 3 && (
-              <a class="spring" href="#beschrijving">
-                {t('naarBeschrijving')}
-              </a>
-            )}
             <Lijst eenheden={kinderen} taal={taal} />
           </section>
         )
@@ -160,7 +187,7 @@ const isLeeg = !heeftInhoud && !kinderen.length && !heeftInfopagina(eenheid) && 
         toonBeschrijving && (
           <div id="beschrijving" class="beschrijving">
             <Gegevens eenheid={eenheid} taal={taal} />
-            {tekst && <Tekst markdown={tekst.tekst} taal={taal} lang={tekst.taal} concept={tekst.concept} niet={hier} />}
+            {tekst && <Tekst markdown={tekst.tekst} taal={taal} lang={tekst.taal} niet={hier} />}
             <Fotos fotos={eenheid.fotos} bij={eenheid.titel} taal={taal} niet={hier} id="fotos" />
             {geenFotos && (
               <div class="geen-fotos">
@@ -173,27 +200,29 @@ const isLeeg = !heeftInhoud && !kinderen.length && !heeftInfopagina(eenheid) && 
       }
     </div>
     {isLeeg && <p class="leeg">{t('leeg')}</p>}
-    <Kaart eenheden={[eenheid]} titel={kinderen.length ? t('positiesIn', eenheid.titel) : t('ligging')} taal={taal} />
+    {toonKaart && (
+      <Kaart id="ligging" eenheden={[eenheid]} titel={kinderen.length ? t('positiesIn', eenheid.titel) : t('ligging')} taal={taal} />
+    )}
     {
       dichtbij.length > 0 && (
-        <section class="in-de-buurt">
+        <section class="in-de-buurt" id="in-de-buurt">
           <h2>{t('inDeBuurt')}</h2>
           <Lijst
             eenheden={dichtbij.map((d) => d.eenheid)}
             taal={taal}
-            onder={(e) => [afstandVan.get(e.pad), e.gebied].filter(Boolean).join(' · ')}
+            onder={(e) => [afstandVan.get(e.pad), e.plek].filter(Boolean).join(' · ')}
           />
         </section>
       )
     }
     {
       lijkt.length > 0 && (
-        <section class="in-de-buurt lijkt-op">
+        <section class="in-de-buurt lijkt-op" id="vergelijkbaar">
           <h2>{t('meerZoalsDit')}</h2>
           <Lijst
             eenheden={lijkt.map((l) => l.eenheid)}
             taal={taal}
-            onder={(e) => [gedeeldBij.get(e.pad), e.gebied].filter(Boolean).join(' · ')}
+            onder={(e) => [gedeeldBij.get(e.pad), e.plek].filter(Boolean).join(' · ')}
           />
         </section>
       )

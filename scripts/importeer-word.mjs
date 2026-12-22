@@ -30,12 +30,20 @@ if (!bron || !doel || !uploadmap) {
   console.error('Gebruik: node scripts/importeer-word.mjs <bronmap> <doelmap> <uploadmap> [--overslaan "a.htm,b.htm"] [--vertalingen bestand.json] [--opnieuw]');
   process.exit(1);
 }
+if (!existsSync(bron)) {
+  console.error(`De bronmap "${bron}" bestaat niet. Zet namen met een spatie tussen aanhalingstekens.`);
+  process.exit(1);
+}
 const optie = (naam) => {
   const i = rest.indexOf(naam);
   return i >= 0 ? rest[i + 1] : undefined;
 };
 const overslaan = new Set((optie('--overslaan') ?? '').split(',').map((s) => s.trim()).filter(Boolean));
 const vertalingenPad = optie('--vertalingen');
+if (vertalingenPad && !existsSync(vertalingenPad)) {
+  console.error(`Het vertaalbestand "${vertalingenPad}" bestaat niet.`);
+  process.exit(1);
+}
 const vertalingen = vertalingenPad && existsSync(vertalingenPad) ? JSON.parse(readFileSync(vertalingenPad, 'utf8')) : {};
 const opnieuw = rest.includes('--opnieuw');
 const UPLOADS = `src/uploads/${uploadmap}`;
@@ -207,12 +215,12 @@ function titelVan(bestand, kop) {
     .replace(/\.htm$/i, '')
     .replace(/\.+$/, '')
     .replace(/^stp\.?\s+/i, 'Stp. ')
-    .replace(/^wn\.?\s+/i, 'Wn. ')
+    .replace(/^wn\.?\s+/i, 'WN ')
     .replace(/^zwn\s+/i, 'ZWn ');
   // De kop heeft de juiste schrijfwijze (umlauts), tenzij hij van een andere pagina overgenomen is.
   const k = kop && netjes(kop);
   if (k && /^(stp|wn|zwn)\b/i.test(k) && slugVan(k.replace(/Ã¼/g, 'u')).split('-').pop() === slugVan(uitNaam).split('-').pop())
-    return k;
+    return k.replace(/^wn\.?\s+/i, 'WN ');
   if (k && k !== uitNaam) meldingen.push(`${bestand}: kop "${k}" wijkt af van de bestandsnaam; titel "${uitNaam}" gebruikt`);
   return uitNaam;
 }
@@ -427,6 +435,10 @@ console.log(`\n${Object.keys(todo).length} teksten zonder volledige vertaling â†
 
 const perEmbleem = new Map();
 for (const e of emblemen) {
+  if (!existsSync(e.bestand)) {
+    meldingen.push(`embleem ${e.bestand} ontbreekt`);
+    continue;
+  }
   // Word hergebruikt soms de naam van een embleem voor een gewone foto (Stp. T24).
   const { width, height } = await sharp(e.bestand).metadata();
   if (Math.max(width, height) >= 100) continue;

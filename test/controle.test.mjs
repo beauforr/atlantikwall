@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import sharp from 'sharp';
 import { controleerInhoud } from '../src/lib/controle.mjs';
+import { schrijfWN } from '../src/lib/schema.mjs';
 
 let wortel;
 before(() => (wortel = mkdtempSync(join(tmpdir(), 'controle-'))));
@@ -163,7 +164,7 @@ const fout = {
   ],
   'locatie bij een hogere eenheid': [
     wn('titel: G\ntype: Stp. Gruppe\nlocatie: 51.4, 3.5'),
-    /enkel bij Stp. of WN/,
+    /enkel bij Stp., WN of Batterie/,
   ],
   'begrip zonder uitleg': [
     { 'src/content/begrippen.md': '---\nbegrippen:\n  - naam: Festung\n---\n' },
@@ -240,9 +241,80 @@ test('waarschuwt zonder te weigeren: kleine foto, enkel Frans, geen locatie, con
   );
   assert.deepEqual(await fouten(bestanden), []);
   const w = await waarschuwingen(bestanden);
-  assert.equal(w.length, 4, w.join('\n'));
+  assert.equal(w.length, 5, w.join('\n'));
   assert.match(w.join('\n'), /1 foto is kleiner dan 600 pixels/);
   assert.match(w.join('\n'), /enkel een Frans bijschrift/);
   assert.match(w.join('\n'), /geen locatie/);
+  assert.match(w.join('\n'), /1 positie zonder "Gemeente"/);
   assert.match(w.join('\n'), /1 conceptvertaling is nog niet nagekeken/);
+});
+
+/** Historische twijfels en dode links: altijd een waarschuwing, nooit een fout. */
+const kva = (kop) => ({ 'src/content/eenheden/aok/kva/index.md': `---\ntitel: KVA B\ntype: KVA\n${kop}\n---\n` });
+const stp = (kop, tekst = '', map = 'stp') => ({
+  [`src/content/eenheden/aok/kva/${map}/index.md`]: `---\ntitel: Stp. ${map}\ntype: Stp.\n${kop}\n---\n${tekst}`,
+});
+const bezet = (eenheid, van, meer = '') => `  - eenheid: ${eenheid}\n    van: ${van}\n${meer}`;
+const twijfels = {
+  'onderdeel vóór zijn divisie, via "Op de pagina van"': [
+    {
+      ...kva(`bezetting:\n${bezet('18. Luftwaffen-Feld-Division', '1944-06-01')}`),
+      ...stp(`bezetting:\n${bezet('III/18 Art. Abt.', '1943-01-01', "    paginas: ['18. Luftwaffen-Feld-Division']\n")}`),
+    },
+    /ligt hier vanaf 1943-01-01, maar haar divisie .* kwam volgens KVA B pas op 1944-06-01/,
+  ],
+  'Luftwaffenjäger-Regiment 35 vóór de 18. Luftwaffen-Feld-Division': [
+    {
+      ...kva(`bezetting:\n${bezet('18. Luftwaffen-Feld-Division', '1944-06-01')}`),
+      ...stp(`bezetting:\n${bezet('III./Luftwaffenjäger-Regiment 35', '1941-12-10')}`),
+    },
+    /Klopt de datum\?/,
+  ],
+  'jaar buiten de oorlog': [stp(`bezetting:\n${bezet('Inf. Rgt. 1', '1914-06-01')}`), /buiten de oorlog/],
+  'twee keer dezelfde regel': [
+    stp(`bezetting:\n${bezet('Inf. Rgt. 1', '1942-06-01')}${bezet('Inf. Regiment 1', '1942-06-01')}`),
+    /staat twee keer/,
+  ],
+  'troepen die op elkaar lijken': [
+    { ...stp(`bezetting:\n${bezet('12 Inf. Rgt.', '1942-06-01')}`), ...stp(`bezetting:\n${bezet('Inf. Rgt. 12', '1942-06-01')}`, '', 'twee') },
+    /lijken dezelfde eenheid/,
+  ],
+  'link naar een pagina die niet bestaat': [stp('', '[weg](/aok/kva/stp-weg/)'), /"\/aok\/kva\/stp-weg\/" in de tekst wijst naar/],
+};
+for (const [naam, [bestanden, melding]] of Object.entries(twijfels)) {
+  test(`waarschuwt zonder te weigeren: ${naam}`, async () => {
+    const alles = { ...kva(''), ...bestanden };
+    assert.deepEqual(await fouten(alles), []);
+    assert.match((await waarschuwingen(alles)).join('\n'), melding);
+  });
+}
+test('geen dode links: een andere taal, een anker, een bunkertype, een troep', async () => {
+  const w = await waarschuwingen({
+    ...kva(''),
+    ...stp(
+      `bunkers:\n  - type: R 621\nbezetting:\n${bezet('Inf. Rgt. 1', '1942-06-01')}`,
+      '[a](/en/aok/kva/) [b](/begrippen/#wn) [c](/bunkertypes/r621/) [d](/troepen/inf-rgt-1/) [e](/)',
+    ),
+  });
+  assert.doesNotMatch(w.join('\n'), /wijst naar/);
+});
+test('weigert een datum die niet bestaat, ook 30 februari', async () => {
+  const f = await fouten({ ...kva(''), ...stp(`bezetting:\n${bezet('Inf. Rgt. 1', '1944-02-30')}`) });
+  assert.match(f.join('\n'), /"Bezetting › nr. 1 › Van" is geen bestaande datum/);
+});
+test('"Wn." en "Wn" worden overal "WN"; andere woorden blijven zoals ze zijn', async () => {
+  const f = await fouten({
+    'src/content/eenheden/aok/een/index.md': '---\ntitel: Wn. Aster\ntype: WN\n---\n',
+    'src/content/eenheden/aok/twee/index.md': '---\ntitel: WN Aster\ntype: WN\n---\n',
+  });
+  assert.match(f.join('\n'), /de naam "WN Aster" bestaat al/);
+  assert.equal(schrijfWN('Tussen het Wn. a en het Wn.'), 'Tussen het WN a en het WN.');
+  assert.equal(schrijfWN('ZWn Berlin'), 'ZWn Berlin');
+});
+
+test('na een fout veld wordt de rest van het bestand toch nagekeken', async () => {
+  const f = await fouten(wn('titel: WN 1\ntype: WN\nlocatie: "51"\nfotos:\n  - foto: /uploads/weg.jpg\n    bijschrift: x'));
+  assert.equal(f.length, 2);
+  assert.match(f[0], /Locatie/);
+  assert.match(f[1], /weg\.jpg/);
 });

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { maakHtml } from '../src/lib/tekst.mjs';
+import { maakHtml, eersteZin } from '../src/lib/tekst.mjs';
 
 test('gevaarlijke HTML komt nooit op de site', () => {
   const html = maakHtml(
@@ -25,4 +25,9 @@ test('links naar andere sites krijgen rel, eigen links niet', () => {
   assert.match(maakHtml('[a](https://example.com)'), /rel="noopener noreferrer"/);
   assert.match(maakHtml('[a](//example.com)'), /rel="noopener noreferrer"/);
   assert.doesNotMatch(maakHtml('[a](/aok-15/)'), /rel=/);
+});
+
+test('eersteZin: gewone tekst zonder opmaak, afgebroken tussen twee woorden', () => {
+  assert.equal(eersteZin('Een **korte** tekst & meer.'), 'Een korte tekst & meer.');
+  assert.equal(eersteZin('Een zin, die te lang is', 10), 'Een zin…');
 });

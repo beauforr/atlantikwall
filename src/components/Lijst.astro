@@ -1,5 +1,5 @@
 ---
-import { eenheidHref, metOnderliggende, sectorKenteken, voorouders, voorproef, type Eenheid } from '../lib/boom';
+import { eenheidHref, isLeeg, metOnderliggende, sectorKenteken, volleNaam, voorouders, voorproef, type Eenheid } from '../lib/boom';
 import { verklein } from '../lib/fotos';
 import { isNieuw } from '../lib/geschiedenis.mjs';
 import { POSITIE_TYPES } from '../lib/schema.mjs';
@@ -21,11 +21,15 @@ const telling = (e: Eenheid) => {
   const posities = metOnderliggende(e.kinderen).filter((v) => POSITIE_TYPES.includes(v.type));
   return posities.length ? t('positieTelling', posities.length, posities.filter((v) => v.fotos.length).length) : '';
 };
+// Buiten haar plaats in de boom zegt "WN a" niets: dan hoort de naam erboven erbij.
+const dwars = Boolean(metRoute || onder);
 const rijen = await Promise.all(
   eenheden.map(async (e) => {
     const sector = await sectorKenteken(e);
+    const leeg = isLeeg(e);
     return {
-    titel: e.titel,
+    titel: dwars ? volleNaam(e) : e.titel,
+    leeg,
     pad: e.pad,
     href: eenheidHref(e, taal),
     nieuw: isNieuw(e.pad),
@@ -39,7 +43,7 @@ const rijen = await Promise.all(
         ? voorouders(e)
             .map((v) => v.titel)
             .join(' › ')
-        : [telling(e), e.gebied, voorproef(e)].filter(Boolean).join(' · ')),
+        : [leeg && t('nogLeeg'), telling(e), e.plek, voorproef(e)].filter(Boolean).join(' · ')),
     };
   }),
 );
@@ -54,7 +58,7 @@ const metBeelden = rijen.some((e) => e.beeld);
   {
     rijen.map((e) => (
       <li>
-        <a href={e.href} data-pad={e.pad} data-kleur={e.kleur}>
+        <a href={e.href} data-pad={e.pad} data-kleur={e.kleur} class:list={{ onbekend: e.leeg }}>
           {e.beeld ? (
             <span class="plank-beeld">
               <img src={e.beeld.src} alt="" width="88" height="88" loading="lazy" decoding="async" />

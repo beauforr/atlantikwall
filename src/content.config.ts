@@ -1,6 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { begrippenSchema, eenheidSchema, startpaginaSchema } from './lib/schema.mjs';
+import { begrippenSchema, bunkertypesSchema, eenheidSchema, startpaginaSchema } from './lib/schema.mjs';
 
 // De mappenstructuur is de hiërarchie: aok-15/kva-a1/index.md hoort onder aok-15/index.md.
 const eenheden = defineCollection({
@@ -22,4 +22,9 @@ const begrippen = defineCollection({
   schema: begrippenSchema,
 });
 
-export const collections = { eenheden, startpagina, begrippen };
+const bunkertypes = defineCollection({
+  loader: glob({ base: './src/content', pattern: 'bunkertypes.md' }),
+  schema: bunkertypesSchema,
+});
+
+export const collections = { eenheden, startpagina, begrippen, bunkertypes };

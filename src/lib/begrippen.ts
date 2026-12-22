@@ -1,6 +1,7 @@
 import { getEntry } from 'astro:content';
 import { eenheidHref, laadBoom } from './boom';
 import { maakKoppelaar } from './koppelingen.mjs';
+import { POSITIE_TYPES } from './schema.mjs';
 import { vertaald } from './talen.mjs';
 import { uitleg } from './types.mjs';
 import { link } from './url';
@@ -19,9 +20,6 @@ export async function begripHref(type: string, taal: string) {
   const b = (await laadBegrippen()).find((b) => b.naam === uitleg[type] || b.afkorting === type);
   return b && link(`/begrippen/#${b.anker}`, taal);
 }
-
-/** Posities die in teksten vermeld worden; enkel namen die maar één keer voorkomen. */
-const GENOEMD = ['Stp.', 'WN', 'Batterie'];
 
 const koppelaars = new Map<string, Promise<ReturnType<typeof maakKoppelaar>>>();
 
@@ -42,7 +40,8 @@ export function laadKoppelaar(taal: string) {
     const tellen = new Map<string, number>();
     for (const e of alle) tellen.set(e.titel.toLowerCase(), (tellen.get(e.titel.toLowerCase()) ?? 0) + 1);
     const posities = alle
-      .filter((e) => GENOEMD.includes(e.type) && tellen.get(e.titel.toLowerCase()) === 1 && e.titel.length > 5)
+      // Enkel namen die maar één keer voorkomen: anders is niet duidelijk welke bedoeld is.
+      .filter((e) => POSITIE_TYPES.includes(e.type) && tellen.get(e.titel.toLowerCase()) === 1 && e.titel.length > 5)
       .map((e) => ({ woorden: [e.titel], href: eenheidHref(e, taal) }));
     // Posities eerst: "StP. Blei" is de Stp. Blei, niet het begrip "Stp.".
     return maakKoppelaar([...posities, ...begrippen]);

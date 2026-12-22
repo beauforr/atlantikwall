@@ -1,0 +1,147 @@
+.bezetting {
+  display: grid;
+  gap: var(--r-3);
+}
+.bezet-groep.met-embleem {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: var(--r-4);
+  align-items: start;
+}
+.bezetting .embleem {
+  width: 3rem;
+  height: auto;
+}
+.bezetting ul,
+.vermeldingen {
+  display: grid;
+  gap: var(--r-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bezetting li,
+.vermeldingen li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--r-3);
+  align-items: baseline;
+}
+.bezetting .eenheid,
+.vermeldingen li > a {
+  font: 600 var(--t-l)/1.25 var(--smal);
+}
+.periode {
+  color: var(--zacht);
+  font-size: var(--t-s);
+}
+.bezetting .ook,
+.vermeldingen .ook {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--r-3);
+  font-size: var(--t-s);
+}
+.opmerking {
+  flex-basis: 100%;
+  font-size: var(--t-s);
+}
+main > .bezetting {
+  max-width: 44rem;
+}
+main > .bezetting .bezet-groep.met-embleem {
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  padding: 1rem;
+  background: var(--vlak);
+}
+main > .bezetting .embleem {
+  width: 4.5rem;
+}
+/* Op het grijze vlak is de gewone zachte kleur te licht om goed te lezen. */
+main > .bezetting .met-embleem .periode {
+  color: var(--tekst);
+}
+
+/* Tijdlijn: enkel de data van de site; zonder einddatum vervaagt de balk */
+.tijdlijn {
+  max-width: 52rem;
+}
+.tijdlijn-uitleg {
+  margin: -0.25rem 0 0.75rem;
+  color: var(--zacht);
+  font-size: var(--t-s);
+}
+.tijdlijn .verloop {
+  position: absolute;
+}
+.tijdlijn .vol {
+  stop-color: var(--tekst);
+  stop-opacity: 0.85;
+}
+.tijdlijn .leeg {
+  stop-color: var(--tekst);
+  stop-opacity: 0;
+}
+.tijdlijn ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tijdlijn li {
+  display: grid;
+  grid-template-columns: minmax(7rem, 14rem) minmax(0, 1fr);
+  gap: var(--r-3);
+  align-items: center;
+  border-top: 1px solid var(--lijn-zacht);
+}
+.tijdlijn li.as {
+  border-top: 0;
+}
+.tijdlijn .naam {
+  overflow: hidden;
+  padding: 0.2rem 0;
+  font: 600 var(--t-m)/1.25 var(--smal);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tijdlijn svg {
+  display: block;
+  overflow: visible;
+}
+.tijdlijn line {
+  stroke: var(--lijn-zacht);
+  stroke-width: 1;
+}
+.tijdlijn text {
+  fill: var(--zacht);
+  font: 400 var(--t-xs) Barlow, sans-serif;
+}
+.tijdlijn rect:not(.open) {
+  fill: var(--tekst);
+  fill-opacity: 0.85;
+}
+.zonder-datum {
+  margin: 0.6rem 0 0;
+  font-size: var(--t-s);
+}
+@media (width <= 34rem) {
+  .tijdlijn li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .tijdlijn li.as > span {
+    display: none;
+  }
+}
+
+/* De balken van een tijdlijn groeien open als ze in beeld komen (bediening.ts) */
+.tijdlijn rect {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+}
+.tijdlijn.wacht rect {
+  scale: 0 1;
+}
+.tijdlijn.groei rect {
+  transition: scale 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}

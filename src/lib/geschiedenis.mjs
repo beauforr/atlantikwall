@@ -4,6 +4,8 @@ const MAP = 'src/content/eenheden';
 const INDEX = new RegExp(`^${MAP}/(.+)/index\\.md$`);
 /** Zo lang heet een eenheid "nieuw" in de lijsten. */
 const NIEUW_DAGEN = 30;
+/** Kwamen er sindsdien meer bij dan dit, dan zegt "nieuw" niets meer en krijgt geen ervan het label. */
+const NIEUW_HOOGSTENS = 8;
 
 const git = (...args) =>
   execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
@@ -65,7 +67,8 @@ export const gewijzigdOp = () => geschiedenis().gewijzigd;
 
 /**
  * Kwam deze eenheid de laatste 30 dagen bij? Niet wat er op de allereerste dag in stond: dat is de
- * eerste versie van de site, niet iets nieuws.
+ * eerste versie van de site, niet iets nieuws. En ook niet wat met een hele lading tegelijk kwam (een
+ * import van tientallen posities): als bijna alles nieuw heet, valt er niets meer op.
  */
 export function isNieuw(pad, nu = new Date()) {
   const { toegevoegd } = geschiedenis();
@@ -73,5 +76,7 @@ export function isNieuw(pad, nu = new Date()) {
   if (!datum) return false;
   const eerste = [...toegevoegd.values()].reduce((a, b) => (a < b ? a : b));
   if (datum.slice(0, 10) === eerste.slice(0, 10)) return false;
-  return nu.getTime() - new Date(datum).getTime() < NIEUW_DAGEN * 24 * 60 * 60 * 1000;
+  if (nu.getTime() - new Date(datum).getTime() >= NIEUW_DAGEN * 24 * 60 * 60 * 1000) return false;
+  const sindsdien = [...toegevoegd.values()].filter((d) => d.slice(0, 10) >= datum.slice(0, 10)).length;
+  return sindsdien <= NIEUW_HOOGSTENS;
 }

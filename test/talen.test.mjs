@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { AFKORTINGEN } from '../src/lib/afkortingen.mjs';
-import { bijschriften, kiesTaal, TALEN, vertaald } from '../src/lib/talen.mjs';
-import { toegangen, toestanden } from '../src/lib/types.mjs';
+import { bijschriften, conceptIn, kiesTaal, TALEN, vertaald } from '../src/lib/talen.mjs';
+import { kenmerken, toegangen, toestanden } from '../src/lib/types.mjs';
 import { KAART, KEUZES, TEKSTEN, vertaler } from '../src/lib/vertalingen.mjs';
 
 test('de gekozen taal als die er is', () => {
@@ -33,6 +33,13 @@ test('vertaald: de tekst, de taal waarin ze staat, en of het een concept is', ()
   assert.equal(vertaald({}, 'bijschrift', 'nl'), undefined);
 });
 
+test('conceptIn: enkel een concept dat de bezoeker in zijn taal ziet, telt', () => {
+  const foto = { bijschrift: 'Ingang', bijschrift_en: 'Entrance', concept: ['bijschrift'] };
+  assert.ok(conceptIn([[undefined, 'tekst'], [foto, 'bijschrift']], 'nl'));
+  assert.ok(!conceptIn([[foto, 'bijschrift']], 'en'));
+  assert.ok(!conceptIn([], 'nl'));
+});
+
 test('elke tekst van de site bestaat in elke taal', () => {
   for (const [sleutel, waarden] of Object.entries(TEKSTEN)) {
     for (const taal of TALEN) {
@@ -45,8 +52,9 @@ test('de kaart heeft dezelfde teksten in elke taal', () => {
   const sleutels = Object.keys(KAART.nl).sort();
   for (const taal of TALEN) assert.deepEqual(Object.keys(KAART[taal]).sort(), sleutels, taal);
 });
-test('elke keuze uit .pages.yml (toestand, toegang) is vertaald', () => {
-  for (const waarde of [...toestanden, ...toegangen]) {
+test('elke keuze uit .pages.yml (toestand, toegang, kenmerk) is vertaald', () => {
+  assert.ok(kenmerken.length);
+  for (const waarde of [...toestanden, ...toegangen, ...kenmerken]) {
     for (const taal of TALEN) assert.ok(KEUZES[waarde]?.[taal], `${waarde} in ${taal}`);
   }
 });

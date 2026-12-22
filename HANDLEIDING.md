@@ -32,6 +32,10 @@ Dit kan enkel bij een Stp., WN of Batterie.
 
 Op de telefoon kunt u in Google Maps op **Delen** tikken en de link in dat veld plakken.
 
+Vul ook **Gemeente** in, bv. *Bray-Dunes*. Bezoekers zoeken vaak op een plaatsnaam. Van bekende plaatsen vindt de site ook de naam in een andere taal: wie *Dunkerque* of *Dunkirk* zoekt, vindt ook *Duinkerke*.
+
+Zodra 10 posities op de kaart staan, verschijnt de kaart ook op de startpagina.
+
 ## Foto's toevoegen
 
 1. Open de eenheid en ga naar **Foto's**.
@@ -62,12 +66,12 @@ De site bestaat in het Nederlands, het Engels en het Frans. Bezoekers kiezen bov
 
 ### Conceptvertalingen
 
-Veel vertalingen zijn automatisch gemaakt en nog niet nagekeken. Ze staan in het vak **Nog na te kijken vertaling**, bij de foto of bij de eenheid. Op de site staat er dan een klein kadertje **conceptvertaling** naast.
+Veel vertalingen zijn automatisch gemaakt en nog niet nagekeken. Ze staan in het vak **Nog na te kijken vertaling**, bij de foto of bij de eenheid. Zolang er op een pagina zo een vertaling staat, toont de site daar bovenaan één melding.
 
 1. Lees de vertaling na en verbeter wat nodig is.
 2. Haal ze daarna weg uit **Nog na te kijken vertaling** (klik op het kruisje) en klik op **Save**.
 
-Het kadertje verdwijnt dan van de site.
+Is alles op een pagina nagekeken, dan verdwijnt de melding vanzelf.
 
 ## Bezetting en bewapening
 
@@ -79,6 +83,16 @@ Bij een Stp., WN of Batterie kunt u invullen welke troepen er lagen en welke wap
 - **Bewapening:** één regel per wapen, met het aantal. Schrijf het wapen zoals in de bron, bv. *sMg 34* of *7,5 cm Beutegeschütz (b)*. De site legt de afkortingen uit op de pagina **Afkortingen**.
 
 Heeft een KVA of AOK een **Bezetting**, dan krijgt ze een aparte pagina **Bezettende troepen**, met een tijdlijn van alle posities eronder.
+
+## Uitleg bij een bunkertype
+
+Elk bunkertype heeft vanzelf een pagina met alle plaatsen waar het voorkomt. Wilt u er uitleg bij zetten?
+
+1. Klik links op **Uitleg bij bunkertypes** en voeg een type toe, bv. *R621*.
+2. Vul in wat u weet: een beschrijving, kenmerken zoals de dikte van de muren, of een plattegrond. Alles mag leeg blijven.
+3. Klik op **Save**.
+
+Gebruik enkel een plattegrond die op de site mag staan, en vul de **Bron van de plattegrond** in.
 
 ## Iets aanpassen of verwijderen
 
@@ -100,8 +114,10 @@ Na het bewaren duurt het meestal enkele minuten. Onderaan elke pagina van de sit
 
 ## Wat staat waar?
 
+- **Vragen voor u:** wat op de site misschien niet klopt, met telkens een vraag. U kunt er enkel lezen: pas het zelf aan bij de eenheid, of stuur uw antwoord naar de beheerder.
 - **Eenheden:** alles van AOK tot WN, met foto's, bunkertypes en plaats op de kaart.
 - **Infopagina over de bezettende troepen:** een deel van het formulier van een AOK of KVA. Vult u het in, dan verschijnt er een aparte pagina.
 - **Bezetting en Bewapening:** in het formulier van elke eenheid, zie hierboven.
 - **Startpagina:** de titel en de inleiding van de site, in drie talen.
+- **Uitleg bij bunkertypes:** een beschrijving, kenmerken en een plattegrond per type.
 - **Begrippen:** de Duitse termen en hun uitleg, in drie talen. Bij **Ook geschreven als** zet u andere vormen, zoals een meervoud (*Tobruks*): ook die worden een link.

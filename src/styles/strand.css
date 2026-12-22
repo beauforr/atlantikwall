@@ -1,0 +1,760 @@
+/*
+ * Onderaan elke pagina, als laatste van de pagina: de zee met drie rijen golven die elk op hun
+ * eigen tempo aanrollen en deinen, branding die het strand op loopt en terugtrekt, en een duin met een
+ * R 612, prikkeldraad en helmgras. Een windvlaag buigt het gras en doet zand opstuiven.
+ * Een getekende SVG in de pagina zelf (Voet.astro): de kleuren komen uit deze variabelen, zodat het
+ * licht en donker klopt. Smal: de randen vallen weg, de kazemat blijft in beeld.
+ */
+.strand {
+  --zee-ver: light-dark(#b9c3c1, #232c2f);
+  --zee: light-dark(#9fb0af, #1e282b);
+  --zee-midden: light-dark(#97a8a8, #1c2629);
+  --zee-voor: light-dark(#8ea1a1, #1a2326);
+  --schuim: light-dark(#f4f3ee, #6d7a7b);
+  --nat: light-dark(#b9aa88, #2c2921);
+  --nat-donker: light-dark(#9d8e6b, #1f1d18);
+  --stuifzand: light-dark(#efe5c9, #6a6251);
+  --zand: light-dark(#d2c39f, #39342b);
+  --zand-ver: light-dark(#c3b28c, #322e26);
+  --zand-licht: light-dark(#ddd0ae, #413b31);
+  --zand-diep: light-dark(#b3a27e, #2a2620);
+  --schaduw: light-dark(#5b4e36, #000);
+  --beton-voor: light-dark(#a19f99, #5a5853);
+  --beton-zij: light-dark(#83817c, #464440);
+  --beton-dak: light-dark(#b9b7b1, #6a6863);
+  --beton-rand: light-dark(#acaaa4, #615f5a);
+  --beton-diep: light-dark(#6c6a65, #34332f);
+  --camo: light-dark(#8e8b6b, #4f4e3e);
+  --camo-donker: light-dark(#6c6656, #3a3832);
+  --helm: light-dark(#8a8a5e, #55573f);
+  --helm-licht: light-dark(#a8a677, #6d6f50);
+  --helm-donker: light-dark(#6f7049, #424430);
+  --roest: light-dark(#5e4c3c, #191614);
+  --nevel: light-dark(#f6f5f0, #7c898b);
+  /* Overdag doorzichtig: het zoeklicht brandt enkel in het donker. */
+  --bundel: light-dark(transparent, #f1e7c2);
+  --gloed: light-dark(#9a5d1e, #ffb04a);
+  /* Even hoog als een achtste van de breedte: dan is op elk breed scherm hetzelfde stuk te zien (van
+     de lucht tot het strand), en valt de kazemat op een breed scherm niet half weg. Smal geldt het
+     minimum en vallen de zijkanten weg. */
+  height: clamp(7rem, 12.5vw, 20rem);
+  /* Pas tekenen als ze in de buurt van het scherm komt: de tekening is zwaar en staat helemaal onderaan.
+     De hoogte staat vast, dus de pagina verspringt niet. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto clamp(7rem, 12.5vw, 20rem);
+  margin-top: var(--r-6);
+  overflow: clip;
+  /* Bovenaan vloeien zee en zoeklicht over in de pagina: een masker in de tekening zelf (strand-vervaging
+     in Voet.astro), zodat de kazemat er niet mee vervaagt. */
+  pointer-events: none;
+}
+.strand svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* De verre zee loopt via een nevel uit in de lucht (het verloop strand-horizon in Voet.astro). */
+.strand .zee-ver {
+  fill: url(#strand-horizon);
+}
+.strand .horizon-weg {
+  stop-color: var(--zee-ver);
+  stop-opacity: 0;
+}
+.strand .horizon-nevel {
+  stop-color: var(--zee-ver);
+  stop-opacity: 0.45;
+}
+.strand .horizon-zee {
+  stop-color: var(--zee-ver);
+}
+.strand .golven-achter {
+  fill: var(--zee);
+}
+.strand .golven-midden {
+  fill: var(--zee-midden);
+}
+.strand .golven-voor {
+  fill: var(--zee-voor);
+}
+/* Schuimkoppen: sikkeltjes op de kammen, elk anders (schuimkoppen in strand.mjs). Vooraan het helderst. */
+.strand .schuim {
+  fill: var(--schuim);
+  --vol: 0.55;
+  opacity: var(--vol);
+}
+.strand .schuim-midden {
+  --vol: 0.65;
+}
+.strand .schuim-voor {
+  --vol: 0.8;
+}
+.strand .nat {
+  fill: var(--nat);
+}
+/* Branding: in rust (zonder beweging) ligt het water halverwege, met een lijntje schuim en geen golf. */
+.strand .natspoor {
+  fill: var(--nat-donker);
+  opacity: 0.35;
+}
+.strand .water {
+  fill: url(#strand-water);
+}
+.strand .water-diep {
+  stop-color: var(--zee-voor);
+}
+.strand .water-dun {
+  stop-color: var(--zee-voor);
+  stop-opacity: 0.6;
+}
+.strand .schuimrand,
+.strand .schuimspoor,
+.strand .breker-kop {
+  fill: var(--schuim);
+}
+.strand .schuimspoor {
+  opacity: 0;
+}
+.strand .uitloop {
+  translate: 0 -4px;
+}
+.strand .breker {
+  opacity: 0;
+}
+.strand .breker-golf {
+  fill: var(--zee-midden);
+}
+.strand .stuifzand {
+  fill: url(#strand-stuifzand);
+  opacity: 0;
+}
+.strand .stuif-kern {
+  stop-color: var(--stuifzand);
+}
+.strand .stuif-rand {
+  stop-color: var(--stuifzand);
+  stop-opacity: 0;
+}
+.strand .duin-ver {
+  fill: url(#strand-duin-ver);
+}
+.strand .zand-ver {
+  stop-color: var(--zand-ver);
+}
+.strand .zand-diep {
+  stop-color: var(--zand-diep);
+}
+/* De R 612: links het licht op de vleugelmuur, rechts schaduw, het schietgat trapt naar binnen. */
+.strand .kazemat .vleugel,
+.strand .kazemat .dak {
+  fill: var(--beton-dak);
+}
+.strand .kazemat .voor {
+  fill: var(--beton-voor);
+}
+.strand .kazemat .zij,
+.strand .kazemat .trede {
+  fill: var(--beton-zij);
+}
+.strand .kazemat .dakrand {
+  fill: var(--beton-rand);
+}
+.strand .kazemat .onderdak {
+  fill: var(--beton-zij);
+  opacity: 0.75;
+}
+.strand .kazemat .trede-diep {
+  fill: var(--beton-diep);
+}
+.strand .kazemat .gat {
+  fill: var(--zwart);
+}
+.strand .kazemat .dorpel {
+  fill: none;
+  stroke: var(--beton-dak);
+  stroke-width: 1.5;
+}
+/* De naden van de bekisting: de planken staan nog in het beton. */
+.strand .kazemat .naden {
+  fill: none;
+  stroke: var(--beton-zij);
+  stroke-width: 0.8;
+  opacity: 0.45;
+}
+.strand .kazemat .camo {
+  fill: var(--camo);
+  opacity: 0.45;
+}
+.strand .kazemat .camo-donker {
+  fill: var(--camo-donker);
+  opacity: 0.4;
+}
+/* Regenstrepen onder het schietgat en de dakrand, zoals bij de echte bunkers (en de kop van deze pagina). */
+.strand .kazemat .vlek {
+  fill: none;
+  stroke: var(--roest);
+  stroke-width: 2;
+  opacity: 0.35;
+}
+/* Inslagen van granaatscherven. */
+.strand .kazemat .putten {
+  fill: none;
+  stroke: var(--beton-diep);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+/* Het voorste duin en het stuifzand: licht op de kam, naar onder het gewone zand. */
+.strand .stuif,
+.strand .duin {
+  fill: url(#strand-duin);
+}
+.strand .zand-licht {
+  stop-color: var(--zand-licht);
+}
+.strand .zand {
+  stop-color: var(--zand);
+}
+/* Waar de kazemat en het helmgras in het zand staan. */
+.strand .schaduw {
+  fill: url(#strand-schaduw);
+}
+.strand .schaduw-kern {
+  stop-color: var(--schaduw);
+  stop-opacity: 0.3;
+}
+.strand .schaduw-rand {
+  stop-color: var(--schaduw);
+  stop-opacity: 0;
+}
+.strand .windstoot {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+/* Een pol: gewone sprieten, een paar lichtere en dunnere, en brede bladen die doorbuigen en donkerder zijn. */
+.strand .helm {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.strand .spriet {
+  fill: none;
+  stroke: var(--helm);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.strand .spriet-licht {
+  stroke: var(--helm-licht);
+  stroke-width: 1.2;
+}
+.strand .blad {
+  fill: var(--helm-donker);
+}
+/* Lage nevel: zachte wolkjes die naar de rand wegvallen. */
+.strand .nevel-kern {
+  stop-color: var(--nevel);
+  stop-opacity: 0.7;
+}
+.strand .nevel-rand {
+  stop-color: var(--nevel);
+  stop-opacity: 0;
+}
+.strand .nevelbank {
+  fill: url(#strand-nevel);
+}
+.strand .nevel-1 {
+  translate: 330px 138px;
+}
+.strand .nevel-2 {
+  translate: 820px 133px;
+}
+.strand .nevel-3 {
+  translate: 1250px 141px;
+}
+/* Het zoeklicht draait om de lamp, achter het duin (het begin van de bundel). */
+.strand .zoeklicht {
+  rotate: 196deg;
+}
+/* Overdag is het licht doorzichtig, maar het zou wel elk beeld opnieuw berekend worden. */
+:root[data-thema='licht'] .strand .laag-lucht {
+  display: none;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-thema='donker']) .strand .laag-lucht {
+    display: none;
+  }
+}
+.strand .bundel {
+  fill: url(#strand-bundel);
+}
+.strand .bundel-halo {
+  opacity: 0.35;
+}
+.strand .bundel-lamp {
+  stop-color: var(--bundel);
+  stop-opacity: 0.2;
+}
+.strand .bundel-verte {
+  stop-color: var(--bundel);
+  stop-opacity: 0;
+}
+/* Een lampje diep in het schietgat: nooit fel genoeg om op een mondingsvuur te lijken. */
+.strand .kazemat .gloed {
+  fill: url(#strand-gloed);
+  opacity: 0.4;
+}
+.strand .gloed-kern {
+  stop-color: var(--gloed);
+  stop-opacity: 0.9;
+}
+.strand .gloed-rand {
+  stop-color: var(--gloed);
+  stop-opacity: 0;
+}
+.strand .kazemat .sjabloon {
+  font-family: var(--sjabloon);
+  font-size: 7.5px;
+  letter-spacing: 0.4px;
+  text-anchor: middle;
+  fill: var(--roest);
+  opacity: 0.35;
+}
+.strand .kazemat .kijker {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.strand .kazemat .buis {
+  fill: var(--beton-diep);
+}
+.strand .kazemat .lens {
+  fill: var(--schuim);
+  opacity: 0.6;
+}
+/* Op een telefoon valt alles met data-rand naast het beeld (Voet.astro): niet tekenen en niet
+   laten bewegen, dat scheelt rekenwerk. */
+@media (width <= 27rem) {
+  .strand [data-rand] {
+    display: none;
+  }
+}
+/* Prikkeldraad op palen, half onder het zand. */
+.strand .draad {
+  fill: none;
+  stroke: var(--roest);
+  stroke-linecap: round;
+}
+.strand .palen {
+  stroke-width: 1.8;
+  opacity: 0.8;
+}
+.strand .lijn,
+.strand .weerhaken {
+  stroke-width: 0.7;
+  opacity: 0.7;
+}
+/*
+ * Tempo, vertraging en uitslag zetten op het element zelf (startStrand in bediening.ts kiest ze per
+ * bezoek). Ze erven niet over: een rij golven geeft haar tempo niet door aan het schuim erin.
+ */
+@property --duur {
+  syntax: '*';
+  inherits: false;
+}
+@property --vertraging {
+  syntax: '*';
+  inherits: false;
+}
+@property --uitslag {
+  syntax: '*';
+  inherits: false;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Elke rij golven een andere golflengte en een ander tempo, dezelfde kant op en vooraan het snelst
+     (diepte): samen lopen ze bijna nooit gelijk. */
+  .strand .rol {
+    animation: aanrollen var(--duur, 40s) linear var(--vertraging, 0s) infinite;
+  }
+  .strand .rol-midden {
+    --duur: 33s;
+  }
+  .strand .rol-voor {
+    --duur: 24s;
+  }
+  .strand .deining {
+    animation: deinen var(--duur, 8s) ease-in-out var(--vertraging, 0s) infinite alternate;
+  }
+  .strand .deining-midden {
+    --duur: 6.3s;
+    --vertraging: -2s;
+  }
+  .strand .deining-voor {
+    --duur: 9.7s;
+    --vertraging: -5s;
+    --uitslag: 3px;
+  }
+  .strand .schuim {
+    animation: schuimen var(--duur, 11s) ease-in-out var(--vertraging, 0s) infinite;
+  }
+  .strand .schuim-2 {
+    --duur: 14s;
+    --vertraging: -5s;
+  }
+  .strand .schuim-3 {
+    --duur: 8.5s;
+    --vertraging: -3s;
+  }
+  .strand .helm {
+    animation: wiegen var(--duur, 5s) ease-in-out var(--vertraging, 0s) infinite alternate;
+  }
+  .strand .windstoot:nth-child(2n) .helm {
+    --duur: 6.5s;
+    --vertraging: -2s;
+  }
+  .strand .windstoot:nth-child(3n) .helm {
+    --duur: 4.2s;
+    --vertraging: -1s;
+  }
+  /* Een windvlaag die over het duin trekt: startStrand laat elke pol wat later meebuigen, van links naar rechts. */
+  .strand .windstoot {
+    animation: windstoot var(--duur, 16s) ease-in-out var(--vertraging, 0s) infinite;
+  }
+  .strand .nevel {
+    animation: nevelen var(--duur, 160s) linear var(--vertraging, 0s) infinite;
+  }
+  .strand .nevel-1 {
+    --vertraging: -30s;
+    --hoogte: 138px;
+  }
+  .strand .nevel-2 {
+    --vertraging: -85s;
+    --hoogte: 133px;
+  }
+  .strand .nevel-3 {
+    --vertraging: -140s;
+    --hoogte: 141px;
+  }
+  .strand .nevelbank {
+    animation: ademen var(--duur, 20s) ease-in-out var(--vertraging, 0s) infinite;
+  }
+  /* Zelfde tempo als de windvlaag (startStrand): het zand stuift op waar het gras buigt. */
+  .strand .stuifzand {
+    animation: stuiven var(--duur, 16s) linear var(--vertraging, 0s) infinite;
+  }
+  /* Alles in één stuk branding loopt op hetzelfde ritme (deze twee erven dus wel over). */
+  .strand .branding {
+    --ritme: 10s;
+    --start: -2s;
+  }
+  .strand .branding[data-stuk='1'] {
+    --ritme: 11.5s;
+    --start: -7s;
+  }
+  .strand .branding[data-stuk='2'] {
+    --ritme: 9s;
+    --start: -5s;
+  }
+  .strand .branding[data-stuk='3'] {
+    --ritme: 12.5s;
+    --start: -9s;
+  }
+  .strand .breker {
+    animation: breken var(--ritme) linear var(--start) infinite;
+  }
+  .strand .uitloop {
+    animation: uitlopen var(--ritme) linear var(--start) infinite;
+  }
+  .strand .schuimrand {
+    animation: schuimrand var(--ritme) linear var(--start) infinite;
+  }
+  .strand .natspoor {
+    animation: opdrogen var(--ritme) linear var(--start) infinite;
+  }
+  .strand .schuimspoor {
+    --meest: 0.55;
+    animation: opdrogen var(--ritme) linear var(--start) infinite;
+  }
+  .strand .zoeklicht {
+    animation: zwenken var(--duur, 28s) ease-in-out var(--vertraging, 0s) infinite;
+  }
+  .strand .kazemat .gloed {
+    animation: flakkeren var(--duur, 7s) linear var(--vertraging, 0s) infinite;
+  }
+  .strand .kazemat .kijker {
+    animation: rondkijken var(--duur, 30s) ease-in-out var(--vertraging, 0s) infinite;
+  }
+  /* Buiten beeld of in een verborgen tabblad ligt het strand stil (startStrand). De lagen niet: die
+     volgen het scrollen. */
+  .strand.stil *:not(.laag) {
+    animation-play-state: paused;
+  }
+}
+/* De golven zijn twee keer zo breed als het beeld getekend: een halve breedte verder ziet het er hetzelfde uit. */
+@keyframes aanrollen {
+  to {
+    translate: -1440px 0;
+  }
+}
+/* Langzaam op en neer: de zee haalt adem. */
+@keyframes deinen {
+  from {
+    translate: 0 calc(var(--uitslag, 2px) * -1);
+  }
+  to {
+    translate: 0 var(--uitslag, 2px);
+  }
+}
+/* Het schuim komt op en vergaat, niet gelijk met de golf eronder. */
+@keyframes schuimen {
+  0%,
+  100% {
+    opacity: calc(var(--vol, 0.7) * 0.15);
+  }
+  35% {
+    opacity: var(--vol, 0.7);
+  }
+  60% {
+    opacity: calc(var(--vol, 0.7) * 0.75);
+  }
+}
+/* Lang niets, dan buigt alles even mee en veert terug. */
+@keyframes windstoot {
+  0%,
+  55%,
+  to {
+    rotate: 0deg;
+  }
+  66% {
+    rotate: var(--uitslag, 6deg);
+  }
+  74% {
+    rotate: calc(var(--uitslag, 6deg) * 0.55);
+  }
+  82% {
+    rotate: calc(var(--uitslag, 6deg) * 0.8);
+  }
+}
+@keyframes wiegen {
+  from {
+    rotate: calc(var(--uitslag, 4.5deg) * -0.8);
+  }
+  to {
+    rotate: var(--uitslag, 4.5deg);
+  }
+}
+/* Lage nevel drijft van links naar rechts over het water. */
+@keyframes nevelen {
+  from {
+    translate: -320px var(--hoogte, 138px);
+  }
+  50% {
+    translate: 720px calc(var(--hoogte, 138px) - 4px);
+  }
+  to {
+    translate: 1760px var(--hoogte, 138px);
+  }
+}
+/* De nevel trekt op en komt terug: een tijd helemaal weg, dan weer dicht. */
+@keyframes ademen {
+  0%,
+  to {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.8;
+  }
+}
+/* Even na het begin van de windvlaag (zie windstoot): een sliert zand die over de kam wegwaait. */
+@keyframes stuiven {
+  0%,
+  57% {
+    opacity: 0;
+    translate: -50px 1px;
+  }
+  65% {
+    opacity: 0.75;
+  }
+  74% {
+    opacity: 0.45;
+  }
+  84%,
+  to {
+    opacity: 0;
+    translate: 130px -7px;
+  }
+}
+/* Een golf komt dichterbij: ze wordt groter, krijgt een schuimkop en valt om bij de waterlijn. */
+@keyframes breken {
+  0% {
+    opacity: 0;
+    translate: 0 -25px;
+    scale: 0.55 0.3;
+    animation-timing-function: ease-in;
+  }
+  10% {
+    opacity: 0.5;
+  }
+  30% {
+    opacity: 1;
+    translate: 0 -6px;
+    scale: 0.95 1;
+    animation-timing-function: ease-out;
+  }
+  40%,
+  to {
+    opacity: 0;
+    translate: 0 1px;
+    scale: 1.12 0.35;
+  }
+}
+/* Snel het strand op, even stil, en traag terug onder de volgende golf. */
+@keyframes uitlopen {
+  0%,
+  28% {
+    translate: 0 -9px;
+    animation-timing-function: cubic-bezier(0.1, 0.6, 0.3, 1);
+  }
+  52% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.8);
+  }
+  92%,
+  to {
+    translate: 0 -9px;
+  }
+}
+@keyframes schuimrand {
+  0%,
+  29% {
+    opacity: 0;
+  }
+  36%,
+  50% {
+    opacity: 1;
+  }
+  80%,
+  to {
+    opacity: 0;
+  }
+}
+/* Wat het water achterlaat waar het het verst kwam: het verschijnt als het terugtrekt en droogt dan op. */
+@keyframes opdrogen {
+  0%,
+  44% {
+    opacity: 0;
+  }
+  54% {
+    opacity: var(--meest, 0.8);
+  }
+  98%,
+  to {
+    opacity: 0;
+  }
+}
+/* Van de horizon de lucht in en terug, met telkens een pauze. */
+@keyframes zwenken {
+  0%,
+  12% {
+    rotate: 192deg;
+  }
+  42%,
+  55% {
+    rotate: 214deg;
+  }
+  85%,
+  to {
+    rotate: 192deg;
+  }
+}
+/* Onregelmatig, en altijd zwak. */
+@keyframes flakkeren {
+  0%,
+  to {
+    opacity: 0.35;
+  }
+  8% {
+    opacity: 0.5;
+  }
+  11% {
+    opacity: 0.28;
+  }
+  30% {
+    opacity: 0.45;
+  }
+  52% {
+    opacity: 0.38;
+  }
+  55% {
+    opacity: 0.55;
+  }
+  58% {
+    opacity: 0.4;
+  }
+  80% {
+    opacity: 0.48;
+  }
+}
+/* De periscoop draait de andere kant op, blijft zo een tijd staan en draait terug. */
+@keyframes rondkijken {
+  0%,
+  40% {
+    scale: 1 1;
+  }
+  46%,
+  90% {
+    scale: -1 1;
+  }
+  96%,
+  to {
+    scale: 1 1;
+  }
+}
+/*
+ * Bij het scrollen komen de lagen op hun eigen tempo in beeld: de lucht het traagst, het voorste duin
+ * gewoon met de pagina mee. Enkel in browsers die scroll-gestuurde animaties kennen; elders staat
+ * alles meteen op zijn plaats.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .strand {
+      view-timeline: --strand block;
+    }
+    .strand .laag {
+      animation: opkomen linear both;
+      animation-timeline: --strand;
+      animation-range: entry 0% entry 100%;
+    }
+    .strand .laag-lucht {
+      --diepte: -28px;
+    }
+    .strand .laag-zee {
+      --diepte: -14px;
+    }
+    .strand .laag-duin {
+      --diepte: -6px;
+    }
+  }
+}
+@keyframes opkomen {
+  from {
+    translate: 0 var(--diepte, 0px);
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/*
+ * Windows-contrastthema (forced-colors): de browser zet alle kleuren om naar die van het systeem. Wat
+ * enkel door een achtergrond of schaduw te zien was (planken, platen, knoppen, de huidige pagina) krijgt
+ * daarom een rand of een onderlijning, de betontextuur en het metaal vallen weg, en het strand ook.
+ */
+@media (forced-colors: active) {
+  .strand {
+    display: none;
+  }
+}

@@ -1,17 +1,19 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import { laadBoom, troepen, type Troep } from '../../lib/boom';
+import { laadBoom, troepen, troepHref, type Troep } from '../../lib/boom';
 import Pagina from '../../paginas/Troep.astro';
 
 export const getStaticPaths = (async () =>
-  troepen((await laadBoom()).alle).map((troep) => ({
-    params: { troep: troep.slug },
-    props: { troep },
-  }))) satisfies GetStaticPaths;
+  // Ook de adressen van samengevoegde schrijfwijzen: die leiden naar de pagina van nu.
+  troepen((await laadBoom()).alle).flatMap((troep) =>
+    [troep.slug, ...troep.oudeSlugs].map((slug) => ({ params: { troep: slug }, props: { troep } })),
+  )) satisfies GetStaticPaths;
 
 interface Props {
   troep: Troep;
 }
+const { troep } = Astro.props;
+if (Astro.params.troep !== troep.slug) return Astro.redirect(troepHref(troep.slug, 'nl'), 301);
 ---
 
-<Pagina troep={Astro.props.troep} taal="nl" />
+<Pagina troep={troep} taal="nl" />

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BEELD, golflijn, helmpol, schuimkoppen } from '../src/lib/strand.mjs';
+import { BEELD, branding, golflijn, helmpol, kust, schuimkoppen } from '../src/lib/strand.mjs';
 
 /** De eindpunten van elke C-opdracht, als [x, y]. */
 const punten = (d) => [...d.matchAll(/C\S+ \S+ \S+ \S+ (\S+) (\S+)/g)].map(([, x, y]) => [+x, +y]);
@@ -52,5 +52,27 @@ test('elke pol heeft gewone en lichte sprieten en een of twee brede bladen', () 
     assert.ok(pol.gewoon.length > 0 && pol.licht.length > 0, `pol ${zaad}`);
     const bladen = pol.bladen.match(/Z/g).length;
     assert.ok(bladen === 1 || bladen === 2, `pol ${zaad}: ${bladen} bladen`);
+  }
+});
+
+test('de waterlijn loopt vloeiend door en volgt de tekening', () => {
+  assert.equal(kust(0), 150);
+  assert.equal(kust(BEELD / 2), 142);
+  assert.equal(kust(BEELD), 146);
+  // Buiten het beeld blijft ze op dezelfde hoogte.
+  assert.equal(kust(-100), 150);
+  assert.ok(Math.abs(kust(719.9) - kust(720.1)) < 0.05);
+});
+
+test('een stuk branding begint en eindigt op de waterlijn en loopt niet verder dan zijn diepte', () => {
+  for (let zaad = 1; zaad <= 20; zaad++) {
+    const { water, spoor, rand, golf, kop } = branding({ x: 600, breedte: 400, diepte: 12, zaad });
+    for (const d of [water, spoor, rand, golf, kop]) assert.doesNotMatch(d, /NaN|undefined|Infinity/);
+    const lijn = punten(water);
+    assert.deepEqual(lijn.at(-1), [800, Math.round(kust(800) * 100) / 100]);
+    for (const [x, y] of lijn) {
+      assert.ok(y >= kust(x) - 0.01 && y <= kust(x) + 12.01, `zaad ${zaad}: ${x}, ${y}`);
+    }
+    for (let i = 1; i < lijn.length; i++) assert.ok(lijn[i][0] > lijn[i - 1][0], 'geen lus in de rand');
   }
 });

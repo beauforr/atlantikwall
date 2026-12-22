@@ -1,6 +1,6 @@
 ---
-import 'maplibre-gl/dist/maplibre-gl.css';
-import { bunkertypes, posities, sectorVan, type Eenheid } from '../lib/boom';
+import '../styles/kaart.css';
+import { bunkertypes, eenheidHref, posities, sectorVan, volleNaam, type Eenheid } from '../lib/boom';
 import { bunkerSlug } from '../lib/bunkers.mjs';
 import { tekens } from '../lib/kaarttekens';
 import { toegangen, toestanden } from '../lib/types.mjs';
@@ -16,8 +16,10 @@ interface Props {
   zonderOnderliggende?: boolean;
   /** Vult het hele venster (kaartpagina). */
   vol?: boolean;
+  /** Anker van het blok, om ernaartoe te springen. */
+  id?: string;
 }
-const { eenheden, titel, taal, zonderOnderliggende = false, vol = false } = Astro.props;
+const { eenheden, titel, taal, zonderOnderliggende = false, vol = false, id } = Astro.props;
 const t = vertaler(taal);
 const punten = posities(zonderOnderliggende ? eenheden.map((e) => ({ ...e, kinderen: [] })) : eenheden);
 const lats = punten.map((p) => p.locatie.lat);
@@ -89,7 +91,7 @@ const keuzes = Object.fromEntries([...toestanden, ...toegangen].map((w) => [w, t
 
 {
   punten.length > 0 && (
-    <section class:list={['kaart', { vol }]}>
+    <section class:list={['kaart', { vol }]} id={id}>
       {!vol && <h2>{titel}</h2>}
       <div
         class="kaart-vlak"
@@ -109,6 +111,23 @@ const keuzes = Object.fromEntries([...toestanden, ...toegangen].map((w) => [w, t
       >
         <p class="kaart-melding laden">{t('kaartLaden').replace('…', '')}</p>
       </div>
+      {/* Zonder JavaScript of zonder WebGL: dezelfde posities als lijst (kaart.css, .zonder-kaart). */}
+      <div class="kaart-lijst">
+        <p>{t('kaartLijst')}</p>
+        <ul>
+          {punten.map((p) => (
+            <li>
+              <a href={eenheidHref(p, taal)} lang="de">
+                {volleNaam(p)}
+              </a>
+              {p.plek && <span> {p.plek}</span>}
+            </li>
+          ))}
+        </ul>
+        <p>
+          <a href={link('/posities/', taal)}>{t('kaartAlle')}</a>
+        </p>
+      </div>
       <ul class="legende" lang="de">
         {legende
           .filter((l) => l.aantal)
@@ -120,7 +139,7 @@ const keuzes = Object.fromEntries([...toestanden, ...toegangen].map((w) => [w, t
           ))}
       </ul>
       <div class="kaart-bediening" hidden>
-        <button type="button" data-dichtbij>
+        <button class="knop" type="button" data-dichtbij>
           <svg viewBox="0 0 16 16" aria-hidden="true">
             <path d="M8 0v4M8 12v4M0 8h4M12 8h4M8 12A4 4 0 108 4a4 4 0 000 8z" />
           </svg>
@@ -146,6 +165,23 @@ const keuzes = Object.fromEntries([...toestanden, ...toegangen].map((w) => [w, t
 }
 
 <script>
+  import kaartstijlen from 'maplibre-gl/dist/maplibre-gl.css?url';
+
+  /**
+   * De opmaak van de kaartbibliotheek, als eerste in de head: kaart.css past er stukken van aan. Niet
+   * gewoon importeren: dan laadt elke pagina die een kaart kán tonen deze 71 kB, ook zonder kaart.
+   */
+  const laadStijlen = () =>
+    new Promise<void>((klaar, mis) => {
+      if (document.querySelector(`link[href="${kaartstijlen}"]`)) return klaar();
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = kaartstijlen;
+      link.onload = () => klaar();
+      link.onerror = () => mis(new Error(kaartstijlen));
+      document.head.prepend(link);
+    });
+
   // De kaartbibliotheek is groot: pas laden als een kaart bijna in beeld komt.
   const wachter = new IntersectionObserver(
     (items) => {
@@ -153,10 +189,15 @@ const keuzes = Object.fromEntries([...toestanden, ...toegangen].map((w) => [w, t
         if (!isIntersecting) continue;
         wachter.unobserve(target);
         const vlak = target as HTMLElement;
-        import('../lib/kaart')
-          .then(({ maakKaart }) => maakKaart(vlak))
+        // De kaart heeft WebGL 2 nodig. Ontbreekt dat, dan de grote bibliotheek niet eens laden.
+        const kan = Boolean(document.createElement('canvas').getContext('webgl2'));
+        (kan
+          ? Promise.all([import('../lib/kaart'), laadStijlen()]).then(([{ maakKaart }]) => maakKaart(vlak))
+          : Promise.reject()
+        )
           .catch((fout) => {
-            console.error(fout);
+            if (fout) console.error(fout);
+            vlak.closest('.kaart')?.classList.add('zonder-kaart');
             const p = document.createElement('p');
             p.className = 'kaart-melding';
             p.textContent = vlak.dataset.fout!;

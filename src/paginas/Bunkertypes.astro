@@ -1,7 +1,7 @@
 ---
 import Schietgat from '../components/Schietgat.astro';
 import Basis from '../layouts/Basis.astro';
-import { bunkerHref, bunkertypes, laadBoom } from '../lib/boom';
+import { bunkerHref, bunkertypes, laadBoom, volleNaam } from '../lib/boom';
 import { link } from '../lib/url';
 import { vertaler } from '../lib/vertalingen.mjs';
 
@@ -37,7 +37,7 @@ const types = bunkertypes((await laadBoom()).wortels);
                 <span class="plank-tekst">
                   <span class="plank-naam">{type.naam}</span>
                   <span class="plank-onder" lang="de">
-                    {type.eenheden.map((e) => e.titel).join(', ')}
+                    {type.eenheden.map(volleNaam).join(', ')}
                   </span>
                 </span>
                 <svg viewBox="0 0 16 16" aria-hidden="true">

@@ -10,10 +10,12 @@ import { createHash } from 'node:crypto';
  *   "overgang" op <html>, zodat de titel niet ook nog eens gestempeld wordt, en de richting
  *   ("verder" of "terug") als je naar de volgende of vorige eenheid ging. Die richting zet
  *   bediening.ts bij de klik; pagereveal moet vóór het eerste beeld luisteren, dus hier.
+ * - de klasse "js" op <html>: wat enkel zonder JavaScript nodig is, blijft dan weg.
  * Staat inline; astro.config.mjs laat het toe via de hash hieronder. Een wijziging hier verandert
  * de hash vanzelf.
  */
 export const TAALSCRIPT =
+  "document.documentElement.classList.add('js');" +
   "try{var d=document.documentElement,o=sessionStorage;" +
   "addEventListener('pageswap',function(e){var r=o.getItem('richting');if(r&&e.viewTransition)e.viewTransition.types.add(r)});" +
   "addEventListener('pagereveal',function(e){var r=o.getItem('richting');o.removeItem('richting');" +

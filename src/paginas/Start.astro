@@ -1,18 +1,21 @@
 ---
+import '../styles/start.css';
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import logo from '../assets/logo-donker.png';
+import ConceptMelding from '../components/ConceptMelding.astro';
 import Kaart from '../components/Kaart.astro';
 import Lijst from '../components/Lijst.astro';
 import Schietgat from '../components/Schietgat.astro';
 import Tekst from '../components/Tekst.astro';
 import VanDeDag from '../components/VanDeDag.astro';
 import Basis from '../layouts/Basis.astro';
-import { bunkertypes, eenheidHref, laadBoom, troepen } from '../lib/boom';
+import { bunkertypes, eenheidHref, kaartZinvol, laadBoom, troepen, volleNaam } from '../lib/boom';
 import { verklein } from '../lib/fotos';
 import { toegevoegdOp } from '../lib/geschiedenis.mjs';
 import { POSITIE_TYPES } from '../lib/schema.mjs';
 import { vertaald } from '../lib/talen.mjs';
+import { eersteZin } from '../lib/tekst.mjs';
 import { link } from '../lib/url';
 import { vertaler } from '../lib/vertalingen.mjs';
 
@@ -30,24 +33,12 @@ const inleiding = vertaald(start, 'inleiding', taal);
 
 const { wortels, alle } = await laadBoom();
 const types = bunkertypes(wortels);
-const alleTroepen = troepen(alle);
-// Voorbeelden die het zoekveld voortypt (startVoorbeeldzoeken in bediening.ts): de meest voorkomende
-// bunkertypes, de posities met de meeste foto's en de vaakst vermelde troep.
-const meest = <T,>(lijst: T[], gewicht: (x: T) => number) => [...lijst].sort((a, b) => gewicht(b) - gewicht(a));
-const vaakst = meest(types, (b) => b.eenheden.length);
-const fotoRijk = meest(alle.filter((e) => POSITIE_TYPES.includes(e.type)), (e) => e.fotos.length);
-const voorbeelden = [
-  vaakst[0]?.naam,
-  fotoRijk[0]?.titel,
-  meest(alleTroepen, (tr) => tr.vermeldingen.length)[0]?.naam,
-  vaakst[1]?.naam,
-  fotoRijk[1]?.titel,
-].filter((v): v is string => Boolean(v));
+const posities = alle.filter((e) => POSITIE_TYPES.includes(e.type));
 
+const alleTroepen = troepen(alle);
 // Enkel wat de site echt heeft: posities en foto's tellen in de inhoud zelf.
 const cijfers = [
-  { tekst: t('aantalEenheden', alle.length) },
-  { tekst: t('aantalPosities', alle.filter((e) => POSITIE_TYPES.includes(e.type)).length) },
+  { tekst: t('aantalPosities', posities.length), href: link('/posities/', taal) },
   {
     tekst: t(
       'aantalFotos',
@@ -55,7 +46,19 @@ const cijfers = [
     ),
   },
   types.length > 0 && { tekst: t('aantalTypes', types.length), href: link('/bunkertypes/', taal) },
+  alleTroepen.length > 0 && { tekst: t('aantalTroepen', alleTroepen.length), href: link('/troepen/', taal) },
 ].filter((c): c is { tekst: string; href?: string } => Boolean(c));
+
+// Voor wie hier voor het eerst komt: wegen naar binnen zonder dat je de Duitse indeling kent.
+const wegen = [
+  { naam: t('beginPosities'), onder: t('beginPositiesOnder'), href: link('/posities/', taal) },
+  posities.some((e) => e.gemeente) && {
+    naam: t('beginPlaats'),
+    onder: t('beginPlaatsOnder'),
+    href: `${link('/posities/', taal)}#gemeenten`,
+  },
+  { naam: t('beginNieuw'), onder: t('beginNieuwOnder'), href: link('/begrippen/', taal) },
+].filter((w): w is { naam: string; onder: string; href: string } => Boolean(w));
 
 // Recent toegevoegd: de nieuwste posities met iets te zien (tekst of foto's), volgens git.
 const datums = toegevoegdOp();
@@ -77,7 +80,7 @@ const recenteFotos = toonRecent
           const beeld = await verklein(f.foto, 360);
           return {
             href: `${eenheidHref(e, taal)}#foto-${nr}`,
-            titel: e.titel,
+            titel: volleNaam(e),
             src: beeld.src,
             breed: beeld.attributes.width as number,
             hoog: beeld.attributes.height as number,
@@ -87,40 +90,56 @@ const recenteFotos = toonRecent
   : [];
 ---
 
-<Basis taal={taal} pad="/" beschrijving={ondertitel?.tekst}>
+<Basis taal={taal} pad="/" beschrijving={eersteZin(inleiding?.tekst, 155) || ondertitel?.tekst}>
   <header class="wand start">
     <Schietgat treden={4}>
       <div class="merk">
-        <Image src={logo} alt="" widths={[240, 480]} sizes="(min-width: 64rem) 15rem, 26vw" loading="eager" />
+        <Image src={logo} alt="" widths={[120, 240]} sizes="(min-width: 68rem) 7.5rem, max(4rem, 11vw)" loading="eager" />
         <div>
           <h1 lang={titel.taal}>{titel.tekst}</h1>
           {ondertitel && <p lang={ondertitel.taal}>{ondertitel.tekst}</p>}
         </div>
       </div>
+      <a class="zoekveld" href="#indeling" data-zoek>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l4 4M7 12A5 5 0 107 2a5 5 0 000 10z"></path></svg>
+        <span class="zoek-label">{t('zoekveld')}</span>
+      </a>
     </Schietgat>
   </header>
   <main id="inhoud">
-    {inleiding && <Tekst markdown={inleiding.tekst} taal={taal} lang={inleiding.taal} concept={inleiding.concept} />}
-    <a class="zoekveld" href="#indeling" data-zoek>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 11l4 4M7 12A5 5 0 107 2a5 5 0 000 10z"></path></svg>
-      {/* Het zoekveld typt voorbeelden voor (bediening.ts); de naam van de link blijft dit. */}
-      <span class="zoek-label" data-voorbeelden={JSON.stringify(voorbeelden)}>{t('zoekveld')}</span>
-    </a>
-    <section class="cijfers" aria-labelledby="cijfers">
+    <ConceptMelding teksten={[[start, 'titel'], [start, 'ondertitel'], [start, 'inleiding']]} taal={taal} />
+    {inleiding && <Tekst markdown={inleiding.tekst} taal={taal} lang={inleiding.taal} />}
+    <div class="knoppen wegen">
+      {
+        wegen.map((w) => (
+          <a class="infoknop" href={w.href}>
+            <span>
+              {w.naam}
+              <small>{w.onder}</small>
+            </span>
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M5 2l6 6-6 6" />
+            </svg>
+          </a>
+        ))
+      }
+    </div>
+    <section aria-labelledby="cijfers">
       <h2 id="cijfers" class="onzichtbaar">{t('cijfers')}</h2>
-      <ul>
+      <dl class="kern cijfers">
         {
           cijfers.map((c) => {
             const [getal, ...rest] = c.tekst.split(' ');
-            const inhoud = (
-              <>
-                <strong data-tel={getal}>{t.getal(Number(getal))}</strong> {rest.join(' ')}
-              </>
+            const naam = rest.join(' ');
+            return (
+              <div>
+                <dt>{c.href ? <a href={c.href}>{naam}</a> : naam}</dt>
+                <dd>{t.getal(Number(getal))}</dd>
+              </div>
             );
-            return <li>{c.href ? <a href={c.href}>{inhoud}</a> : inhoud}</li>;
           })
         }
-      </ul>
+      </dl>
     </section>
     <VanDeDag alle={alle} taal={taal} />
     {/* Wat je eerder opende (enkel op dit toestel): het script vult de lijst, zonder niets blijft dit weg. */}
@@ -133,7 +152,7 @@ const recenteFotos = toonRecent
       <Lijst eenheden={wortels} taal={taal} />
     </section>
     {/* Eerst wat er is en waar het ligt; daarna wat nieuw is en de naslag. */}
-    <Kaart eenheden={wortels} titel={t('allePosities')} taal={taal} />
+    {kaartZinvol(wortels) && <Kaart eenheden={wortels} titel={t('allePosities')} taal={taal} />}
     {
       toonRecent && recent.length > 0 && (
         <section class="recent">
@@ -152,6 +171,9 @@ const recenteFotos = toonRecent
               </ul>
             </div>
           )}
+          <button class="knop rij-stil" type="button" data-rij-stil data-verder={t('rijVerder')} hidden>
+            {t('rijStil')}
+          </button>
           <Lijst eenheden={recent} taal={taal} onder={(e) => t('toegevoegd', t.datum(datums.get(e.pad)!, 'long'))} />
         </section>
       )

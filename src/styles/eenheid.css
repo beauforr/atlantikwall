@@ -1,0 +1,493 @@
+/*
+ * Tabs op de pagina van een eenheid (Info, Foto's, Ligging, ...): ze blijven onder de balk staan en
+ * duiden aan welk deel je leest (startDelen in bediening.ts). Gewone ankers: ze werken ook zonder JavaScript.
+ */
+:root:has(.delen) {
+  --delen: 2.75rem;
+}
+/* De tabs staan tegen de kop aan. Geen negatieve marge op de tabs zelf: in het raster van main worden ze dan uitgerekt. */
+main:has(> .delen) {
+  padding-top: 0;
+}
+.delen {
+  position: sticky;
+  top: var(--balk);
+  z-index: 3;
+  align-self: start;
+  margin-bottom: calc(var(--r-6) - var(--sectie));
+  background: var(--pagina);
+  /* De achtergrond en de lijn lopen door tot de rand van het scherm. */
+  box-shadow: 0 0 0 100vmax var(--pagina);
+  clip-path: inset(0 -100vmax);
+  border-image: linear-gradient(var(--lijn-zacht) 0 0) 0 0 1 / 0 0 1px / 0 100vmax;
+}
+.delen ul {
+  position: relative;
+  display: flex;
+  gap: var(--r-5);
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  list-style: none;
+}
+.delen a {
+  display: flex;
+  align-items: center;
+  gap: var(--r-2);
+  height: var(--delen);
+  border-block: 3px solid transparent;
+  color: var(--zacht);
+  font: 600 var(--t-l)/1 var(--smal);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.delen a:hover {
+  color: var(--tekst);
+}
+.delen a[aria-current] {
+  border-bottom-color: currentColor;
+  color: var(--tekst);
+}
+.delen a:focus-visible {
+  outline-offset: -4px;
+  box-shadow: none;
+}
+.delen small {
+  font: 400 var(--t-s)/1 Barlow, sans-serif;
+}
+
+/* Toestand als vier oplopende streepjes: vier is goed bewaard, één is verdwenen. */
+.meter {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 1rem;
+}
+.meter i {
+  width: 5px;
+  height: 40%;
+  background: currentColor;
+  opacity: 0.2;
+}
+.meter i:nth-child(2) {
+  height: 60%;
+}
+.meter i:nth-child(3) {
+  height: 80%;
+}
+.meter i:nth-child(4) {
+  height: 100%;
+}
+.meter[data-niveau='1'] i:nth-child(-n + 1),
+.meter[data-niveau='2'] i:nth-child(-n + 2),
+.meter[data-niveau='3'] i:nth-child(-n + 3),
+.meter[data-niveau='4'] i {
+  opacity: 1;
+}
+.inhoud,
+.beschrijving {
+  display: grid;
+  gap: var(--sectie);
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+.inhoud:empty {
+  display: none;
+}
+@media (width > 64rem) {
+  .inhoud.naast {
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  }
+}
+
+/* Vorige en volgende eenheid op hetzelfde niveau */
+.buren {
+  display: grid;
+  gap: 2px;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* De knop die de coördinaten wisselt: even groot als de kopieerknop ernaast */
+.coordinaten .wissel {
+  margin-right: var(--r-1);
+}
+.buren-nummer {
+  grid-column: 1 / -1;
+  margin: 0 0 var(--r-1);
+  color: var(--zacht);
+  font-size: var(--t-s);
+  text-align: center;
+}
+.buren a {
+  padding: var(--r-3) var(--r-4);
+  font: 600 var(--t-l)/1.25 var(--smal);
+}
+.buren span {
+  display: block;
+  font: 400 var(--t-s)/1.4 Barlow, sans-serif;
+}
+.buren [rel='next'] {
+  grid-column: 2;
+  text-align: right;
+}
+/* Met een foto: klein ernaast, aan de kant waar je heen gaat. */
+.buren a:has(img) {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  column-gap: var(--r-3);
+  align-content: center;
+}
+.buren [rel='next']:has(img) {
+  grid-template-columns: minmax(0, 1fr) 4.5rem;
+}
+.buren a img {
+  grid-row: 1 / span 2;
+  width: 4.5rem;
+  height: 3.25rem;
+  align-self: center;
+  object-fit: cover;
+  background: var(--inkt);
+}
+.buren [rel='next'] img {
+  grid-column: 2;
+}
+@media (width <= 34rem) {
+  .buren a:has(img),
+  .buren [rel='next']:has(img) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .buren a img {
+    display: none;
+  }
+}
+
+/*
+ * De gegevens als archiefkaart: vergeeld papier met twee perforatiegaten, een dossiernummer in
+ * schrijfmachineletters bovenaan en het soort eenheid als stempel in de hoek. De kaart is een
+ * voorgedrukt formulier: genummerde velden, gedrukte namen, een rode kantlijn en lijnen per veld.
+ */
+.archiefkaart {
+  position: relative;
+}
+.gegevens {
+  --papier: light-dark(#ebe5d3, #2f2d28);
+  --gat: var(--pagina);
+  --lijnen: light-dark(rgb(0 0 0 / 0.16), rgb(255 255 255 / 0.12));
+  --kantlijn: light-dark(rgb(160 50 40 / 0.4), rgb(220 110 95 / 0.32));
+  --veldnaam: 8.5rem;
+  position: relative;
+  display: grid;
+  margin: 0;
+  padding: 2.4rem var(--r-4) var(--r-2) 2.6rem;
+  background:
+    radial-gradient(circle at 1.15rem 3.2rem, var(--gat) 0.42rem, rgb(0 0 0 / 0.25) 0.45rem, transparent 0.55rem),
+    radial-gradient(circle at 1.15rem calc(100% - 1.6rem), var(--gat) 0.42rem, rgb(0 0 0 / 0.25) 0.45rem, transparent 0.55rem),
+    linear-gradient(var(--kantlijn), var(--kantlijn)) calc(2.6rem + var(--veldnaam)) 2.4rem / 1px calc(100% - 3rem) no-repeat,
+    var(--korrel) 0 0 / 180px,
+    var(--papier);
+  background-blend-mode: normal, normal, normal, soft-light, normal;
+  box-shadow: var(--schaduw-1);
+  counter-reset: veld;
+}
+/* Dossiernummer */
+.gegevens::before {
+  content: attr(data-akte);
+  position: absolute;
+  top: 0.75rem;
+  left: 2.6rem;
+  right: 5.5rem;
+  overflow: hidden;
+  color: var(--zacht);
+  font: 400 var(--t-xs)/1.25 'Courier New', Courier, monospace;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Stempel: het soort eenheid, in de hoek van de kaart (Gegevens.astro). */
+.stempel {
+  position: absolute;
+  z-index: 1;
+  top: 0.55rem;
+  right: 0.9rem;
+  padding: 0.05rem 0.45rem;
+  border: 2px solid currentColor;
+  color: light-dark(rgb(140 38 30 / 0.72), rgb(220 110 95 / 0.7));
+  font: 700 var(--t-m)/1.25 var(--sjabloon);
+  letter-spacing: 0.08em;
+  rotate: var(--kanteling, -6deg);
+  pointer-events: none;
+}
+/* Op elke kaart een beetje anders scheef (Gegevens.astro kiest de stand volgens het adres). */
+.archiefkaart[data-stand='0'] {
+  --kanteling: -2.5deg;
+}
+.archiefkaart[data-stand='1'] {
+  --kanteling: -4deg;
+}
+.archiefkaart[data-stand='2'] {
+  --kanteling: -5.5deg;
+}
+.archiefkaart[data-stand='3'] {
+  --kanteling: -7deg;
+}
+.archiefkaart[data-stand='4'] {
+  --kanteling: -8.5deg;
+}
+.gegevens > div {
+  display: grid;
+  grid-template-columns: var(--veldnaam) minmax(0, 1fr);
+  align-items: baseline;
+  padding: var(--r-2) 0;
+  border-bottom: 1px solid var(--lijnen);
+  counter-increment: veld;
+}
+.gegevens > div:last-child {
+  border-bottom: 0;
+}
+/* Gedrukt, niet getypt: smalle hoofdletters, met het nummer van het veld ervoor. */
+.gegevens dt {
+  padding-right: var(--r-3);
+  color: var(--zacht);
+  font: 600 var(--t-xs)/1.25 var(--smal);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.gegevens dt::before {
+  content: counter(veld, decimal-leading-zero);
+  margin-right: 0.45rem;
+  font: 400 var(--t-xs)/1 'Courier New', Courier, monospace;
+  letter-spacing: 0;
+  opacity: 0.75;
+}
+.gegevens dd {
+  margin: 0;
+  padding-left: var(--r-3);
+}
+/* Smal: de naam van het veld boven de inhoud, zonder kantlijn. */
+@media (width <= 34rem) {
+  .gegevens {
+    --kantlijn: transparent;
+    padding-right: var(--r-3);
+  }
+  .gegevens > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--r-1);
+  }
+  .gegevens dd {
+    padding-left: 0;
+  }
+}
+.gegevens ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gegevens .op-een-rij {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--r-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Bezetting, bewapening en verwijzingen bij de gegevens */
+.verwijzing {
+  margin: 0.35rem 0 0;
+  font-size: var(--t-s);
+}
+.bewapening {
+  display: block;
+}
+.bewapening li {
+  padding: 0.05rem 0;
+}
+.bewapening .aantal {
+  display: inline-block;
+  min-width: 2.2rem;
+  font-weight: 600;
+}
+
+/* Plaats in de indeling: elk niveau een trap dieper, met een hoeklijn naar het niveau erboven */
+.stamboom {
+  --trap: clamp(1.25rem, 3vw, 1.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 600 var(--t-l)/1.25 var(--smal);
+}
+.stamboom li {
+  --d: 0;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem var(--r-2);
+  margin: 0.3rem 0 0 calc(var(--d) * var(--trap));
+  padding: 0.35rem 0.5rem;
+}
+.stamboom li[data-diepte='1'] { --d: 1; }
+.stamboom li[data-diepte='2'] { --d: 2; }
+.stamboom li[data-diepte='3'] { --d: 3; }
+.stamboom li[data-diepte='4'] { --d: 4; }
+.stamboom li[data-diepte='5'] { --d: 5; }
+.stamboom li[data-diepte='6'] { --d: 6; }
+.stamboom li[data-diepte='7'] { --d: 7; }
+.stamboom li:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  top: -0.65rem;
+  left: calc(-1 * var(--trap) + 1.1rem);
+  width: calc(var(--trap) - 1.1rem);
+  height: 1.55rem;
+  border: solid var(--lijn-zacht);
+  border-width: 0 0 2px 2px;
+}
+.stamboom a {
+  text-decoration: none;
+}
+.stamboom a:hover {
+  text-decoration: underline;
+}
+.stamboom .rang {
+  padding: 0.1rem 0.3rem 0.05rem;
+  border: 1px solid var(--lijn);
+  font-size: var(--t-xs);
+  letter-spacing: 0.03em;
+  text-decoration: none;
+}
+.stamboom .hier {
+  background: var(--vlak-hoog);
+  box-shadow: inset 3px 0 var(--rand);
+}
+.stamboom .hier .rang {
+  border-color: var(--nadruk);
+  background: var(--nadruk);
+  color: var(--krijt);
+}
+.stamboom small {
+  color: var(--zacht);
+  font: 400 var(--t-s)/1.25 Barlow, sans-serif;
+}
+.stamboom .eronder {
+  gap: 0.2rem var(--r-4);
+  color: var(--zacht);
+  font-weight: 400;
+}
+.stamboom .eronder::before {
+  border-style: dashed;
+}
+.stamboom .eronder abbr {
+  text-decoration: none;
+}
+
+/* Getekende kazemat waar nog geen foto is */
+.silhouet .duin {
+  fill: currentColor;
+  opacity: 0.35;
+}
+.silhouet .wand {
+  fill: currentColor;
+  opacity: 0.6;
+}
+.silhouet .dak {
+  fill: currentColor;
+  opacity: 0.8;
+}
+.silhouet .gat {
+  fill: var(--zwart);
+}
+.geen-fotos {
+  display: flex;
+  align-items: center;
+  gap: var(--r-5);
+  padding: var(--r-4) var(--r-5);
+  border: 2px dashed var(--lijn-zacht);
+  color: var(--zacht);
+}
+.geen-fotos svg {
+  width: 7.5rem;
+  height: auto;
+}
+.geen-fotos p {
+  margin: 0;
+}
+.gewijzigd {
+  margin: 0;
+  color: var(--zacht);
+  font-size: var(--t-s);
+}
+
+/* Coördinaten, met een knop om ze te kopiëren */
+.coordinaten {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r-1) var(--r-3);
+  font-variant-numeric: tabular-nums;
+}
+.kopieer svg[viewBox='0 0 16 16'] {
+  width: 0.85rem;
+  height: 0.85rem;
+  stroke-width: 1.6;
+}
+
+/* Vorige en volgende: de sneltoets, enkel waar er een toetsenbord is */
+.buren kbd {
+  display: none;
+  padding: 0 0.3rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font: 600 var(--t-xs)/1.25 Barlow, sans-serif;
+  opacity: 0.6;
+}
+@media (hover: hover) and (pointer: fine) {
+  .buren kbd {
+    display: inline-block;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .verwijzing a {
+    transition: text-decoration-thickness 0.15s ease, text-decoration-color 0.15s ease;
+  }
+  .verwijzing a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Onder de gegevens: naar de grote kaart en de route */
+.plek-knoppen {
+  margin-top: 1rem;
+}
+
+/* De letter van de KVA als tab van een dossiermap, rechtsboven aan de kop */
+.tab {
+  display: none;
+}
+@media (width > 40rem) {
+  .tab {
+    position: absolute;
+    top: 0;
+    right: var(--marge);
+    display: block;
+    min-width: 3.5rem;
+    padding: 0.35rem 0.9rem 0.25rem;
+    background: var(--sector);
+    color: var(--krijt);
+    font: 700 var(--t-3xl)/1 var(--sjabloon);
+    text-align: center;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 88% 100%, 82% 86%, 18% 86%, 12% 100%, 0 100%);
+    box-shadow: inset 0 -0.35rem rgb(0 0 0 / 0.2);
+  }
+}
+@media (forced-colors: active) {
+  .buren a {
+    border: 1px solid ButtonText;
+  }
+  .buren a:hover {
+    background: Highlight;
+    color: HighlightText;
+  }
+}

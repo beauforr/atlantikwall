@@ -1,4 +1,4 @@
-// Golven, schuim en helmgras voor het strand onderaan de startpagina (Start.astro, site.css).
+// Golven, schuim en helmgras voor het strand onderaan elke pagina (Voet.astro, strand.css).
 
 export const BEELD = 1440;
 
@@ -73,6 +73,71 @@ export function schuimkoppen({ y, periode, hoogte, zaad = 1, dikte = 1.6, groepe
     );
   }
   return delen.map((d) => d.join(' '));
+}
+
+/** De hoogte van de waterlijn op plaats x: de bovenrand van het natte zand, zoals WATERLIJN ze tekent. */
+export function kust(x) {
+  const [van, stuur1, stuur2, tot] = x < BEELD / 2 ? [150, 140, 146, 142] : [142, 138, 136, 146];
+  const half = BEELD / 2;
+  const t = (Math.min(Math.max(x, 0), BEELD) - (x < half ? 0 : half)) / half;
+  const r = 1 - t;
+  return r ** 3 * van + 3 * r * r * t * stuur1 + 3 * r * t * t * stuur2 + t ** 3 * tot;
+}
+export const WATERLIJN = 'M0 150 C 240 140 480 146 720 142 S 1200 136 1440 146';
+
+/** Een vloeiende lijn door de punten, met een vlakke raaklijn in elk punt (zonder de eerste M). */
+const vloeiend = (punten) =>
+  punten
+    .slice(1)
+    .map(([x, y], i) => {
+      const [x0, y0] = punten[i];
+      const stuur = (x - x0) * 0.45;
+      return `C${getal(x0 + stuur)} ${getal(y0)} ${getal(x - stuur)} ${getal(y)} ${getal(x)} ${getal(y)}`;
+    })
+    .join(' ');
+
+/** Een strook schuim langs een lijn: in elk punt even dik als `dikte(i)` zegt, naar boven toe. */
+const strook = (punten, dikte) => {
+  const terug = punten.map(([x, y], i) => [x, y - dikte(i)]).reverse();
+  return `M${getal(punten[0][0])} ${getal(punten[0][1])} ${vloeiend(punten)} L${getal(terug[0][0])} ${getal(terug[0][1])} ${vloeiend(terug)}Z`;
+};
+
+/**
+ * Een stuk branding rond plaats x: een golf die komt aanrollen (`golf`, met `kop` als schuim erop) en
+ * daarna het strand op loopt: het water (`water`) met lobben zoals op echt zand, een schuimrand
+ * (`rand`) en het zand dat nat achterblijft (`spoor`). De golf is rond (0, 0) getekend, de rest op zijn plaats, zo ver het water komt; de CSS
+ * laat ze bewegen (breken en uitlopen in strand.css).
+ */
+export function branding({ x, breedte, diepte, zaad }) {
+  const n = 2 * Math.max(3, Math.round(breedte / 64));
+  const links = x - breedte / 2;
+  // Aan de uiteinden loopt alles op niets uit: geen rand waar een stuk begint of ophoudt.
+  const omhul = Array.from({ length: n + 1 }, (_, i) => Math.sin((Math.PI * i) / n) ** 0.7);
+  omhul[n] = 0;
+  const lijn = omhul.map((o, i) => {
+    const schuif = o === 0 ? 0 : (toeval(i, zaad) - 0.5) * 0.5;
+    const px = links + ((i + schuif) * breedte) / n;
+    const lob = (i % 2 ? 1 : 0.6) * (0.75 + 0.25 * toeval(i + 30, zaad));
+    return [px, kust(px) + diepte * o * lob];
+  });
+  const [begin, einde] = [lijn[0], lijn[n]];
+  const water =
+    `M${getal(begin[0])} ${getal(begin[1])} ${vloeiend(lijn)} ` +
+    `Q${getal(x)} ${getal(kust(x) - 12)} ${getal(begin[0])} ${getal(begin[1])}Z`;
+  // Het zand dat nat wordt: enkel tussen de waterlijn en de verste rand, niet onder zee.
+  const oever = lijn.map(([px]) => [px, kust(px)]).reverse();
+  const spoor = `M${getal(begin[0])} ${getal(begin[1])} ${vloeiend(lijn)} ${oever.map(([px, y]) => `L${getal(px)} ${getal(y)}`).join(' ')}Z`;
+  const rand = strook(lijn, (i) => omhul[i] * (0.9 + 1.5 * toeval(i + 60, zaad)));
+
+  const w = breedte * 0.36;
+  const hoog = 4.5;
+  const kam = omhul.map((_, i) => {
+    const u = (2 * i) / n - 1;
+    return [u * w, -hoog * (1 - u * u) + omhul[i] * (0.8 + 2.2 * toeval(i + 90, zaad))];
+  });
+  const kop = strook(kam, (i) => kam[i][1] + hoog * (1 - ((2 * i) / n - 1) ** 2));
+  const golf = `M${getal(-w)} 0 Q0 ${-2 * hoog} ${getal(w)} 0 Q0 ${hoog} ${getal(-w)} 0Z`;
+  return { x, y: getal(kust(x)), golf, kop, water, spoor, rand };
 }
 
 /**

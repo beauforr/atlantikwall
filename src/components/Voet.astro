@@ -1,11 +1,12 @@
 ---
-import { golflijn, helmpol, schuimkoppen } from '../lib/strand.mjs';
+import '../styles/strand.css';
+import { branding, golflijn, helmpol, schuimkoppen, WATERLIJN } from '../lib/strand.mjs';
 import { link } from '../lib/url';
 import { bouwmoment, vertaler } from '../lib/vertalingen.mjs';
 
 /**
  * De voet van elke pagina: de naslag als metalen platen, contact en "bijgewerkt", en daaronder het
- * strand (zee, duin, kazemat en helmgras). Opmaak in site.css (.platen, .strand).
+ * strand (zee, duin, kazemat en helmgras). Opmaak in site.css (.platen) en strand.css.
  */
 interface Props {
   taal: string;
@@ -33,6 +34,15 @@ const golven = [
   { naam: 'midden', y: 109, periode: 144, hoogte: 3.5, zaad: 7, dikte: 1.6 },
   { naam: 'voor', y: 123, periode: 180, hoogte: 4.5, zaad: 11, dikte: 2.1 },
 ].map((g) => ({ ...g, vlak: golflijn({ ...g, dicht: true }), schuim: schuimkoppen(g) }));
+// Waar de golven breken en het strand op lopen: vier stukken die over elkaar vallen, elk op een eigen ritme.
+/** Naast het beeld op een telefoon (tot 27rem breed is van x 296 tot 1144 te zien): zie data-rand in strand.css. */
+const rand = (van: number, tot = van) => tot < 292 || van > 1148 || undefined;
+const brandingen = [
+  { x: 110, breedte: 420, diepte: 10, zaad: 4 },
+  { x: 560, breedte: 460, diepte: 13, zaad: 9 },
+  { x: 370, breedte: 360, diepte: 9, zaad: 15 },
+  { x: 1330, breedte: 380, diepte: 13, zaad: 21 },
+].map((b) => ({ ...b, ...branding(b) }));
 // Pollen helmgras in groepjes: [x, y van de voet (net in het zand), grootte]. Elke pol een eigen vorm
 // (helmpol: sprieten, lichtere sprieten en brede bladen), een eigen tempo (startStrand) en een zachte schaduw op het zand.
 const helm = [
@@ -78,7 +88,7 @@ const helm = [
     </a>
   </div>
   {/* Onderaan de startpagina: de zee, het natte strand, en een duin met prikkeldraad, een
-     R 612-kazemat en helmgras (site.css). Enkel versiering; de kleuren komen uit de variabelen, ook
+     R 612-kazemat en helmgras (strand.css). Enkel versiering; de kleuren komen uit de variabelen, ook
      in de verlopen (stop-color in de CSS). Het tempo van alles wat beweegt verschilt per bezoek
      (startStrand in bediening.ts). De lagen (lucht, zee, duin) komen bij het scrollen elk op hun
      eigen tempo in beeld. */}
@@ -109,7 +119,16 @@ const helm = [
           <stop class="schaduw-kern" offset="0" />
           <stop class="schaduw-rand" offset="1" />
         </radialGradient>
-        {/* Nevel en opspattend water: een wolkje dat naar de rand toe wegvalt. */}
+        {/* Het water dat het strand op loopt, is aan de rand maar een dun laagje. */}
+        <linearGradient id="strand-water" x1="0" y1="0" x2="0" y2="1">
+          <stop class="water-diep" offset="0.45" />
+          <stop class="water-dun" offset="1" />
+        </linearGradient>
+        {/* Stuivend zand, en nevel: wolkjes die naar de rand toe wegvallen. */}
+        <radialGradient id="strand-stuifzand">
+          <stop class="stuif-kern" offset="0" />
+          <stop class="stuif-rand" offset="1" />
+        </radialGradient>
         <radialGradient id="strand-nevel">
           <stop class="nevel-kern" offset="0" />
           <stop class="nevel-rand" offset="1" />
@@ -150,13 +169,33 @@ const helm = [
             </g>
           </g>
         ))}
-        <path class="nat" d="M0 150 C 240 140 480 146 720 142 S 1200 136 1440 146 V220 H0 Z" />
+        <path class="nat" d={`${WATERLIJN} V220 H0 Z`} />
+        {/* De branding: een golf rolt aan en breekt, het water loopt het strand op en trekt terug. Het laat
+           nat zand en een lijntje schuim achter, die opdrogen: die liggen onder het water van alle stukken. */}
+        {brandingen.map((b, i) => (
+          <g class="branding" data-stuk={i} data-rand={rand(b.x - b.breedte / 2 + 60, b.x + b.breedte / 2 - 60)}>
+            <path class="natspoor" d={b.spoor} />
+            <path class="schuimspoor" d={b.rand} />
+          </g>
+        ))}
+        {brandingen.map((b, i) => (
+          <g class="branding" data-stuk={i} data-rand={rand(b.x - b.breedte / 2 + 60, b.x + b.breedte / 2 - 60)}>
+            <g class="uitloop">
+              <path class="water" d={b.water} />
+              <path class="schuimrand" d={b.rand} />
+            </g>
+            <g transform={`translate(${b.x} ${b.y})`}>
+              <g class="breker">
+                <path class="breker-golf" d={b.golf} />
+                <path class="breker-kop" d={b.kop} />
+              </g>
+            </g>
+          </g>
+        ))}
         {/* Lage nevel net boven de waterlijn, die traag voorbijdrijft. */}
         <g class="nevel nevel-1"><ellipse class="nevelbank" rx="260" ry="9" /></g>
         <g class="nevel nevel-2"><ellipse class="nevelbank" rx="200" ry="7" /></g>
         <g class="nevel nevel-3"><ellipse class="nevelbank" rx="300" ry="10" /></g>
-        {/* Water dat opspat waar de golven breken, telkens als de windvlaag langskomt (startStrand). */}
-        {[170, 470, 760, 1120, 1330].map((x) => <ellipse class="spat" data-x={x} cx={x} cy="142" rx="10" ry="5" />)}
       </g>
       <g class="laag laag-lucht" mask="url(#strand-vervaging)">
         {/* Een zoeklicht achter het duin dat langzaam over zee zwaait en even blijft staan. Enkel in
@@ -195,7 +234,7 @@ const helm = [
           <path class="vlek" d="M890 104 v10 M938 146 v8 M960 146 v11 M986 146 v6 M1022 104 v8" />
           <path class="putten" d="M892 117 h0 M897 136 h0 M1016 118 h0 M1022 138 h0 M1011 128 h0 M932 112 h0" />
           {/* Verweerde letters, met sjabloon op het beton geschilderd. */}
-          <text class="sjabloon" x="1018" y="125">Wn</text>
+          <text class="sjabloon" x="1018" y="125">WN</text>
           <text class="sjabloon" x="1018" y="134">12</text>
           {/* Een periscoop op het dak, die af en toe een andere kant op kijkt. */}
           <g class="kijker">
@@ -214,9 +253,13 @@ const helm = [
         <path class="lijn" d="M589 159 Q620 165 651 162 Q680 167 709 163 Q740 168 770 167 Q782 169 792 172 M589 163 Q620 169 651 166 Q680 171 709 167 Q735 171 758 172" />
         <path class="weerhaken" d="M603.5 159.9 l3 3 m0 -3 l-3 3 M618.5 161.3 l3 3 m0 -3 l-3 3 M633.5 161.4 l3 3 m0 -3 l-3 3 M663.5 162.4 l3 3 m0 -3 l-3 3 M678.5 163.3 l3 3 m0 -3 l-3 3 M693.5 162.9 l3 3 m0 -3 l-3 3 M723.5 163.3 l3 3 m0 -3 l-3 3 M738.5 164.2 l3 3 m0 -3 l-3 3 M753.5 165.2 l3 3 m0 -3 l-3 3" />
       </g>
-      {helm.map((p) => <ellipse class="schaduw" cx={p.x} cy={p.y} rx={10 * p.s} ry={2.2 * p.s} />)}
+      {/* Zand dat met de windvlaag over de kam van het duin stuift. */}
+      {[[150, 153], [330, 147], [640, 169], [1010, 151], [1250, 150]].map(([x, y]) => (
+        <ellipse class="stuifzand" data-x={x} data-rand={rand(x - 60, x + 200)} cx={x} cy={y} rx="70" ry="3.2" />
+      ))}
+      {helm.map((p) => <ellipse class="schaduw" data-rand={rand(p.x)} cx={p.x} cy={p.y} rx={10 * p.s} ry={2.2 * p.s} />)}
       {helm.map((p) => (
-        <g class="windstoot" data-x={p.x}>
+        <g class="windstoot" data-x={p.x} data-rand={rand(p.x)}>
           <g class="helm">
             <path class="blad" d={p.pol.bladen} />
             <path class="spriet" d={p.pol.gewoon} />

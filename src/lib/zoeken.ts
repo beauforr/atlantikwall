@@ -5,12 +5,18 @@ interface Treffer {
   href: string;
   titel: string;
   gebied?: string;
+  /** De plaats in andere talen. */
+  plaats?: string;
   /** Wat voor treffer het is, als het geen eenheid is: "Bunkertype", "Troep", "Begrip". */
   soort?: string;
   /** Welke soort, voor het filter: zonder dit een eenheid (of een foto, zie `bij`). */
   k?: 'type' | 'troep' | 'begrip';
-  /** Een kleine foto van de eenheid. */
+  /** Een eenheid: het type ("WN") en voluit ("Widerstandsnest"). */
+  type?: string;
+  wat?: string;
+  /** Een kleine foto van de eenheid, of de foto bij het bijschrift. */
   beeld?: string;
+  /** Waarop ze ook te vinden is (bunkertypes, wapens, troepen), gescheiden door " · ". */
   extra?: string;
   /** Ontbreekt bij een bunkertype of troep: die hangen niet in de boom. */
   pad?: string;
@@ -28,7 +34,7 @@ interface Bron {
   types: Treffer[];
   troepen: Treffer[];
   begrippen: Treffer[];
-  fotos: { bij: string; nr: number; titel: string; info?: 1 }[];
+  fotos: { bij: string; nr: number; titel: string; beeld: string; info?: 1 }[];
 }
 type Teksten = Record<
   | 'fout'
@@ -38,7 +44,6 @@ type Teksten = Record<
   | 'geenPlek'
   | 'meer'
   | 'onder'
-  | 'foto'
   | 'recent'
   | 'wissen'
   | 'bekeken'
@@ -46,6 +51,7 @@ type Teksten = Record<
   | 'soort'
   | 'aantalEen'
   | 'aantalMeer'
+  | 'toonAlle'
   | 'posities'
   | 'types'
   | 'troepen'
@@ -63,6 +69,13 @@ const SOORT_TEKST: Record<Soort, keyof Teksten> = {
   troep: 'troepen',
   begrip: 'begrippen',
   foto: 'fotos',
+};
+/** Een teken voor wat geen foto heeft: niveaus onder elkaar, een kazemat, een schild en een boek. */
+const TEKENS = {
+  eenheid: 'M6 1.5h4v3H6zM1.5 11.5h4v3h-4zM10.5 11.5h4v3h-4zM8 4.5V8M3.5 11.5V8h9v3.5',
+  type: 'M1 13V8l3-4h8l3 4v5zM5 9.5h6',
+  troep: 'M8 1.5l5.5 2v4.5c0 3.5-2.5 5.5-5.5 6.5-3-1-5.5-3-5.5-6.5V3.5z',
+  begrip: 'M3 2h10v12H3zM6 5.5h4M6 8.5h4',
 };
 
 /**
@@ -91,6 +104,8 @@ const vul = (tekst: string, waarden: Record<string, string | number>) =>
   tekst.replace(/\{(\w+)\}/g, (_, k: string) => String(waarden[k] ?? ''));
 
 const MAX = 40;
+/** Zoveel treffers per soort, zolang er meer dan één soort staat. */
+const PER_SOORT = 5;
 /** Zoveel posities toont het venster bij een zoekopdracht op coördinaten. */
 const DICHTBIJ = 8;
 
@@ -346,7 +361,7 @@ export function startZoeken(venster: HTMLDialogElement) {
   });
   venster.addEventListener('keydown', (e) => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-    const halte = [invoer, ...vak.querySelectorAll<HTMLElement>('a, .recent button, .zoek-soorten button')];
+    const halte = [invoer, ...vak.querySelectorAll<HTMLElement>('a, .recent button, .zoek-soorten button, .zoek-alles')];
     const nu = halte.indexOf(document.activeElement as HTMLElement);
     const doel = halte[nu + (e.key === 'ArrowDown' ? 1 : -1)];
     if (!doel) return;
@@ -370,11 +385,11 @@ export function startZoeken(venster: HTMLDialogElement) {
         onder.set(ouder, [...(onder.get(ouder) ?? []), e]);
       }
       // Een bijschrift linkt naar de foto zelf: die opent meteen groot.
-      const fotos = bron.fotos.flatMap(({ bij, nr, titel, info }) => {
+      const fotos = bron.fotos.flatMap(({ bij, nr, titel, beeld, info }) => {
         const e = opNaam.get(bij);
         if (!e) return [];
         const pagina = info ? `${e.href}bezettende-troepen/` : e.href;
-        return [{ href: `${pagina}#foto-${nr}`, titel, bij, gebied: e.titel, achter: true }];
+        return [{ href: `${pagina}#foto-${nr}`, titel, beeld, bij, gebied: e.titel, achter: true }];
       });
       alles = [...bron.eenheden, ...bron.types, ...bron.troepen, ...bron.begrippen, ...fotos];
     } catch {
@@ -387,7 +402,7 @@ export function startZoeken(venster: HTMLDialogElement) {
   let groei: Animation | undefined;
   /**
    * Typen: het venster groeit of krimpt zacht naar de hoogte van de nieuwe lijst, in plaats van te
-   * verspringen (enkel waar het venster zich naar de lijst schikt, zie .zoek in site.css). Wie snel
+   * verspringen (enkel waar het venster zich naar de lijst schikt, zie .zoek in zoek.css). Wie snel
    * typt, gaat verder vanaf de hoogte van dat moment.
    */
   function glijdend(doe: () => void) {
@@ -440,25 +455,46 @@ export function startZoeken(venster: HTMLDialogElement) {
     const aantalTekst = gevonden.length === 1 ? teksten.aantalEen : vul(teksten.aantalMeer, { n: gevonden.length });
     teller.textContent = aantalTekst;
 
-    const lijst = document.createElement('ul');
-    lijst.className = 'resultaten';
-    for (const e of gevonden.slice(0, MAX)) {
-      const li = document.createElement('li');
-      const a = link(e, markeer(e.titel, invoer.value, Boolean(kop)));
-      // Een foto, een bunkertype, een troep of een begrip krijgt een label: het is geen positie.
-      const soort = e.bij ? teksten.foto : e.soort;
-      if (soort) {
-        if (e.bij) a.classList.add('foto-treffer');
-        const label = document.createElement('small');
-        label.textContent = soort;
-        a.prepend(label);
+    // Alles samen: per soort een kop met de beste treffers, de soort met de beste treffer eerst. Eén
+    // soort: gewoon de lijst.
+    const groepen = new Map<Soort, Treffer[]>();
+    for (const e of gevonden) groepen.set(soortVan(e), [...(groepen.get(soortVan(e)) ?? []), e]);
+    const kort = groepen.size > 1;
+    const kies = (soort: Soort | undefined) => {
+      filter = soort;
+      toon();
+      vak.querySelector<HTMLElement>(`.zoek-soorten [data-soort="${soort ?? ''}"]`)?.focus();
+    };
+    const blokken: HTMLElement[] = [];
+    for (const [soort, treffers] of groepen) {
+      const lijst = document.createElement('ul');
+      lijst.className = 'resultaten';
+      for (const e of treffers.slice(0, kort ? PER_SOORT : MAX)) {
+        const li = document.createElement('li');
+        li.append(resultaat(e, invoer.value, Boolean(kop)));
+        lijst.append(li);
       }
-      zetRoute(a, e);
-      metBeeld(a, e);
-      li.append(a);
-      lijst.append(li);
+      if (!kort) {
+        blokken.push(lijst);
+        continue;
+      }
+      const blok = document.createElement('section');
+      blok.className = 'zoek-groep';
+      const h = document.createElement('h2');
+      h.textContent = teksten[SOORT_TEKST[soort]];
+      blok.append(h, lijst);
+      if (treffers.length > PER_SOORT) {
+        const meer = document.createElement('button');
+        meer.type = 'button';
+        meer.className = 'knop klein zoek-alles';
+        meer.textContent = vul(teksten.toonAlle, { n: treffers.length });
+        meer.setAttribute('aria-label', `${meer.textContent}: ${h.textContent}`);
+        meer.addEventListener('click', () => kies(soort));
+        blok.append(meer);
+      }
+      blokken.push(blok);
     }
-    vak.replaceChildren(lijst);
+    vak.replaceChildren(...blokken);
     // Het aantal, en bij meer dan één soort de knoppen om er één te kiezen.
     const info = document.createElement('div');
     info.className = 'zoek-info';
@@ -475,14 +511,11 @@ export function startZoeken(venster: HTMLDialogElement) {
       const maak = (soort: Soort | undefined, naam: string, n: number) => {
         const knop = document.createElement('button');
         knop.type = 'button';
+        knop.className = 'knop klein';
         knop.dataset.soort = soort ?? '';
         knop.setAttribute('aria-pressed', String(actief === soort));
         knop.textContent = `${naam} ${n}`;
-        knop.addEventListener('click', () => {
-          filter = soort;
-          toon();
-          vak.querySelector<HTMLElement>(`.zoek-soorten [data-soort="${soort ?? ''}"]`)?.focus();
-        });
+        knop.addEventListener('click', () => kies(soort));
         return knop;
       };
       knoppen.append(maak(undefined, teksten.alles, totaal));
@@ -496,7 +529,7 @@ export function startZoeken(venster: HTMLDialogElement) {
       p.textContent = kop;
       vak.prepend(p);
     }
-    if (gevonden.length > MAX) {
+    if (!kort && gevonden.length > MAX) {
       const p = document.createElement('p');
       p.textContent = vul(teksten.meer, { n: gevonden.length - MAX });
       vak.append(p);
@@ -505,35 +538,75 @@ export function startZoeken(venster: HTMLDialogElement) {
   }
 
   /**
-   * Onder de naam: waar de eenheid onder hangt. Namen komen meermaals voor (KVA A1). Bij een
-   * bijschrift hoort de eenheid zelf erbij.
+   * Eén treffer: een kleine foto (of een teken voor het soort), de naam en eronder wat het is en waar het
+   * hangt. Namen komen meermaals voor (KVA A1); bij een bijschrift hoort de eenheid zelf erbij. De
+   * letters waarop gezocht werd, zijn overal gemarkeerd. Zat de vraag enkel in wat er nog bij hoort (een
+   * bunkertype, een wapen, een troep), dan staat dat stuk erbij: zo zie je waarom iets gevonden is.
    */
-  function zetRoute(a: HTMLAnchorElement, e: Treffer) {
+  function resultaat(e: Treffer, vraag = '', bijna = false) {
+    const a = link(e);
+    const naam = document.createElement('span');
+    naam.className = 'treffer-naam';
+    if (!e.k && !e.bij) naam.lang = 'de';
+    naam.append(...gemarkeerd(e.titel, vraag, bijna));
+
     const delen = e.bij?.split('/') ?? e.pad?.split('/') ?? [];
     const tot = e.bij ? delen.length : delen.length - 1;
-    const route = delen.slice(0, tot).map((_, n) => opNaam.get(delen.slice(0, n + 1).join('/')));
-    const regel = [e.bij ? '' : e.gebied, route.map((r) => r?.titel).join(' › ')].filter(Boolean).join(' · ');
-    if (!regel) return;
-    const span = document.createElement('span');
-    span.textContent = regel;
-    a.append(span);
-  }
+    const route = delen.slice(0, tot).map((_, n) => opNaam.get(delen.slice(0, n + 1).join('/'))?.titel);
+    const regel = [e.wat, e.bij ? '' : e.gebied, route.join(' › ')].filter((d): d is string => Boolean(d));
+    if (vraag && e.extra) {
+      // De woorden die nergens anders staan, en de stukken waarin ze wel staan.
+      const elders = [e.titel, ...regel].join(' ');
+      const over = vraag.split(/\s+/).filter((w) => w && !markeer(elders, w).length);
+      if (over.length) regel.splice(1, 0, ...e.extra.split(' · ').filter((x) => over.some((w) => markeer(x, w).length)).slice(0, 2));
+    }
+    const onderregel = document.createElement('span');
+    onderregel.className = 'treffer-onder';
+    regel.forEach((deel, n) => onderregel.append(n ? ' · ' : '', ...gemarkeerd(deel, vraag, bijna)));
 
-  /** Een kleine foto vóór de naam, zodat een treffer ook aan haar beeld te herkennen is. */
-  function metBeeld(a: HTMLAnchorElement, e: Treffer) {
-    if (!e.beeld) return;
     const tekst = document.createElement('span');
     tekst.className = 'treffer-tekst';
-    tekst.append(...a.childNodes);
-    const img = document.createElement('img');
-    img.src = e.beeld;
-    img.alt = '';
-    img.width = 44;
-    img.height = 44;
-    img.loading = 'lazy';
-    img.decoding = 'async';
-    a.classList.add('met-beeld');
-    a.append(img, tekst);
+    tekst.append(naam);
+    if (regel.length) tekst.append(onderregel);
+    a.replaceChildren(beeld(e), tekst);
+    return a;
+  }
+
+  /** De tekst, met de letters die bij de vraag horen in een mark. */
+  function gemarkeerd(tekst: string, vraag: string, bijna: boolean): (string | HTMLElement)[] {
+    const uit: (string | HTMLElement)[] = [];
+    let tot = 0;
+    for (const [van, einde] of vraag ? markeer(tekst, vraag, bijna) : []) {
+      const mark = document.createElement('mark');
+      mark.textContent = tekst.slice(van, einde);
+      uit.push(tekst.slice(tot, van), mark);
+      tot = einde;
+    }
+    uit.push(tekst.slice(tot));
+    return uit.filter(Boolean);
+  }
+
+  /** Links in de treffer: de foto; anders het soort eenheid in sjabloonletters, of een teken. */
+  function beeld(e: Treffer): HTMLElement {
+    if (e.beeld) {
+      const img = document.createElement('img');
+      img.className = 'treffer-beeld';
+      img.src = e.beeld;
+      img.alt = '';
+      img.width = 56;
+      img.height = 44;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      return img;
+    }
+    const vakje = document.createElement('span');
+    vakje.className = 'treffer-beeld';
+    vakje.setAttribute('aria-hidden', 'true');
+    // "Stp. Gruppe" wordt "Stp."; een lang type ("Unterabschnitt") past niet en krijgt een teken.
+    const kort = e.k ? '' : (e.type ?? '').split(' ')[0];
+    if (kort && kort.length <= 6) vakje.textContent = kort;
+    else vakje.innerHTML = `<svg viewBox="0 0 16 16"><path d="${TEKENS[e.k ?? 'eenheid']}"/></svg>`;
+    return vakje;
   }
 
   /** Onder de eerdere zoekopdrachten: de eenheden die je laatst opende, behalve deze pagina. */
@@ -562,10 +635,7 @@ export function startZoeken(venster: HTMLDialogElement) {
     lijst.className = 'resultaten';
     for (const e of eenheden) {
       const li = document.createElement('li');
-      const a = link(e);
-      zetRoute(a, e);
-      metBeeld(a, e);
-      li.append(a);
+      li.append(resultaat(e));
       lijst.append(li);
     }
     blok.append(kop, lijst);
@@ -588,10 +658,12 @@ export function startZoeken(venster: HTMLDialogElement) {
       .sort((a, b) => a.m - b.m)
       .slice(0, DICHTBIJ)) {
       const li = document.createElement('li');
-      const a = link(e);
-      const span = document.createElement('span');
-      span.textContent = [toonAfstand(m, document.documentElement.lang), e.gebied].filter(Boolean).join(' · ');
-      a.append(span);
+      const a = resultaat(e);
+      const onderregel = document.createElement('span');
+      onderregel.className = 'treffer-onder';
+      onderregel.textContent = [toonAfstand(m, document.documentElement.lang), e.gebied].filter(Boolean).join(' · ');
+      a.querySelector('.treffer-onder')?.remove();
+      a.querySelector('.treffer-tekst')!.append(onderregel);
       li.append(a);
       lijst.append(li);
     }
@@ -630,19 +702,11 @@ export function startZoeken(venster: HTMLDialogElement) {
     return lijst;
   }
 
-  /** Een link naar een treffer; de letters in stukken (zie markeer) staan in het vet. */
-  function link(e: Treffer, stukken: [number, number][] = []) {
+  /** Een link naar een treffer. */
+  function link(e: Treffer) {
     const a = document.createElement('a');
     a.href = e.href;
-    let tot = 0;
-    for (const [van, einde] of stukken) {
-      const mark = document.createElement('mark');
-      mark.textContent = e.titel.slice(van, einde);
-      a.append(e.titel.slice(tot, van), mark);
-      tot = einde;
-    }
-    a.append(e.titel.slice(tot));
-    a.normalize();
+    a.textContent = e.titel;
     // Een positie met een plek: de grote kaart kan erheen vliegen.
     if (e.pad && e.lat !== undefined) a.dataset.pad = e.pad;
     if (location.pathname === e.href) a.setAttribute('aria-current', 'page');
@@ -679,6 +743,7 @@ export function startZoeken(venster: HTMLDialogElement) {
       const li = document.createElement('li');
       const knop = document.createElement('button');
       knop.type = 'button';
+      knop.className = 'knop klein';
       knop.textContent = vraag;
       knop.addEventListener('click', () => {
         invoer.value = vraag;

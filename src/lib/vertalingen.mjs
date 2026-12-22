@@ -28,6 +28,9 @@ export const TEKSTEN = {
   troepen: { nl: 'Troepen', en: 'Units', fr: 'Unités' },
   afkortingen: { nl: 'Afkortingen', en: 'Abbreviations', fr: 'Abréviations' },
   meer: { nl: 'Meer', en: 'More', fr: 'Plus' },
+  menu: { nl: 'Menu', en: 'Menu', fr: 'Menu' },
+  // Voor schermlezers: de balk onderaan op een telefoon.
+  snelmenu: { nl: 'Snelmenu', en: 'Quick menu', fr: 'Menu rapide' },
   naslag: { nl: 'Naslag', en: 'Reference', fr: 'Références' },
   contact: { nl: 'Contact', en: 'Contact', fr: 'Contact' },
   contactUitleg: { nl: 'Een vraag, een fout of een foto?', en: 'A question, a mistake or a photo?', fr: 'Une question, une erreur ou une photo ?' },
@@ -45,22 +48,33 @@ export const TEKSTEN = {
 
   // Startpagina
   zoekveld: {
-    nl: 'Zoek een plaats, Stützpunkt of Widerstandsnest',
-    en: 'Search for a place, Stützpunkt or Widerstandsnest',
-    fr: 'Chercher un lieu, un Stützpunkt ou un Widerstandsnest',
+    nl: 'Zoek een plaats of bunker',
+    en: 'Search for a place or bunker',
+    fr: 'Chercher un lieu ou un bunker',
   },
   indeling: { nl: 'Indeling', en: 'Structure', fr: 'Organisation' },
   allePosities: { nl: 'Alle posities', en: 'All positions', fr: 'Toutes les positions' },
   cijfers: { nl: 'In cijfers', en: 'In numbers', fr: 'En chiffres' },
-  aantalEenheden: {
-    nl: (n) => meervoud(n, 'eenheid', 'eenheden'),
-    en: (n) => meervoud(n, 'unit', 'units'),
-    fr: (n) => meervoud(n, 'unité', 'unités'),
-  },
   aantalPosities: {
-    nl: (n) => `${n} Stützpunkte en Widerstandsnester`,
-    en: (n) => `${n} Stützpunkte and Widerstandsnester`,
-    fr: (n) => `${n} Stützpunkte et Widerstandsnester`,
+    nl: (n) => meervoud(n, 'positie', 'posities'),
+    en: (n) => meervoud(n, 'position', 'positions'),
+    fr: (n) => meervoud(n, 'position', 'positions'),
+  },
+  aantalTroepen: {
+    nl: (n) => meervoud(n, 'troep', 'troepen'),
+    en: (n) => meervoud(n, 'military unit', 'military units'),
+    fr: (n) => meervoud(n, 'unité militaire', 'unités militaires'),
+  },
+  // Onder het zoekveld: waar een eerste bezoeker kan beginnen.
+  beginPosities: { nl: 'Bladeren op naam', en: 'Browse by name', fr: 'Parcourir par nom' },
+  beginPositiesOnder: { nl: 'alle posities van A tot Z', en: 'all positions from A to Z', fr: 'toutes les positions de A à Z' },
+  beginPlaats: { nl: 'Bladeren op plaats', en: 'Browse by place', fr: 'Parcourir par lieu' },
+  beginPlaatsOnder: { nl: 'de posities per gemeente', en: 'the positions by municipality', fr: 'les positions par commune' },
+  beginNieuw: { nl: 'Nieuw hier?', en: 'New here?', fr: 'Première visite ?' },
+  beginNieuwOnder: {
+    nl: 'de Duitse termen uitgelegd',
+    en: 'the German terms explained',
+    fr: 'les termes allemands expliqués',
   },
   aantalFotos: {
     nl: (n) => meervoud(n, 'foto', 'foto’s'),
@@ -73,6 +87,8 @@ export const TEKSTEN = {
     fr: (n) => meervoud(n, 'type de bunker', 'types de bunkers'),
   },
   recent: { nl: 'Recent toegevoegd', en: 'Recently added', fr: 'Ajouts récents' },
+  rijStil: { nl: 'Foto’s stilzetten', en: 'Pause the photos', fr: 'Arrêter le défilement' },
+  rijVerder: { nl: 'Foto’s laten lopen', en: 'Play the photos', fr: 'Relancer le défilement' },
   vanDeDag: { nl: 'Bunker van de dag', en: 'Bunker of the day', fr: 'Bunker du jour' },
   bekijkPositie: { nl: 'Bekijk deze positie', en: 'View this position', fr: 'Voir cette position' },
   verras: { nl: 'Verras me: een willekeurige positie', en: 'Surprise me: a random position', fr: 'Surprenez-moi : une position au hasard' },
@@ -99,12 +115,17 @@ export const TEKSTEN = {
     fr: (n) => `Les troupes d’occupation dans ${n}`,
   },
   onderliggend: { nl: 'Onderliggende eenheden', en: 'Subordinate units', fr: 'Unités subordonnées' },
-  naarBeschrijving: { nl: 'Naar de beschrijving', en: 'To the description', fr: 'Vers la description' },
+  // De tabs bovenaan een lange pagina, zo kort mogelijk.
+  delenLabel: { nl: 'Delen van deze pagina', en: 'Sections of this page', fr: 'Sections de cette page' },
+  deelEenheden: { nl: 'Eenheden', en: 'Units', fr: 'Unités' },
+  deelInfo: { nl: 'Info', en: 'Info', fr: 'Infos' },
+  deelVergelijkbaar: { nl: 'Vergelijkbaar', en: 'Similar', fr: 'Similaires' },
   leeg: {
     nl: 'Over deze eenheid staat nog geen informatie op de site.',
     en: 'There is no information about this unit on the site yet.',
     fr: 'Il n’y a pas encore d’informations sur cette unité sur le site.',
   },
+  nogLeeg: { nl: 'nog geen informatie', en: 'no information yet', fr: 'pas encore d’informations' },
   positiesIn: {
     nl: (n) => `Posities in ${n}`,
     en: (n) => `Positions in ${n}`,
@@ -168,11 +189,10 @@ export const TEKSTEN = {
     en: (n) => `the troops in ${n}`,
     fr: (n) => `les troupes dans ${n}`,
   },
-  concept: { nl: 'conceptvertaling', en: 'draft translation', fr: 'traduction provisoire' },
-  conceptUitleg: {
-    nl: 'Machinevertaling, nog niet nagekeken',
-    en: 'Machine translation, not yet reviewed',
-    fr: 'Traduction automatique, pas encore relue',
+  conceptMelding: {
+    nl: 'Een deel van de tekst op deze pagina is automatisch vertaald en nog niet nagekeken.',
+    en: 'Some of the text on this page was translated automatically and has not been reviewed yet.',
+    fr: 'Une partie du texte de cette page a été traduite automatiquement et n’a pas encore été relue.',
   },
   alleFotos: {
     nl: (n) => `Alle ${n} foto’s tonen`,
@@ -194,13 +214,28 @@ export const TEKSTEN = {
     en: 'The map cannot be loaded in this browser.',
     fr: 'La carte ne peut pas être chargée dans ce navigateur.',
   },
+  kaartLijst: {
+    nl: 'De posities op deze kaart:',
+    en: 'The positions on this map:',
+    fr: 'Les positions sur cette carte :',
+  },
+  kaartAlle: {
+    nl: 'Alle posities van A tot Z',
+    en: 'All positions from A to Z',
+    fr: 'Toutes les positions de A à Z',
+  },
+  kaartTelling: {
+    nl: (n, van) => `${n} van de ${van} posities ${n === 1 ? 'heeft' : 'hebben'} al een plaats op de kaart.`,
+    en: (n, van) => `${n} of the ${van} positions ${n === 1 ? 'has' : 'have'} a place on the map so far.`,
+    fr: (n, van) => `${n} des ${van} positions ${n === 1 ? 'a' : 'ont'} déjà un emplacement sur la carte.`,
+  },
   dichtbij: { nl: 'Bij mij in de buurt', en: 'Near me', fr: 'Près de moi' },
   alles: { nl: 'Alles', en: 'All', fr: 'Tout' },
   kaartTitel: { nl: 'Kaart van alle posities', en: 'Map of all positions', fr: 'Carte de toutes les positions' },
   kaartBeschrijving: {
-    nl: 'Alle Stützpunkte en Widerstandsnester op één kaart',
-    en: 'All Stützpunkte and Widerstandsnester on one map',
-    fr: 'Tous les Stützpunkte et Widerstandsnester sur une seule carte',
+    nl: 'De Stützpunkte, Widerstandsnester en batterijen van de Atlantikwall op één kaart',
+    en: 'The Stützpunkte, Widerstandsnester and batteries of the Atlantic Wall on one map',
+    fr: 'Les Stützpunkte, Widerstandsnester et batteries du Mur de l’Atlantique sur une seule carte',
   },
   geenPosities: {
     nl: 'Er staan nog geen posities op de kaart.',
@@ -255,15 +290,17 @@ export const TEKSTEN = {
   soortBegrip: { nl: 'Begrip', en: 'Term', fr: 'Terme' },
   posities: { nl: 'Posities', en: 'Positions', fr: 'Positions' },
   positiesBeschrijving: {
-    nl: 'Alle Stützpunkte en Widerstandsnester op naam, van A tot Z.',
-    en: 'All Stützpunkte and Widerstandsnester by name, from A to Z.',
-    fr: 'Tous les Stützpunkte et Widerstandsnester par nom, de A à Z.',
+    nl: 'Alle Stützpunkte, Widerstandsnester en batterijen op naam, van A tot Z.',
+    en: 'All Stützpunkte, Widerstandsnester and batteries by name, from A to Z.',
+    fr: 'Tous les Stützpunkte, Widerstandsnester et batteries par nom, de A à Z.',
   },
   positiesOnder: {
-    nl: (n) => `Alle ${n} Stützpunkte en Widerstandsnester op naam, van A tot Z.`,
-    en: (n) => `All ${n} Stützpunkte and Widerstandsnester by name, from A to Z.`,
-    fr: (n) => `Les ${n} Stützpunkte et Widerstandsnester par nom, de A à Z.`,
+    nl: (n) => `${n} Stützpunkte, Widerstandsnester en batterijen op naam, van A tot Z.`,
+    en: (n) => `${n} Stützpunkte, Widerstandsnester and batteries by name, from A to Z.`,
+    fr: (n) => `${n} Stützpunkte, Widerstandsnester et batteries par nom, de A à Z.`,
   },
+  perGemeente: { nl: 'Per gemeente', en: 'By municipality', fr: 'Par commune' },
+  opNaam: { nl: 'Op naam', en: 'By name', fr: 'Par nom' },
   // Onder een eenheid met posities: hoeveel er zijn, en hoeveel daarvan foto's hebben.
   positieTelling: {
     nl: (n, m) => `${n} ${n === 1 ? 'positie' : 'posities'}${m ? `, ${m} met ${m === 1 ? 'foto' : 'foto’s'}` : ''}`,
@@ -283,6 +320,7 @@ export const TEKSTEN = {
   zoekSoort: { nl: 'Soort treffer', en: 'Kind of result', fr: 'Type de résultat' },
   zoekAantalEen: { nl: '1 resultaat', en: '1 result', fr: '1 résultat' },
   zoekAantalMeer: { nl: '{n} resultaten', en: '{n} results', fr: '{n} résultats' },
+  zoekToonAlle: { nl: 'Toon alle {n}', en: 'Show all {n}', fr: 'Tout afficher ({n})' },
   zoekRecent: { nl: 'Recent gezocht', en: 'Recent searches', fr: 'Recherches récentes' },
   zoekWissen: { nl: 'Wissen', en: 'Clear', fr: 'Effacer' },
   zoekBekeken: { nl: 'Laatst bekeken', en: 'Recently viewed', fr: 'Consultés récemment' },
@@ -323,6 +361,10 @@ export const TEKSTEN = {
   },
 
   // Bunkertypes
+  kenmerken: { nl: 'Kenmerken', en: 'Specifications', fr: 'Caractéristiques' },
+  plattegrond: { nl: 'Plattegrond', en: 'Floor plan', fr: 'Plan' },
+  plattegrondVan: { nl: (n) => `Plattegrond van een ${n}`, en: (n) => `Floor plan of a ${n}`, fr: (n) => `Plan d’un ${n}` },
+  bron: { nl: 'Bron', en: 'Source', fr: 'Source' },
   bunkertype: { nl: 'Bunkertype', en: 'Bunker type', fr: 'Type de bunker' },
   soortPositie: { nl: 'Soort', en: 'Kind', fr: 'Sorte' },
   metFoto: { nl: 'Met foto', en: 'With photo', fr: 'Avec photo' },
@@ -421,6 +463,15 @@ export const KEUZES = {
     fr: 'Visible uniquement de l’extérieur',
   },
   Privéterrein: { nl: 'Privéterrein', en: 'Private property', fr: 'Propriété privée' },
+  // Kenmerken van een bunkertype
+  'Dikte van de muren': { nl: 'Dikte van de muren', en: 'Wall thickness', fr: 'Épaisseur des murs' },
+  'Dikte van het dak': { nl: 'Dikte van het dak', en: 'Roof thickness', fr: 'Épaisseur du toit' },
+  Lengte: { nl: 'Lengte', en: 'Length', fr: 'Longueur' },
+  Breedte: { nl: 'Breedte', en: 'Width', fr: 'Largeur' },
+  Hoogte: { nl: 'Hoogte', en: 'Height', fr: 'Hauteur' },
+  Beton: { nl: 'Beton', en: 'Concrete', fr: 'Béton' },
+  Bemanning: { nl: 'Bemanning', en: 'Crew', fr: 'Équipage' },
+  Bewapening: { nl: 'Bewapening', en: 'Armament', fr: 'Armement' },
 };
 
 /** Datums zoals een bezoeker ze in zijn taal leest: "10 dec 1941". */

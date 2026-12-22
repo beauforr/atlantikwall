@@ -1,6 +1,7 @@
 ---
-import { eenheidHref, type Eenheid } from '../lib/boom';
+import { eenheidHref, volleNaam, type Eenheid } from '../lib/boom';
 import { verklein } from '../lib/fotos';
+import { POSITIE_TYPES } from '../lib/schema.mjs';
 import { dagNummer, kiesVanDeDag } from '../lib/vandedag';
 import { vertaler } from '../lib/vertalingen.mjs';
 
@@ -10,17 +11,16 @@ interface Props {
 }
 const { alle, taal } = Astro.props;
 const t = vertaler(taal);
-const POSITIES = ['Stp.', 'WN', 'Batterie'];
 
 // Kandidaten voor "van de dag": posities met een foto. Voor "Verras me": alle posities.
-const posities = alle.filter((e) => POSITIES.includes(e.type));
+const posities = alle.filter((e) => POSITIE_TYPES.includes(e.type));
 const kandidaten = await Promise.all(
   posities
     .filter((e) => e.fotos.length)
     .map(async (e) => ({
-      titel: e.titel,
+      titel: volleNaam(e),
       href: eenheidHref(e, taal),
-      ouder: [e.gebied, e.ouder?.titel].filter(Boolean).join(' · '),
+      ouder: [e.plek, e.ouder?.titel].filter(Boolean).join(' · '),
       foto: (await verklein(e.fotos[0].foto, 720)).src,
     })),
 );
@@ -49,14 +49,14 @@ const vandaag = kandidaten[kiesVanDeDag(dagNummer(new Date()), kandidaten.length
       <p class="onzichtbaar" aria-live="polite" data-gekozen></p>
       {alleHrefs.length > 1 && (
         <div class="dag-knoppen">
-          <button class="verras" type="button" data-verras={JSON.stringify(alleHrefs)} hidden>
+          <button class="knop" type="button" data-verras={JSON.stringify(alleHrefs)} hidden>
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M1 4h3l7 8h4M1 12h3l2-2.3M9 6.3L11 4h4M13 2l2 2-2 2M13 10l2 2-2 2" />
             </svg>
             {t('verras')}
           </button>
           {/* Verschijnt pas na een willekeurige keuze (vandedag.ts). */}
-          <button class="dag-terug" type="button" data-dag-terug data-melding={t('weerVanDeDag')} hidden>
+          <button class="knop" type="button" data-dag-terug data-melding={t('weerVanDeDag')} hidden>
             <svg viewBox="0 0 16 16" aria-hidden="true">
               <path d="M7 3L2 8l5 5M2 8h12" />
             </svg>

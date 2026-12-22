@@ -3,7 +3,6 @@ import { laadKoppelaar } from '../lib/begrippen';
 import { responsief } from '../lib/fotos';
 import { maakHtml, uploadsIn, vervangUploads } from '../lib/tekst.mjs';
 import { link } from '../lib/url';
-import { vertaler } from '../lib/vertalingen.mjs';
 
 interface Props {
   markdown?: string;
@@ -11,15 +10,12 @@ interface Props {
   taal: string;
   /** Taal waarin de tekst echt staat, als die anders is (de Engelse tekst op een Franse pagina). */
   lang?: string;
-  /** Een machine vertaalde deze tekst; de eigenaar las ze nog niet na. */
-  concept?: boolean;
   /** Adres van de pagina zelf: daar linkt een begrip niet naartoe. */
   niet?: string;
   /** Geen links naar begrippen (op de begrippenpagina zelf). */
   zonderBegrippen?: boolean;
 }
-const { markdown, taal, lang, concept, niet, zonderBegrippen } = Astro.props;
-const t = vertaler(taal);
+const { markdown, taal, lang, niet, zonderBegrippen } = Astro.props;
 
 // Foto's in de tekst verkleinen, en interne links laten werken onder /<repo>/ en in de taal.
 let html = maakHtml(markdown);
@@ -43,13 +39,6 @@ if (!zonderBegrippen) html = (await laadKoppelaar(taal))(html, { niet });
   html && (
     <div class="tekst" lang={lang && lang !== taal ? lang : undefined}>
       <Fragment set:html={html} />
-      {concept && (
-        <p class="concept-regel">
-          <small class="concept" title={t('conceptUitleg')}>
-            {t('concept')}
-          </small>
-        </p>
-      )}
     </div>
   )
 }

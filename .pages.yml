@@ -45,8 +45,9 @@ components:
       - name: concept
         label: Nog na te kijken vertaling
         description: >-
-          Deze vertalingen maakte een machine. Op de site staat er een klein merkteken bij. Klopt de
-          vertaling, haal ze dan hier weg (of verbeter ze eerst).
+          Deze vertalingen maakte een machine. Zolang er hier iets staat, meldt de site bovenaan de
+          pagina dat niet elke vertaling nagekeken is. Klopt de vertaling, haal ze dan hier weg (of
+          verbeter ze eerst).
         type: select
         options:
           multiple: true
@@ -71,6 +72,21 @@ content:
         options:
           switcher: false
 
+  # Ook enkel om te lezen: wat op de site niet lijkt te kloppen. De tekst staat in REVIEW.md.
+  - name: vragen
+    label: Vragen voor u
+    icon: MessageQuestion
+    type: file
+    path: REVIEW.md
+    operations: false
+    fields:
+      - name: body
+        label: Klopt dit?
+        type: rich-text
+        readonly: true
+        options:
+          switcher: false
+
   - name: eenheden
     label: Eenheden
     icon: HierarchySquare01
@@ -90,7 +106,7 @@ content:
       primary: titel
       fields: [titel, type, volgorde]
       sort: [volgorde, titel]
-      search: [titel, gebied]
+      search: [titel, gemeente, gebied]
       default:
         sort: volgorde
         order: asc
@@ -128,14 +144,25 @@ content:
             - { value: KVA, label: KVA – Küstenverteidigungsabschnitt }
             - { value: AOK, label: AOK – Armeeoberkommando }
             - { value: Wbfh., label: Wbfh. – Wehrmachtbefehlshaber }
+      - name: gemeente
+        label: Gemeente
+        description: >-
+          Niet verplicht, maar heel nuttig: bezoekers zoeken vaak op een plaatsnaam. Vul één gemeente
+          in, bv. **Bray-Dunes**. Van de bekendste plaatsen kent de site de naam in andere talen:
+          **Duinkerke** is dan ook te vinden als Dunkerque, Dunkirk of Dünkirchen.
+        type: string
+        options:
+          maxlength: 100
       - name: gebied
-        label: Gebied of plaats
-        description: Niet verplicht, bv. **Hardelot – Merlimont**.
+        label: Gebied of streek
+        description: >-
+          Niet verplicht. Voor een langer stuk kust, bv. **Hardelot – Merlimont**, of een plek binnen
+          de gemeente.
         type: string
       - name: locatie
         label: Locatie op de kaart
         description: >-
-          Enkel voor een **Stp.** of **WN**. Plak een Google Maps-link, of coördinaten zoals
+          Enkel voor een **Stp.**, **WN** of **Batterie**. Plak een Google Maps-link, of coördinaten zoals
           **51.40123, 3.54321**. Tip: klik in Google Maps met de rechtermuisknop op de plek en
           klik op de coördinaten om ze te kopiëren.
         type: string
@@ -335,7 +362,8 @@ content:
         options:
           multiple: true
           values:
-            - { value: gebied, label: Gebied of plaats }
+            - { value: gemeente, label: Gemeente }
+            - { value: gebied, label: Gebied of streek }
             - { value: locatie, label: Locatie op de kaart }
             - { value: toestand, label: Toestand }
             - { value: toegang, label: Toegang }
@@ -404,6 +432,82 @@ content:
             - { value: inleiding, label: Inleiding (Nederlands) }
             - { value: inleiding_en, label: Inleiding (Engels) }
             - { value: inleiding_fr, label: Inleiding (Frans) }
+
+  - name: bunkertypes
+    label: Uitleg bij bunkertypes
+    icon: Building03
+    type: file
+    path: src/content/bunkertypes.md
+    operations: false
+    fields:
+      - name: types
+        label: Bunkertypes
+        description: >-
+          Uitleg bij een bunkertype, bv. **R621**. Welke types ergens voorkomen, volgt vanzelf uit het
+          formulier van elke eenheid; hier vult u enkel aan. Wat u leeg laat, verschijnt niet op de site.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{type}'
+        fields:
+          - name: type
+            label: Type
+            description: Zoals bij de eenheden, bv. **R621**, **L409** of **Vf2a**.
+            type: string
+            required: true
+            options:
+              maxlength: 100
+          - name: beschrijving
+            label: Beschrijving (Nederlands)
+            description: Waar diende dit type voor, en waaraan herkent u het?
+            type: text
+          - name: beschrijving_en
+            label: Beschrijving (Engels)
+            description: Niet verplicht.
+            type: text
+          - name: beschrijving_fr
+            label: Beschrijving (Frans)
+            description: Niet verplicht.
+            type: text
+          - name: kenmerken
+            label: Kenmerken
+            description: >-
+              Niet verplicht. Eén regel per kenmerk. De site vertaalt het kenmerk zelf; de waarde toont
+              ze in elke taal zoals u ze typt, bv. **2 m**.
+            type: object
+            list:
+              collapsible:
+                summary: '{kenmerk}: {waarde}'
+            fields:
+              - name: kenmerk
+                label: Kenmerk
+                type: select
+                required: true
+                options:
+                  # Een nieuw kenmerk? Voeg het ook toe aan KEUZES in src/lib/vertalingen.mjs.
+                  values: [Dikte van de muren, Dikte van het dak, Lengte, Breedte, Hoogte, Beton, Bemanning, Bewapening]
+              - name: waarde
+                label: Waarde
+                type: string
+                required: true
+          - name: plattegrond
+            label: Plattegrond
+            description: Niet verplicht. Enkel een tekening die u mag gebruiken.
+            type: image
+          - name: plattegrond_bron
+            label: Bron van de plattegrond
+            description: Niet verplicht. Wie tekende hem, of uit welk boek komt hij?
+            type: string
+          - name: concept
+            label: Nog na te kijken vertaling
+            type: select
+            options:
+              multiple: true
+              values:
+                - { value: beschrijving, label: Nederlands }
+                - { value: beschrijving_en, label: Engels }
+                - { value: beschrijving_fr, label: Frans }
 
   - name: begrippen
     label: Begrippen

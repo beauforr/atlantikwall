@@ -1,9 +1,10 @@
 /**
  * Een reeks foto's in rijen die precies de breedte vullen, elke foto in haar eigen vorm (niets
- * bijgesneden), zoals een fotoboek. Een groep foto's met één bijschrift blijft in één rij.
+ * bijgesneden), zoals een fotoboek. Een groep foto's met één bijschrift blijft samen: in één rij, of
+ * over meer rijen als ze anders te klein zou worden. Op een telefoon staan er hoogstens twee naast elkaar.
  *
  * Per rij een hoogte zodat de groepen samen de breedte vullen; die hoogte blijft dicht bij --rij
- * (site.css). Een laatste rij die niet vol raakt, wordt niet uitgerekt. Ingeklapt vult de laatste rij
+ * (fotos.css). Een laatste rij die niet vol raakt, wordt niet uitgerekt. Ingeklapt vult de laatste rij
  * zich aan met foto's van achter "Alle foto's tonen" (data-aanvulling), zodat ze toch vol is.
  * De breedte van elke groep (--b) en de verhouding van elke foto (--r) gaan via CSSOM: de Content
  * Security Policy laat geen style-attributen in de HTML toe.
@@ -13,6 +14,7 @@
 
 interface Groep {
   el: HTMLElement;
+  links: HTMLElement[];
   /** Som van de verhoudingen (breedte / hoogte) van de foto's. */
   s: number;
   n: number;
@@ -20,6 +22,12 @@ interface Groep {
 
 /** Hoeveel hoger dan --rij een rij mag worden om de breedte te vullen. */
 const MAX_HOGER = 1.6;
+/** Wordt een groep op één rij lager dan dit deel van --rij, dan gaat ze over meer rijen. */
+const MIN_LAGER = 0.7;
+/** Op een telefoon: hoe hoog een foto hoogstens wordt (in keer --rij), en hoe smal ze mag zijn (px). */
+const SMAL_HOOGSTE = 2.8;
+const SMAL_SMALST = 130;
+const telefoon = matchMedia('(width <= 40rem)');
 
 const px = (el: HTMLElement, naam: string) => {
   const waarde = getComputedStyle(el).getPropertyValue(naam).trim();
@@ -39,7 +47,7 @@ export function startFotos(reeks: HTMLElement) {
         a.style.setProperty('--r', String(r));
         s += r;
       }
-      return { el, s, n: links.length };
+      return { el, links, s, n: links.length };
     });
     reeks.classList.add('rijen');
     const schik = () => verdeel(reeks, groepen);
@@ -60,6 +68,53 @@ export function startFotos(reeks: HTMLElement) {
   meer.addEventListener('click', () => toonAlles(reeks, true, true));
 }
 
+const verhouding = (a: HTMLElement) => Number(a.dataset.r) || 1.5;
+
+/**
+ * Een groep over de volle breedte, haar foto's gelijk verdeeld over dit aantal rijen (en hoogstens
+ * perRij naast elkaar). Geen foto wordt hoger dan hoogste.
+ */
+function overRijen(groep: Groep, W: number, g: number, rijen: number, perRij: number, hoogste: number) {
+  const zet = (rij: HTMLElement[], h: number) => {
+    for (const a of rij) a.style.setProperty('--fb', `${Math.floor(verhouding(a) * h)}px`);
+  };
+  const vol = (rij: HTMLElement[]) => (W - (rij.length - 1) * g) / rij.reduce((t, a) => t + verhouding(a), 0);
+  let rij: HTMLElement[] = [];
+  let gehad = 0;
+  let klaar = 0;
+  for (const a of groep.links) {
+    rij.push(a);
+    gehad += verhouding(a);
+    // De rij is vol als ze haar deel van de totale breedte heeft (op een halve foto na).
+    if (rij.length < perRij && gehad + verhouding(a) / 2 < (groep.s * (klaar + 1)) / rijen) continue;
+    zet(rij, Math.min(vol(rij), hoogste));
+    rij = [];
+    klaar++;
+  }
+  if (rij.length) zet(rij, Math.min(vol(rij), hoogste));
+  groep.el.classList.add('meerrij');
+  groep.el.style.setProperty('--b', `${Math.floor(W)}px`);
+}
+
+/** Op een telefoon: twee losse foto's naast elkaar als ze er de plaats voor hebben, anders onder elkaar. */
+function verdeelSmal(groepen: Groep[], W: number, g: number, H: number) {
+  for (let n = 0; n < groepen.length; n++) {
+    const [een, twee] = [groepen[n], groepen[n + 1]];
+    if (een.n === 1 && twee?.n === 1) {
+      const h = (W - g) / (een.s + twee.s);
+      if (Math.min(een.s, twee.s) * h >= SMAL_SMALST) {
+        for (const x of [een, twee]) {
+          x.el.classList.remove('meerrij');
+          x.el.style.setProperty('--b', `${Math.floor(x.s * h)}px`);
+        }
+        n++;
+        continue;
+      }
+    }
+    overRijen(een, W, g, 1, 2, H * SMAL_HOOGSTE);
+  }
+}
+
 /** Verdeelt de zichtbare groepen over rijen en geeft elke groep haar breedte. */
 function verdeel(reeks: HTMLElement, alle: Groep[]) {
   const W = reeks.clientWidth;
@@ -67,11 +122,20 @@ function verdeel(reeks: HTMLElement, alle: Groep[]) {
   const H = px(reeks, '--rij') || 176;
   const g = px(reeks, '--tussen') || 12;
   const ingeklapt = reeks.classList.contains('ingeklapt');
-  for (const x of alle) x.el.removeAttribute('data-aanvulling');
+  for (const x of alle) {
+    x.el.removeAttribute('data-aanvulling');
+    x.el.classList.remove('meerrij');
+  }
   const later = (x: Groep) => ingeklapt && x.el.hasAttribute('data-later');
   const groepen = alle.filter((x) => !later(x));
   // Wat achter de knop zit: daarmee wordt de laatste zichtbare rij aangevuld.
   const reserve = alle.filter(later);
+  if (telefoon.matches) {
+    verdeelSmal(groepen, W, g, H);
+    const knop = reeks.querySelector<HTMLButtonElement>('button.meer');
+    if (knop && ingeklapt) knop.hidden = !reserve.length;
+    return;
+  }
   // Breedte van een rij op hoogte h, en de hoogte waarop een rij precies W breed is.
   const vast = (rij: Groep[]) => rij.reduce((t, x) => t + (x.n - 1) * g, 0) + (rij.length - 1) * g;
   const som = (rij: Groep[]) => rij.reduce((t, x) => t + x.s, 0);
@@ -83,6 +147,12 @@ function verdeel(reeks: HTMLElement, alle: Groep[]) {
 
   let rij: Groep[] = [];
   for (const groep of groepen) {
+    if (groep.n > 1 && hoogte([groep]) < H * MIN_LAGER) {
+      if (rij.length) zet(rij, Math.min(hoogte(rij), H * MAX_HOGER));
+      rij = [];
+      overRijen(groep, W, g, Math.ceil(H / hoogte([groep])), Infinity, H * MAX_HOGER);
+      continue;
+    }
     const met = [...rij, groep];
     if (rij.length && hoogte(met) < H) {
       // Vol: met of zonder deze groep, wat het dichtst bij de gewenste hoogte blijft.

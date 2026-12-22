@@ -11,8 +11,9 @@ export const vereenvoudig = (tekst) =>
 /**
  * Elk woord van de vraag moet het begin van een woord zijn. Eerst in de naam, dan in naam en
  * gebied, dan in wat er nog bij hoort (bunkertypes, bewapening); een bijschrift (achter = true)
- * komt na de eenheden. Binnen dezelfde rang gaan kortere namen (hogere eenheden) voor.
- * @template {{ titel: string, gebied?: string, soort?: string, extra?: string, achter?: boolean }} T
+ * komt na de eenheden. Binnen dezelfde rang gaan kortere namen (hogere eenheden) voor. Een plaatsnaam
+ * in een andere taal (plaats) telt zoals de naam zelf.
+ * @template {{ titel: string, gebied?: string, plaats?: string, soort?: string, extra?: string, achter?: boolean }} T
  * @param {T[]} items
  * @param {string} vraag
  * @returns {T[]}
@@ -25,8 +26,8 @@ export function zoek(items, vraag) {
     .map((item) => {
       const naam = vereenvoudig(item.titel);
       // Het soort ("Bunkertype", "Troep") telt als gebied: "troep" vindt dan de troepen.
-      const metGebied = `${naam} ${vereenvoudig(`${item.gebied ?? ''} ${item.soort ?? ''}`)}`;
-      const score = past(naam)
+      const metGebied = `${naam} ${vereenvoudig(`${item.gebied ?? ''} ${item.plaats ?? ''} ${item.soort ?? ''}`)}`;
+      const score = past(naam) || (item.plaats && past(`${naam} ${vereenvoudig(item.plaats)}`))
         ? 0
         : past(metGebied)
           ? 1
@@ -72,7 +73,7 @@ export function afstand(a, b, max = Infinity) {
  * Voor als zoek() niets vindt: dezelfde vraag, maar met tikfouten ("Zeebrugee", "Arnicka"). Elk
  * woord van de vraag moet lijken op een woord (of het begin ervan) in de naam of het gebied.
  * Minst fouten eerst, dan korte namen.
- * @template {{ titel: string, gebied?: string, achter?: boolean }} T
+ * @template {{ titel: string, gebied?: string, plaats?: string, soort?: string, achter?: boolean }} T
  * @param {T[]} items
  * @param {string} vraag
  * @returns {T[]}
@@ -84,7 +85,7 @@ export function zoekBijna(items, vraag) {
     .map((item) => {
       const naam = vereenvoudig(item.titel);
       const inNaam = naam.split(' ').filter(Boolean);
-      const inGebied = vereenvoudig(`${item.gebied ?? ''} ${item.soort ?? ''}`).split(' ').filter(Boolean);
+      const inGebied = vereenvoudig(`${item.gebied ?? ''} ${item.plaats ?? ''} ${item.soort ?? ''}`).split(' ').filter(Boolean);
       let fouten = 0;
       let enkelNaam = true;
       for (const w of woorden) {

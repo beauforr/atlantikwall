@@ -12,6 +12,12 @@ export const toestanden = waarden('toestand');
 export const toegangen = waarden('toegang');
 export const verbergbaar = waarden('verberg');
 
+// De keuzelijst "Kenmerk" bij Bunkertypes.
+const bunkertypes = config.content.find((c) => c.name === 'bunkertypes').fields[0].fields;
+export const kenmerken = bunkertypes
+  .find((f) => f.name === 'kenmerken')
+  .fields.find((f) => f.name === 'kenmerk').options.values;
+
 // Een label als "KVA – Küstenverteidigungsabschnitt" levert ook de uitleg op de site.
 export const uitleg = Object.fromEntries(
   opties('type').map((o) => [o.value, o.label.split(' – ')[1] ?? o.value]),

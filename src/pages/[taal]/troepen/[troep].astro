@@ -1,19 +1,24 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import { laadBoom, troepen, type Troep } from '../../../lib/boom';
+import { laadBoom, troepen, troepHref, type Troep } from '../../../lib/boom';
 import { ANDERE_TALEN } from '../../../lib/url';
 import Pagina from '../../../paginas/Troep.astro';
 
 export const getStaticPaths = (async () => {
   const lijst = troepen((await laadBoom()).alle);
   return ANDERE_TALEN.flatMap((taal) =>
-    lijst.map((troep) => ({ params: { taal, troep: troep.slug }, props: { troep } })),
+    lijst.flatMap((troep) =>
+      [troep.slug, ...troep.oudeSlugs].map((slug) => ({ params: { taal, troep: slug }, props: { troep } })),
+    ),
   );
 }) satisfies GetStaticPaths;
 
 interface Props {
   troep: Troep;
 }
+const { troep } = Astro.props;
+const taal = Astro.params.taal!;
+if (Astro.params.troep !== troep.slug) return Astro.redirect(troepHref(troep.slug, taal), 301);
 ---
 
-<Pagina troep={Astro.props.troep} taal={Astro.params.taal!} />
+<Pagina troep={troep} taal={taal} />

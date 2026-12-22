@@ -1,8 +1,10 @@
 ---
+import '../styles/troepen.css';
+import ConceptMelding from '../components/ConceptMelding.astro';
 import Schietgat from '../components/Schietgat.astro';
 import Tijdlijn from '../components/Tijdlijn.astro';
 import Basis from '../layouts/Basis.astro';
-import { eenheidHref, heeftInfopagina, type Troep } from '../lib/boom';
+import { eenheidHref, heeftInfopagina, volleNaam, type Troep } from '../lib/boom';
 import { INFOPAGINA, POSITIE_TYPES } from '../lib/schema.mjs';
 import { vertaald } from '../lib/talen.mjs';
 import { periode } from '../lib/tijd.mjs';
@@ -30,7 +32,7 @@ const regels = troep.vermeldingen.map(({ positie, regel }) => ({
   opmerking: vertaald(regel, 'opmerking', taal),
 }));
 const rijen = regels.map((r) => ({
-  naam: r.positie.titel,
+  naam: volleNaam(r.positie),
   href: r.href,
   periodes: [{ van: r.regel.van, tot: r.regel.tot, titel: r.regel.eenheid }],
 }));
@@ -58,6 +60,7 @@ const rijen = regels.map((r) => ({
     </Schietgat>
   </header>
   <main id="inhoud">
+    <ConceptMelding teksten={troep.vermeldingen.map((v) => [v.regel, 'opmerking'])} taal={taal} />
     <section>
       <h2>{t('bezettePosities')}</h2>
       <ul class="vermeldingen">
@@ -65,7 +68,7 @@ const rijen = regels.map((r) => ({
           regels.map((r) => (
             <li>
               <a href={r.href} lang="de">
-                {r.positie.titel}
+                {volleNaam(r.positie)}
               </a>
               <span class="periode">{r.periode}</span>
               {r.regel.eenheid !== troep.naam && (
@@ -76,11 +79,6 @@ const rijen = regels.map((r) => ({
               {r.opmerking && (
                 <span class="opmerking" lang={r.opmerking.taal}>
                   {r.opmerking.tekst}
-                  {r.opmerking.concept && (
-                    <small class="concept" title={t('conceptUitleg')}>
-                      {t('concept')}
-                    </small>
-                  )}
                 </span>
               )}
             </li>

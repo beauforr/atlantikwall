@@ -1,0 +1,232 @@
+/* A tot Z van alle posities: per letter een kolom namen, met eronder waar ze liggen */
+.az section {
+  scroll-margin-top: 3rem;
+}
+.az section + section {
+  margin-top: var(--r-5);
+}
+.az h2 {
+  margin: 0 0 var(--r-2);
+}
+.az ul {
+  columns: 2 16rem;
+  column-gap: var(--r-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.az li {
+  break-inside: avoid;
+}
+.az a {
+  display: block;
+  padding: 0.4rem 0 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--lijn-zacht);
+  border-left: 4px solid var(--sector, var(--lijn-zacht));
+  font: 600 var(--t-l)/1.25 var(--smal);
+  text-decoration: none;
+}
+.az a:hover {
+  background: var(--nadruk);
+  color: var(--krijt);
+}
+.az small {
+  display: block;
+  font: 400 var(--t-s)/1.4 Barlow, sans-serif;
+}
+/* Posities per gemeente: open wat je zoekt */
+.gemeenten details {
+  max-width: 44rem;
+  border-bottom: 1px solid var(--lijn-zacht);
+}
+.gemeenten summary {
+  padding: 0.6rem 0;
+  font: 600 var(--t-l)/1.25 var(--smal);
+  cursor: pointer;
+}
+.gemeenten details ul {
+  margin: 0 0 var(--r-3);
+  padding: 0;
+  list-style: none;
+}
+.gemeenten details a {
+  display: block;
+  padding: 0.35rem 0 0.35rem 1.1rem;
+}
+.gemeenten h2:last-child {
+  margin: var(--r-6) 0 0;
+}
+/* Bunkertype: de kenmerken en de plattegrond */
+.kenmerken {
+  display: grid;
+  max-width: 44rem;
+  margin: 0;
+}
+.kenmerken div {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 0 var(--r-4);
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--lijn-zacht);
+}
+.kenmerken dt {
+  font: 600 var(--t-m)/1.4 var(--smal);
+}
+.kenmerken dd {
+  margin: 0;
+}
+@media (width <= 34rem) {
+  .kenmerken div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.plattegrond img {
+  display: block;
+  max-width: min(100%, 44rem);
+  height: auto;
+}
+
+.opbouw {
+  max-width: 44rem;
+  margin-bottom: 1.5rem;
+  padding: var(--r-4) var(--r-5);
+  border-left: 4px solid var(--rand);
+  background: var(--vlak-hoog);
+  box-shadow: var(--schaduw-1);
+}
+.opbouw h2 {
+  margin: 0 0 0.6rem;
+}
+.opbouw ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.opbouw li {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0.1rem var(--r-4);
+  align-items: baseline;
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--lijn);
+}
+.opbouw .reeksen,
+.opbouw .reeks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem var(--r-2);
+}
+.opbouw .reeks {
+  font: 600 var(--t-l)/1.4 var(--smal);
+}
+.opbouw p {
+  margin: 0.6rem 0 0;
+}
+@media (width <= 34rem) {
+  .opbouw li {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* A tot Z boven de begrippen: blijft onder de balk staan; op een telefoon schuift de rij opzij. */
+.letters {
+  position: sticky;
+  top: var(--balk);
+  z-index: 2;
+  max-width: 44rem;
+  margin: var(--r-4) 0 0;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--lijn);
+  background: var(--pagina);
+  font: 600 var(--t-m)/1 var(--smal);
+}
+.letters .rij {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.letters .rij > * {
+  /* Alle 27 vakjes (# en A tot Z) passen naast elkaar in de 44rem van de balk. */
+  flex: 1 0 1.5rem;
+  padding: 0.45rem 0;
+  text-align: center;
+}
+@media (width <= 40rem) {
+  .letters .rij > * {
+    flex-basis: 2.25rem;
+    padding-block: 0.8rem;
+  }
+}
+.letters a {
+  text-decoration: none;
+}
+.letters a:hover,
+.letters a[aria-current] {
+  background: var(--nadruk);
+  color: var(--krijt);
+}
+.letters span {
+  color: var(--lijn);
+}
+.begrippen {
+  max-width: 44rem;
+  margin: 0;
+}
+/* Een begrip waarnaar gesprongen wordt, valt niet onder de letterbalk. */
+.begrippen > div {
+  scroll-margin-top: 3rem;
+}
+.begrippen > div {
+  padding: 0.9rem 0 1rem;
+  border-bottom: 1px solid var(--lijn);
+}
+.begrippen > div:target {
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  background: var(--vlak-hoog);
+}
+.begrippen dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem var(--r-3);
+  font: 600 var(--t-xl)/1.25 var(--smal);
+}
+.begrippen abbr {
+  padding: 0.05rem 0.45rem;
+  background: var(--zwart);
+  color: var(--krijt);
+  font-size: var(--t-m);
+}
+.begrippen dd {
+  margin: 0.25rem 0 0;
+}
+
+/* Afkortingen */
+.afkortingen > p {
+  max-width: 44rem;
+  margin: 0 0 0.5rem;
+}
+.begrippen dt .ook {
+  font: 400 var(--t-s)/1.4 Barlow, sans-serif;
+}
+.begrippen dd .tekst p {
+  margin: 0;
+}
+@media (forced-colors: active) {
+  .letters a,
+  .az a {
+    border: 1px solid ButtonText;
+  }
+  .az a:hover,
+  .letters a:hover {
+    background: Highlight;
+    color: HighlightText;
+  }
+  .letters a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+  }
+}

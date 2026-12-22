@@ -1,4 +1,4 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { bunkerSlug } from './bunkers.mjs';
 import { meters } from './locatie.mjs';
 import { POSITIE_TYPES, zichtbaar } from './schema.mjs';
@@ -17,6 +17,8 @@ export interface Eenheid extends Omit<Velden, 'tekst_en' | 'tekst_fr'> {
   tekst_fr?: string;
   ouder?: Eenheid;
   kinderen: Eenheid[];
+  /** Waar het ligt, voor in de lijsten: de gemeente en het gebied, of undefined. */
+  plek?: string;
 }
 
 const opVolgorde = (a: Eenheid, b: Eenheid) =>
@@ -26,7 +28,9 @@ const opVolgorde = (a: Eenheid, b: Eenheid) =>
 async function bouw() {
   const alle = new Map<string, Eenheid>();
   for (const { id, data, body } of await getCollection('eenheden')) {
-    alle.set(id, { ...(zichtbaar(data, body ?? '') as Omit<Eenheid, 'pad' | 'kinderen'>), pad: id, kinderen: [] });
+    const velden = zichtbaar(data, body ?? '') as Omit<Eenheid, 'pad' | 'kinderen'>;
+    const plek = [...new Set([velden.gemeente, velden.gebied])].filter(Boolean).join(' · ') || undefined;
+    alle.set(id, { ...velden, plek, pad: id, kinderen: [] });
   }
   const wortels: Eenheid[] = [];
   for (const eenheid of alle.values()) {
@@ -63,6 +67,35 @@ export function voorouders(eenheid: Eenheid): Eenheid[] {
   return eenheid.ouder ? [...voorouders(eenheid.ouder), eenheid.ouder] : [];
 }
 
+/** De naam zonder het type ervoor: "Arnika" voor Stp. Arnika. */
+export const kaleNaam = ({ titel }: Pick<Eenheid, 'titel'>) => titel.replace(/^(Stp\.|WN)\s+/i, '');
+
+/**
+ * De naam zoals ze buiten haar plaats in de boom moet staan. "WN a" zegt op zich niets: elke
+ * Stützpunkt kan er een hebben. Dan komt de naam erboven ervoor: "Brück - WN a".
+ */
+export const volleNaam = (e: Eenheid) =>
+  e.ouder && POSITIE_TYPES.includes(e.ouder.type) && kaleNaam(e).length <= 2 ? `${kaleNaam(e.ouder)} - ${e.titel}` : e.titel;
+
+/** Staat er iets over deze eenheid zelf op de site? */
+export const heeftInhoud = (e: Eenheid) =>
+  Boolean(
+    e.tekst.trim() ||
+      e.tekst_en ||
+      e.tekst_fr ||
+      e.fotos.length ||
+      e.bunkers.length ||
+      e.bezetting.length ||
+      e.bewapening.length ||
+      e.toestand ||
+      e.toegang ||
+      e.locatie ||
+      heeftInfopagina(e),
+  );
+
+/** Niets over deze eenheid, en ook niets over wat eronder hangt: in de lijsten op de achtergrond. */
+export const isLeeg = (e: Eenheid): boolean => !heeftInhoud(e) && e.kinderen.every(isLeeg);
+
 /** De vorige en volgende eenheid onder dezelfde bovenliggende eenheid. */
 export function buren(eenheid: Eenheid) {
   const rij = eenheid.ouder?.kinderen ?? [];
@@ -81,6 +114,14 @@ export function voorproef({ kinderen }: Eenheid) {
     e.titel.startsWith(`${e.type} `) ? e.titel.slice(e.type.length + 1) : e.titel;
   const zelfde = kinderen.every((e) => e.type === type && kort(e) !== e.titel);
   return (zelfde ? `${type}: ` : '') + [...new Set(kinderen.map(kort))].join(', ');
+}
+
+type Typeuitleg = CollectionEntry<'bunkertypes'>['data']['types'][number];
+
+/** Wat de redacteur over een bunkertype schreef (src/content/bunkertypes.md), of undefined. */
+export async function typeuitleg(slug: string): Promise<Typeuitleg | undefined> {
+  const alle = (await getEntry('bunkertypes', 'bunkertypes'))?.data.types ?? [];
+  return alle.find((t) => bunkerSlug(t.type) === slug);
 }
 
 export interface Bunkertype {
@@ -130,6 +171,18 @@ export function posities(eenheden: Eenheid[]): (Eenheid & { locatie: { lat: numb
     ...(e.locatie ? [e as Eenheid & { locatie: { lat: number; lng: number } }] : []),
     ...posities(e.kinderen),
   ]);
+}
+
+/** Vanaf zoveel posities zegt een kaart altijd iets. */
+const KAART_VANAF = 10;
+/**
+ * Is een kaart van deze eenheden de moeite? Niet als maar enkele van de vele posities een locatie
+ * hebben: een bijna lege kaart lijkt te zeggen dat er verder niets is.
+ */
+export function kaartZinvol(eenheden: Eenheid[]) {
+  const alle = metOnderliggende(eenheden).filter((e) => POSITIE_TYPES.includes(e.type)).length;
+  const metPlek = posities(eenheden).length;
+  return metPlek >= KAART_VANAF || metPlek * 2 >= alle;
 }
 
 /**
@@ -226,6 +279,8 @@ export interface Troep {
   naam: string;
   sleutel: string;
   slug: string;
+  /** Adressen van samengevoegde schrijfwijzen: die leiden naar deze pagina. */
+  oudeSlugs: string[];
   schrijfwijzen: string[];
   vermeldingen: Vermelding[];
 }

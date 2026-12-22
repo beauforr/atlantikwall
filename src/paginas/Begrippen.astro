@@ -1,4 +1,6 @@
 ---
+import '../styles/naslag.css';
+import ConceptMelding from '../components/ConceptMelding.astro';
 import Schietgat from '../components/Schietgat.astro';
 import Tekst from '../components/Tekst.astro';
 import Basis from '../layouts/Basis.astro';
@@ -53,6 +55,7 @@ const links = Object.fromEntries(
     </Schietgat>
   </header>
   <main id="inhoud">
+    <ConceptMelding teksten={begrippen.map((b) => [b, 'uitleg'])} taal={taal} />
     <section class="opbouw" aria-labelledby="opbouw">
       <h2 id="opbouw">{t('grootNaarKlein')}</h2>
       <ol>
@@ -112,7 +115,7 @@ const links = Object.fromEntries(
             </dt>
             <dd>
               {b.tekst && (
-                <Tekst markdown={b.tekst.tekst} taal={taal} lang={b.tekst.taal} concept={b.tekst.concept} zonderBegrippen />
+                <Tekst markdown={b.tekst.tekst} taal={taal} lang={b.tekst.taal} zonderBegrippen />
               )}
             </dd>
           </div>

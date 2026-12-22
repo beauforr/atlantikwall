@@ -1,22 +1,29 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
+import { bunkerSlug } from './bunkers.mjs';
 import { EENHEDEN, FOTOFORMATEN, OMLEIDINGEN, UPLOADS, leesBestand, leesOmleidingen, lijst } from './bestanden.mjs';
 import {
   GERESERVEERD,
   INFOPAGINA,
+  POSITIE_TYPES,
   RANGORDE,
   begrippenSchema,
+  bunkertypesSchema,
   eenheidSchema,
+  schrijfWN,
   startpaginaSchema,
   zichtbaar,
 } from './schema.mjs';
+import { inTalen, TALEN } from './talen.mjs';
 import { maakHtml, uploadsIn, vreemdeAfbeeldingen } from './tekst.mjs';
+import { divisieVan, lijkenDubbel, paginaNamen, troepSleutel, troepSlug } from './troepen.mjs';
 
 const VELDEN = {
   titel: 'Naam',
   type: 'Type',
-  gebied: 'Gebied',
+  gemeente: 'Gemeente',
+  gebied: 'Gebied of streek',
   locatie: 'Locatie',
   volgorde: 'Volgorde',
   fotos: 'Foto’s',
@@ -59,10 +66,41 @@ const VELDEN = {
   uitleg_en: 'Uitleg (Engels)',
   uitleg_fr: 'Uitleg (Frans)',
   ook: 'Ook geschreven als',
+  types: 'Bunkertypes',
+  beschrijving: 'Beschrijving (Nederlands)',
+  beschrijving_en: 'Beschrijving (Engels)',
+  beschrijving_fr: 'Beschrijving (Frans)',
+  kenmerken: 'Kenmerken',
+  kenmerk: 'Kenmerk',
+  waarde: 'Waarde',
+  plattegrond: 'Plattegrond',
+  plattegrond_bron: 'Bron van de plattegrond',
 };
 
 /** Kleiner dan dit (langste zijde, in pixels) is een foto wazig op een groot scherm. */
 export const KLEINE_FOTO = 600;
+/** Zoveel foto's tegelijk nakijken: sharp rekent op vier threads van Node, meer maakt het niet sneller. */
+const TEGELIJK = 4;
+/** Buiten deze jaren is een datum van een bezetting bijna zeker een tikfout. */
+const JAREN = { van: 1939, tot: 1945 };
+/** Zoveel namen noemt een samengevatte waarschuwing; de rest telt ze. */
+const MET_NAAM = 5;
+
+/** "A, B, C en 12 andere". */
+const opsomming = (namen) =>
+  namen.length > MET_NAAM + 1
+    ? `${namen.slice(0, MET_NAAM).join(', ')} en ${namen.length - MET_NAAM} andere`
+    : namen.join(', ');
+
+/** Voert een taak uit voor elk item, een paar tegelijk. */
+async function perDeel(items, taak) {
+  const wachtrij = [...items];
+  const werker = async () => {
+    for (let item = wachtrij.shift(); item !== undefined; item = wachtrij.shift()) await taak(item);
+  };
+  await Promise.all(Array.from({ length: TEGELIJK }, werker));
+}
+
 const veldnaam = (pad) =>
   pad.map((p) => (typeof p === 'number' ? `nr. ${p + 1}` : (VELDEN[p] ?? p))).join(' › ');
 
@@ -102,11 +140,17 @@ export async function controleerInhoud(wortel = '.') {
       meld(pad, e.message);
       return;
     }
-    const naam = bestand.velden?.titel ? `${bestand.velden.titel} (${pad})` : pad;
-    const uitkomst = schema.safeParse(bestand.velden);
+    const naam = bestand.velden?.titel ? `${schrijfWN(bestand.velden.titel)} (${pad})` : pad;
+    let uitkomst = schema.safeParse(bestand.velden);
     if (!uitkomst.success) {
-      for (const i of uitkomst.error.issues) meld(naam, `veld "${veldnaam(i.path)}" ${i.message}`);
-      return;
+      const goed = { ...bestand.velden };
+      for (const i of uitkomst.error.issues) {
+        meld(naam, `veld "${veldnaam(i.path)}" ${i.message}`);
+        delete goed[i.path[0]];
+      }
+      // Kijk de rest van het bestand toch na: anders komt het volgende probleem pas na de verbetering boven.
+      uitkomst = schema.safeParse(goed);
+      if (!uitkomst.success) return;
     }
     gelezen.set(pad, uitkomst.data);
     namen.set(pad, naam);
@@ -114,6 +158,9 @@ export async function controleerInhoud(wortel = '.') {
     const { fotos = [], infopagina, tekst } = zichtbaar(uitkomst.data, bestand.tekst);
     const paden = [
       ...[...fotos, ...(infopagina?.fotos ?? [])].map((f) => f.foto),
+      // Een kapot embleem of een kapotte plattegrond zou de build laten struikelen zonder uitleg.
+      ...(uitkomst.data.bezetting ?? []).map((r) => r.embleem).filter(Boolean),
+      ...(uitkomst.data.types ?? []).map((t) => t.plattegrond).filter(Boolean),
       ...uploadsIn(maakHtml(tekst)),
       ...uploadsIn(maakHtml(infopagina?.tekst)),
     ];
@@ -138,6 +185,9 @@ export async function controleerInhoud(wortel = '.') {
   }
   controleer('src/content/startpagina.md', startpaginaSchema);
   controleer('src/content/begrippen.md', begrippenSchema);
+  // Mag ontbreken: dan heeft de site die uitleg gewoon niet.
+  const types = 'src/content/bunkertypes.md';
+  if (existsSync(join(wortel, types))) controleer(types, bunkertypesSchema);
 
   // 2. De boom: geen onderliggende eenheden zonder bovenliggende pagina
   const mappen = new Set(bestanden.map((b) => b.split('/').slice(0, -1).join('/')).filter(Boolean));
@@ -212,13 +262,15 @@ export async function controleerInhoud(wortel = '.') {
 
   // 6. Foto's: bestaan ze, en zijn ze leesbaar?
   const klein = new Map(); // plaats -> aantal kleine foto's
-  for (const [foto, plaatsen] of gebruikteFotos) {
+  const kapot = []; // Pas na afloop melden, in de volgorde van de inhoud.
+  const meldFoto = (foto, waar, wat) => kapot.push({ foto, waar, wat });
+  await perDeel(gebruikteFotos, async ([foto, plaatsen]) => {
     const bestand = join(wortel, foto.replace(/^\/uploads\//, `${UPLOADS}/`));
     const waar = plaatsen.join(', ');
     if (!foto.startsWith('/uploads/') || !/\.(jpe?g|png|webp)$/i.test(foto)) {
-      meld(waar, `"${foto}" is geen geüploade foto (jpg, png of webp)`);
+      meldFoto(foto, waar, `"${foto}" is geen geüploade foto (jpg, png of webp)`);
     } else if (!existsSync(bestand)) {
-      meld(waar, `de foto "${foto}" bestaat niet (meer) in de mediabibliotheek`);
+      meldFoto(foto, waar, `de foto "${foto}" bestaat niet (meer) in de mediabibliotheek`);
     } else {
       // Via een buffer, zodat het bestand onder Windows niet vergrendeld blijft.
       const beeld = sharp(readFileSync(bestand));
@@ -228,26 +280,41 @@ export async function controleerInhoud(wortel = '.') {
           for (const p of plaatsen) klein.set(p, (klein.get(p) ?? 0) + 1);
         }
         if (!FOTOFORMATEN.includes(format)) {
-          meld(
+          meldFoto(
+            foto,
             waar,
             `de foto "${foto}" is in werkelijkheid een ${format}-bestand. Bewaar ze als jpg en upload ze opnieuw`,
           );
-          continue;
+          return;
         }
         await beeld.stats();
       } catch {
-        meld(waar, `de foto "${foto}" is beschadigd of geen echte afbeelding; upload ze opnieuw`);
+        meldFoto(foto, waar, `de foto "${foto}" is beschadigd of geen echte afbeelding; upload ze opnieuw`);
       }
     }
-  }
+  });
+  const volgorde = [...gebruikteFotos.keys()];
+  kapot.sort((a, b) => volgorde.indexOf(a.foto) - volgorde.indexOf(b.foto));
+  for (const { waar, wat } of kapot) meld(waar, wat);
 
   // Waarschuwingen: houden de site niet tegen, maar zijn het nakijken waard.
-  for (const [waar, n] of klein) {
-    waarschuw(
-      waar,
-      `${n === 1 ? '1 foto is' : `${n} foto's zijn`} kleiner dan ${KLEINE_FOTO} pixels en ${n === 1 ? 'oogt' : 'ogen'} wazig op een groot scherm. Upload een grotere versie als die er is`,
-    );
-  }
+  // Wat op bijna elke pagina voorkomt, staat in één regel: anders verdwijnt de rest ertussen.
+  const kort = (naam) => naam.replace(/ \(src\/.*/, '');
+  const optellen = (telling, waar, wat) => {
+    const totaal = [...telling.values()].reduce((a, b) => a + b, 0);
+    if (!totaal) return;
+    const meeste = [...telling].sort((a, b) => b[1] - a[1]).map(([naam, n]) => `${kort(naam)} (${n})`);
+    waarschuw(waar, `${wat(totaal)}: ${opsomming(meeste)}`);
+  };
+  optellen(
+    klein,
+    'Kleine foto’s',
+    (n) => `${n === 1 ? '1 foto is' : `${n} foto's zijn`} kleiner dan ${KLEINE_FOTO} pixels en ${n === 1 ? 'oogt' : 'ogen'} wazig op een groot scherm. Upload een grotere versie als die er is`,
+  );
+  const geenLocatie = [];
+  const geenGemeente = [];
+  const onvertaald = [];
+  const conceptenPer = new Map(); // plaats -> aantal conceptvertalingen
   for (const [pad, data] of gelezen) {
     const naam = namen.get(pad);
     const fotos = [...(data.fotos ?? []), ...(data.infopagina?.fotos ?? [])];
@@ -258,17 +325,126 @@ export async function controleerInhoud(wortel = '.') {
         `${enkelFrans === 1 ? '1 foto heeft' : `${enkelFrans} foto's hebben`} enkel een Frans bijschrift; wie de site in het Nederlands of Engels leest, ziet dan Frans`,
       );
     }
-    if (['Stp.', 'WN', 'Batterie'].includes(data.type) && !data.locatie) {
-      waarschuw(naam, 'deze positie heeft geen locatie en staat dus niet op de kaart');
+    if (POSITIE_TYPES.includes(data.type)) {
+      if (!data.locatie) geenLocatie.push(data.titel);
+      if (!data.gemeente) geenGemeente.push(data.titel);
+    }
+    // Een beschrijving of uitleg die niet in elke taal bestaat (bijschriften mogen in één taal).
+    const teksten = [
+      ...(pad.startsWith(EENHEDEN) ? [[{ ...data, tekst: leesBestand(join(wortel, pad)).tekst }, 'tekst']] : []),
+      ...(data.begrippen ?? []).map((b) => [b, 'uitleg']),
+      ...(data.types ?? []).map((t) => [t, 'beschrijving']),
+    ];
+    for (const [object, veld] of teksten) {
+      const n = Object.keys(inTalen(object, veld)).length;
+      if (n > 0 && n < TALEN.length) onvertaald.push(object.naam ?? object.titel ?? object.type ?? VELDEN[veld] ?? veld);
     }
     const concepten = telConcepten(data);
-    if (concepten) {
-      waarschuw(
-        naam,
-        `${concepten === 1 ? '1 conceptvertaling is' : `${concepten} conceptvertalingen zijn`} nog niet nagekeken (veld "Nog na te kijken vertaling")`,
-      );
-    }
+    if (concepten) conceptenPer.set(naam, concepten);
   }
+  optellen(
+    conceptenPer,
+    'Conceptvertalingen',
+    (n) => `${n === 1 ? '1 conceptvertaling is' : `${n} conceptvertalingen zijn`} nog niet nagekeken (veld "Nog na te kijken vertaling")`,
+  );
+
+  if (geenLocatie.length) {
+    waarschuw(
+      `${geenLocatie.length} ${geenLocatie.length === 1 ? 'positie' : 'posities'} zonder "Locatie op de kaart"`,
+      `${opsomming(geenLocatie)} ${geenLocatie.length === 1 ? 'heeft' : 'hebben'} geen locatie en staan dus niet op de kaart`,
+    );
+  }
+  if (geenGemeente.length) {
+    waarschuw(
+      `${geenGemeente.length} ${geenGemeente.length === 1 ? 'positie' : 'posities'} zonder "Gemeente"`,
+      `${opsomming(geenGemeente)}: wie op een plaatsnaam zoekt, vindt ze niet`,
+    );
+  }
+  if (onvertaald.length) {
+    waarschuw(
+      'Vertalingen',
+      `${onvertaald.length} ${onvertaald.length === 1 ? 'tekst bestaat' : 'teksten bestaan'} niet in alle drie de talen; bezoekers zien daar een andere taal: ${opsomming(onvertaald)}`,
+    );
+  }
+  waarschuwingen.push(...historisch(mappen, eenheid), ...dodeLinks(gelezen, namen, mappen, wortel));
 
   return { fouten, waarschuwingen, eenheden: mappen.size, fotos: gebruikteFotos.size };
+}
+
+/**
+ * Twijfels over de bezetting. Dit zijn vragen aan de redacteur, geen fouten: de bron kan gelijk
+ * hebben, en de site gaat altijd online.
+ */
+function historisch(mappen, eenheid) {
+  const gevonden = [];
+  const waarschuw = (waar, wat) => gevonden.push({ waar, wat });
+  const vroeg = new Map(); // "troep|divisie|boven" -> { ..., posities }
+  const troepnamen = new Set();
+  for (const map of [...mappen].sort()) {
+    const { titel, bezetting = [] } = eenheid(map) ?? {};
+    const boven = map.split('/').map((_, n, delen) => eenheid(delen.slice(0, n).join('/'))).filter(Boolean);
+    const gezien = new Set();
+    for (const regel of bezetting) {
+      const namen = paginaNamen(regel);
+      for (const n of namen) troepnamen.add(n);
+      for (const veld of ['van', 'tot']) {
+        const jaar = regel[veld] && Number(regel[veld].slice(0, 4));
+        if (jaar && (jaar < JAREN.van || jaar > JAREN.tot))
+          waarschuw(titel, `"${regel.eenheid}": de datum ${regel[veld]} valt buiten de oorlog; klopt het jaar?`);
+      }
+      const zelfde = `${troepSleutel(regel.eenheid)}|${regel.van}|${regel.tot}`;
+      if (gezien.has(zelfde)) waarschuw(titel, `"${regel.eenheid}" staat twee keer bij de bezetting, met dezelfde datums`);
+      gezien.add(zelfde);
+
+      // Een onderdeel dat er eerder is dan zijn divisie in de sector erboven. De divisie komt uit
+      // "Op de pagina van", of uit DIVISIES in troepen.mjs.
+      const divisies = new Set([...namen, divisieVan(regel.eenheid)].filter(Boolean).map(troepSleutel));
+      for (const hoger of boven) {
+        for (const d of hoger.bezetting ?? []) {
+          if (d === regel || !regel.van || !d.van || regel.van >= d.van || !divisies.has(troepSleutel(d.eenheid))) continue;
+          const sleutel = [regel.eenheid, regel.van, d.eenheid, hoger.titel].join('|');
+          const groep = vroeg.get(sleutel) ?? { regel, d, hoger, posities: [] };
+          groep.posities.push(titel);
+          vroeg.set(sleutel, groep);
+        }
+      }
+    }
+  }
+  for (const { regel, d, hoger, posities } of vroeg.values())
+    waarschuw(
+      opsomming(posities),
+      `"${regel.eenheid}" ligt hier vanaf ${regel.van}, maar haar divisie "${d.eenheid}" kwam volgens ${hoger.titel} pas op ${d.van}. Klopt de datum?`,
+    );
+  for (const groep of lijkenDubbel([...troepnamen]))
+    waarschuw('Troepen', `${groep.map((n) => `"${n}"`).join(' en ')} lijken dezelfde eenheid en hebben elk een eigen pagina. Kies één schrijfwijze`);
+  return gevonden;
+}
+
+/** Links in teksten naar een pagina van deze site die niet bestaat. */
+function dodeLinks(gelezen, namen, mappen, wortel) {
+  const alle = [...gelezen.values()];
+  const bestaat = new Set([
+    '',
+    ...GERESERVEERD,
+    ...mappen,
+    ...[...mappen].map((m) => `${m}/${INFOPAGINA}`),
+    ...Object.keys(leesOmleidingen(wortel)),
+    ...alle.flatMap((d) => (d.bunkers ?? []).map((b) => `bunkertypes/${bunkerSlug(b.type)}`)),
+    ...alle.flatMap((d) => (d.bezetting ?? []).flatMap(paginaNamen).map((n) => `troepen/${troepSlug(n)}`)),
+  ]);
+  const gevonden = [];
+  for (const [pad, data] of gelezen) {
+    const teksten = [
+      leesBestand(join(wortel, pad)).tekst,
+      ...Object.entries(data).filter(([, v]) => typeof v === 'string').map(([, v]) => v),
+      ...Object.values(data.infopagina ?? {}).filter((v) => typeof v === 'string'),
+    ];
+    const dood = new Set();
+    for (const [, doel] of teksten.join('\n').matchAll(/\]\(<?(\/[^)\s>]*)/g)) {
+      const kort = decodeURI(doel.replace(/[?#].*$/, '')).replace(/^\/|\/$/g, '').replace(/^(en|fr)(\/|$)/, '');
+      if (!doel.startsWith('/uploads/') && !bestaat.has(kort)) dood.add(doel);
+    }
+    for (const doel of dood) gevonden.push({ waar: namen.get(pad), wat: `de link naar "${doel}" in de tekst wijst naar een pagina die niet bestaat` });
+  }
+  return gevonden;
 }

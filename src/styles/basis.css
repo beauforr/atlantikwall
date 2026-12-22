@@ -1,0 +1,7 @@
+/*
+ * Wat elke pagina nodig heeft, in een eigen laag. De andere bestanden in deze map horen bij één
+ * onderdeel (start, eenheid, kaart, ...), worden geïmporteerd door het onderdeel dat ze gebruikt en
+ * staan niet in een laag: ze winnen dus altijd van deze regels, in welke volgorde ze ook laden.
+ */
+@import './site.css' layer(basis);
+@import './sjabloonverf.css' layer(basis);

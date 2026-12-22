@@ -1,7 +1,8 @@
 ---
+import '../styles/naslag.css';
 import Schietgat from '../components/Schietgat.astro';
 import Basis from '../layouts/Basis.astro';
-import { eenheidHref, laadBoom, sectorKenteken } from '../lib/boom';
+import { type Eenheid, eenheidHref, kaleNaam, laadBoom, sectorKenteken, volleNaam } from '../lib/boom';
 import { POSITIE_TYPES } from '../lib/schema.mjs';
 import { link } from '../lib/url';
 import { vertaler } from '../lib/vertalingen.mjs';
@@ -15,21 +16,27 @@ const t = vertaler(taal);
 const { alle } = await laadBoom();
 
 // Elke Stp. en WN op haar naam, zonder het voorvoegsel ("Stp. Arnika" staat onder de A): zo vind je er
-// een als je de naam kent maar niet de sector.
-const naamZonderType = (titel: string) => titel.replace(/^(Stp\.|WN|Wn\.?)\s+/i, '');
+// een als je de naam kent maar niet de sector. Een naam van één letter zegt niets op zich: "WN a" staat
+// bij haar Stützpunkt ("Brück - WN a"), en "Stp. e" houdt haar type.
+const naamInLijst = (e: Eenheid) => {
+  const vol = volleNaam(e);
+  return vol !== e.titel || kaleNaam(e).length <= 2 ? vol : kaleNaam(e);
+};
 const posities = await Promise.all(
   alle
     .filter((e) => POSITIE_TYPES.includes(e.type))
     .map(async (e) => {
-      const naam = naamZonderType(e.titel);
-      const eerste = vereenvoudig(naam)[0] ?? '#';
+      const naam = naamInLijst(e);
+      const eerste = vereenvoudig(naam === e.titel ? kaleNaam(e) : naam)[0] ?? '#';
       return {
         naam,
+        titel: volleNaam(e),
         // Cijfers en tekens (WN 12) staan samen vóór de A.
         letter: /[a-z]/.test(eerste) ? eerste.toUpperCase() : '#',
         href: eenheidHref(e, taal),
         type: e.type,
-        gebied: e.gebied,
+        gemeente: e.gemeente,
+        plek: e.plek,
         sector: await sectorKenteken(e),
       };
     }),
@@ -38,6 +45,10 @@ posities.sort((a, b) => a.naam.localeCompare(b.naam, 'de', { numeric: true }));
 
 const groepen = new Map<string, typeof posities>();
 for (const p of posities) groepen.set(p.letter, [...(groepen.get(p.letter) ?? []), p]);
+// Bladeren op plaats, zodra er gemeenten ingevuld zijn.
+const gemeenten = new Map<string, typeof posities>();
+for (const p of posities) if (p.gemeente) gemeenten.set(p.gemeente, [...(gemeenten.get(p.gemeente) ?? []), p]);
+const opGemeente = [...gemeenten].sort(([a], [b]) => a.localeCompare(b, 'nl'));
 const anker = (letter: string) => (letter === '#' ? 'cijfers' : letter.toLowerCase());
 // A tot Z boven de lijst, zoals bij de begrippen; een letter zonder positie staat er grijs.
 const alfabet = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].filter((l) => l !== '#' || groepen.has('#')).map((letter) => ({
@@ -61,6 +72,30 @@ const alfabet = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].filter((l) => l !== '#' |
     </Schietgat>
   </header>
   <main id="inhoud">
+    {
+      opGemeente.length > 0 && (
+        <section id="gemeenten" class="gemeenten">
+          <h2>{t('perGemeente')}</h2>
+          {opGemeente.map(([gemeente, lijst]) => (
+            <details>
+              <summary>
+                {gemeente} <span class="aantal">{lijst.length}</span>
+              </summary>
+              <ul>
+                {lijst.map((p) => (
+                  <li>
+                    <a href={p.href} lang="de">
+                      {p.titel}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))}
+          <h2>{t('opNaam')}</h2>
+        </section>
+      )
+    }
     <nav class="letters" aria-label={t('naarLetter')}>
       <div class="rij">
         {
@@ -86,7 +121,7 @@ const alfabet = ['#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].filter((l) => l !== '#' |
                 <li>
                   <a href={p.href} data-kleur={p.sector?.kleur}>
                     <span lang="de">{p.naam}</span>
-                    <small>{[p.type, p.sector?.titel, p.gebied].filter(Boolean).join(' · ')}</small>
+                    <small>{[p.type, p.sector?.titel, p.plek].filter(Boolean).join(' · ')}</small>
                   </a>
                 </li>
               ))}

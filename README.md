@@ -25,7 +25,7 @@
 | <img src="docs/beeld/boek.svg" width="34" alt=""> | **Glossary** for the German terms, linked from every caption and text, plus a page of weapon and unit **abbreviations** |
 | <img src="docs/beeld/stp.svg" width="34" alt=""> | **Troops**: a page per German unit with every position it held, and **timelines** built only from the dates on the site |
 | <img src="docs/beeld/wn.svg" width="34" alt=""> | **Photos** in rows that keep their shape; a viewer with zoom, arrows, swipe and a working back button |
-| <img src="docs/beeld/bunker.svg" width="34" alt=""> | **Dutch, English and French**, with draft translations marked until reviewed, and a **dark mode** |
+| <img src="docs/beeld/bunker.svg" width="34" alt=""> | **Dutch, English and French**, with a notice on pages that still have draft translations, and a **dark mode** |
 
 ## How an edit goes live
 

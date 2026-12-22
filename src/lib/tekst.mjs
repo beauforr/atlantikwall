@@ -54,3 +54,17 @@ export const vreemdeAfbeeldingen = (html) =>
   [...html.matchAll(/<img\b[^>]*>/g)]
     .map(([tag]) => /\ssrc="([^"]*)"/.exec(tag)?.[1] ?? '')
     .filter((src) => !src.startsWith('/uploads/'));
+
+/** Het begin van een tekst als gewone zin, voor de samenvatting in zoekmachines. Zonder opmaak. */
+export function eersteZin(markdown, max = 110) {
+  const kaal = maakHtml(markdown)
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, '’')
+    .replace(/&[a-z]+;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (kaal.length <= max) return kaal;
+  return `${kaal.slice(0, kaal.lastIndexOf(' ', max)).replace(/[\s,;:.–-]+$/, '')}…`;
+}

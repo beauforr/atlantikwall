@@ -60,8 +60,8 @@ export function startVergroot(venster: HTMLDialogElement) {
   const pas = () => {
     const ruimte = bijschrift.hidden ? 0.84 : 0.72;
     // De strook met kleine foto's eronder neemt haar eigen hoogte in, plus de tussenruimte.
-    // Vóór het openen is ze nog niet opgemeten: dan haar hoogte uit site.css (4,5rem). Open en
-    // toch 0: verborgen op een lage telefoon (site.css).
+    // Vóór het openen is ze nog niet opgemeten: dan haar hoogte uit fotos.css (4,5rem). Open en
+    // toch 0: verborgen op een lage telefoon (fotos.css).
     const hoogte = venster.open ? strook.offsetHeight : 72;
     const onder = strook.hidden || !hoogte ? 0 : hoogte + 16;
     const f = Math.min((innerWidth * 0.94) / breed, (innerHeight * ruimte - onder) / hoog, MAX_OPROKKEN);

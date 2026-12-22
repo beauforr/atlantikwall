@@ -1,0 +1,445 @@
+/* Kaart */
+.kaart-vlak {
+  height: clamp(22rem, 60vh, 34rem);
+  background: #191918;
+  border: 2px solid var(--zwart);
+  font: 400 var(--t-m)/1.4 Barlow, sans-serif;
+}
+.volle-kaart {
+  max-width: none;
+  padding: 0;
+}
+.volle-kaart .leeg {
+  padding: var(--marge);
+}
+.volle-kaart {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: calc(100dvh - var(--balk) - var(--onderbalk));
+}
+.volle-kaart .kaart-telling {
+  margin: 0;
+  padding: var(--r-2) var(--marge);
+  font-size: var(--t-s);
+  line-height: 1.4;
+}
+.kaart.vol {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+/*
+ * De posities van een kaart als lijst: enkel te zien als de kaart zelf niet kan (geen JavaScript, of
+ * een browser zonder WebGL; zie het script in Kaart.astro).
+ */
+.js .kaart:not(.zonder-kaart) .kaart-lijst,
+html:not(.js) .kaart-vlak {
+  display: none;
+}
+.kaart.zonder-kaart .kaart-vlak {
+  flex: none;
+  height: auto;
+}
+.kaart-lijst {
+  padding-block: var(--r-4);
+}
+.vol .kaart-lijst {
+  padding-inline: var(--marge);
+}
+.kaart-lijst p {
+  margin: 0;
+}
+.kaart-lijst ul {
+  columns: 3 14rem;
+  margin: var(--r-2) 0 var(--r-3);
+  padding: 0;
+  list-style: none;
+}
+.kaart-lijst li {
+  padding-block: 0.35rem;
+  break-inside: avoid;
+}
+.kaart.vol .kaart-vlak {
+  flex: 1;
+  height: auto;
+  border: 0;
+}
+.kaart-melding {
+  margin: 0;
+  padding: 1.5rem;
+  color: var(--krijt);
+}
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r-1) var(--r-5);
+  margin: 0;
+  padding: 0.6rem 0;
+  list-style: none;
+  font: 600 var(--t-m)/1.25 var(--smal);
+}
+.vol .legende {
+  padding-inline: var(--marge);
+  background: var(--vlak);
+}
+.legende li {
+  display: flex;
+  align-items: center;
+  gap: var(--r-2);
+}
+.kaart-bediening {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--r-2) var(--r-4);
+  font: 600 var(--t-m)/1.25 var(--smal);
+}
+.kaart-bediening[hidden] {
+  display: none;
+}
+.vol .kaart-bediening {
+  padding: 0 var(--marge) 0.6rem;
+  background: var(--vlak);
+}
+.kaart-bediening select {
+  min-height: 2.75rem;
+  border: 2px solid var(--rand);
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  max-width: 100%;
+  margin-left: 0.4rem;
+  padding: 0 0.5rem;
+  background: var(--vlak-hoog);
+}
+@media (width <= 40rem) {
+  .kaart-bediening {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .kaart-bediening button,
+  .kaart-stand {
+    grid-column: 1 / -1;
+  }
+  .kaart-bediening select {
+    display: block;
+    width: 100%;
+    margin: 0.15rem 0 0;
+  }
+}
+.kaart-stand {
+  margin: 0;
+  font: 400 var(--t-m)/1.4 Barlow, sans-serif;
+}
+.kaart-stand:empty {
+  display: none;
+}
+.ik {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 4px solid var(--zwart);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--zwart);
+}
+
+.teken {
+  display: block;
+}
+.teken .rand {
+  fill: var(--krijt);
+}
+.teken .vulling,
+.teken .lijn {
+  fill: var(--zwart);
+}
+.teken .lijn {
+  stroke: var(--krijt);
+  stroke-width: 1.5;
+}
+.teken .kern {
+  fill: var(--krijt);
+}
+.positie,
+.groep {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--krijt);
+  cursor: pointer;
+}
+.positie {
+  /* Ruim raakvlak rond een klein teken */
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.positie:hover,
+.positie:focus-visible {
+  z-index: 2;
+}
+.positie:hover .teken {
+  scale: 1.2;
+}
+.positie:focus-visible,
+.groep:focus-visible {
+  outline: 3px solid var(--signaal);
+  outline-offset: -2px;
+  box-shadow: 0 0 0 3px var(--zwart);
+}
+.groep {
+  --maat: 2.5rem;
+  width: var(--maat);
+  height: var(--maat);
+  background: var(--zwart);
+  border: 5px solid;
+  border-color: #6f6e69 #86847e #c4c2bb #7c7a75;
+  outline: 2px solid var(--zwart);
+  font: 600 var(--t-m)/1 var(--smal);
+}
+.groep[data-grootte='midden'] {
+  --maat: 3rem;
+  font-size: var(--t-l);
+}
+.groep[data-grootte='groot'] {
+  --maat: 3.5rem;
+  font-size: var(--t-xl);
+}
+.groep:hover {
+  background: var(--krijt);
+  color: var(--zwart);
+}
+
+.kaart-vlak .maplibregl-ctrl-group {
+  border-radius: 0;
+  background: var(--zwart);
+  box-shadow: 0 0 0 2px var(--krijt);
+}
+.kaart-vlak .maplibregl-ctrl-group button {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0;
+}
+.kaart-vlak .maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--grijs-donker);
+}
+.kaart-vlak .maplibregl-ctrl-group button:focus-visible {
+  outline: 3px solid var(--signaal);
+  outline-offset: -6px;
+}
+.kaart-vlak .maplibregl-ctrl-group button:not(:disabled):hover {
+  background: var(--grijs-donker);
+}
+.kaart-vlak .maplibregl-ctrl-icon {
+  background-image: none !important;
+}
+.kaart-vlak .maplibregl-ctrl-icon::before,
+.kaart-vlak .maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 16px;
+  height: 3px;
+  translate: -50% -50%;
+  background: var(--krijt);
+}
+.kaart-vlak .maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon::after {
+  rotate: 90deg;
+}
+.kaart-vlak button:disabled .maplibregl-ctrl-icon {
+  opacity: 0.35;
+}
+.kaart-vlak .maplibregl-ctrl-attrib {
+  padding: 0.2rem 0.6rem;
+  background: var(--zwart);
+  color: var(--krijt);
+  font: 400 var(--t-xs)/1.4 Barlow, sans-serif;
+}
+.kaart-vlak .maplibregl-ctrl-attrib a {
+  color: inherit;
+  text-decoration: underline;
+}
+.kaart-vlak .maplibregl-cooperative-gesture-screen {
+  background: rgb(13 13 12 / 0.8);
+  color: var(--krijt);
+  font: 600 var(--t-xl)/1.25 var(--smal);
+}
+
+.venster .maplibregl-popup-content {
+  padding: 0;
+  border-radius: 0;
+  background: var(--vlak-hoog);
+  color: var(--tekst);
+  box-shadow: 0 0 0 2px var(--zwart), var(--schaduw-2);
+  font: 400 var(--t-m)/1.4 Barlow, sans-serif;
+}
+.venster a {
+  display: block;
+  width: 15rem;
+  padding-bottom: 0.9rem;
+  text-decoration: none;
+}
+.venster img {
+  display: block;
+  width: 100%;
+  height: 9rem;
+  object-fit: cover;
+}
+.venster span {
+  display: block;
+  padding: 0 1rem;
+}
+.venster .venster-titel {
+  padding: 0.8rem 2.75rem 0 1rem;
+  font: 600 var(--t-xl)/1.15 var(--smal);
+}
+.venster img + .venster-titel {
+  padding-right: 1rem;
+}
+.venster .venster-gegevens {
+  margin-top: 0.35rem;
+  font-size: var(--t-s);
+}
+.venster .venster-link {
+  margin-top: 0.5rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.venster .maplibregl-popup-close-button {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0;
+  background: var(--zwart);
+  color: var(--krijt);
+  font: 400 var(--t-xl)/1 Barlow, sans-serif;
+}
+.venster .maplibregl-popup-close-button:hover {
+  background: var(--grijs-donker);
+}
+.venster.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: var(--zwart);
+}
+.venster.maplibregl-popup-anchor-top .maplibregl-popup-tip {
+  border-bottom-color: var(--zwart);
+}
+.venster.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: var(--zwart);
+}
+.venster.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: var(--zwart);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .teken {
+    transition: scale 0.15s;
+  }
+}
+/* Een markering die je in de lijst aanwees (zie toonUitLijst in kaart.ts). */
+.kaart-vlak .positie.oplichten {
+  z-index: 2;
+  animation: oplichten 0.9s ease-out 2;
+}
+@keyframes oplichten {
+  30% {
+    filter: drop-shadow(0 0 0.35rem var(--krijt)) drop-shadow(0 0 0.15rem var(--zwart));
+    scale: 1.45;
+  }
+}
+
+/* Kaart: je eigen plek klopt als een hart; het laden in sjabloonletters */
+.ik::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ik::after {
+    animation: klop 2s ease-out infinite;
+  }
+}
+@keyframes klop {
+  0% {
+    scale: 1;
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    scale: 2.6;
+    opacity: 0;
+  }
+}
+.kaart-melding.laden {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 1.5rem;
+  color: var(--grijs);
+  font: 700 clamp(1.75rem, 5vw, 3rem)/1 var(--sjabloon);
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Kaart: een noordpijl zoals op een stafkaart, en een vizier als cursor */
+.noordpijl {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 1;
+  width: 1.5rem;
+  pointer-events: none;
+}
+.noordpijl svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 0 1.5px rgb(0 0 0 / 0.6));
+}
+.noordpijl .licht {
+  fill: var(--krijt);
+}
+.noordpijl .donker {
+  fill: var(--grijs);
+}
+.noordpijl text {
+  fill: var(--krijt);
+  font: 700 9px var(--sjabloon);
+  text-anchor: middle;
+}
+.kaart-vlak .maplibregl-canvas-container.maplibregl-interactive {
+  cursor: crosshair;
+}
+.kaart-vlak .maplibregl-canvas-container.maplibregl-interactive:active {
+  cursor: grabbing;
+}
+
+/* Radar tijdens het laden van de kaart: een zwaaiende lijn over de ringen van het logo */
+.kaart-melding.laden::before {
+  content: '';
+  width: 5.5rem;
+  aspect-ratio: 1;
+  border: 2px solid rgb(163 161 155 / 0.6);
+  border-radius: 50%;
+  background:
+    conic-gradient(from 0deg, transparent 0 75%, rgb(241 239 233 / 0.05) 80%, rgb(241 239 233 / 0.45) 99.6%, var(--krijt) 99.7% 100%),
+    repeating-radial-gradient(circle, transparent 0 0.85rem, rgb(163 161 155 / 0.35) 0.85rem calc(0.85rem + 1px));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kaart-melding.laden::before {
+    animation: radar 2s linear infinite;
+  }
+}
+
+@keyframes radar {
+  to {
+    rotate: 1turn;
+  }
+}

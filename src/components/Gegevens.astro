@@ -28,14 +28,15 @@ const graden = (waarde: number, plus: string, min: string) => {
 };
 const coordinatenGraden = locatie && `${graden(locatie.lat, 'N', 'S')} ${graden(locatie.lng, 'E', 'W')}`;
 // De stempel staat op elke kaart een beetje anders scheef, maar op dezelfde pagina altijd even scheef.
+// Een van vijf standen (eenheid.css): de Content Security Policy laat geen style-attribuut toe.
 let h = 0;
 for (const teken of eenheid.pad) h = (h * 31 + teken.charCodeAt(0)) >>> 0;
-const kanteling = -2 - (h % 70) / 10;
+const stand = h % 5;
 ---
 
 {
   (coordinaten || bunkers.length > 0 || bezetting.length > 0 || bewapening.length > 0) && (
-    <div class="archiefkaart" style={`--kanteling: ${kanteling}deg`}>
+    <div class="archiefkaart" data-stand={stand}>
       {eenheid.type && <span class="stempel" aria-hidden="true" lang="de">{eenheid.type}</span>}
       <dl class="gegevens" data-akte={eenheid.pad.toUpperCase()}>
         {coordinaten && (
@@ -46,7 +47,7 @@ const kanteling = -2 - (h % 70) / 10;
               {/* Wisselt de weergave (en wat de kopieerknop kopieert); zonder JavaScript blijft de knop weg. */}
               <button
                 type="button"
-                class="kopieer wissel"
+                class="knop klein kopieer wissel"
                 data-wissel
                 data-label-graden={t('plekGraden')}
                 data-label-decimaal={t('plekDecimaal')}
@@ -59,7 +60,7 @@ const kanteling = -2 - (h % 70) / 10;
               {/* Zonder JavaScript (of klembord) blijft de knop weg; selecteren en kopiëren kan altijd. */}
               <button
                 type="button"
-                class="kopieer"
+                class="knop klein kopieer"
                 data-kopieer={coordinaten}
                 data-gekopieerd={t('gekopieerd')}
                 aria-label={t('kopieerCoordinaten')}

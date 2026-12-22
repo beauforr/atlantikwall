@@ -266,19 +266,6 @@ export async function maakKaart(vlak: HTMLElement) {
 
   const inBeeld = new Map<string, Marker>();
 
-  // De eerste markeringen vallen een voor een op hun plaats, van west naar oost langs de kust.
-  let eersteKeer: number | undefined;
-  const westOost = gekozen.map((f) => f.geometry.coordinates[0]);
-  const west = Math.min(...westOost);
-  const breedte = Math.max(...westOost) - west || 1;
-  function laatVallen(el: HTMLElement, lng: number) {
-    eersteKeer ??= performance.now();
-    if (performance.now() - eersteKeer > 1500 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    el.classList.add('valt');
-    el.style.animationDelay = `${Math.round(((lng - west) / breedte) * 700)}ms`;
-    el.addEventListener('animationend', () => el.classList.remove('valt'), { once: true });
-  }
-
   /** Zet voor elk zichtbaar punt en elke groep een HTML-markering, en ruimt de rest op. */
   function toonMarkeringen() {
     const nodig = new Set<string>();
@@ -292,7 +279,6 @@ export async function maakKaart(vlak: HTMLElement) {
       const element = properties.cluster
         ? groep(properties.cluster_id, properties.point_count, plek)
         : positie(punt as unknown as Punt, plek);
-      laatVallen(element, plek[0]);
       inBeeld.set(sleutel, new Marker({ element }).setLngLat(plek).addTo(kaart));
     }
     for (const [sleutel, marker] of inBeeld) {

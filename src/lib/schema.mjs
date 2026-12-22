@@ -2,10 +2,10 @@ import { z } from 'astro/zod';
 import { leesLocatie } from './locatie.mjs';
 import { bunkerSlug, leesBunkertype } from './bunkers.mjs';
 import { TALEN, veldVoor } from './talen.mjs';
-import { toegangen, toestanden, types, verbergbaar } from './types.mjs';
+import { kenmerken, toegangen, toestanden, types, verbergbaar } from './types.mjs';
 
 /** Enkel deze types krijgen een eigen positie; hogere eenheden leiden hun kaart daarvan af. */
-export const POSITIE_TYPES = ['Stp.', 'WN'];
+export const POSITIE_TYPES = ['Stp.', 'WN', 'Batterie'];
 
 // Pages CMS bewaart een leeg veld soms als "" of null: behandel dat als "niet ingevuld".
 const leegIsWeg = (v) => (v === null || (typeof v === 'string' && !v.trim()) ? undefined : v);
@@ -14,6 +14,13 @@ const alsTekst = (v) => (typeof v === 'number' ? String(v) : leegIsWeg(v));
 const lijst = (schema, melding) => z.preprocess((v) => v ?? [], z.array(schema, { error: melding }));
 
 const tekst = z.preprocess(alsTekst, z.string({ error: 'moet tekst zijn' }).trim().optional());
+/**
+ * De site schrijft overal "WN", ook waar iemand "Wn." of "Wn" typte. Zo staat elke positie op
+ * dezelfde manier in de lijsten; het webadres verandert niet mee.
+ */
+export const schrijfWN = (v) =>
+  typeof v === 'string' ? v.replace(/(?<![\p{L}\d])W[Nn]\.(?=\s+[\p{L}\d])/gu, 'WN').replace(/(?<![\p{L}\d])Wn(?![\p{L}\d])/gu, 'WN') : v;
+
 const verplichteTekst = (melding, max = 100) =>
   z.preprocess(
     alsTekst,
@@ -44,7 +51,7 @@ const concept = (...basissen) => {
 export const fotos = lijst(
   z.object({
     foto: verplichteTekst('kies een foto, of verwijder deze lege rij', 300),
-    ...inDrieTalen('bijschrift'),
+    ...inDrieTalen('bijschrift', tekst.transform(schrijfWN)),
     concept: concept('bijschrift'),
   }),
   'moet een lijst van foto’s zijn',
@@ -99,7 +106,8 @@ export const datum = z.preprocess(
   z
     .string({ error: 'moet een datum zijn' })
     .regex(/^\d{4}-\d{2}-\d{2}$/, 'moet een datum zijn, bv. 1941-12-10')
-    .refine((d) => !Number.isNaN(Date.parse(d)), 'is geen bestaande datum')
+    // Date.parse alleen volstaat niet: dat maakt van 30 februari stilletjes 1 maart.
+    .refine((d) => new Date(`${d}T00:00:00Z`).toJSON()?.slice(0, 10) === d, 'is geen bestaande datum')
     .optional(),
 );
 
@@ -131,8 +139,9 @@ const bewapening = lijst(
 
 export const eenheidSchema = z
   .object({
-    titel: verplichteTekst('is verplicht'),
+    titel: verplichteTekst('is verplicht').transform(schrijfWN),
     type: z.enum(types, { error: `is verplicht en moet een van deze zijn: ${types.join(', ')}` }),
+    gemeente: tekst,
     gebied: tekst,
     locatie,
     toestand: keuze(toestanden),
@@ -160,7 +169,7 @@ export const eenheidSchema = z
       ctx.addIssue({
         code: 'custom',
         path: ['locatie'],
-        message: `kan enkel bij ${POSITIE_TYPES.join(' of ')} ingevuld worden, niet bij ${type}. De kaart van hogere eenheden volgt vanzelf uit de onderliggende posities. Maak het veld leeg of pas het type aan`,
+        message: `kan enkel bij ${POSITIE_TYPES.slice(0, -1).join(', ')} of ${POSITIE_TYPES.at(-1)} ingevuld worden, niet bij ${type}. De kaart van hogere eenheden volgt vanzelf uit de onderliggende posities. Maak het veld leeg of pas het type aan`,
       });
     }
   });
@@ -194,6 +203,29 @@ export const begrippenSchema = z.object({
   }),
 });
 
+/** Uitleg per bunkertype: alles is optioneel, en wat leeg is verschijnt niet op de site. */
+export const bunkertypesSchema = z.object({
+  types: lijst(
+    z.object({
+      type: verplichteTekst('vul een type in, of verwijder deze lege rij')
+        .transform(leesBunkertype)
+        .refine(bunkerSlug, { error: 'moet letters of cijfers bevatten' }),
+      ...inDrieTalen('beschrijving'),
+      kenmerken: lijst(
+        z.object({
+          kenmerk: z.enum(kenmerken, { error: `moet een van deze zijn: ${kenmerken.join(', ')}` }),
+          waarde: verplichteTekst('vul een waarde in, of verwijder deze lege rij', 200),
+        }),
+        'moet een lijst van kenmerken zijn',
+      ),
+      plattegrond: tekst,
+      plattegrond_bron: tekst,
+      concept: concept('beschrijving'),
+    }),
+    'moet een lijst van bunkertypes zijn',
+  ),
+});
+
 /**
  * Naar deze posities sturen we niemand met een routeknop. De waarden komen uit de keuzelijsten in
  * .pages.yml; een test bewaakt dat ze daar nog bestaan.
@@ -209,6 +241,7 @@ export function zichtbaar(velden, tekst) {
   const geenTekst = weg.has('beschrijving');
   return {
     ...velden,
+    gemeente: weg.has('gemeente') ? undefined : velden.gemeente,
     gebied: weg.has('gebied') ? undefined : velden.gebied,
     locatie: weg.has('locatie') ? undefined : velden.locatie,
     // Ook als "Privéterrein" zelf verborgen is, komt er geen routeknop.
@@ -224,9 +257,9 @@ export function zichtbaar(velden, tekst) {
     bewapening: weg.has('bewapening') ? [] : (velden.bewapening ?? []),
     fotos: weg.has('fotos') ? [] : (velden.fotos ?? []),
     infopagina: weg.has('infopagina') ? { fotos: [], concept: [] } : velden.infopagina,
-    tekst: geenTekst ? '' : tekst,
-    tekst_en: geenTekst ? undefined : velden.tekst_en,
-    tekst_fr: geenTekst ? undefined : velden.tekst_fr,
+    tekst: geenTekst ? '' : schrijfWN(tekst),
+    tekst_en: geenTekst ? undefined : schrijfWN(velden.tekst_en),
+    tekst_fr: geenTekst ? undefined : schrijfWN(velden.tekst_fr),
   };
 }
 
@@ -238,6 +271,7 @@ export const GERESERVEERD = [
   'deel',
   'troepen',
   'afkortingen',
+  'posities',
   ...TALEN.filter((t) => t !== 'nl'),
 ];
 

@@ -1,0 +1,291 @@
+/*
+ * De kop van de startpagina: laag, met logo, titel en het zoekveld samen in het schietgat, zodat zoeken
+ * op elk scherm meteen in beeld staat.
+ */
+.start .opening {
+  gap: var(--r-4);
+  padding: clamp(0.9rem, 2.2vw, 1.5rem);
+}
+.merk {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2.5vw, 1.75rem);
+}
+.merk img {
+  flex: none;
+  width: clamp(4rem, 11vw, 7.5rem);
+  height: auto;
+}
+.merk > div {
+  flex: 1;
+  min-width: 0;
+  container-type: inline-size;
+}
+/* Nooit midden in een woord afbreken: het langste woord ("Atlantikwall", 4,66em in de stencilletter)
+   moet op zijn regel passen. 20cqi is een vijfde van de kolom naast het logo, net daaronder. */
+.start h1 {
+  font-size: min(clamp(2rem, 6vw, 3.25rem), 20cqi);
+}
+.start .merk p {
+  font-size: var(--t-m);
+}
+.start .zoekveld {
+  max-width: none;
+  color: var(--tekst);
+}
+@media (width <= 34rem) {
+  .start .zoekveld {
+    gap: var(--r-2);
+    padding-inline: var(--r-3);
+    font-size: var(--t-s);
+  }
+}
+
+/* Laatst bekeken, op de startpagina */
+.bekeken-start[hidden] {
+  display: none;
+}
+
+/* De cijfers: dezelfde strook als de kern van een eenheid (.kern in site.css); het hele vak is de link. */
+.cijfers > div {
+  position: relative;
+  flex-basis: 8rem;
+}
+.cijfers dd {
+  font: 700 var(--t-2xl)/1 var(--sjabloon);
+}
+.cijfers a {
+  text-decoration: none;
+}
+.cijfers a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.cijfers > div:has(a:hover) {
+  background: var(--vlak-hoger);
+}
+.cijfers a:hover {
+  text-decoration: underline;
+}
+.cijfers a:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+.cijfers a:focus-visible::after {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 6px var(--focus-rand);
+}
+
+/* Startpagina: bunker van de dag en "Verras me" */
+.van-de-dag {
+  display: grid;
+  gap: var(--r-3);
+  justify-items: start;
+}
+.van-de-dag h2 {
+  margin: 0;
+}
+.dag-kaart {
+  box-shadow: var(--schaduw-1);
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  width: 100%;
+  background: var(--vlak-hoog);
+  text-decoration: none;
+}
+.dag-kaart:hover {
+  background: var(--vlak-hoger);
+}
+.dag-kaart img {
+  width: 100%;
+  height: 100%;
+  min-height: 12rem;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.dag-tekst {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--r-2);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.dag-naam {
+  font: 700 clamp(1.75rem, 4vw, 2.75rem) / 1 var(--sjabloon);
+}
+.dag-onder {
+  color: var(--zacht);
+}
+.dag-link {
+  margin-top: 0.75rem;
+  font: 600 var(--t-l)/1.25 var(--smal);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.dag-kaart:hover .dag-link {
+  text-decoration-thickness: 2px;
+}
+@media (width <= 40rem) {
+  .dag-kaart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dag-kaart img {
+    min-height: 0;
+  }
+}
+/* "Verras me" en "Terug naar bunker van de dag" naast elkaar; op een telefoon onder elkaar. Zonder
+   zichtbare knop (geen JavaScript) ook geen lege rij. */
+.dag-knoppen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--r-2) var(--r-3);
+  justify-self: stretch;
+}
+/* Even breed als het kaartje: de knoppen delen de rij, of nemen elk een hele rij als ze niet passen. */
+.dag-knoppen > button {
+  flex: 1 1 auto;
+}
+.dag-knoppen:not(:has(> :not([hidden]))) {
+  display: none;
+}
+
+/*
+ * Het schietgat gaat trede per trede open, het logo draait op zijn plaats en de titel wordt als met een
+ * sjabloon gespoten. Kort, bij het laden, en niet voor wie minder beweging wil.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .start .trede {
+    animation: trede-open 0.6s ease-out both;
+  }
+  .start .trede .trede {
+    animation-delay: 0.1s;
+  }
+  .start .trede .trede .trede {
+    animation-delay: 0.2s;
+  }
+  .start .trede .trede .trede .trede {
+    animation-delay: 0.3s;
+  }
+  /* Het logo hoort bij de site: laat het draaien staan, ook als er elders beweging weg moet. */
+  .start .merk img {
+    animation: logo-in 1.1s 0.15s both;
+  }
+  .start .opening h1 {
+    animation: gespoten 0.8s 0.2s steps(9, jump-none) both;
+  }
+}
+/* Enkel de schaduwen verschijnen: de maten blijven gelijk, zodat de pagina niet verspringt. */
+@keyframes trede-open {
+  from {
+    border-color: transparent;
+    background-color: transparent;
+  }
+}
+
+/* Zoals een draaischijf: een ruime draai die uitloopt, een tikje te ver, en dan recht. */
+@keyframes logo-in {
+  from {
+    opacity: 0;
+    rotate: -140deg;
+    scale: 0.8;
+    animation-timing-function: cubic-bezier(0.15, 0.7, 0.3, 1);
+  }
+  45% {
+    opacity: 1;
+  }
+  75% {
+    rotate: 5deg;
+    scale: 1.02;
+    animation-timing-function: ease-in-out;
+  }
+  to {
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+
+/* Roestsporen onder het schietgat op de startpagina, waar het regenwater uit de opening liep */
+.start .schietgat {
+  position: relative;
+}
+.start .schietgat::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 8%;
+  right: 10%;
+  height: clamp(1rem, 3vw, 2rem);
+  background:
+    linear-gradient(90deg, transparent 6%, rgb(110 60 28 / 0.32) 6.4% 7.1%, transparent 7.6%),
+    linear-gradient(90deg, transparent 21%, rgb(80 62 44 / 0.22) 21.5% 23.5%, transparent 24.5%),
+    linear-gradient(90deg, transparent 47%, rgb(120 66 30 / 0.28) 47.3% 47.9%, transparent 48.4%),
+    linear-gradient(90deg, transparent 63%, rgb(70 58 46 / 0.2) 63.5% 66.5%, transparent 67.5%),
+    linear-gradient(90deg, transparent 88%, rgb(110 60 28 / 0.3) 88.3% 89.1%, transparent 89.6%);
+  mask: linear-gradient(#000, rgb(0 0 0 / 0.5) 45%, transparent);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/*
+ * De nieuwste foto's als een filmstrook die langzaam voorbijschuift (startFotorij in bediening.ts).
+ * Zonder JavaScript of beweging: een rij die je zelf opzij schuift.
+ */
+.fotorij {
+  position: relative;
+  display: flex;
+  gap: var(--r-2);
+  margin-bottom: var(--r-4);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2rem, #000 calc(100% - 2rem), transparent);
+}
+/* De rij nieuwe foto's stilzetten: wat vanzelf beweegt, moet je kunnen stoppen (WCAG 2.2.2). */
+.rij-stil {
+  margin-bottom: var(--r-3);
+}
+.fotorij ul {
+  display: flex;
+  flex: none;
+  gap: var(--r-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fotorij a {
+  position: relative;
+  display: block;
+  height: 9rem;
+  overflow: clip;
+  background: var(--inkt);
+  color: var(--krijt);
+  text-decoration: none;
+}
+.fotorij img {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+.fotorij span {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 1.5rem 0.6rem 0.4rem;
+  background: linear-gradient(transparent, rgb(13 13 12 / 0.85));
+  font: 600 var(--t-s)/1.2 var(--smal);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fotorij img {
+    transition: scale 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .fotorij a:hover img {
+    scale: 1.06;
+  }
+}

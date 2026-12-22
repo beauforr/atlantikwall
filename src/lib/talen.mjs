@@ -43,3 +43,10 @@ export function vertaald(object, basis, taal) {
   const veld = veldVoor(basis, gekozen);
   return { tekst: teksten[gekozen], taal: gekozen, concept: (object.concept ?? []).includes(veld) };
 }
+
+/**
+ * Staat er in deze taal minstens één tekst op de pagina die nog nagekeken moet worden?
+ * @param {[object | undefined, string][]} teksten elke tekst: het object en de naam van het veld
+ * @param {string} taal
+ */
+export const conceptIn = (teksten, taal) => teksten.some(([object, basis]) => object && vertaald(object, basis, taal)?.concept);

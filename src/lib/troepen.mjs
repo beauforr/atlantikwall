@@ -30,7 +30,7 @@ const VOLUIT = [
 
 /**
  * Schrijfwijzen die enkel in de volgorde verschillen: [schrijfwijze, dezelfde eenheid als]. Zet hier
- * alleen een zuiver andere spelling, nooit een vermoeden: twijfelgevallen staan in REVIEW.md.
+ * alleen een zuiver andere spelling, nooit een vermoeden: twijfelgevallen staan in vragen/.
  */
 export const ALIASSEN = [
   ['1./282 H.K.A.A.', '1./H.K.A.A. 282'],

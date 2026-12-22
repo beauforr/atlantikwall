@@ -52,7 +52,7 @@ The owner's original Word document and email attachment are in `.gitignore`, so 
 ## 3. Invite the editor in Pages CMS
 
 1. Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub and install the GitHub App, for this repository only.
-2. Open the project. **Handleiding**, **Eenheden**, **Startpagina**, **Uitleg bij bunkertypes**, **Begrippen** and **Foto's** should appear in the sidebar.
+2. Open the project. **Handleiding**, **Vragen voor u**, **Eenheden**, **Startpagina**, **Uitleg bij bunkertypes**, **Begrippen** and **Foto's** should appear in the sidebar.
 3. Go to **Collaborators → Invite collaborator** and enter the editor's email address.
 4. The editor opens the link in the email and signs in with that same address. No GitHub account needed.
 
@@ -67,7 +67,7 @@ The Pages CMS interface is not available in Dutch; the labels and help texts of 
 1. **Process uploads** (`npm run verwerk`). Photos are scaled to at most 2000 px and stripped of metadata, including GPS. Short `maps.app.goo.gl` links are replaced by coordinates.
 2. **Check all content** (`npm run controleer`). Required fields, types, duplicate names under one parent, missing or damaged photos, units whose parent was deleted, units nested under a lower-ranking one, coordinates (readable, inside the area, not swapped), dates (existing days, Tot not before Van) and redirects.
 
-   It also prints **warnings** that never stop the site: photos smaller than 600 px, missing translations, draft translations still to review, positions without a location or municipality, links in texts to pages that don't exist, and historical doubts: a date outside 1939-1945, the same troop listed twice, a troop present before its division arrived, and troop names that look like two spellings of one unit. They appear in the run's summary on GitHub, not in the issue. Questions for the editor are collected in [REVIEW.md](../REVIEW.md), which the editor reads in Pages CMS under **Vragen voor u** (read-only).
+   It also prints **warnings** that never stop the site: photos smaller than 600 px, missing translations, draft translations still to review, positions without a location or municipality, links in texts to pages that don't exist, and historical doubts: a date outside 1939-1945, the same troop listed twice, a troop present before its division arrived, and troop names that look like two spellings of one unit. They appear in the run's summary on GitHub, not in the issue. Questions for the editor are in [vragen/](../vragen/), see [Questions for the editor](#questions-for-the-editor).
 3. **Build and publish.** Visitors get small WebP versions of the photos.
 4. **Save the processed files** back to the repository, in a separate job.
 
@@ -76,6 +76,12 @@ The build checks out the full git history without file contents (`fetch-depth: 0
 If step 2 or 3 fails, nothing is published and the previous version stays online. The workflow then opens an **issue** that says in Dutch what is wrong and in which file, and GitHub emails you. The next successful run closes it. Later edits also wait until the problem is fixed.
 
 The editor can see whether an edit is live from the line **Laatst bijgewerkt op** at the bottom of every page.
+
+### Questions for the editor
+
+Each file in `vragen/` is one question. In Pages CMS, under **Vragen voor u**, the editor can only fill in **Uw antwoord**, which is saved as `antwoord` in that file. The questions are not part of the site or the content check, so they can never block publishing.
+
+To process the answers: pull, then ask Claude Code to "verwerk de antwoorden". It changes the content, removes the questions that are settled and leaves the rest. Review and commit as usual. The rules for this are in `.claude/rules/vragen.md`.
 
 ### Renaming, moving and undoing
 
@@ -95,7 +101,7 @@ The editor can see whether an edit is live from the line **Laatst bijgewerkt op*
 ## 5. Security and privacy
 
 - **The site** is plain files: no server, database, login, cookies or forms. A Content Security Policy only allows scripts from the site itself and map data from OpenFreeMap. When you add something from another domain, such as a video, add that domain in `astro.config.mjs`.
-- **The editor** can only change what `.pages.yml` lists: units, home page, bunker types, glossary and photos. The code, the workflow and the configuration are out of reach. HTML and scripts in texts are removed, and only JPG, PNG and WebP can be uploaded.
+- **The editor** can only change what `.pages.yml` lists: units, home page, bunker types, glossary, photos and the answers to questions. The code, the workflow and the configuration are out of reach. HTML and scripts in texts are removed, and only JPG, PNG and WebP can be uploaded.
 - **The workflow** reads uploads without write access. Writing, publishing and opening issues are separate jobs. There are no secrets. All actions are pinned to a commit; Dependabot proposes updates monthly, and `controle.yml` tests them. Merge those when the check is green.
 - **Pages CMS** is an outside service with write access to the repository. Install it for this repository only, and remove it under **GitHub → Settings → Applications** if you ever stop using it.
 

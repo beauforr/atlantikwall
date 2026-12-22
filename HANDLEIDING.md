@@ -102,6 +102,16 @@ Gebruik enkel een plattegrond die op de site mag staan, en vul de **Bron van de 
 - **Verplaatsen** naar een andere groep kunt u niet zelf. Vraag het aan de beheerder.
 - **Iets tijdelijk verbergen:** kies het onderaan bij **Niet tonen op de site**. Zet er niets in dat echt geheim moet blijven: wie goed zoekt, kan het nog vinden.
 
+## Vragen beantwoorden
+
+Onder **Vragen voor u** staat wat op de site misschien niet klopt.
+
+1. Klik links op **Vragen voor u** en open een vraag.
+2. Schrijf onderaan bij **Uw antwoord** wat u weet. Een kort antwoord is genoeg, bv. *Ja, 574 moet 575 zijn*. Weet u het niet, schrijf dan *Weet ik niet*.
+3. Klik op **Save**.
+
+U hoeft ze niet allemaal tegelijk te doen. In de lijst ziet u bij welke vragen al een antwoord staat. De beheerder past de site aan en haalt de vraag daarna weg. U hoeft het dus niet zelf ook nog te verbeteren.
+
 ## Staat het al online?
 
 Na het bewaren duurt het meestal enkele minuten. Onderaan elke pagina van de site staat **Laatst bijgewerkt op**, met datum en uur. Is dat later dan uw wijziging, dan staat ze online. Ziet u nog de oude versie, vernieuw dan de pagina.
@@ -114,7 +124,7 @@ Na het bewaren duurt het meestal enkele minuten. Onderaan elke pagina van de sit
 
 ## Wat staat waar?
 
-- **Vragen voor u:** wat op de site misschien niet klopt, met telkens een vraag. U kunt er enkel lezen: pas het zelf aan bij de eenheid, of stuur uw antwoord naar de beheerder.
+- **Vragen voor u:** wat op de site misschien niet klopt, met telkens een vak voor uw antwoord. Zie hierboven.
 - **Eenheden:** alles van AOK tot WN, met foto's, bunkertypes en plaats op de kaart.
 - **Infopagina over de bezettende troepen:** een deel van het formulier van een AOK of KVA. Vult u het in, dan verschijnt er een aparte pagina.
 - **Bezetting en Bewapening:** in het formulier van elke eenheid, zie hierboven.

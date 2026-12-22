@@ -72,20 +72,41 @@ content:
         options:
           switcher: false
 
-  # Ook enkel om te lezen: wat op de site niet lijkt te kloppen. De tekst staat in REVIEW.md.
+  # Wat op de site niet lijkt te kloppen: één bestand per vraag in vragen/. De redacteur kan enkel
+  # antwoorden. Komt niet op de site en gaat niet door de inhoudscontrole.
   - name: vragen
     label: Vragen voor u
     icon: MessageQuestion
-    type: file
-    path: REVIEW.md
+    type: collection
+    path: vragen
+    subfolders: false
     operations: false
+    view:
+      primary: titel
+      fields: [titel, antwoord]
+      sort: [titel, antwoord]
+      search: [titel, antwoord]
+      default:
+        sort: titel
+        order: asc
     fields:
+      - name: titel
+        label: Onderwerp
+        type: string
+        readonly: true
       - name: body
         label: Klopt dit?
         type: rich-text
         readonly: true
         options:
           switcher: false
+      - name: antwoord
+        label: Uw antwoord
+        description: >-
+          Schrijf gewoon wat u weet, bv. **Ja, 574 moet 575 zijn**, en klik op **Save**. Weet u het
+          niet, schrijf dan **Weet ik niet**. De beheerder past de site daarna aan. Uw antwoord komt
+          niet op de site, maar het archief erachter is openbaar: zet hier dus niets geheims.
+        type: text
 
   - name: eenheden
     label: Eenheden

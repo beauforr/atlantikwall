@@ -170,7 +170,7 @@ A new unit type only needs a line in `.pages.yml`; add it to `RANGORDE` too if i
 
 ### Importing Word pages
 
-`scripts/importeer-word.mjs` turned the editor's Word pages (saved as web page) for KVA B and KVA C into units and photos. Use it again if more arrive; the options are explained at the top of the file. It skips units that already exist unless you pass `--opnieuw`, which overwrites them, including later edits.
+`scripts/importeer-word.mjs` turned the editor's Word pages (saved as web page) for KVA B and KVA C (K.V. Gruppe Calais, parts 1 and 2) into units and photos. Photos come from the larger originals that Word keeps next to the ones on the page. Always check the captions afterwards: the script gives a caption to every photo since the previous one, which is not always what the editor meant. Use it again if more arrive; the options are explained at the top of the file. It skips units that already exist unless you pass `--opnieuw`, which overwrites them, including later edits.
 
 ### Working with Claude Code
 

@@ -10,8 +10,12 @@
 //   KVA-pagina), "Armament" naar bewapening, losse tekst bovenaan naar tekst_en/tekst_fr;
 // - foto's naar src/uploads/<uploadmap>/<slug>-NN.jpg, met het bijschrift dat erna volgt;
 //   Engels en Frans gescheiden op "---" of anders per regel herkend;
+//   de foto komt uit het origineel dat Word ernaast bewaart (groter), met dezelfde uitsnede en draaiing;
+//   lijkt het resultaat niet op wat de pagina toont, dan wordt de kleine versie gebruikt en gemeld;
 // - bunkertypes (R 612, Vf 2a, L 409 …) uit de bijschriften, elk één keer: aantallen nakijken;
 // - kopjes als "Wn A" of "Widerstandsnest b" worden een WN onder de Stp.
+// Een bijschrift geldt voor alle foto's sinds het vorige bijschrift: kijk na of dat klopt.
+// Bij meer eenheden met elk hun "Armament" staan alle wapens samen in één lijst (dat wordt gemeld).
 // Emblemen (kleine plaatjes) worden niet ingevoerd maar gemeld.
 //
 // Het Nederlands komt uit --vertalingen: { "<Engelse of Franse brontekst>": { "nl": "…", "fr": "…" } }.
@@ -60,11 +64,39 @@ const ontsnap = (t) =>
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
     .replace(/&(\w+);/g, (m, n) => ENTITEITEN[n] ?? m);
 
+/**
+ * Word bewaart bij een bijgesneden, gedraaide of verkleinde foto ook het origineel, enkel genoemd in
+ * de VML-commentaren. Per vorm: bestand, uitsnede (delen van 0 tot 1), draaiing en spiegeling.
+ */
+function leesOriginelen(html) {
+  const vormen = new Map();
+  for (const [, kop, inhoud] of html.matchAll(/<v:shape\s([^>]*)>([\s\S]*?)<\/v:shape>/gi)) {
+    const id = /(?:^|\s)id="([^"]+)"/i.exec(kop)?.[1];
+    const beeld = /<v:imagedata([^>]*)>/i.exec(inhoud)?.[1];
+    const src = beeld && /src="([^"]+)"/i.exec(beeld)?.[1];
+    if (!id || !src) continue;
+    // "12215f" is 12215/65536; zonder f is het al een deel van 1.
+    const deel = (naam) => {
+      const m = new RegExp(`crop${naam}="(-?[\\d.]+)(f?)"`, 'i').exec(beeld);
+      return m ? +m[1] / (m[2] ? 65536 : 1) : 0;
+    };
+    const stijl = (/style='([^']*)'/i.exec(kop)?.[1] ?? '').replace(/\s+/g, '');
+    vormen.set(id, {
+      bestand: decodeURIComponent(src).split('/').pop(),
+      snij: { boven: deel('top'), onder: deel('bottom'), links: deel('left'), rechts: deel('right') },
+      draai: +(/rotation:(-?[\d.]+)(?:;|$)/i.exec(stijl)?.[1] ?? 0),
+      spiegel: /flip:([xy]+)/i.exec(stijl)?.[1] ?? '',
+    });
+  }
+  return vormen;
+}
+
 /** Regels van het document, in volgorde: { tekst } of { fotos: [{ bestand, b, h }] }. */
 function leesRegels(pad) {
   const ruw = readFileSync(pad);
   const charset = /charset=([\w-]+)/i.exec(ruw.toString('latin1'))?.[1] ?? 'windows-1252';
   let html = new TextDecoder(charset).decode(ruw);
+  const originelen = leesOriginelen(html);
   html = html
     .replace(/<head[\s\S]*?<\/head>/i, '')
     .replace(/<!--[\s\S]*?-->/g, '') // ook de VML-varianten van afbeeldingen
@@ -75,6 +107,7 @@ function leesRegels(pad) {
       bestand: decodeURIComponent(/src="([^"]+)"/i.exec(tag)?.[1] ?? '').split('/').pop(),
       b: +(/width=(\d+)/i.exec(tag)?.[1] ?? 0),
       h: +(/height=(\d+)/i.exec(tag)?.[1] ?? 0),
+      origineel: originelen.get(/v:shapes="([^"]+)"/i.exec(tag)?.[1]),
     }));
     if (fotos.length) regels.push({ fotos });
     const tekst = ontsnap(stuk.replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
@@ -92,6 +125,10 @@ const KOP = {
 };
 const SCHEIDING = /^-{2,}$/;
 const ONDERDEEL = /^(?:wn\.?|widerstandsnest)\s+([a-z])$/i;
+/** "Heer 1943 :" boven een blok: wie en wanneer, voor elke eenheid eronder. */
+const JAARKOP = /^(heer|luftwaffe|kriegsmarine)\s+(\d{4})\s*:$/i;
+// "5./I./ Res. Gr 26 (1944)" tussen de wapens: een volgende eenheid, geen wapen.
+const EENHEID = /^\d{1,2}\s*\.\s*\/|\b(rgt|regiment|abteilung)\b/i;
 // KVA B: 304., 182., 18. Luftwaffe, 226; KVA C: "340 Inf. Div.", "156 Res. Div.".
 const DIVISIE = /^(304\.|182\.|18\.\s*luftwaffe|226\b|\d{2,3}\.?\s*(inf|res)\.?\s*div)/i;
 /** "Stp . occupied by :" → "Stp. occupied by:", zodat de koppen herkend worden. */
@@ -138,6 +175,16 @@ function splitsTalen(regels) {
     const [eerst, dan] = [talen.slice(0, helft), talen.slice(helft)];
     if (!eerst.includes('fr') && !dan.includes('en') && (eerst.includes('en') || dan.includes('fr')))
       return { en: regels.slice(0, helft), fr: regels.slice(helft), neutraal: [] };
+  }
+  // Of drie keer evenveel regels, elke taal één keer: "De ingang" / "L’entrée" / "The entrance".
+  const derde = regels.length / 3;
+  if (Number.isInteger(derde)) {
+    const blok = [0, 1, 2].map((n) => taal(regels.slice(n * derde, (n + 1) * derde).join(' ')));
+    const over = ['nl', 'fr', 'en'].filter((t) => !blok.includes(t));
+    // Eén taalloos blok ("Nooduitgang") is de taal die nog ontbreekt.
+    if (over.length === 1 && blok.includes('neutraal')) blok[blok.indexOf('neutraal')] = over[0];
+    if (new Set(blok).size === 3 && !blok.includes('neutraal'))
+      return { neutraal: [], ...Object.fromEntries(blok.map((t, n) => [t, regels.slice(n * derde, (n + 1) * derde)])) };
   }
   const uit = { en: [], fr: [], nl: [], neutraal: [] };
   const vooraan = [];
@@ -212,6 +259,7 @@ const slugVan = (naam) =>
 
 function titelVan(bestand, kop) {
   const uitNaam = bestand
+    .normalize('NFC')
     .replace(/\.htm$/i, '')
     .replace(/\.+$/, '')
     .replace(/^stp\.?\s+/i, 'Stp. ')
@@ -220,7 +268,7 @@ function titelVan(bestand, kop) {
   // De kop heeft de juiste schrijfwijze (umlauts), tenzij hij van een andere pagina overgenomen is.
   const k = kop && netjes(kop);
   if (k && /^(stp|wn|zwn)\b/i.test(k) && slugVan(k.replace(/ü/g, 'u')).split('-').pop() === slugVan(uitNaam).split('-').pop())
-    return k.replace(/^wn\.?\s+/i, 'WN ');
+    return k.replace(/^wn\.?\s*/i, 'WN ');
   if (k && k !== uitNaam) meldingen.push(`${bestand}: kop "${k}" wijkt af van de bestandsnaam; titel "${uitNaam}" gebruikt`);
   return uitNaam;
 }
@@ -241,15 +289,19 @@ function leesBezetting(regel) {
     if (bereik[2]) regelOut.tot = iso(bereik[2]);
   } else {
     // Een jaartal tussen haakjes, of 07/1942, of 19xx: niet het nummer in "HKAA 1244".
-    const los = /\s*\(\s*((?:\d{2}\/)?\d{4})\s*\)$|\s+(\d{2}\/\d{4}|19[34]\d)$/.exec(t);
+    // Ook een periode "( 1943-1944)", en een haakje dat vergeten is: "412 1943)".
+    const los = /\s*\(\s*((?:\d{2}\/)?\d{4}(?:\s*[-–]\s*\d{4})?)\s*\)$|\s+(19[34]\d)\)$|\s+(\d{2}\/\d{4}|19[34]\d)$/.exec(t);
     if (los && t.length > los[0].length) {
       t = t.slice(0, los.index).trim();
-      regelOut.opmerking = los[1] ?? los[2];
+      regelOut.opmerking = (los[1] ?? los[2] ?? los[3]).replace(/\s*[-–]\s*/, '-');
     }
   }
   t = t
     .replace(/\s*:$/, '')
+    .replace(/\/{2,}/g, '/')
+    .replace(/(\d)\s+\.\//g, '$1./') // "2 ./ Flak"
     .replace(/\.\/\s+/g, './')
+    .replace(/\b(Rgt|Gren|Gr|Res)\.(?=[\dA-Z])/g, '$1. ') // "Gren.Rgt.26"
     .replace(/(\d)\.\s+\/\s*/g, '$1./') // "8. / 18" → "8./18"; "I. / 574" blijft
     .replace(/Luftwaffenjäger\s*[-–]\s*Reg(?:\.t|iment)/i, 'Luftwaffenjäger-Regiment');
   const eenheid = { eenheid: t };
@@ -264,7 +316,8 @@ function leesWapen(regel) {
   return { aantal: +m[1], wapen: m[2].trim() };
 }
 
-const BUNKER = /\b(?:R|L|M|H|FL|Fl)\s?\d{3}[a-z]?\b|\bVf\s?\d[a-z]?\b/g;
+// Ook met een woord eraan vast ("R667Kleinstschartenstand") of in het meervoud ("R 669s").
+const BUNKER = /\b(?:R|L|M|H|FL|Fl)\s?\d{3}(?:[a-rt-z]\b|(?![\da-rt-z]))|\bVf\s?\d[a-z]?\b/g;
 function bunkersUit(teksten) {
   const types = new Map();
   for (const t of teksten)
@@ -279,7 +332,9 @@ function bunkersUit(teksten) {
 function verwerk(bestand) {
   const regels = leesRegels(join(bron, bestand));
   const map = bestand.replace(/\.htm$/i, '_bestanden');
-  const kop = regels.find((r) => r.tekst)?.tekst;
+  // Zonder titel begint de pagina meteen met "KVA occupied by": dan geldt de bestandsnaam.
+  const eerste = regels.find((r) => r.tekst);
+  const kop = eerste && Object.values(KOP).some((k) => k.test(kopVorm(eerste.tekst))) ? undefined : eerste?.tekst;
   const titel = titelVan(bestand, kop);
   const slug = slugVan(titel);
   const hoofd = { titel, slug, type: typeVan(titel), bezetting: [], bewapening: [], tekst: [], groepen: [], kinderen: [] };
@@ -287,6 +342,8 @@ function verwerk(bestand) {
   let sectie = null; // 'kva' | 'bezetting' | 'bewapening' | 'tekst'
   let eenheid = hoofd;
   let fotoGezien = false;
+  let jaarkop; // "Heer, 1943"
+  let wapenblokken = 0;
   let groep = null; // { fotos: [], regels: [] }
   const gebruikt = new Map(); // bestand → aantal keer: Word hergebruikt soms image001
 
@@ -313,7 +370,7 @@ function verwerk(bestand) {
       continue;
     }
     const t = kopVorm(r.tekst);
-    if (i === regels.indexOf(regels.find((x) => x.tekst))) continue; // de kop
+    if (r === eerste && kop) continue;
     if (KOP.kva.test(t)) { sectie = 'kva'; continue; }
     if (KOP.bezetting.test(t)) {
       // "Region occupied by" met de divisies eronder is eigenlijk de KVA.
@@ -321,7 +378,23 @@ function verwerk(bestand) {
       sectie = DIVISIE.test(volgende) ? 'kva' : 'bezetting';
       continue;
     }
-    if (KOP.bewapening.test(t)) { sectie = 'bewapening'; continue; }
+    if (KOP.bewapening.test(t)) {
+      sectie = 'bewapening';
+      if (++wapenblokken === 2) meldingen.push(`${bestand}: meer dan één blok bewapening; zet in de tekst welke wapens bij welke eenheid horen`);
+      continue;
+    }
+    const jaarRegel = !fotoGezien && JAARKOP.exec(t);
+    if (jaarRegel) {
+      jaarkop = `${jaarRegel[1]}, ${jaarRegel[2]}`;
+      sectie = 'bezetting';
+      continue;
+    }
+    // Vlak boven een nieuw "Armament", of duidelijk een eenheid: terug naar de bezetting.
+    const erna = regels.slice(i + 1).find((x) => x.tekst)?.tekst ?? '';
+    if (sectie === 'bewapening' && !fotoGezien && (EENHEID.test(netjes(t)) || KOP.bewapening.test(kopVorm(erna)))) {
+      eenheid.bezetting.push({ ...leesBezetting(t), ...(jaarkop && { opmerking: jaarkop }) });
+      continue;
+    }
     const deel = ONDERDEEL.exec(t);
     if (deel) {
       sluitGroep();
@@ -357,7 +430,7 @@ function verwerk(bestand) {
       }
       // Een eenheid is kort en heeft een nummer; een zin ("According to the owner …") niet.
       if (sectie === 'bezetting' && t.length < 70 && /\d|rgt|regiment/i.test(t) && (t.match(/[a-zäöüß]{3,}/gi) ?? []).length <= 5) {
-        eenheid.bezetting.push(leesBezetting(t));
+        eenheid.bezetting.push({ ...leesBezetting(t), ...(jaarkop && { opmerking: jaarkop }) });
         continue;
       }
       sectie = 'tekst';
@@ -371,11 +444,53 @@ function verwerk(bestand) {
   return { hoofd, map, gebruikt };
 }
 
+const MAX = 2000; // zoals verklein-fotos.mjs
+
+/** Gemiddeld verschil in grijswaarde (0-255) tussen twee beelden, los van hun grootte. */
+async function verschil(a, b) {
+  const [x, y] = await Promise.all([a, b].map((beeld) => beeld.flatten({ background: '#fff' }).greyscale().resize(48, 48, { fit: 'fill' }).raw().toBuffer()));
+  return x.reduce((som, w, i) => som + Math.abs(w - y[i]), 0) / x.length;
+}
+
+/** Een bewerking in een eigen stap, op ruwe pixels: binnen één stap kiest sharp zelf de volgorde. */
+const stap = async ({ data, info }, bewerk) =>
+  bewerk(sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } })).raw().toBuffer({ resolveWithObject: true });
+
+/** Het grote origineel zoals de pagina het toont, zonder metadata; null als het niet overeenkomt of niet groter is. */
+async function uitOrigineel(map, f, getoond) {
+  const o = f.origineel;
+  if (!o || o.bestand === f.bestand || o.draai % 90 || !existsSync(join(bron, map, o.bestand))) return null;
+  const draai = ((o.draai % 360) + 360) % 360;
+  const klein = await sharp(getoond).metadata();
+  const bronbeeld = await sharp(join(bron, map, o.bestand)).flatten({ background: '#fff' }).raw().toBuffer({ resolveWithObject: true });
+  const snij = (beeld) => {
+    const { width: b, height: h } = beeld.info;
+    const deel = (n, maat) => Math.round(maat * Math.max(0, n));
+    const [left, top] = [deel(o.snij.links, b), deel(o.snij.boven, h)];
+    const vak = { left, top, width: b - left - deel(o.snij.rechts, b), height: h - top - deel(o.snij.onder, h) };
+    return stap(beeld, (x) => x.extract(vak).flop(o.spiegel.includes('x')).flip(o.spiegel.includes('y')));
+  };
+  let beeld = await snij(bronbeeld);
+  if (draai) beeld = await stap(beeld, (x) => x.rotate(draai));
+  const { width, height, channels } = beeld.info;
+  const raw = { width, height, channels };
+  const past = width > klein.width && Math.abs(width / height / (klein.width / klein.height) - 1) <= 0.04;
+  if (past && (await verschil(sharp(beeld.data, { raw }), sharp(getoond))) <= 10)
+    return sharp(beeld.data, { raw }).resize({ width: MAX, height: MAX, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 82, mozjpeg: true }).toBuffer();
+  meldingen.push(`${map}/${f.bestand}: het origineel ${o.bestand} is niet groter of ziet er anders uit; de getoonde versie gebruikt. Staat die gekanteld, neem dan het origineel`);
+  return null;
+}
+
 async function kopieerFoto(map, f, naam) {
   const van = join(bron, map, f.bestand);
   if (!existsSync(van)) {
     meldingen.push(`${map}/${f.bestand} ontbreekt`);
     return null;
+  }
+  const groot = await uitOrigineel(map, f, van);
+  if (groot) {
+    writeFileSync(join(UPLOADS, `${naam}.jpg`), groot);
+    return `${naam}.jpg`;
   }
   if (/\.gif$/i.test(f.bestand)) {
     await sharp(van).png().toFile(join(UPLOADS, `${naam}.png`));
@@ -393,12 +508,17 @@ async function schrijf(eenheid, map, pad, fotoPrefix) {
     return;
   }
   mkdirSync(pad, { recursive: true });
+  // Foto's per zes tegelijk: vlot, zonder de computer vol te zetten.
+  const werk = eenheid.groepen.flatMap((g) => g.fotos).map((f, i) => ({ f, naam: `${fotoPrefix}-${String(i + 1).padStart(2, '0')}` }));
+  const namen = new Map();
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    for (let w = werk.shift(); w; w = werk.shift()) namen.set(w.f, await kopieerFoto(map, w.f, w.naam));
+  }));
   const fotos = [];
-  let n = 0;
   for (const g of eenheid.groepen) {
     const bijschrift = g.regels.length ? drieTalen('bijschrift', splitsTalen(g.regels), `${eenheid.titel}, foto's ${g.fotos.map((f) => f.bestand).join(' ')}`) : {};
     for (const f of g.fotos) {
-      const naam = await kopieerFoto(map, f, `${fotoPrefix}-${String(++n).padStart(2, '0')}`);
+      const naam = namen.get(f);
       if (naam) fotos.push({ foto: `/uploads/${uploadmap}/${naam}`, ...bijschrift });
     }
   }

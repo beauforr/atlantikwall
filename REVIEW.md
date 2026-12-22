@@ -39,6 +39,22 @@ Eén ja volstaat: dan kan de beheerder alle 24 pagina's in één keer verbeteren
 | [Batterie Simon](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/batterie-simon/) en [Stp. Simon](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-simon/) | Twee aparte posities | Dezelfde naam | Zijn dit twee verschillende plaatsen? |
 | [ZWn Berlin](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/zwn-berlin/) | De naam begint met "ZWn" | Overal elders staat "WN" | Is ZWn juist, en waar staat de Z voor? |
 
+### Nieuw: K.V. Gruppe Calais, deel 2
+
+| Pagina | Staat er nu | Wat lijkt fout | Vraag |
+| --- | --- | --- | --- |
+| [WN Otter](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-otter/) | De naam is "WN Otter" | Het bestand heette "Stp. Otter", maar de titel op de pagina was "Wn. Otter" | Is het een Stp. of een WN? En welk nummer heeft het? |
+| [Stp. 126 Bonn](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-126-bonn/), foto 1 en 2 | Nederlands: stelling voor een **zoeklicht**. Frans: stelling voor een **Funk-Meß-Gerät** | Dat zijn twee verschillende toestellen | Welk van de twee stond hier? |
+| [Stp. 126 Bonn](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-126-bonn/) en [WN 102 Berlin](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-102-berlin/) | 5./**I.**/Res. Gr. 26 en 5./**I.**/Gr. Rgt. 103 | Bij [WN 103 München](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-103-munchen/) staat 5./**II.**/Gr. Rgt. 103 | Is het I. of II.? |
+| [WN 86/2 Nilpferd 2](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-86-2-nilpferd-2/) | 3./**II.**/Res. Gr. **Rgt.** 412 | Bij [Stp. 81 Qualle](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-81-qualle/) en [Stp. Löwe](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-lowe/) staat 3./Res. Gren. **Btl.** 412 | Is het een regiment of een bataljon? Klopt "II."? |
+| [WN 102 Berlin](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-102-berlin/) | 7,5 cm FK 39 (r) | Elders op de site staat 7,62 cm Fk 39 (r) | Moet het 7,62 cm zijn? |
+| [WN 102 Berlin](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-102-berlin/) | Scheinwerfer 150 mm | 150 mm is maar 15 cm | Moet het 150 cm zijn? |
+| [WN 103 München](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-103-munchen/) | KwK 7,5 mm (f) | 7,5 mm is heel klein voor een KwK | Moet het 7,5 cm zijn, of is het een KwMG? |
+| [WN 148c Maastricht](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-148c-maastricht/), foto 2 tot 11 | "Een volledig vernielde R 669" staat bij foto 7, 8 en 9 | In uw document stond die tekst tussen foto 6 en 7. Foto 2 tot 6 tonen geen volledig vernielde bunker, dus kregen ze geen bijschrift | Klopt dat? |
+| [WN 148c Maastricht](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-148c-maastricht/), foto 13 tot 19 | "Vermoedelijke munitieopslag" staat bij alle zeven foto’s | In uw document stond de tekst enkel onder de eerste | Horen ze allemaal bij die munitieopslag? |
+| [WN 86/2 Nilpferd 2](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-86-2-nilpferd-2/), foto 10 tot 16 | "Verschillende ruimtes binnenin het gebouw" staat bij alle zeven foto’s | In uw document stond de tekst enkel onder de eerste | Zijn dit allemaal ruimtes van dat gebouw? |
+| [KVA C](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/) | 64. Inf. Div., vanaf augustus 1944 | Dit stond enkel bij [Stp. 126 Bonn](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-126-bonn/), [WN 123 Mülheim](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-123-mulheim/), [WN 148c Maastricht](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-148c-maastricht/). Het embleem in uw document was klein en onscherp; het is met AI scherper nagetekend | Lag ze in heel KVA C? Klopt het nagetekende embleem (kop van een everzwijn)? |
+
 ## 4. Troepen die misschien dezelfde zijn
 
 ### Deze zijn samengevoegd
@@ -65,12 +81,15 @@ Hier verschilde enkel de schrijfwijze. Op de posities zelf blijft staan wat u sc
 | "2. Flak 402" en "Flak 1./402" | [Stp. 81 Qualle](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-81-qualle/), [Stp. Löwe](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-lowe/) | Zijn dit twee batterijen van dezelfde Abteilung? |
 | "Flak 3./765", "Lei. FlaK I/4/765", "4./1 Komp./765 Flak Abt." | [Stp. Löwe](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-lowe/), [Stp. Müncheberg](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-muncheberg/), [Stp. Nikolaus](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-nikolaus/) | Is dit telkens dezelfde Flak-Abteilung 765? |
 | "Inf. Rgt. 26", "Gren. Rgt. 26" en "1./Reserve Grenadier Regiment 26" staan samen op één pagina | [Stp. Geresheim](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-geresheim/), [Stp. Neuß – MKB Lindemann](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-neuss/) | Was het reserveregiment 26 een ander regiment? |
+| "Res. Gr. Rgt. 26", "Res. Gr. 26" en "Res. Grenadier Regiment 26" staan ook op die pagina | [Stp. 126 Bonn](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-126-bonn/), [WN 102 Berlin](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-102-berlin/), [WN 103 München](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-103-munchen/) | Zelfde vraag als hierboven |
+| "Res. Gr. Rgt. 103" heeft een eigen pagina, los van "Gren. Rgt. 103" | [WN 123 Mülheim](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-123-mulheim/) | Is dit hetzelfde regiment als Gren. Rgt. 103? |
+| "2. Bttr./H.A.A. 1143" | [WN 148c Maastricht](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-148c-maastricht/) | Is H.A.A. hetzelfde als H.K.A.A.? |
 | "Inf. Rgt. 103" en "Gren. Rgt. 103", "Inf. Rgt. 115" en "Gren. Rgt. 115" staan samen op één pagina | [Stp. Löwe](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-lowe/), [Stp. 81 Qualle](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-81-qualle/), [Stp. Bremen](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-bremen/) | Is dat juist? |
 | "182. Inf. Div." en "182 Res. Div." | [Stp. Arnika](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-arnika/), [Stp. Lillie](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-lillie/) | Is dit dezelfde divisie op een ander moment? |
 
 ## 5. Waar ligt het?
 
-Van de 74 posities staat er maar 1 op de kaart. Zodra er 10 een plaats hebben, komt de kaart vanzelf op de startpagina.
+Van de 83 posities staat er maar 1 op de kaart. Zodra er 10 een plaats hebben, komt de kaart vanzelf op de startpagina.
 
 Zo doet u het: klik in Google Maps met de rechtermuisknop op de plek, klik op de twee getallen, en plak ze in het veld **Locatie op de kaart**. Vul meteen ook **Gemeente** in: die is nog bij geen enkele positie ingevuld, en bezoekers zoeken vaak op een plaatsnaam.
 
@@ -141,8 +160,9 @@ Bent u niet zeker van de plek? Laat het vak dan leeg.
 - [ ] [WN Rosamunde](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/wn-rosamunde/)
 - [ ] [ZWn Berlin](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/zwn-berlin/)
 
-### [K.V. Gruppe Calais](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/) (11)
+### [K.V. Gruppe Calais](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/) (20)
 
+- [ ] [Stp. 126 Bonn](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-126-bonn/)
 - [ ] [Stp. 81 Qualle](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-81-qualle/)
 - [ ] [Stp. 89 Fulda](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-89-fulda/)
 - [ ] [Stp. Bremen](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-bremen/)
@@ -154,6 +174,14 @@ Bent u niet zeker van de plek? Laat het vak dan leeg.
 - [ ] [Stp. MKB Oldenburg](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-mkb-oldenburg/)
 - [ ] [Stp. Neuß – MKB Lindemann](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-neuss/)
 - [ ] [Stp. Pinguin / Fort Lapin](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-pinguin-fort-lapin/)
+- [ ] [WN 78 Schwan](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-78-schwan/)
+- [ ] [WN 86/2 Nilpferd 2](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-86-2-nilpferd-2/)
+- [ ] [WN 93 Wildente](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-93-wildente/)
+- [ ] [WN 102 Berlin](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-102-berlin/)
+- [ ] [WN 103 München](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-103-munchen/)
+- [ ] [WN 123 Mülheim](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-123-mulheim/)
+- [ ] [WN 148c Maastricht](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-148c-maastricht/)
+- [ ] [WN Otter](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-otter/)
 
 ## 6. Teksten die nog van u moeten komen
 

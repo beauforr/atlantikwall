@@ -1,5 +1,6 @@
 ---
-titel: '17. WN 102 Berlin: Scheinwerfer 150 mm'
+titel: "17. WN 102 Berlin: Scheinwerfer 150 mm"
+antwoord: ja
 ---
 **Pagina:** [WN 102 Berlin](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-102-berlin/)
 

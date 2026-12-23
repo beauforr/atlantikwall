@@ -1,5 +1,9 @@
 ---
-titel: '33. Troepen: Rgt. 26 en reserveregiment 26'
+titel: "33. Troepen: Rgt. 26 en reserveregiment 26"
+antwoord: >-
+  Nee, een officieel Reserve-Grenadier-Regiment 103 (afgekort Res. Gr. Rgt. 103)
+  bestond niet in de Duitse Wehrmacht, terwijl Grenadier-Regiment 103 (Gren.
+  Rgt. 103) wel degelijk een bestaande eenheid was
 ---
 **Staat er nu:** "Inf. Rgt. 26", "Gren. Rgt. 26" en "1./Reserve Grenadier Regiment 26" staan samen op één pagina
 

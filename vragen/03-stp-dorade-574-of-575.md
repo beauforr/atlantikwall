@@ -1,5 +1,6 @@
 ---
-titel: '03. Stp. Dorade: 574 of 575?'
+titel: "03. Stp. Dorade: 574 of 575?"
+antwoord: ja
 ---
 **Pagina:** [Stp. Dorade](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-dorade/)
 

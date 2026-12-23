@@ -1,6 +1,6 @@
 # Atlantikwall archive (belgianatlantikwallbunkersite.be)
 
-Static Astro site with German Atlantic Wall positions, in Dutch, English and French. The content belongs to the editor, a friend of the repo owner. The editor is not technical and changes texts and photos only through Pages CMS (`.pages.yml`), which commits straight to `main`. Every push to `main` publishes.
+Static Astro site with German Atlantic Wall positions, in Dutch, English and French. The content belongs to the editor, a friend of the repo owner. The editor is not technical and changes texts and photos only through Pages CMS (`.pages.yml`), which commits straight to `main`. Every push to `main` publishes, unless it only changes `vragen/`.
 
 ## Commands
 

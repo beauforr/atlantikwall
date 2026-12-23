@@ -116,7 +116,7 @@ Soms komt een vraag terug, met **Uw vorige antwoord** erbij. Dan was er nog iets
 
 ## Staat het al online?
 
-Na het bewaren duurt het meestal enkele minuten. Onderaan elke pagina van de site staat **Laatst bijgewerkt op**, met datum en uur. Is dat later dan uw wijziging, dan staat ze online. Ziet u nog de oude versie, vernieuw dan de pagina.
+Na het bewaren duurt het meestal enkele minuten. Onderaan elke pagina van de site staat **Laatst bijgewerkt op**, met datum en uur. Is dat later dan uw wijziging, dan staat ze online. Ziet u nog de oude versie, vernieuw dan de pagina. Na een antwoord bij **Vragen voor u** verandert die datum niet: antwoorden komen niet op de site.
 
 ## Er klopt iets niet
 

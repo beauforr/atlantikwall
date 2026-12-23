@@ -3,6 +3,8 @@ name: Site publiceren
 on:
   push:
     branches: [main]
+    # Een antwoord op een vraag staat niet op de site. Verandert er ook iets anders, dan wordt er wel gepubliceerd.
+    paths-ignore: ['vragen/**']
   workflow_dispatch:
 
 # Eén publicatie tegelijk. Komen er intussen nieuwe wijzigingen bij, dan volgt alleen de laatste.

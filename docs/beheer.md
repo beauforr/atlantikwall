@@ -62,7 +62,7 @@ The Pages CMS interface is not available in Dutch; the labels and help texts of 
 
 ## 4. What happens after a save
 
-`.github/workflows/deploy.yml` does this, in order:
+`.github/workflows/deploy.yml` runs on every push to `main`, except when only `vragen/` changed. It does this, in order:
 
 1. **Process uploads** (`npm run verwerk`). Photos are scaled to at most 2000 px and stripped of metadata, including GPS. Short `maps.app.goo.gl` links are replaced by coordinates.
 2. **Check all content** (`npm run controleer`). Required fields, types, duplicate names under one parent, missing or damaged photos, units whose parent was deleted, units nested under a lower-ranking one, coordinates (readable, inside the area, not swapped), dates (existing days, Tot not before Van) and redirects.
@@ -79,7 +79,7 @@ The editor can see whether an edit is live from the line **Laatst bijgewerkt op*
 
 ### Questions for the editor
 
-Each file in `vragen/` is one question. In Pages CMS, under **Vragen voor u**, the editor can only fill in **Uw antwoord**, which is saved as `antwoord` in that file. The questions are not part of the site or the content check, so they can never block publishing.
+Each file in `vragen/` is one question. In Pages CMS, under **Vragen voor u**, the editor can only fill in **Uw antwoord**, which is saved as `antwoord` in that file. The questions are not part of the site or the content check, so they can never block publishing, and saving an answer doesn't start a publication.
 
 To process the answers: pull, then ask Claude Code to "verwerk de antwoorden". It changes the content, removes the questions that are settled and leaves the rest. Review and commit as usual. The rules for this are in `.claude/rules/vragen.md`.
 

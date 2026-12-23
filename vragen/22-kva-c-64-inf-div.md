@@ -1,5 +1,8 @@
 ---
-titel: '22. KVA C: 64. Inf. Div.'
+titel: "22. KVA C: 64. Inf. Div."
+antwoord: |-
+  Kop klopt
+  3 augustus 1944 (inzet aan de kust) van 64. Inf. div.
 ---
 **Pagina:** [KVA C](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/)
 

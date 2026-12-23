@@ -1,5 +1,6 @@
 ---
-titel: '09. Stp. e en Stp. E 696'
+titel: 09. Stp. e en Stp. E 696
+antwoord: Nee zijn twee verschillende Stp.
 ---
 **Pagina:** [Stp. e](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-e/) en [Stp. E 696](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-e-696/)
 

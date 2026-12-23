@@ -1,5 +1,6 @@
 ---
-titel: '19. WN 148c Maastricht: foto 2 tot 11'
+titel: "19. WN 148c Maastricht: foto 2 tot 11"
+antwoord: ja
 ---
 **Pagina:** [WN 148c Maastricht](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-148c-maastricht/), foto 2 tot 11
 

@@ -1,5 +1,6 @@
 ---
-titel: '27. Troepen: artillerie van de 18. Luftwaffen-Feld-Division'
+titel: "27. Troepen: artillerie van de 18. Luftwaffen-Feld-Division"
+antwoord: ja
 ---
 **Staat er nu:** "8./18. Lw Art.", "8./III/18 AR", "2./18 Luftw. Art. Rgt.", "III/18 Art. Abt.", "6./18"
 

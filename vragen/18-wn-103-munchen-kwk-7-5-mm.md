@@ -1,5 +1,6 @@
 ---
-titel: '18. WN 103 München: KwK 7,5 mm'
+titel: "18. WN 103 München: KwK 7,5 mm"
+antwoord: cm
 ---
 **Pagina:** [WN 103 München](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-103-munchen/)
 

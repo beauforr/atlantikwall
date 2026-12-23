@@ -1,5 +1,8 @@
 ---
-titel: '24. Troepen: Inf. Rgt. 36 en zijn compagnieën'
+titel: "24. Troepen: Inf. Rgt. 36 en zijn compagnieën"
+antwoord: >-
+  Ik weet niet altijd welke kompanie van een battalllion en/of regiment
+  specifiek in een stp lag
 ---
 **Staat er nu:** "Inf. Rgt. 36" en "2. komp. I./36 inf. Rgt.", "3. Komp. I./36 Inf. Rgt", "5./II/36 Inf. Rgt."
 

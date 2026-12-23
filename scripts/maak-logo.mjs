@@ -13,8 +13,10 @@ const bron = await sharp(BRON).png().toBuffer();
 await donker(bron).png({ palette: true, quality: 95, compressionLevel: 9 }).toFile('src/assets/logo-donker.png');
 
 // Het browsericoon blijft de eenvoudige bunker uit public/favicon.svg: het logo is te fijn voor 16-32 px.
-// Enkel de PNG-terugval voor browsers zonder SVG-icoon wordt daaruit gemaakt.
-await sharp('public/favicon.svg', { density: 288 }).resize(32, 32).png({ compressionLevel: 9 }).toFile('public/favicon-32.png');
+// Daaruit komen de PNG's: 32 px voor browsers zonder SVG-icoon, 96 px voor Google (dat vraagt meer dan 48 px).
+for (const maat of [32, 96]) {
+  await sharp('public/favicon.svg', { density: 288 }).resize(maat, maat).png({ compressionLevel: 9 }).toFile(`public/favicon-${maat}.png`);
+}
 
 // Telefoons willen een vierkant zonder transparantie: het volledige logo op de zwarte balkkleur.
 const rand = 14;
@@ -23,4 +25,4 @@ await sharp({ create: { width: 180, height: 180, channels: 4, background: ZWART 
   .png({ compressionLevel: 9 })
   .toFile('public/apple-touch-icon.png');
 
-console.log('Logo verwerkt: src/assets/logo-donker.png, public/favicon-32.png, apple-touch-icon.png');
+console.log('Logo verwerkt: src/assets/logo-donker.png, public/favicon-32.png, favicon-96.png, apple-touch-icon.png');

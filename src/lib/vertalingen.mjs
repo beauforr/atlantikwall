@@ -47,6 +47,12 @@ export const TEKSTEN = {
   beschrijving: { nl: 'Beschrijving', en: 'Description', fr: 'Description' },
 
   // Startpagina
+  /** Voor zoekmachines en gedeelde links; de inleiding zelf ("Kies hieronder…") zegt daar weinig. */
+  startBeschrijving: {
+    nl: 'De Duitse stellingen van de Atlantikwall: Stützpunkte, Widerstandsnester en batterijen, met kaart, foto’s en bunkertypes.',
+    en: 'The German positions of the Atlantic Wall: Stützpunkte, Widerstandsnester and batteries, with a map, photos and bunker types.',
+    fr: 'Les positions allemandes du Mur de l’Atlantique : Stützpunkte, Widerstandsnester et batteries, avec carte, photos et types de bunkers.',
+  },
   zoekveld: {
     nl: 'Zoek een plaats of bunker',
     en: 'Search for a place or bunker',

@@ -1,5 +1,6 @@
 /* Kaart */
 .kaart-vlak {
+  position: relative;
   height: clamp(22rem, 60vh, 34rem);
   background: #191918;
   border: 2px solid var(--zwart);
@@ -376,10 +377,14 @@ html:not(.js) .kaart-vlak {
     opacity: 0;
   }
 }
+/* Absoluut: op de kaartpagina komt de hoogte van het vlak uit flex, en daar werkt height: 100% niet. */
 .kaart-melding.laden {
+  position: absolute;
+  inset: 0;
   display: grid;
+  place-content: center;
   place-items: center;
-  height: 100%;
+  gap: var(--r-4);
   padding: 1.5rem;
   color: var(--grijs);
   font: 700 clamp(1.75rem, 5vw, 3rem)/1 var(--sjabloon);

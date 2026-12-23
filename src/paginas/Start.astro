@@ -15,7 +15,6 @@ import { verklein } from '../lib/fotos';
 import { toegevoegdOp } from '../lib/geschiedenis.mjs';
 import { POSITIE_TYPES } from '../lib/schema.mjs';
 import { vertaald } from '../lib/talen.mjs';
-import { eersteZin } from '../lib/tekst.mjs';
 import { link } from '../lib/url';
 import { vertaler } from '../lib/vertalingen.mjs';
 
@@ -90,7 +89,7 @@ const recenteFotos = toonRecent
   : [];
 ---
 
-<Basis taal={taal} pad="/" beschrijving={eersteZin(inleiding?.tekst, 155) || ondertitel?.tekst}>
+<Basis taal={taal} pad="/" beschrijving={t('startBeschrijving')}>
   <header class="wand start">
     <Schietgat treden={4}>
       <div class="merk">

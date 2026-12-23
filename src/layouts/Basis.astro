@@ -12,6 +12,7 @@ import letterTitel from '@fontsource/big-shoulders-stencil/files/big-shoulders-s
 import { Image } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import logo from '../assets/logo-donker.png';
+import zoekbeeld from '../assets/zoekbeeld.jpg';
 import Vergroot from '../components/Vergroot.astro';
 import Voet from '../components/Voet.astro';
 import Zoeken from '../components/Zoeken.astro';
@@ -62,6 +63,20 @@ const naslag = (['posities', 'bunkertypes', 'troepen', 'begrippen', 'afkortingen
 // Gegevens voor zoekmachines (schema.org). "<" gecodeerd: zo kan een naam het script nooit afsluiten.
 const schemaOrg = [
   pad === '/' && { '@type': 'WebSite', name: siteTitel, url: volledig(thuis), inLanguage: taal },
+  // Het beeld naast de startpagina in Google. Zonder dit kiest Google het logo, en zet het op wit. Een
+  // kopie van uploads/kva-c/wn-103-munchen-01.jpg: de redacteur kan het origineel gerust hernoemen.
+  pad === '/' && {
+    '@type': 'WebPage',
+    name: siteTitel,
+    url: volledig(thuis),
+    inLanguage: taal,
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: volledig(zoekbeeld.src),
+      width: zoekbeeld.width,
+      height: zoekbeeld.height,
+    },
+  },
   kruimels && {
     '@type': 'BreadcrumbList',
     itemListElement: [{ naam: t('start'), href: thuis }, ...kruimels].map((k, n) => ({
@@ -132,6 +147,7 @@ const talen = TALEN.map((tl) => ({ taal: tl, naam: vertaler(tl)('taalnaam'), hre
     }
     {/* De SVG bevat een lichte en een donkere versie; zie scripts/maak-logo.mjs. */}
     <link rel="icon" href={url('/favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="icon" href={url('/favicon-96.png')} sizes="96x96" type="image/png" />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
   </head>

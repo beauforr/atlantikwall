@@ -1,5 +1,6 @@
 ---
-titel: '28. Troepen: Artillerie Regiment 304'
+titel: "28. Troepen: Artillerie Regiment 304"
+antwoord: ja
 ---
 **Staat er nu:** "5./Artillerie Regiment 304" en "Btte. 8/304"
 

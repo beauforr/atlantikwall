@@ -6,6 +6,12 @@ bezetting:
     paginas:
       - Inf. Rgt. 574
     van: 1941-12-10
+    opmerking: tot en met november 1942
+    opmerking_en: up to and including November 1942
+    opmerking_fr: jusqu’en novembre 1942 inclus
+    concept:
+      - opmerking_en
+      - opmerking_fr
   - eenheid: III./Luftwaffenjäger-Regiment 35
     van: 1944-06-01
 fotos:

@@ -6,9 +6,20 @@ bezetting:
     paginas:
       - Inf. Rgt. 574
     van: 1941-12-10
+    opmerking: tot en met november 1942
+    opmerking_en: up to and including November 1942
+    opmerking_fr: jusqu’en novembre 1942 inclus
+    concept:
+      - opmerking_en
+      - opmerking_fr
   - eenheid: III./Luftwaffenjäger-Regiment 35
-    van: 1941-12-10
     tot: 1944-06-01
+    opmerking: vanaf april 1943
+    opmerking_en: from April 1943 on
+    opmerking_fr: à partir d’avril 1943
+    concept:
+      - opmerking_en
+      - opmerking_fr
 tekst_en: |-
   The Stp. changed names from Stp. Ulrich to Stp. Von Manstein.
   It originally counted almost 20 buildings and an AT wall.

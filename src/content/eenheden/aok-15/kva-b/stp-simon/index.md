@@ -11,17 +11,29 @@ bezetting:
     paginas:
       - Inf. Rgt. 574
     van: 1941-12-10
+    opmerking: tot en met november 1942
+    opmerking_en: up to and including November 1942
+    opmerking_fr: jusqu’en novembre 1942 inclus
+    concept:
+      - opmerking_en
+      - opmerking_fr
   - eenheid: III./Luftwaffenjäger-Regiment 35
-    van: 1941-12-10
     tot: 1944-06-01
+    opmerking: vanaf april 1943
+    opmerking_en: from April 1943 on
+    opmerking_fr: à partir d’avril 1943
+    concept:
+      - opmerking_en
+      - opmerking_fr
   - eenheid: HQ 304 Inf. Div.
-    opmerking: 07/1942
+    van: 1942-07-24
   - eenheid: Div. Staff 18. Luftw. Feld. Div.
-    opmerking: tot eind mei 1944
-    opmerking_en: until the end of May 1944
-    opmerking_fr: jusqu’à fin mai 1944
+    opmerking: van mei 1943 tot mei 1944
+    opmerking_en: from May 1943 to May 1944
+    opmerking_fr: de mai 1943 à mai 1944
     concept:
       - opmerking
+      - opmerking_en
       - opmerking_fr
   - eenheid: Staff 1./202/Rgt.79
 fotos:

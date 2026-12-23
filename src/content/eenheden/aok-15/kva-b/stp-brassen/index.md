@@ -11,14 +11,29 @@ bezetting:
     paginas:
       - Inf. Rgt. 574
     van: 1941-12-10
+    opmerking: tot en met november 1942
+    opmerking_en: up to and including November 1942
+    opmerking_fr: jusqu’en novembre 1942 inclus
+    concept:
+      - opmerking_en
+      - opmerking_fr
   - eenheid: III./Luftwaffenjäger-Regiment 35
-    van: 1941-12-10
     tot: 1944-06-01
+    opmerking: vanaf april 1943
+    opmerking_en: from April 1943 on
+    opmerking_fr: à partir d’avril 1943
+    concept:
+      - opmerking_en
+      - opmerking_fr
   - eenheid: 5./Artillerie Regiment 304
+    paginas:
+      - Artillerie Regiment 304
     van: 1941-12-10
   - eenheid: 1./H.K.A.A. 282
     van: 1943-02-06
   - eenheid: 8./18. Lw Art.
+    paginas:
+      - 18 Luftw. Art. Rgt.
     van: 1944-06-01
 bewapening:
   - aantal: 4

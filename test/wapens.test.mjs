@@ -76,12 +76,12 @@ const VERWACHT = {
   '3,7 cm KwK': 'kwk',
   '5 cm KwK L/42': 'kwk',
   '7,5 cm FK 235 (b)': 'kanon',
-  '7,5 cm FK 39 (r)': 'kanon',
+  '7,62 cm FK 39 (r)': 'kanon',
   'Flammenwerfer (r)': 'vlammenwerper',
   GrW: 'mortier',
-  Handscheinwerfer: undefined,
+  Handscheinwerfer: 'handzoeklicht',
   'KwK 3,7 (f)': 'kwk',
-  'KwK 7,5 mm (f)': 'kwk',
+  'KwK 7,5 cm (f)': 'kwk',
   'KwMG (f)': undefined,
   'LAG 7,5 cm (b)': undefined,
   'LAG 7,62 cm (r)': undefined,
@@ -105,13 +105,33 @@ const VERWACHT = {
   'R.R.H': undefined,
   's.GrW (f)': 'mortier',
   'Scheinwerfer 150 mm': 'zoeklicht',
-  Schiessbecher: undefined,
+  Schiessbecher: 'schietbeker',
   'sMG 34': 'smg',
   Zielfernrohrgewehr: 'geweer',
+  // Stp. Löwe
+  '15,5cm sFH 414 (f)': 'houwitser',
+  '2cm FlaK': 'flak-licht',
+  '2cm FlaK 30': 'flak-licht',
+  '7,5cm FK 235 (b)': 'kanon',
+  '88cm FlaK': undefined,
+  '88cm FlaK 41': undefined,
+  'F.M. Gerät': undefined,
+  'Handscheinwerfer 30cm': 'handzoeklicht',
+  Kommandogerät: 'vuurleiding',
+  lMG: 'lmg',
+  'Panzerkuppel 4,7cm KwK 173 (f) mit MG 311 (f) gekoppelt': 'tankkoepel',
+  'Panzerturm Somua 4,7cm KwK (f)': 'tankkoepel',
+  'Scheinwerfer 60cm': 'zoeklicht-klein',
+  sGrW: 'mortier',
+  'Würzburg Anton Fu.MG 39 (t) D Fu.SE 62': 'radar',
 };
 
 test('elk wapen krijgt het juiste silhouet, of geen', () => {
   for (const [wapen, soort] of Object.entries(VERWACHT)) assert.equal(soortWapen(wapen), soort, wapen);
+});
+
+test('een andere tanktoren of een Würzburg-Riese krijgt niet de verkeerde tekening', () => {
+  for (const wapen of ['Panzerturm 3,7 cm KwK 144 (f)', 'Panzerturm Pz II', 'Würzburg-Riese', 'Würzburg Riese', 'Scheinwerfer 200 cm', 'Handscheinwerfer 150 mm']) assert.equal(soortWapen(wapen), undefined, wapen);
 });
 
 test('elk soort heeft een tekening', () => {

@@ -36,23 +36,23 @@ bewapening:
 fotos:
   - foto: /uploads/kva-c/stp-126-bonn-01.jpg
     bijschrift: |-
-      Open stelling voor zoeklicht
+      Offene Bettung
       Achter de stelling een R 637 Meßstelle für Heeres-Küsten-Batterie
     bijschrift_en: |-
-      Open stand für Scheinwerfer
+      Offene Bettung
       Behind it an R 637 Meßstelle für Heeres-Küsten-Batterie
     bijschrift_fr: |-
-      Emplacement für Funk-Meß-Gerät
+      Offene Bettung
       Derrière l’emplacement un R 637 Meßstelle für Heeres-Küsten-Batterie
   - foto: /uploads/kva-c/stp-126-bonn-02.jpg
     bijschrift: |-
-      Open stelling voor zoeklicht
+      Offene Bettung
       Achter de stelling een R 637 Meßstelle für Heeres-Küsten-Batterie
     bijschrift_en: |-
-      Open stand für Scheinwerfer
+      Offene Bettung
       Behind it an R 637 Meßstelle für Heeres-Küsten-Batterie
     bijschrift_fr: |-
-      Emplacement für Funk-Meß-Gerät
+      Offene Bettung
       Derrière l’emplacement un R 637 Meßstelle für Heeres-Küsten-Batterie
   - foto: /uploads/kva-c/stp-126-bonn-03.jpg
     bijschrift: De ingang

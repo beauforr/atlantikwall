@@ -38,6 +38,37 @@ export const ALIASSEN = [
 ];
 
 /**
+ * Namen die geen eigen pagina meer hebben, omdat de redacteur ze verbeterde of ze bij hun regiment
+ * zette: [oude naam, pagina van nu]. Enkel voor de omleiding: het oude adres blijft werken.
+ */
+export const OUDE_NAMEN = [
+  ['Inf. Rgt. 35', 'Luftwaffenjäger-Regiment 35'],
+  ['7./II./JR 35', 'Luftwaffenjäger-Regiment 35'],
+  ['8./18. Lw Art.', '18 Luftw. Art. Rgt.'],
+  ['8./III/18 AR', '18 Luftw. Art. Rgt.'],
+  ['2./18 Luftw. Art. Rgt.', '18 Luftw. Art. Rgt.'],
+  ['III/18 Art. Abt.', '18 Luftw. Art. Rgt.'],
+  ['6./18', '18 Luftw. Art. Rgt.'],
+  ['5./Artillerie Regiment 304', 'Artillerie Regiment 304'],
+  ['Btte. 8/304', 'Artillerie Regiment 304'],
+  ['4./1244 HKAR', 'HKAA 1244'],
+  ['6./HKAA 1244', 'HKAA 1244'],
+  ['8./204 MAA', 'M.A.A. 244'],
+  ['Flak 1./402', '1/s.Flakabteilung 401'],
+  ['Flak 3./765', 'lei. Flak. Abt. 765'],
+  ['Lei. FlaK I/4/765', 'lei. Flak. Abt. 765'],
+  ['4./1 Komp./765 Flak Abt.', 'lei. Flak. Abt. 765'],
+  ['II/B (Plehn)/182 Res. Div.', '182. Inf. Div.'],
+  ['3./Res. Gren. Btl. 412', '3./Grenadierbataillon 412'],
+  ['3./Reservegrenadierbataillon 412', '3./Grenadierbataillon 412'],
+  ['4./Res. Gren. Btl. 366', '4./Grenadierbataillon 366'],
+  ['4./Reservegrenadierbataillon 366', '4./Grenadierbataillon 366'],
+  ['14./Reservegrenadierregiment 227', '14./Grenadierregiment 227'],
+  ['15./Reservegrenadierregiment 227', '15./Grenadierregiment 227'],
+  ['Stabskompanie Hafenkommando', 'Stabskompanie Hafenkommandant'],
+];
+
+/**
  * Welke eenheid bij welke divisie hoort, voor de controle op de datums (controle.mjs): een onderdeel
  * kan niet vóór zijn divisie aankomen. De sleutel is een stuk uit de naam.
  */
@@ -71,7 +102,8 @@ export const paginaNamen = (regel) => (regel.paginas?.length ? regel.paginas : [
  * Bundelt alle vermeldingen per eenheid.
  * @template P
  * @param {{ positie: P, regel: { eenheid: string, paginas?: string[] } }[]} vermeldingen
- * oudeSlugs: de adressen van de andere schrijfwijzen; de site leidt ze om naar deze pagina.
+ * oudeSlugs: de adressen van de andere schrijfwijzen en van OUDE_NAMEN; de site leidt ze om naar
+ * deze pagina.
  * @returns {{ naam: string, sleutel: string, slug: string, oudeSlugs: string[], schrijfwijzen: string[], vermeldingen: typeof vermeldingen }[]}
  */
 export function bundelTroepen(vermeldingen) {
@@ -86,14 +118,18 @@ export function bundelTroepen(vermeldingen) {
       troepen.set(sleutel, troep);
     }
   }
-  return [...troepen].map(([sleutel, { tellingen, vermeldingen }]) => {
+  const paginas = [...troepen].map(([sleutel, { tellingen, vermeldingen }]) => {
     // De meest gebruikte schrijfwijze wordt de naam; bij gelijkspel de eerste.
     const naam = [...tellingen].sort((a, b) => b[1] - a[1])[0][0];
     const slug = troepSlug(naam);
     const schrijfwijzen = [...tellingen.keys()];
-    const oudeSlugs = [...new Set(schrijfwijzen.map(troepSlug))].filter((s) => s !== slug);
+    const vroeger = OUDE_NAMEN.filter(([, nu]) => troepSleutel(nu) === sleutel).map(([oud]) => oud);
+    const oudeSlugs = [...new Set([...schrijfwijzen, ...vroeger].map(troepSlug))];
     return { naam, sleutel, slug, oudeSlugs, schrijfwijzen, vermeldingen };
   });
+  // Een pagina gaat voor op een omleiding: iemand kan een oude naam opnieuw invullen.
+  const inGebruik = new Set(paginas.map((p) => p.slug));
+  return paginas.map((p) => ({ ...p, oudeSlugs: p.oudeSlugs.filter((s) => !inGebruik.has(s)) }));
 }
 
 /**

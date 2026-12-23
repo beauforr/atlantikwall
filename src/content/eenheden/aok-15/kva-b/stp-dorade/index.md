@@ -5,11 +5,19 @@ bunkers:
   - type: R671
     aantal: 2
 bezetting:
-  - eenheid: Inf. Rgt. 575 - III. / 574 - 11. Kp.
+  - eenheid: Inf. Rgt. 575 - III. / 575 - 11. Kp.
     paginas:
       - Inf. Rgt. 575
     van: 1941-12-10
-  - eenheid: 4./1244 HKAR
+    opmerking: tot en met november 1942
+    opmerking_en: up to and including November 1942
+    opmerking_fr: jusqu’en novembre 1942 inclus
+    concept:
+      - opmerking_en
+      - opmerking_fr
+  - eenheid: 4./HKAA 1244
+    paginas:
+      - HKAA 1244
 bewapening:
   - aantal: 4
     wapen: 88 mm M31 (r)

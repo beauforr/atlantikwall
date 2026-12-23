@@ -182,7 +182,9 @@ export const startpaginaSchema = z.object({
   // De Nederlandse inleiding is de tekst onder de velden (body).
   inleiding_en: tekst,
   inleiding_fr: tekst,
-  concept: concept('titel', 'ondertitel', 'inleiding'),
+  // Staat klein onderaan elke pagina (Voet.astro).
+  ...inDrieTalen('voettekst'),
+  concept: concept('titel', 'ondertitel', 'inleiding', 'voettekst'),
 });
 
 export const begrippenSchema = z.object({

@@ -9,12 +9,25 @@ bezetting:
     paginas:
       - Inf. Rgt. 574
     van: 1941-12-10
+    opmerking: tot en met november 1942
+    opmerking_en: up to and including November 1942
+    opmerking_fr: jusqu’en novembre 1942 inclus
+    concept:
+      - opmerking_en
+      - opmerking_fr
   - eenheid: III./Luftwaffenjäger-Regiment 35
-    van: 1941-12-10
     tot: 1944-06-01
+    opmerking: vanaf april 1943
+    opmerking_en: from April 1943 on
+    opmerking_fr: à partir d’avril 1943
+    concept:
+      - opmerking_en
+      - opmerking_fr
   - eenheid: II/574/ 304 Inf. Div.
     opmerking: 07/1942
   - eenheid: II/B (Plehn)/182 Res. Div.
+    paginas:
+      - 182. Inf. Div.
   - eenheid: HQ II./36/ 18 Luftwaffe Feld Division
     opmerking: 05/1943
 tekst_en: |-

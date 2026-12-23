@@ -1,12 +1,14 @@
 ---
 import '../styles/strand.css';
+import { getEntry } from 'astro:content';
 import { branding, golflijn, helmpol, schuimkoppen, WATERLIJN } from '../lib/strand.mjs';
+import { vertaald } from '../lib/talen.mjs';
 import { link } from '../lib/url';
 import { bouwmoment, vertaler } from '../lib/vertalingen.mjs';
 
 /**
- * De voet van elke pagina: de naslag als metalen platen, contact en "bijgewerkt", en daaronder het
- * strand (zee, duin, kazemat en helmgras). Opmaak in site.css (.platen) en strand.css.
+ * De voet van elke pagina: de naslag als metalen platen, contact en "bijgewerkt", de voettekst uit het
+ * CMS (Startpagina), en daaronder het strand (zee, duin, kazemat en helmgras). Opmaak in site.css (.platen) en strand.css.
  */
 interface Props {
   taal: string;
@@ -16,6 +18,7 @@ interface Props {
 const { taal, huidig } = Astro.props;
 const t = vertaler(taal);
 const bouwIso = new Date().toISOString();
+const voettekst = vertaald((await getEntry('startpagina', 'startpagina'))!.data, 'voettekst', taal);
 
 // Zes platen in twee rijen van drie: vijf naslagpagina's en "laatst bijgewerkt". De plaat van de pagina waar je
 // op staat blijft staan (met een gele streep), zodat het rooster op elke pagina even regelmatig is. Contact is de
@@ -87,6 +90,7 @@ const helm = [
       </svg>
     </a>
   </div>
+  {voettekst && <p class="voettekst" lang={voettekst.taal}>{voettekst.tekst}</p>}
   {/* Onderaan de startpagina: de zee, het natte strand, en een duin met prikkeldraad, een
      R 612-kazemat en helmgras (strand.css). Enkel versiering; de kleuren komen uit de variabelen, ook
      in de verlopen (stop-color in de CSS). Het tempo van alles wat beweegt verschilt per bezoek

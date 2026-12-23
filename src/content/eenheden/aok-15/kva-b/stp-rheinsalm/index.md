@@ -6,6 +6,8 @@ bunkers:
     aantal: 2
 bezetting:
   - eenheid: 6./HKAA 1244
+    paginas:
+      - HKAA 1244
 bewapening:
   - aantal: 4
     wapen: FlaK M31 (r)

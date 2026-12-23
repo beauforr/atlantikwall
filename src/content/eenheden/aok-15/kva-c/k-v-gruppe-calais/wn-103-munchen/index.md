@@ -56,7 +56,7 @@ bewapening:
   - aantal: 1
     wapen: KwK 3,7 (f)
   - aantal: 1
-    wapen: KwK 7,5 mm (f)
+    wapen: KwK 7,5 cm (f)
   - aantal: 1
     wapen: KwK 5 cm
   - aantal: 1
@@ -77,13 +77,13 @@ tekst_en: |-
   Armament by unit:
 
   - 1./I./Res. Grenadier Regiment 26 (1943): 22 × Gewehre; 1 × Zielfernrohrgewehr; 1 × lGrW 36; 1 × lMG 34; 1 × MP 40; 1 × Pistole 7,65 mm; 1 × Handscheinwerfer
-  - 4./I./Res. Grenadier Regiment 26: 1 × Pistole 08; 1 × Pistole 38; 7 × Gewehre; 1 × le.MG (t); 3 × s.GrW (f); 1 × Panzerbüchse (e); 10 × OT Gewehre; 8 × Flammenwerfer (r); 1 × KwK 3,7 (f); 1 × KwK 7,5 mm (f); 1 × KwK 5 cm; 1 × Leuchtpistole
+  - 4./I./Res. Grenadier Regiment 26: 1 × Pistole 08; 1 × Pistole 38; 7 × Gewehre; 1 × le.MG (t); 3 × s.GrW (f); 1 × Panzerbüchse (e); 10 × OT Gewehre; 8 × Flammenwerfer (r); 1 × KwK 3,7 (f); 1 × KwK 7,5 cm (f); 1 × KwK 5 cm; 1 × Leuchtpistole
   - 5./II./Gr. Rgt. 103 (1944): 1 × 5 cm KwK; 1 × 3,7 cm KwK; 2 × 2,5 cm KwK; 18 × MG; 5 × GrW; 12 × Flammenwerfer
 tekst_fr: |-
   Armement par unité :
 
   - 1./I./Res. Grenadier Regiment 26 (1943): 22 × Gewehre; 1 × Zielfernrohrgewehr; 1 × lGrW 36; 1 × lMG 34; 1 × MP 40; 1 × Pistole 7,65 mm; 1 × Handscheinwerfer
-  - 4./I./Res. Grenadier Regiment 26: 1 × Pistole 08; 1 × Pistole 38; 7 × Gewehre; 1 × le.MG (t); 3 × s.GrW (f); 1 × Panzerbüchse (e); 10 × OT Gewehre; 8 × Flammenwerfer (r); 1 × KwK 3,7 (f); 1 × KwK 7,5 mm (f); 1 × KwK 5 cm; 1 × Leuchtpistole
+  - 4./I./Res. Grenadier Regiment 26: 1 × Pistole 08; 1 × Pistole 38; 7 × Gewehre; 1 × le.MG (t); 3 × s.GrW (f); 1 × Panzerbüchse (e); 10 × OT Gewehre; 8 × Flammenwerfer (r); 1 × KwK 3,7 (f); 1 × KwK 7,5 cm (f); 1 × KwK 5 cm; 1 × Leuchtpistole
   - 5./II./Gr. Rgt. 103 (1944): 1 × 5 cm KwK; 1 × 3,7 cm KwK; 2 × 2,5 cm KwK; 18 × MG; 5 × GrW; 12 × Flammenwerfer
 concept:
   - tekst
@@ -178,5 +178,5 @@ fotos:
 Bewapening per eenheid:
 
 - 1./I./Res. Grenadier Regiment 26 (1943): 22 × Gewehre; 1 × Zielfernrohrgewehr; 1 × lGrW 36; 1 × lMG 34; 1 × MP 40; 1 × Pistole 7,65 mm; 1 × Handscheinwerfer
-- 4./I./Res. Grenadier Regiment 26: 1 × Pistole 08; 1 × Pistole 38; 7 × Gewehre; 1 × le.MG (t); 3 × s.GrW (f); 1 × Panzerbüchse (e); 10 × OT Gewehre; 8 × Flammenwerfer (r); 1 × KwK 3,7 (f); 1 × KwK 7,5 mm (f); 1 × KwK 5 cm; 1 × Leuchtpistole
+- 4./I./Res. Grenadier Regiment 26: 1 × Pistole 08; 1 × Pistole 38; 7 × Gewehre; 1 × le.MG (t); 3 × s.GrW (f); 1 × Panzerbüchse (e); 10 × OT Gewehre; 8 × Flammenwerfer (r); 1 × KwK 3,7 (f); 1 × KwK 7,5 cm (f); 1 × KwK 5 cm; 1 × Leuchtpistole
 - 5./II./Gr. Rgt. 103 (1944): 1 × 5 cm KwK; 1 × 3,7 cm KwK; 2 × 2,5 cm KwK; 18 × MG; 5 × GrW; 12 × Flammenwerfer

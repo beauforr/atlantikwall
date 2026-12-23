@@ -1,5 +1,5 @@
 ---
-titel: WN Otter
+titel: WN 79 Otter
 type: WN
 bezetting:
   - eenheid: Inf. Rgt. 103

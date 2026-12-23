@@ -112,6 +112,8 @@ Onder **Vragen voor u** staat wat op de site misschien niet klopt.
 
 U hoeft ze niet allemaal tegelijk te doen. In de lijst ziet u bij welke vragen al een antwoord staat. De beheerder past de site aan en haalt de vraag daarna weg. U hoeft het dus niet zelf ook nog te verbeteren.
 
+Soms komt een vraag terug, met **Uw vorige antwoord** erbij. Dan was er nog iets niet duidelijk. Lees wat er onderaan bij **Vraag** staat, en antwoord opnieuw.
+
 ## Staat het al online?
 
 Na het bewaren duurt het meestal enkele minuten. Onderaan elke pagina van de site staat **Laatst bijgewerkt op**, met datum en uur. Is dat later dan uw wijziging, dan staat ze online. Ziet u nog de oude versie, vernieuw dan de pagina.
@@ -128,6 +130,6 @@ Na het bewaren duurt het meestal enkele minuten. Onderaan elke pagina van de sit
 - **Eenheden:** alles van AOK tot WN, met foto's, bunkertypes en plaats op de kaart.
 - **Infopagina over de bezettende troepen:** een deel van het formulier van een AOK of KVA. Vult u het in, dan verschijnt er een aparte pagina.
 - **Bezetting en Bewapening:** in het formulier van elke eenheid, zie hierboven.
-- **Startpagina:** de titel en de inleiding van de site, in drie talen.
+- **Startpagina:** de titel en de inleiding van de site, en de kleine tekst onderaan elke pagina, in drie talen.
 - **Uitleg bij bunkertypes:** een beschrijving, kenmerken en een plattegrond per type.
 - **Begrippen:** de Duitse termen en hun uitleg, in drie talen. Bij **Ook geschreven als** zet u andere vormen, zoals een meervoud (*Tobruks*): ook die worden een link.

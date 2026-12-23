@@ -8,8 +8,12 @@ bunkers:
     aantal: 1
 bezetting:
   - eenheid: Inf. Rgt. 35
+    paginas:
+      - Luftwaffenjäger-Regiment 35
     opmerking: "1944"
   - eenheid: Lei. FlaK I/4/765
+    paginas:
+      - lei. Flak. Abt. 765
 bewapening:
   - aantal: 3
     wapen: 20 mm FlaK 30

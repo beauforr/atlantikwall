@@ -1,7 +1,8 @@
 ---
 titel: 38. Waar ligt het? Posities zonder plaats op de kaart
-antwoord: ja was ik nog van plan
 ---
+**Uw vorige antwoord:** "ja was ik nog van plan". Deze vraag blijft staan als geheugensteun: u hoeft hier niets in te vullen.
+
 Van de 83 posities staat er maar 1 op de kaart. Zodra er 10 een plaats hebben, komt de kaart vanzelf op de startpagina.
 
 Zo doet u het: klik in Google Maps met de rechtermuisknop op de plek, klik op de twee getallen, en plak ze in het veld **Locatie op de kaart**. Vul meteen ook **Gemeente** in: die is nog bij geen enkele positie ingevuld, en bezoekers zoeken vaak op een plaatsnaam.
@@ -80,7 +81,7 @@ Bent u niet zeker van de plek? Laat het vak dan leeg.
 - [Stp. 89 Fulda](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-89-fulda/)
 - [Stp. Bremen](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-bremen/)
 - [Stp. Dresden – MKB Sangatte M II](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-dresden/)
-- [Stp. Elbe – transmission bunker](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-elbe-transmission-bunker/)
+- [Stp. Elbe – SK Sendestelle](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-elbe-transmission-bunker/)
 - [Stp. Elbe](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-elbe/)
 - [Stp. Geresheim](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-geresheim/)
 - [Stp. Löwe](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-lowe/)
@@ -94,4 +95,4 @@ Bent u niet zeker van de plek? Laat het vak dan leeg.
 - [WN 103 München](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-103-munchen/)
 - [WN 123 Mülheim](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-123-mulheim/)
 - [WN 148c Maastricht](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-148c-maastricht/)
-- [WN Otter](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-otter/)
+- [WN 79 Otter](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-otter/)

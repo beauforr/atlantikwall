@@ -19,6 +19,13 @@ test('het adres van een samengevoegde schrijfwijze blijft bekend, voor de omleid
   const [troep] = bundelTroepen([v('Inf. Rgt. 36'), v('36 Inf. Rgt.'), v('Inf. Rgt. 36')]);
   assert.deepEqual([troep.slug, troep.oudeSlugs], ['inf-rgt-36', ['36-inf-rgt']]);
 });
+test('een verbeterde naam leidt om naar de pagina van nu, tenzij ze opnieuw in gebruik is', () => {
+  const v = (eenheid) => ({ positie: eenheid, regel: { eenheid } });
+  const [maa] = bundelTroepen([v('M.A.A. 244')]);
+  assert.deepEqual([maa.slug, maa.oudeSlugs, maa.schrijfwijzen], ['m-a-a-244', ['8-204-maa'], ['M.A.A. 244']]);
+  const slugs = bundelTroepen([v('M.A.A. 244'), v('8./204 MAA')]).map((t) => [t.slug, t.oudeSlugs]);
+  assert.deepEqual(slugs, [['m-a-a-244', []], ['8-204-maa', []]]);
+});
 test('vindt namen die op elkaar lijken, maar niet wat al samengevoegd is', () => {
   assert.deepEqual(lijkenDubbel(['12 Inf. Rgt.', 'Inf. Rgt. 12', 'Inf. Rgt. 13']), [['12 Inf. Rgt.', 'Inf. Rgt. 12']]);
   assert.deepEqual(lijkenDubbel(['36 Inf. Rgt.', 'Inf. Rgt. 36']), []);

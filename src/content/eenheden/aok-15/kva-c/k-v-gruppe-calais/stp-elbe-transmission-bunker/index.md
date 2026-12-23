@@ -1,5 +1,5 @@
 ---
-titel: Stp. Elbe – transmission bunker
+titel: Stp. Elbe – SK Sendestelle
 type: Stp.
 bezetting:
   - eenheid: Inf. Rgt. 115
@@ -94,30 +94,30 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-elbe-transmission-bunker-13.jpg
     bijschrift: |-
-      Nog twee deuren 434 P 01. De linker is de andere kant van de deur tussen de “garage” en de hoofdgang.
+      Nog twee deuren 434 P 01. De rechter is de andere kant van de deur tussen de “garage” en de hoofdgang.
       De deur links is de ingang van de ruimte voor de Nahverteidigung.
       Vreemd om zo’n deur te zien: na het aanbrengen van de bakstenen laag kon het onderste deel van de deur niet meer open.
     bijschrift_en: |-
-      Two other 434 P 01 doors. The one on the left is the other side of the door between the “garage” and the main corridor.
+      Two other 434 P 01 doors. The one on the right is the other side of the door between the “garage” and the main corridor.
       The door on the left is the entrance to the close combat defence room.
       Strange to see such a type of door: after the layer of bricks was added, it was no longer possible to open the lower part of the door.
     bijschrift_fr: |-
-      Deux autres portes 434 P 01. Celle de gauche est l’autre côté de la porte entre le “garage” et le corridor principal.
+      Deux autres portes 434 P 01. Celle de droite est l’autre côté de la porte entre le “garage” et le corridor principal.
       La porte à gauche est l’entrée de la caponnière d’accès.
       Étrange de voir un tel type de porte : après la construction de la couche de briques, il n’était plus possible d’ouvrir la partie basse de la porte.
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-elbe-transmission-bunker-14.jpg
     bijschrift: |-
-      Nog twee deuren 434 P 01. De linker is de andere kant van de deur tussen de “garage” en de hoofdgang.
+      Nog twee deuren 434 P 01. De rechter is de andere kant van de deur tussen de “garage” en de hoofdgang.
       De deur links is de ingang van de ruimte voor de Nahverteidigung.
       Vreemd om zo’n deur te zien: na het aanbrengen van de bakstenen laag kon het onderste deel van de deur niet meer open.
     bijschrift_en: |-
-      Two other 434 P 01 doors. The one on the left is the other side of the door between the “garage” and the main corridor.
+      Two other 434 P 01 doors. The one on the right is the other side of the door between the “garage” and the main corridor.
       The door on the left is the entrance to the close combat defence room.
       Strange to see such a type of door: after the layer of bricks was added, it was no longer possible to open the lower part of the door.
     bijschrift_fr: |-
-      Deux autres portes 434 P 01. Celle de gauche est l’autre côté de la porte entre le “garage” et le corridor principal.
+      Deux autres portes 434 P 01. Celle de droite est l’autre côté de la porte entre le “garage” et le corridor principal.
       La porte à gauche est l’entrée de la caponnière d’accès.
       Étrange de voir un tel type de porte : après la construction de la couche de briques, il n’était plus possible d’ouvrir la partie basse de la porte.
     concept:

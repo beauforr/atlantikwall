@@ -6,11 +6,18 @@ bezetting:
     opmerking: 1943-1944
   - eenheid: Gren. Rgt. 115
     opmerking: "1944"
-  - eenheid: 3./Reservegrenadierbataillon 412
+  - eenheid: 3./Grenadierbataillon 412
+    opmerking: Heer, 1943
   - eenheid: B-Stelle Reserveartillerieregiment 26
-  - eenheid: 14./Reservegrenadierregiment 227
-  - eenheid: 15./Reservegrenadierregiment 227
-  - eenheid: 4./Reservegrenadierbataillon 366
+    opmerking: Heer, 1943
+  - eenheid: 14./Grenadierregiment 227
+    opmerking: Heer, 1943
+  - eenheid: 15./Grenadierregiment 227
+    opmerking: Heer, 1943
+  - eenheid: 3./Grenadierregiment 412
+    opmerking: Heer, 1943
+  - eenheid: 4./Grenadierbataillon 366
+    opmerking: Heer, 1943
   - eenheid: 2. Flak 402
     opmerking: Luftwaffe
   - eenheid: 6./II./Grenadierregiment 103

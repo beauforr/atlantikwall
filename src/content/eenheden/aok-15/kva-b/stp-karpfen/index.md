@@ -9,10 +9,23 @@ bezetting:
     paginas:
       - Inf. Rgt. 574
     van: 1941-12-10
+    opmerking: tot en met november 1942
+    opmerking_en: up to and including November 1942
+    opmerking_fr: jusqu’en novembre 1942 inclus
+    concept:
+      - opmerking_en
+      - opmerking_fr
   - eenheid: III./Luftwaffenjäger-Regiment 35
-    van: 1941-12-10
     tot: 1944-06-01
+    opmerking: vanaf april 1943
+    opmerking_en: from April 1943 on
+    opmerking_fr: à partir d’avril 1943
+    concept:
+      - opmerking_en
+      - opmerking_fr
   - eenheid: Btte. 8/304
+    paginas:
+      - Artillerie Regiment 304
   - eenheid: Btte. 4/AR Simon 182 Inf. Div
   - eenheid: Btte. 3./I/18 Luft. Feld. Div.
 bewapening:

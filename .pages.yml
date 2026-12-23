@@ -438,6 +438,18 @@ content:
         type: rich-text
         options:
           switcher: false
+      - name: voettekst
+        label: Tekst onderaan elke pagina (Nederlands)
+        description: >-
+          Staat klein onderaan elke pagina van de site, bv. dat de site geen politiek doel heeft. Leeg =
+          er staat niets.
+        type: text
+      - name: voettekst_en
+        label: Tekst onderaan elke pagina (Engels)
+        type: text
+      - name: voettekst_fr
+        label: Tekst onderaan elke pagina (Frans)
+        type: text
       - name: concept
         label: Nog na te kijken vertaling
         description: Deze vertalingen maakte een machine. Klopt de vertaling, haal ze dan hier weg.
@@ -453,6 +465,9 @@ content:
             - { value: inleiding, label: Inleiding (Nederlands) }
             - { value: inleiding_en, label: Inleiding (Engels) }
             - { value: inleiding_fr, label: Inleiding (Frans) }
+            - { value: voettekst, label: Tekst onderaan (Nederlands) }
+            - { value: voettekst_en, label: Tekst onderaan (Engels) }
+            - { value: voettekst_fr, label: Tekst onderaan (Frans) }
 
   - name: bunkertypes
     label: Uitleg bij bunkertypes

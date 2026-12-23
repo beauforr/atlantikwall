@@ -11,6 +11,8 @@ bunkers:
 bezetting:
   - eenheid: 36 Inf. Rgt.
   - eenheid: 4./1 Komp./765 Flak Abt.
+    paginas:
+      - lei. Flak. Abt. 765
   - eenheid: 2. komp. I./36 inf. Rgt.
 fotos:
   - foto: /uploads/kva-b/stp-nikolaus-01.jpg

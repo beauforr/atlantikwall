@@ -11,6 +11,8 @@ bezetting:
   - eenheid: III./Luftwaffenjäger-Regiment 35
     van: 1944-06-01
   - eenheid: III/18 Art. Abt.
+    paginas:
+      - 18 Luftw. Art. Rgt.
 fotos:
   - foto: /uploads/kva-b/stp-arnika-01.jpg
     bijschrift: De ingang

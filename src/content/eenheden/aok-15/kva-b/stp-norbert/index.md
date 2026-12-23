@@ -12,13 +12,15 @@ bezetting:
       - opmerking_fr
   - eenheid: Inf. Rgt. 36
   - eenheid: 2./HKAA 827
-    van: 1940-12-27
-    tot: 1943-12-19
-    opmerking: Opgericht in Landshut (WK VII) op 27.12.1940; op 19.12.1943 omgevormd tot HKAA 1244
-    opmerking_en: Formed in Landshut (WK VII) on 27.12.1940; changed into HKAA 1244 on 19.12.1943
-    opmerking_fr: Formée à Landshut (WK VII) le 27.12.1940 ; transformée en HKAA 1244 le 19.12.1943
+    paginas:
+      - 2./HKAA 827
+      - HKAA 1244
+    opmerking: In Norbert vanaf februari 1943, vermoedelijk tot september 1944. Opgericht in Landshut (WK VII) op 27.12.1940; op 19.12.1943 omgevormd tot HKAA 1244
+    opmerking_en: In Norbert from February 1943, presumably until September 1944. Formed in Landshut (WK VII) on 27.12.1940; changed into HKAA 1244 on 19.12.1943
+    opmerking_fr: À Norbert à partir de février 1943, probablement jusqu’en septembre 1944. Formée à Landshut (WK VII) le 27.12.1940 ; transformée en HKAA 1244 le 19.12.1943
     concept:
       - opmerking
+      - opmerking_en
       - opmerking_fr
 bewapening:
   - aantal: 6

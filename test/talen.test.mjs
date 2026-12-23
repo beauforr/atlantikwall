@@ -88,7 +88,7 @@ test('de velden in .pages.yml en de site gebruiken dezelfde namen', () => {
   for (const v of ['bijschrift', 'bijschrift_en', 'bijschrift_fr', 'tekst_en', 'tekst_fr', 'concept', 'bezetting', 'eenheid', 'van', 'tot', 'opmerking_en', 'embleem', 'bewapening', 'wapen'])
     assert.ok(eenheden.has(v), `eenheden: ${v}`);
   const start = veld('startpagina');
-  for (const v of ['titel_en', 'titel_fr', 'ondertitel_en', 'inleiding_en', 'inleiding_fr', 'concept'])
+  for (const v of ['titel_en', 'titel_fr', 'ondertitel_en', 'inleiding_en', 'inleiding_fr', 'voettekst', 'voettekst_en', 'voettekst_fr', 'concept'])
     assert.ok(start.has(v), `startpagina: ${v}`);
   const begrippen = veld('begrippen');
   for (const v of ['uitleg', 'uitleg_en', 'uitleg_fr', 'ook', 'concept']) assert.ok(begrippen.has(v), `begrippen: ${v}`);

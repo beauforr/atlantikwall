@@ -6,9 +6,15 @@ bezetting:
     paginas:
       - Inf. Rgt. 574
     van: 1941-12-10
+    opmerking: tot en met november 1942
+    opmerking_en: up to and including November 1942
+    opmerking_fr: jusqu’en novembre 1942 inclus
+    concept:
+      - opmerking_en
+      - opmerking_fr
   - eenheid: 7./II./JR 35/18 Luftwaffenfelddivision
     paginas:
-      - 7./II./JR 35
+      - Luftwaffenjäger-Regiment 35
       - 18. Luftwaffen-Feld-Division
 bewapening:
   - aantal: 1

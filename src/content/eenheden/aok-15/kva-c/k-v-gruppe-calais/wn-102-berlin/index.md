@@ -21,7 +21,7 @@ bezetting:
     opmerking: Luftwaffe, 1943
   - eenheid: B-Stelle Birke K
     opmerking: Luftwaffe, 1943
-  - eenheid: 5./I./Gr. Rgt. 103
+  - eenheid: 5./II./Gr. Rgt. 103
     paginas:
       - Gren. Rgt. 103
     opmerking: Heer, 1944
@@ -73,7 +73,7 @@ bewapening:
   - aantal: 1
     wapen: 7,5 cm FK 235 (b)
   - aantal: 1
-    wapen: 7,5 cm FK 39 (r)
+    wapen: 7,62 cm FK 39 (r)
   - wapen: 2,5 cm Pak 112 (f)
 tekst_en: |-
   Armament by unit:
@@ -82,7 +82,7 @@ tekst_en: |-
   - 4./I./Res. Gr. Rgt. 26 (Heer, 1943): 6 × Gewehre; 2 × sMG 34; 1 × Pistole 08; 2 × Pistolen 35 (p)
   - 2./Flakscheinwerferabteilung 369 (v) Anton (Luftwaffe, 1943): 1 × lMG (t); 10 × Gewehre; 1 × MP 40; 2 × Leuchtpistole; 1 × Scheinwerfer 150 mm; 1 × R.R.H
   - B-Stelle Birke K (Luftwaffe, 1943): 5 × Gewehre
-  - 5./I./Gr. Rgt. 103 (Heer, 1944): 1 × 7,5 cm FK 235 (b); 1 × 7,5 cm FK 39 (r); 2,5 cm Pak 112 (f)
+  - 5./II./Gr. Rgt. 103 (Heer, 1944): 1 × 7,5 cm FK 235 (b); 1 × 7,62 cm FK 39 (r); 2,5 cm Pak 112 (f)
 tekst_fr: |-
   Armement par unité :
 
@@ -90,7 +90,7 @@ tekst_fr: |-
   - 4./I./Res. Gr. Rgt. 26 (Heer, 1943): 6 × Gewehre; 2 × sMG 34; 1 × Pistole 08; 2 × Pistolen 35 (p)
   - 2./Flakscheinwerferabteilung 369 (v) Anton (Luftwaffe, 1943): 1 × lMG (t); 10 × Gewehre; 1 × MP 40; 2 × Leuchtpistole; 1 × Scheinwerfer 150 mm; 1 × R.R.H
   - B-Stelle Birke K (Luftwaffe, 1943): 5 × Gewehre
-  - 5./I./Gr. Rgt. 103 (Heer, 1944): 1 × 7,5 cm FK 235 (b); 1 × 7,5 cm FK 39 (r); 2,5 cm Pak 112 (f)
+  - 5./II./Gr. Rgt. 103 (Heer, 1944): 1 × 7,5 cm FK 235 (b); 1 × 7,62 cm FK 39 (r); 2,5 cm Pak 112 (f)
 concept:
   - tekst
   - tekst_en
@@ -120,4 +120,4 @@ Bewapening per eenheid:
 - 4./I./Res. Gr. Rgt. 26 (Heer, 1943): 6 × Gewehre; 2 × sMG 34; 1 × Pistole 08; 2 × Pistolen 35 (p)
 - 2./Flakscheinwerferabteilung 369 (v) Anton (Luftwaffe, 1943): 1 × lMG (t); 10 × Gewehre; 1 × MP 40; 2 × Leuchtpistole; 1 × Scheinwerfer 150 mm; 1 × R.R.H
 - B-Stelle Birke K (Luftwaffe, 1943): 5 × Gewehre
-- 5./I./Gr. Rgt. 103 (Heer, 1944): 1 × 7,5 cm FK 235 (b); 1 × 7,5 cm FK 39 (r); 2,5 cm Pak 112 (f)
+- 5./II./Gr. Rgt. 103 (Heer, 1944): 1 × 7,5 cm FK 235 (b); 1 × 7,62 cm FK 39 (r); 2,5 cm Pak 112 (f)

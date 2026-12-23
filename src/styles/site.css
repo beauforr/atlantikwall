@@ -188,6 +188,17 @@ a {
   margin-inline: auto;
   padding-inline: var(--marge);
 }
+/* De voettekst uit het CMS: klein, onder de platen en boven het strand. */
+.afsluiting > .voettekst {
+  max-width: calc(44rem + 2 * var(--marge));
+  margin: var(--r-5) auto 0;
+  padding-inline: var(--marge);
+  color: var(--zacht);
+  font-size: var(--t-s);
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
 .balk .menu {
   display: flex;
   flex: none;

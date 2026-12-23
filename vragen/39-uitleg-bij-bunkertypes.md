@@ -1,7 +1,7 @@
 ---
 titel: 39. Uitleg bij bunkertypes
 antwoord: >-
-  Ik vraag na bij Patrick Fleuridag of we terug de tekeningen/plannen die hij
+  Ik vraag na bij Patrick Fleuridas of we terug de tekeningen/plannen die hij
   maakte mogen gebruiken.
 
   Ik heb ook een lijst met alle Regelbau nummes en de engelse titel van de

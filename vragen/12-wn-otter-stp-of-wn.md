@@ -1,6 +1,6 @@
 ---
 titel: "12. WN Otter: Stp. of WN?"
-antwoord: Het is Wn. 79
+antwoord: Het is Wn. 79 Otter
 ---
 **Pagina:** [WN Otter](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-otter/)
 

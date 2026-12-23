@@ -1,5 +1,6 @@
 ---
-titel: '16. WN 102 Berlin: 7,5 of 7,62 cm?'
+titel: "16. WN 102 Berlin: 7,5 of 7,62 cm?"
+antwoord: Ja
 ---
 **Pagina:** [WN 102 Berlin](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-102-berlin/)
 

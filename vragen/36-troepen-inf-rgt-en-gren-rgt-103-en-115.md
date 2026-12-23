@@ -1,5 +1,6 @@
 ---
-titel: '36. Troepen: Inf. Rgt. en Gren. Rgt. 103 en 115'
+titel: "36. Troepen: Inf. Rgt. en Gren. Rgt. 103 en 115"
+antwoord: ja
 ---
 **Staat er nu:** "Inf. Rgt. 103" en "Gren. Rgt. 103", "Inf. Rgt. 115" en "Gren. Rgt. 115" staan samen op één pagina
 

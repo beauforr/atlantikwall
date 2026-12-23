@@ -1,5 +1,11 @@
 ---
-titel: '06. Stp. Simon: "tot eind mei 1944"'
+titel: "06. Stp. Simon: \"tot eind mei 1944\""
+antwoord: >-
+  Vanaf 24 juli 1942 deed het complex dienst als hoofdkwartier van de 304e
+  Infanteriedivisie.
+
+  De divisie-staf van de 18. Luftwaffen-Feld-Division was van mei 1943 tot mei
+  1944
 ---
 **Pagina:** [Stp. Simon](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-simon/)
 

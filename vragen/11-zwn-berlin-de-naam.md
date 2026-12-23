@@ -1,5 +1,6 @@
 ---
-titel: '11. ZWn Berlin: de naam'
+titel: "11. ZWn Berlin: de naam"
+antwoord: Zwischen Widerstandsnest
 ---
 **Pagina:** [ZWn Berlin](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/zwn-berlin/)
 

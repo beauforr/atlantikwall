@@ -1,5 +1,8 @@
 ---
-titel: '35. Troepen: H.A.A. 1143'
+titel: "35. Troepen: H.A.A. 1143"
+antwoord: |-
+  HAA = Heeres Artillerie abteilung  (grootte batallion)
+  HKAA = Heeres Küsten Artillerie Abteilung
 ---
 **Staat er nu:** "2. Bttr./H.A.A. 1143"
 

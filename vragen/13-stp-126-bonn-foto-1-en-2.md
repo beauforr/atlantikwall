@@ -1,5 +1,8 @@
 ---
-titel: '13. Stp. 126 Bonn: foto 1 en 2'
+titel: "13. Stp. 126 Bonn: foto 1 en 2"
+antwoord: >-
+  Best  één offene Bettung gebruiken, dan laten we gebruikt materiaal in het
+  midden tot het zeker is
 ---
 **Pagina:** [Stp. 126 Bonn](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-126-bonn/), foto 1 en 2
 

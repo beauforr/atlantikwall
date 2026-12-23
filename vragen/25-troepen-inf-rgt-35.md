@@ -1,5 +1,6 @@
 ---
-titel: '25. Troepen: Inf. Rgt. 35'
+titel: "25. Troepen: Inf. Rgt. 35"
+antwoord: ja
 ---
 **Staat er nu:** "Inf. Rgt. 35"
 

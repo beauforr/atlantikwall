@@ -1,5 +1,6 @@
 ---
-titel: '38. Waar ligt het? Posities zonder plaats op de kaart'
+titel: 38. Waar ligt het? Posities zonder plaats op de kaart
+antwoord: ja was ik nog van plan
 ---
 Van de 83 posities staat er maar 1 op de kaart. Zodra er 10 een plaats hebben, komt de kaart vanzelf op de startpagina.
 

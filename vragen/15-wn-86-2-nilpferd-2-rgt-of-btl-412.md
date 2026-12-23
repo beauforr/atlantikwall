@@ -1,5 +1,7 @@
 ---
-titel: '15. WN 86/2 Nilpferd 2: Rgt. of Btl. 412?'
+titel: "15. WN 86/2 Nilpferd 2: Rgt. of Btl. 412?"
+antwoord: |
+  ja
 ---
 **Pagina:** [WN 86/2 Nilpferd 2](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/wn-86-2-nilpferd-2/)
 

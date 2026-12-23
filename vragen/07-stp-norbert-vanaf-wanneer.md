@@ -1,5 +1,10 @@
 ---
-titel: '07. Stp. Norbert: vanaf wanneer?'
+titel: "07. Stp. Norbert: vanaf wanneer?"
+antwoord: >-
+  Norbert werd vanaf februari 1943 bezet door de 2. Batterie van
+  Heeresküstenartillerieabteilung 827
+
+  vermoedelijk tot september 1944
 ---
 **Pagina:** [Stp. Norbert](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-norbert/)
 

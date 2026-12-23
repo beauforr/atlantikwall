@@ -1,5 +1,6 @@
 ---
-titel: '05. Stp. Elbe – transmission bunker: foto 13 en 14'
+titel: "05. Stp. Elbe – transmission bunker: foto 13 en 14"
+antwoord: The door on the left is the entrance to the close combat defence room.
 ---
 **Pagina:** [Stp. Elbe – transmission bunker](https://belgianatlantikwallbunkersite.be/aok-15/kva-c/k-v-gruppe-calais/stp-elbe-transmission-bunker/), foto 13 en 14
 

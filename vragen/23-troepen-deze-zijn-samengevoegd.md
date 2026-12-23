@@ -1,5 +1,10 @@
 ---
-titel: '23. Troepen: deze zijn samengevoegd'
+titel: "23. Troepen: deze zijn samengevoegd"
+antwoord: |-
+  3. staat voor kompanie
+  romeinse cijfers = Battaljon
+  Schrijfwijze Res. Gren. Batt. of Reserve Grenadier Battalion
+  OK
 ---
 Hier verschilde enkel de schrijfwijze. Op de posities zelf blijft staan wat u schreef; enkel de pagina onder **Troepen** is nu gemeenschappelijk. Klopt er een niet? Laat het dan weten.
 

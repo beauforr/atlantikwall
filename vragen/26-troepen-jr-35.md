@@ -1,5 +1,6 @@
 ---
-titel: '26. Troepen: JR 35'
+titel: "26. Troepen: JR 35"
+antwoord: ja
 ---
 **Staat er nu:** "7./II./JR 35/18 Luftwaffenfelddivision"
 

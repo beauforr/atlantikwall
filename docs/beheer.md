@@ -64,7 +64,7 @@ The Pages CMS interface is not available in Dutch; the labels and help texts of 
 
 `.github/workflows/deploy.yml` runs on every push to `main`, except when only `vragen/` changed. It does this, in order:
 
-1. **Process uploads** (`npm run verwerk`). Photos are scaled to at most 2000 px and stripped of metadata, including GPS. Short `maps.app.goo.gl` links are replaced by coordinates.
+1. **Process uploads** (`npm run verwerk`). Photos are scaled to at most 2000 px and stripped of metadata, including GPS. Short `maps.app.goo.gl` links are replaced by coordinates. A typing error in coordinates (a misplaced dot or comma, or the two numbers swapped) is repaired when exactly one reading of the same digits lies within 50 km of other positions in that branch of the tree; otherwise step 2 reports it.
 2. **Check all content** (`npm run controleer`). Required fields, types, duplicate names under one parent, missing or damaged photos, units whose parent was deleted, units nested under a lower-ranking one, coordinates (readable, inside the area, not swapped), dates (existing days, Tot not before Van) and redirects.
 
    It also prints **warnings** that never stop the site: photos smaller than 600 px, missing translations, draft translations still to review, positions without a location or municipality, links in texts to pages that don't exist, and historical doubts: a date outside 1939-1945, the same troop listed twice, a troop present before its division arrived, and troop names that look like two spellings of one unit. They appear in the run's summary on GitHub, not in the issue. Questions for the editor are in [vragen/](../vragen/), see [Questions for the editor](#questions-for-the-editor).

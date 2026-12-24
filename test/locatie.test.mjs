@@ -1,6 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { leesLocatie } from '../src/lib/locatie.mjs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { parse } from 'yaml';
+import { herstelLocatie, leesLocatie } from '../src/lib/locatie.mjs';
 
 const goed = {
   'gewoon paar': ['51.40123, 3.54321', 51.40123, 3.54321],
@@ -62,6 +67,69 @@ const fout = {
 for (const [naam, [invoer, melding]] of Object.entries(fout)) {
   test(`weigert: ${naam}`, () => assert.match(leesLocatie(invoer).fout, melding));
 }
+
+const duinkerke = [{ lat: 51.05205, lng: 2.35521 }];
+const herstelbaar = {
+  'punt in plaats van komma, en geen punt in het tweede getal': '51.038147.2348595',
+  'punt in plaats van komma': '51.038147.2.348595',
+  'punt en spatie': '51.038147. 2.348595',
+  'niets ertussen': '51.0381472.348595',
+  'geen punt in het tweede getal': '51.038147, 2348595',
+  'overal komma’s': '51,038147,2348595',
+  omgewisseld: '2.348595, 51.038147',
+};
+for (const [naam, invoer] of Object.entries(herstelbaar)) {
+  test(`herstelt: ${naam}`, () => {
+    assert.ok(leesLocatie(invoer).fout, 'anders is herstellen niet nodig');
+    assert.deepEqual(herstelLocatie(invoer, duinkerke), { lat: 51.038147, lng: 2.348595 });
+  });
+}
+test('herstelt ook ten westen van Greenwich', () =>
+  assert.deepEqual(herstelLocatie('48.641230.-2012340', [{ lat: 48.6, lng: -2 }]), { lat: 48.64123, lng: -2.01234 }));
+
+const nietHerstelbaar = {
+  'geen buren': ['51.038147.2348595', []],
+  'te ver van de buren': ['51.038147.2348595', [{ lat: 48.6, lng: -2 }]],
+  // 51.038142, 2.348595 of 51.03814, 2.2348595: allebei bij Duinkerke.
+  'twee lezingen in de buurt': ['51.038142.2348595', duinkerke],
+  'één lang getal': ['51.0381472348595', duinkerke],
+  'punt op de verkeerde plaats': ['51.038147, 23.48595', duinkerke],
+  'gewone tekst': ['Duinkerke', duinkerke],
+};
+for (const [naam, [invoer, buren]] of Object.entries(nietHerstelbaar)) {
+  test(`raadt niet: ${naam}`, () => assert.equal(herstelLocatie(invoer, buren), undefined));
+}
+
+test('npm run verwerk herstelt een tikfout volgens dezelfde KVA, en laat de rest staan', (t) => {
+  const wortel = mkdtempSync(join(tmpdir(), 'locatie-'));
+  t.after(() => rmSync(wortel, { recursive: true, force: true }));
+  const pad = (map) => join(wortel, 'src/content/eenheden', map, 'index.md');
+  const zet = (map, locatie) => {
+    mkdirSync(join(pad(map), '..'), { recursive: true });
+    writeFileSync(pad(map), `---\ntitel: X\nlocatie: ${locatie}\n---\nTekst\n`);
+  };
+  zet('aok/kva-b/stp-goed', '51.05205, 2.35521');
+  zet('aok/kva-b/stp-fout', '51.038147.2348595');
+  zet('aok/kva-b/stp-onduidelijk', '51.038142.2348595');
+  // Bij deze positie zou de andere lezing (7.2348595) passen, maar ze ligt in een andere KVA.
+  zet('aok/kva-x/stp-ver', '51.03, 7.23');
+  execFileSync(process.execPath, [resolve('scripts/korte-links.mjs')], { cwd: wortel, stdio: 'pipe' });
+  const lees = (map) => readFileSync(pad(map), 'utf8');
+  assert.equal(lees('aok/kva-b/stp-fout'), '---\ntitel: X\nlocatie: 51.038147, 2.348595\n---\nTekst\n');
+  assert.match(lees('aok/kva-b/stp-onduidelijk'), /locatie: 51\.038142\.2348595\n/);
+  assert.match(lees('aok/kva-b/stp-goed'), /locatie: 51\.05205, 2\.35521\n/);
+});
+
+test('het formulier aanvaardt wat de site kan lezen of herstellen, en weigert andere tekst', () => {
+  const zoek = (x) =>
+    x && typeof x === 'object' ? (x.name === 'locatie' && x.pattern) || Object.values(x).map(zoek).find(Boolean) : undefined;
+  const vorm = new RegExp(zoek(parse(readFileSync('.pages.yml', 'utf8'))).regex);
+  for (const [invoer] of Object.values(goed)) assert.match(invoer, vorm);
+  for (const invoer of Object.values(herstelbaar)) assert.match(invoer, vorm);
+  assert.match('Bunker https://maps.app.goo.gl/AbC123?g_st=ic', vorm);
+  for (const invoer of ['Breskens', '51.40123', '51,3', 'bunker 51.4 bij paal 3.5', '48.64 N, 2.01 O', '51.0381472348595'])
+    assert.doesNotMatch(invoer, vorm);
+});
 
 test('afstand tussen twee punten, leesbaar', async () => {
   const { meters, toonAfstand } = await import('../src/lib/locatie.mjs');

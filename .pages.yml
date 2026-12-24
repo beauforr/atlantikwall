@@ -188,9 +188,10 @@ content:
           klik op de coördinaten om ze te kopiëren.
         type: string
         pattern:
-          # Vangt enkel grove fouten op; de site controleert daarna grondig.
-          regex: '^.*(https?://\S+|\d+[.,°]\d*\D+\d+).*$'
-          message: Plak een Google Maps-link of twee getallen, bv. 51.40123, 3.54321
+          # Een link, of twee getallen zonder andere tekst. Een verkeerd punt of een verkeerde komma mag:
+          # dat herstelt scripts/korte-links.mjs. De site controleert daarna grondig.
+          regex: '^(.*https?://\S.*|(?=.*\d[.,°]\d*\D+\d)[\dNSEWnsew\s.,;()/°''"′’´`″”“−+-]+)$'
+          message: Plak enkel een Google Maps-link of twee getallen, bv. 51.40123, 3.54321
       - name: toestand
         label: Toestand
         description: Niet verplicht. Bezoekers kunnen er op de kaart op filteren.

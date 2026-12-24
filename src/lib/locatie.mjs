@@ -123,6 +123,35 @@ export function leesLocatie(invoer) {
   };
 }
 
+/** Zo dicht moet een herstelde locatie bij een andere positie uit dezelfde tak liggen, in meter. */
+const BUURT = 50_000;
+
+/**
+ * Herstelt een tikfout in een locatie die leesLocatie weigert: een punt, een komma of niets tussen
+ * de twee getallen, geen punt in het tweede getal, of de twee getallen omgewisseld.
+ * Gebruikt precies de getypte cijfers. Vaak kan dat op meer dan één manier: "51.038147.2348595" is
+ * 51.038147, 2.348595 (Duinkerke) of 51.03814, 7.2348595 (Duitsland). Daarom telt enkel een lezing
+ * in de buurt van andere posities, en gebeurt er niets als er geen of meer dan één overblijft.
+ * @param {string} invoer
+ * @param {{ lat: number, lng: number }[]} buren
+ * @returns {{ lat: number, lng: number } | undefined}
+ */
+export function herstelLocatie(invoer, buren) {
+  const t = invoer.trim();
+  const paar = leesPaar(t);
+  const lezingen = paar ? [{ lat: paar.lng, lng: paar.lat }] : [];
+  // In GEBIED heeft de lengtegraad altijd één cijfer voor het punt.
+  for (const vorm of [
+    /^(\d\d)[.,](\d{3,})[\s.,;]+(-?\d)[.,]?(\d{3,})$/, // 51.038147.2348595
+    /^(\d\d)[.,](\d{3,})(\d)[.,](\d{3,})$/, // 51.0381472.348595
+  ]) {
+    const m = vorm.exec(t);
+    if (m) lezingen.push(leesPaar(`${m[1]}.${m[2]}, ${m[3]}.${m[4]}`));
+  }
+  const mogelijk = lezingen.filter((p) => inGebied(p) && buren.some((b) => meters(p, b) < BUURT));
+  return mogelijk.length === 1 ? mogelijk[0] : undefined;
+}
+
 /**
  * Afstand in meter tussen twee punten op aarde (haversine).
  * @param {{ lat: number, lng: number }} a

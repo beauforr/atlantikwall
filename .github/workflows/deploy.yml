@@ -40,7 +40,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
 
-      - name: Foto's verkleinen en korte kaartlinks omzetten
+      - name: Foto's verkleinen, korte kaartlinks omzetten en locaties herstellen
         run: npm run verwerk
 
       # De job "bewaren" zet deze wijzigingen terug in de repo.
@@ -88,7 +88,7 @@ jobs:
         with:
           path: dist
 
-  # Zet verkleinde foto's en omgezette kaartlinks terug, ook als de inhoud verder een fout bevat.
+  # Zet verkleinde foto's en omgezette of herstelde locaties terug, ook als de inhoud verder een fout bevat.
   # Een push met GITHUB_TOKEN start geen nieuwe run; de build hierboven gebruikt ze al.
   # Lukt het niet, dan is dat niet erg: de volgende run probeert het opnieuw.
   bewaren:
@@ -111,7 +111,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for poging in 1 2 3; do
             git apply --index --include='src/uploads/*' --include='src/content/*' "$RUNNER_TEMP/verwerkt.patch" || break
-            git commit -m "Uploads verwerkt: foto's verkleind, kaartlinks omgezet"
+            git commit -m "Uploads verwerkt: foto's verkleind, locaties omgezet of hersteld"
             git push origin HEAD:main && exit 0
             git fetch origin main && git reset --hard origin/main
           done

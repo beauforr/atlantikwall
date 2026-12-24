@@ -1,6 +1,9 @@
 ---
 titel: Stp. Btte. Oye-Plage
 type: Stp.
+gemeente: Oye-Plage
+gebied: Duinkerke
+locatie: 50.997300, 2.052325
 bunkers:
   - type: M270
     aantal: 1
@@ -26,6 +29,7 @@ bezetting:
   - eenheid: 8./244 MAA
     paginas:
       - M.A.A. 244
+    concept: []
 bewapening:
   - aantal: 4
     wapen: 15 mm SK C/28
@@ -67,4 +71,7 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-btte-oye-plage-07.jpg
+    concept: []
+concept: []
+verberg: []
 ---

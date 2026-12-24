@@ -1,6 +1,9 @@
 ---
 titel: Stp. August
 type: Stp.
+gemeente: Bray Dunes
+gebied: Duinkerke
+locatie: 51.07589, 2.50507
 bunkers:
   - type: R622
     aantal: 2
@@ -21,6 +24,7 @@ bezetting:
       - opmerking_fr
   - eenheid: III./Luftwaffenjäger-Regiment 35
     van: 1944-06-01
+    concept: []
 bewapening:
   - aantal: 1
     wapen: 7,6 cm Beutegeschütz (b)
@@ -202,25 +206,32 @@ fotos:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-august-20.jpg
-    bijschrift: "R 668, helemaal dichtgestoven met zand; het nummer is nauwelijks leesbaar: 4/012"
+    bijschrift: >-
+      R 668, helemaal dichtgestoven met zand; het nummer is nauwelijks leesbaar:
+      4/012
     bijschrift_en: R 668 totally choked up with sand and its number hardly readable 4/012
     bijschrift_fr: "R 668 complètement ensablé, son numéro à peine lisible : 4/012"
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-august-21.jpg
-    bijschrift: "R 668, helemaal dichtgestoven met zand; het nummer is nauwelijks leesbaar: 4/012"
+    bijschrift: >-
+      R 668, helemaal dichtgestoven met zand; het nummer is nauwelijks leesbaar:
+      4/012
     bijschrift_en: R 668 totally choked up with sand and its number hardly readable 4/012
     bijschrift_fr: "R 668 complètement ensablé, son numéro à peine lisible : 4/012"
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-august-22.jpg
-    bijschrift: "R 668, helemaal dichtgestoven met zand; het nummer is nauwelijks leesbaar: 4/012"
+    bijschrift: >-
+      R 668, helemaal dichtgestoven met zand; het nummer is nauwelijks leesbaar:
+      4/012
     bijschrift_en: R 668 totally choked up with sand and its number hardly readable 4/012
     bijschrift_fr: "R 668 complètement ensablé, son numéro à peine lisible : 4/012"
     concept:
       - bijschrift
       - bijschrift_fr
+verberg: []
 ---
 De Stp. diende als commandopost voor de 8e Kom. II/35

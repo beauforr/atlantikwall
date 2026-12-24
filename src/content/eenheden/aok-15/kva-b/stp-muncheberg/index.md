@@ -1,6 +1,9 @@
 ---
 titel: Stp. Müncheberg
 type: Stp.
+gemeente: Duinkerke
+gebied: Duinkerke
+locatie: 51.05296, 2.36023
 bunkers:
   - type: L409
     aantal: 3
@@ -11,9 +14,11 @@ bezetting:
     paginas:
       - Luftwaffenjäger-Regiment 35
     opmerking: "1944"
+    concept: []
   - eenheid: Lei. FlaK I/4/765
     paginas:
       - lei. Flak. Abt. 765
+    concept: []
 bewapening:
   - aantal: 3
     wapen: 20 mm FlaK 30
@@ -28,8 +33,10 @@ bewapening:
 fotos:
   - foto: /uploads/kva-b/stp-muncheberg-01.jpg
     bijschrift: 20 mm FlaK 30
+    concept: []
   - foto: /uploads/kva-b/stp-muncheberg-02.jpg
     bijschrift: 20 mm FlaK 30
+    concept: []
   - foto: /uploads/kva-b/stp-muncheberg-03.jpg
     bijschrift: De eerste van drie L 409 op deze plek
     bijschrift_en: First of three L 409 to be found on this spot
@@ -44,27 +51,44 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-muncheberg-05.jpg
     bijschrift: L 410
+    concept: []
   - foto: /uploads/kva-b/stp-muncheberg-06.jpg
-    bijschrift: Links de ingang naar de munitieruimte, rechts de ingang naar het manschappenverblijf
-    bijschrift_en: On the left the entrance towards the ammunition room, on the right the entrance to the crew room
+    bijschrift: >-
+      Links de ingang naar de munitieruimte, rechts de ingang naar het
+      manschappenverblijf
+    bijschrift_en: >-
+      On the left the entrance towards the ammunition room, on the right the
+      entrance to the crew room
     bijschrift_fr: À gauche l'entrée vers la pièce de munitions à droite la pièce d'équipage
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-muncheberg-07.jpg
-    bijschrift: Links de ingang naar de munitieruimte, rechts de ingang naar het manschappenverblijf
-    bijschrift_en: On the left the entrance towards the ammunition room, on the right the entrance to the crew room
+    bijschrift: >-
+      Links de ingang naar de munitieruimte, rechts de ingang naar het
+      manschappenverblijf
+    bijschrift_en: >-
+      On the left the entrance towards the ammunition room, on the right the
+      entrance to the crew room
     bijschrift_fr: À gauche l'entrée vers la pièce de munitions à droite la pièce d'équipage
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-muncheberg-08.jpg
-    bijschrift: Links de ingang naar de munitieruimte, rechts de ingang naar het manschappenverblijf
-    bijschrift_en: On the left the entrance towards the ammunition room, on the right the entrance to the crew room
+    bijschrift: >-
+      Links de ingang naar de munitieruimte, rechts de ingang naar het
+      manschappenverblijf
+    bijschrift_en: >-
+      On the left the entrance towards the ammunition room, on the right the
+      entrance to the crew room
     bijschrift_fr: À gauche l'entrée vers la pièce de munitions à droite la pièce d'équipage
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-muncheberg-09.jpg
-    bijschrift: Links de ingang naar de munitieruimte, rechts de ingang naar het manschappenverblijf
-    bijschrift_en: On the left the entrance towards the ammunition room, on the right the entrance to the crew room
+    bijschrift: >-
+      Links de ingang naar de munitieruimte, rechts de ingang naar het
+      manschappenverblijf
+    bijschrift_en: >-
+      On the left the entrance towards the ammunition room, on the right the
+      entrance to the crew room
     bijschrift_fr: À gauche l'entrée vers la pièce de munitions à droite la pièce d'équipage
     concept:
       - bijschrift
@@ -80,4 +104,6 @@ fotos:
     bijschrift_fr: L 409 pas accessible
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

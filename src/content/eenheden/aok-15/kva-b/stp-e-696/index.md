@@ -2,7 +2,7 @@
 titel: "Stp. Saint- Pol E 696 "
 type: Stp.
 gemeente: Duinkerke
-locatie: 51.038147.2348595
+locatie: 51.038147, 2.348595
 bunkers:
   - type: R600
     aantal: 1

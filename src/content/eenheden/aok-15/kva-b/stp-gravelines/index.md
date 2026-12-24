@@ -1,6 +1,9 @@
 ---
 titel: Stp. Gravelines
 type: Stp.
+gemeente: Gravelines
+gebied: Duinkerke
+locatie: 50.98676707132254, 2.126230907310085
 bunkers:
   - type: R119
     aantal: 1
@@ -37,16 +40,31 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-03.jpg
-    bijschrift: Langs een van de invalswegen naar Gravelines liggen twee tobruks tegenover elkaar, naast het kanaal
-    bijschrift_en: Along one of the entrance roads to the city of Gravelines, two Tobrouks, opposite to each other next to the canal
-    bijschrift_fr: Sur une route d'entrée à la ville de Gravelines, deux Tobrouks, en face de l'un l'autre à côté du canal
+    bijschrift: >-
+      Langs een van de invalswegen naar Gravelines liggen twee tobruks tegenover
+      elkaar, naast het kanaal
+    bijschrift_en: >-
+      Along one of the entrance roads to the city of Gravelines, two Tobrouks,
+      opposite to each other next to the canal
+    bijschrift_fr: >-
+      Sur une route d'entrée à la ville de Gravelines, deux Tobrouks, en face de
+      l'un l'autre à côté du canal
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-04.jpg
-    bijschrift: Langs een van de invalswegen naar Gravelines liggen twee tobruks tegenover elkaar, naast het kanaal
-    bijschrift_en: Along one of the entrance roads to the city of Gravelines, two Tobrouks, opposite to each other next to the canal
-    bijschrift_fr: Sur une route d'entrée à la ville de Gravelines, deux Tobrouks, en face de l'un l'autre à côté du canal
+    bijschrift: >-
+      Langs een van de invalswegen naar Gravelines liggen twee tobruks tegenover
+      elkaar, naast het kanaal
+    bijschrift_en: >-
+      Along one of the entrance roads to the city of Gravelines, two Tobrouks,
+      opposite to each other next to the canal
+    bijschrift_fr: >-
+      Sur une route d'entrée à la ville de Gravelines, deux Tobrouks, en face de
+      l'un l'autre à côté du canal
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-05.jpg
+    concept: []
+concept: []
+verberg: []
 ---

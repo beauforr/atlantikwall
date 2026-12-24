@@ -1,6 +1,9 @@
 ---
 titel: Stp. Dorade
 type: Stp.
+gemeente: Coudekerque-Branche
+gebied: Duinkerke
+locatie: 51.008169, 2.408366
 bunkers:
   - type: R671
     aantal: 2
@@ -18,6 +21,7 @@ bezetting:
   - eenheid: 4./HKAA 1244
     paginas:
       - HKAA 1244
+    concept: []
 bewapening:
   - aantal: 4
     wapen: 88 mm M31 (r)
@@ -47,17 +51,26 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dorade-04.jpg
-    bijschrift: |-
-      De eerste bunker was blijkbaar als schuur gecamoufleerd; de Panzertür zit verwerkt in een geschilderde poort.
+    bijschrift: >-
+      De eerste bunker was blijkbaar als schuur gecamoufleerd; de Panzertür zit
+      verwerkt in een geschilderde poort.
+
       Links en rechts zie je resten van geschilderde vensterluiken
+
       Links van de ingang: St.
-    bijschrift_en: |-
-      The first bunker seemed to be camouflaged as a barn, the panzertür is integrated into a painted gate.
+    bijschrift_en: >-
+      The first bunker seemed to be camouflaged as a barn, the panzertür is
+      integrated into a painted gate.
+
       On the left and the right, one can see remains of painted window shutters
+
       On the left of the entrance: St.
-    bijschrift_fr: |-
-      Le premier bunker a été camouflé comme une grange, le panzertür est intégré dans une porte peinte.
+    bijschrift_fr: >-
+      Le premier bunker a été camouflé comme une grange, le panzertür est
+      intégré dans une porte peinte.
+
       À gauche et à droite, on peut voir les reste de volets de fenêtre peints
+
       À gauche de l'entrée: St.
     concept:
       - bijschrift
@@ -104,14 +117,20 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dorade-12.jpg
-    bijschrift: |-
-      Oorspronkelijke ingang van een tweede ondergrondse schuilplaats. Woonde hier iemand die bijgelovig was?
+    bijschrift: >-
+      Oorspronkelijke ingang van een tweede ondergrondse schuilplaats. Woonde
+      hier iemand die bijgelovig was?
+
       Een hoefijzer in het beton.
-    bijschrift_en: |-
-      Original entrance of a second underground shelter. Did someone superstitious live there?
+    bijschrift_en: >-
+      Original entrance of a second underground shelter. Did someone
+      superstitious live there?
+
       A horseshoe in the concrete.
-    bijschrift_fr: |-
-      L'entrée originale d'un deuxième abri souterrain, a quelqu'un superstitieux vécu içi?
+    bijschrift_fr: >-
+      L'entrée originale d'un deuxième abri souterrain, a quelqu'un
+      superstitieux vécu içi?
+
       Un fer à cheval dans le béton.
     concept:
       - bijschrift
@@ -127,4 +146,6 @@ fotos:
     bijschrift_fr: Un autre construction en Wellblech
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

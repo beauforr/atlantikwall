@@ -1,6 +1,9 @@
 ---
 titel: Stp. Delphin
 type: Stp.
+gemeente: Leffrinckoucke
+gebied: Duinkerke
+locatie: 51.03127, 2.44859
 bunkers:
   - type: Vf1a
     aantal: 1
@@ -26,9 +29,11 @@ bezetting:
       - opmerking_en
       - opmerking_fr
   - eenheid: 1./282 H.K.A.A.
+    concept: []
   - eenheid: 8./III/18 AR
     paginas:
       - 18 Luftw. Art. Rgt.
+    concept: []
 bewapening:
   - aantal: 4
     wapen: 15.5 cm sFH 414 (f)
@@ -105,6 +110,7 @@ fotos:
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-11.jpg
     bijschrift: SK
+    concept: []
   - foto: /uploads/kva-b/stp-delphin-12.jpg
     bijschrift: De bunker heeft vier van deze identieke ruimtes
     bijschrift_en: The bunker has four of those identical rooms
@@ -142,8 +148,10 @@ fotos:
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-17.jpg
     bijschrift: Observation post
+    concept: []
   - foto: /uploads/kva-b/stp-delphin-18.jpg
     bijschrift: Observation post
+    concept: []
   - foto: /uploads/kva-b/stp-delphin-19.jpg
     bijschrift: Nog een
     bijschrift_en: Another one
@@ -188,73 +196,114 @@ fotos:
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-25.jpg
     bijschrift: Open emplacement
+    concept: []
   - foto: /uploads/kva-b/stp-delphin-26.jpg
-    bijschrift: De R 669-kazematten, beschadigd door de Duitse troepen bij hun terugtrekking
+    bijschrift: >-
+      De R 669-kazematten, beschadigd door de Duitse troepen bij hun
+      terugtrekking
     bijschrift_en: The R 669 casemates, damaged by the German troops when withdrawing
-    bijschrift_fr: Les casemates R 669, endommagées par les troupes allemandes lors de leur retraite
+    bijschrift_fr: >-
+      Les casemates R 669, endommagées par les troupes allemandes lors de leur
+      retraite
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-27.jpg
-    bijschrift: De R 669-kazematten, beschadigd door de Duitse troepen bij hun terugtrekking
+    bijschrift: >-
+      De R 669-kazematten, beschadigd door de Duitse troepen bij hun
+      terugtrekking
     bijschrift_en: The R 669 casemates, damaged by the German troops when withdrawing
-    bijschrift_fr: Les casemates R 669, endommagées par les troupes allemandes lors de leur retraite
+    bijschrift_fr: >-
+      Les casemates R 669, endommagées par les troupes allemandes lors de leur
+      retraite
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-28.jpg
-    bijschrift: De R 669-kazematten, beschadigd door de Duitse troepen bij hun terugtrekking
+    bijschrift: >-
+      De R 669-kazematten, beschadigd door de Duitse troepen bij hun
+      terugtrekking
     bijschrift_en: The R 669 casemates, damaged by the German troops when withdrawing
-    bijschrift_fr: Les casemates R 669, endommagées par les troupes allemandes lors de leur retraite
+    bijschrift_fr: >-
+      Les casemates R 669, endommagées par les troupes allemandes lors de leur
+      retraite
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-29.jpg
-    bijschrift: De R 669-kazematten, beschadigd door de Duitse troepen bij hun terugtrekking
+    bijschrift: >-
+      De R 669-kazematten, beschadigd door de Duitse troepen bij hun
+      terugtrekking
     bijschrift_en: The R 669 casemates, damaged by the German troops when withdrawing
-    bijschrift_fr: Les casemates R 669, endommagées par les troupes allemandes lors de leur retraite
+    bijschrift_fr: >-
+      Les casemates R 669, endommagées par les troupes allemandes lors de leur
+      retraite
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-30.jpg
-    bijschrift: De R 669-kazematten, beschadigd door de Duitse troepen bij hun terugtrekking
+    bijschrift: >-
+      De R 669-kazematten, beschadigd door de Duitse troepen bij hun
+      terugtrekking
     bijschrift_en: The R 669 casemates, damaged by the German troops when withdrawing
-    bijschrift_fr: Les casemates R 669, endommagées par les troupes allemandes lors de leur retraite
+    bijschrift_fr: >-
+      Les casemates R 669, endommagées par les troupes allemandes lors de leur
+      retraite
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-31.jpg
-    bijschrift: De R 669-kazematten, beschadigd door de Duitse troepen bij hun terugtrekking
+    bijschrift: >-
+      De R 669-kazematten, beschadigd door de Duitse troepen bij hun
+      terugtrekking
     bijschrift_en: The R 669 casemates, damaged by the German troops when withdrawing
-    bijschrift_fr: Les casemates R 669, endommagées par les troupes allemandes lors de leur retraite
+    bijschrift_fr: >-
+      Les casemates R 669, endommagées par les troupes allemandes lors de leur
+      retraite
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-32.jpg
-    bijschrift: De R 669-kazematten, beschadigd door de Duitse troepen bij hun terugtrekking
+    bijschrift: >-
+      De R 669-kazematten, beschadigd door de Duitse troepen bij hun
+      terugtrekking
     bijschrift_en: The R 669 casemates, damaged by the German troops when withdrawing
-    bijschrift_fr: Les casemates R 669, endommagées par les troupes allemandes lors de leur retraite
+    bijschrift_fr: >-
+      Les casemates R 669, endommagées par les troupes allemandes lors de leur
+      retraite
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-33.jpg
-    bijschrift: De R 669-kazematten, beschadigd door de Duitse troepen bij hun terugtrekking
+    bijschrift: >-
+      De R 669-kazematten, beschadigd door de Duitse troepen bij hun
+      terugtrekking
     bijschrift_en: The R 669 casemates, damaged by the German troops when withdrawing
-    bijschrift_fr: Les casemates R 669, endommagées par les troupes allemandes lors de leur retraite
+    bijschrift_fr: >-
+      Les casemates R 669, endommagées par les troupes allemandes lors de leur
+      retraite
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-34.jpg
-    bijschrift: De R 669-kazematten, beschadigd door de Duitse troepen bij hun terugtrekking
+    bijschrift: >-
+      De R 669-kazematten, beschadigd door de Duitse troepen bij hun
+      terugtrekking
     bijschrift_en: The R 669 casemates, damaged by the German troops when withdrawing
-    bijschrift_fr: Les casemates R 669, endommagées par les troupes allemandes lors de leur retraite
+    bijschrift_fr: >-
+      Les casemates R 669, endommagées par les troupes allemandes lors de leur
+      retraite
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-35.jpg
-    bijschrift: De R 669-kazematten, beschadigd door de Duitse troepen bij hun terugtrekking
+    bijschrift: >-
+      De R 669-kazematten, beschadigd door de Duitse troepen bij hun
+      terugtrekking
     bijschrift_en: The R 669 casemates, damaged by the German troops when withdrawing
-    bijschrift_fr: Les casemates R 669, endommagées par les troupes allemandes lors de leur retraite
+    bijschrift_fr: >-
+      Les casemates R 669, endommagées par les troupes allemandes lors de leur
+      retraite
     concept:
       - bijschrift
       - bijschrift_fr
@@ -321,4 +370,6 @@ fotos:
     concept:
       - bijschrift
       - bijschrift_fr
+concept: []
+verberg: []
 ---

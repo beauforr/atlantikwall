@@ -1,6 +1,9 @@
 ---
 titel: Stp. Annemone
 type: Stp.
+gemeente: Bray Dunes
+gebied: Duinkerke
+locatie: 51.070682299862696, 2.5246053923487715
 bunkers:
   - type: Wellblech
     aantal: 3
@@ -17,6 +20,7 @@ bezetting:
       - opmerking_fr
   - eenheid: III./Luftwaffenjäger-Regiment 35
     van: 1944-06-01
+    concept: []
 bewapening:
   - aantal: 1
     wapen: Pak 3,7 cm
@@ -71,5 +75,6 @@ fotos:
     bijschrift_fr: Troisième Wellblech situé à l’ouest de la ferme
     concept:
       - bijschrift
+verberg: []
 ---
 De Stp. diende als commandopost voor het I. Bataljon 547

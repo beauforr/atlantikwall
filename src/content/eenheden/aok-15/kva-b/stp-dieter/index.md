@@ -42,7 +42,7 @@ fotos:
   - foto: /uploads/kva-b/stp-dieter-01.jpg
     bijschrift: Dat is alles wat er van Stp. Dieter overblijft
     bijschrift_en: That’s all that’s left of Stp. Dieter
-    bijschrift_fr: C'est tout ce qui reste de Stp. Dieter
+    bijschrift_fr: C'est tout ce qui reste du Stp. Dieter
     concept:
       - bijschrift
 concept: []

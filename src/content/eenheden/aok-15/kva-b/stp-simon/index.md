@@ -63,44 +63,44 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-simon-03.jpg
     bijschrift: De eerste bunker, een R 117
-    bijschrift_en: The first bunker, a R 117
+    bijschrift_en: The first bunker, an R 117
     bijschrift_fr: Le premier bunker, un R 117
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-simon-04.jpg
     bijschrift: De eerste bunker, een R 117
-    bijschrift_en: The first bunker, a R 117
+    bijschrift_en: The first bunker, an R 117
     bijschrift_fr: Le premier bunker, un R 117
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-simon-05.jpg
     bijschrift: De tweede, een R 119
-    bijschrift_en: The second one, a R 119
+    bijschrift_en: The second one, an R 119
     bijschrift_fr: Le deuxième, un R 119
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-simon-06.jpg
     bijschrift: De tweede, een R 119
-    bijschrift_en: The second one, a R 119
+    bijschrift_en: The second one, an R 119
     bijschrift_fr: Le deuxième, un R 119
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-simon-07.jpg
     bijschrift: Alle deuren (type 434 P 01) zijn dicht; de bunker is ontoegankelijk
-    bijschrift_en: All doors (type 434 P 01) are closed the bunker is inaccessible
-    bijschrift_fr: Toutes les portes sont fermées le bunker est inaccessible
+    bijschrift_en: All doors (type 434 P 01) are closed; the bunker is inaccessible
+    bijschrift_fr: Toutes les portes sont fermées ; le bunker est inaccessible
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-simon-08.jpg
     bijschrift: Alle deuren (type 434 P 01) zijn dicht; de bunker is ontoegankelijk
-    bijschrift_en: All doors (type 434 P 01) are closed the bunker is inaccessible
-    bijschrift_fr: Toutes les portes sont fermées le bunker est inaccessible
+    bijschrift_en: All doors (type 434 P 01) are closed; the bunker is inaccessible
+    bijschrift_fr: Toutes les portes sont fermées ; le bunker est inaccessible
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-simon-09.jpg
     bijschrift: Alle deuren (type 434 P 01) zijn dicht; de bunker is ontoegankelijk
-    bijschrift_en: All doors (type 434 P 01) are closed the bunker is inaccessible
-    bijschrift_fr: Toutes les portes sont fermées le bunker est inaccessible
+    bijschrift_en: All doors (type 434 P 01) are closed; the bunker is inaccessible
+    bijschrift_fr: Toutes les portes sont fermées ; le bunker est inaccessible
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-simon-10.jpg
@@ -124,13 +124,13 @@ fotos:
   - foto: /uploads/kva-b/stp-simon-13.jpg
     bijschrift: De twee toiletruimtes van de bunker, een “Modell 2”
     bijschrift_en: The two toilet rooms of the bunker, a “Modell 2”
-    bijschrift_fr: Les deux pièces de la toilette du bunker un « Modèle 2 »
+    bijschrift_fr: Les deux pièces de toilettes du bunker, un « Modèle 2 »
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-simon-14.jpg
     bijschrift: De twee toiletruimtes van de bunker, een “Modell 2”
     bijschrift_en: The two toilet rooms of the bunker, a “Modell 2”
-    bijschrift_fr: Les deux pièces de la toilette du bunker un « Modèle 2 »
+    bijschrift_fr: Les deux pièces de toilettes du bunker, un « Modèle 2 »
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-simon-15.jpg

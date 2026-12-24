@@ -40,26 +40,30 @@ fotos:
       One of the French bunkers, with a concrete observation post on top of it, sunk away in the sand.
       Still looking towards the Belgian border but from another angle.
     bijschrift_fr: |-
-      Un des bunkers français, avec une observation en béton sur le toit, coulé dans le sable.
-      Toujours en regardant vers la frontière belge mais d'un autre angle.
+      Un des bunkers français, avec un poste d’observation en béton sur le toit, enfoncé dans le sable.
+      Toujours orienté vers la frontière belge, mais sous un autre angle.
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-von-manstein-02.jpg
     bijschrift: Resten van de antitankmuur op het strand
     bijschrift_en: Remains of the AT wall on the beach
-    bijschrift_fr: Vestiges d’un mur anti-char
+    bijschrift_fr: Vestiges d’un mur antichar
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-von-manstein-03.jpg
     bijschrift: Voor- en achterkant van een observatiebunker, verbonden met de antitankmuur
-    bijschrift_en: Front and back side view on an observation bunker, connected with the AT wall
-    bijschrift_fr: La face avant et arrière d’un bunker d’observation, raccordé au mur anti-char
+    bijschrift_en: Front and back side view of an observation bunker, connected with
+      the AT wall
+    bijschrift_fr: Les faces avant et arrière d’un bunker d’observation, raccordé au
+      mur antichar
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-von-manstein-04.jpg
     bijschrift: Voor- en achterkant van een observatiebunker, verbonden met de antitankmuur
-    bijschrift_en: Front and back side view on an observation bunker, connected with the AT wall
-    bijschrift_fr: La face avant et arrière d’un bunker d’observation, raccordé au mur anti-char
+    bijschrift_en: Front and back side view of an observation bunker, connected with
+      the AT wall
+    bijschrift_fr: Les faces avant et arrière d’un bunker d’observation, raccordé au
+      mur antichar
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-von-manstein-05.jpg
@@ -74,7 +78,7 @@ fotos:
       Hij heeft twee afzonderlijke ruimtes met schiet- of observatiespleten naar het binnenland
     bijschrift_en: |-
       French bunker, it has its entrance on the seaside
-      It has two separate rooms with gun slits or observation slits towards inland
+      It has two separate rooms with gun slits or observation slits facing inland
     bijschrift_fr: |-
       Bunker français, il a son entrée du côté de la mer
       Il a deux pièces séparées avec des fentes de tir ou d’observation vers l’intérieur du pays

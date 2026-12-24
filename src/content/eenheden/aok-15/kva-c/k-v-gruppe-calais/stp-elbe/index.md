@@ -126,13 +126,13 @@ fotos:
   - foto: /uploads/kva-c/stp-elbe-23.jpg
     bijschrift: De telefooncentrale
     bijschrift_en: The telephone exchange room
-    bijschrift_fr: La pièce de central téléphonique
+    bijschrift_fr: La pièce du central téléphonique
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-elbe-24.jpg
     bijschrift: De telefooncentrale
     bijschrift_en: The telephone exchange room
-    bijschrift_fr: La pièce de central téléphonique
+    bijschrift_fr: La pièce du central téléphonique
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-elbe-25.jpg

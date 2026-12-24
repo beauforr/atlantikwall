@@ -21,19 +21,19 @@ fotos:
   - foto: /uploads/kva-b/stp-molenfuss-ost-dunkirchen-01.jpg
     bijschrift: De R 631 gezien vanaf Stp. Graf
     bijschrift_en: The R 631 seen from Stp. Graf
-    bijschrift_fr: Le R 631 vu de Stp. Graf
+    bijschrift_fr: Le R 631 vu du Stp. Graf
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-molenfuss-ost-dunkirchen-02.jpg
     bijschrift: Vooraanzicht van dezelfde bunker
-    bijschrift_en: Frontal view on the same bunker
+    bijschrift_en: Frontal view of the same bunker
     bijschrift_fr: Vue frontale du même bunker
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-molenfuss-ost-dunkirchen-03.jpg
     bijschrift: Achterkant
-    bijschrift_en: Backside
-    bijschrift_fr: L’ arrière
+    bijschrift_en: Back side
+    bijschrift_fr: L’arrière
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-molenfuss-ost-dunkirchen-04.jpg

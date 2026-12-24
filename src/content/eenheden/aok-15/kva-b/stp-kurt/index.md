@@ -27,7 +27,7 @@ fotos:
   - foto: /uploads/kva-b/stp-kurt-01.jpg
     bijschrift: Een soort betonnen sokkel in de duinen
     bijschrift_en: Some kind of concrete base in the dunes
-    bijschrift_fr: Base en bétone dans les dunes
+    bijschrift_fr: Base en béton dans les dunes
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-kurt-02.jpg
@@ -47,7 +47,7 @@ fotos:
   - foto: /uploads/kva-b/stp-kurt-05.jpg
     bijschrift: Volgens de eigenaar een toiletbunker
     bijschrift_en: According to the owner, a toilet bunker
-    bijschrift_fr: Selon le propriétaire, un bunker santaire
+    bijschrift_fr: Selon le propriétaire, un bunker sanitaire
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-kurt-06.jpg

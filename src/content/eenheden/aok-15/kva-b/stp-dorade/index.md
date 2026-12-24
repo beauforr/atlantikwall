@@ -40,8 +40,8 @@ fotos:
       First of two R 671 built
       Both bunkers were camouflaged as houses
     bijschrift_fr: |-
-      Premier de deux R 671 construit
-      Les deux bunkers ont été camouflés comme maisons
+      Premier des deux R 671 construits
+      Les deux bunkers ont été camouflés en maisons
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dorade-03.jpg
@@ -59,37 +59,37 @@ fotos:
 
       Links van de ingang: St.
     bijschrift_en: >-
-      The first bunker seemed to be camouflaged as a barn, the panzertür is
+      The first bunker seemed to be camouflaged as a barn, the Panzertür is
       integrated into a painted gate.
 
       On the left and the right, one can see remains of painted window shutters
 
       On the left of the entrance: St.
     bijschrift_fr: >-
-      Le premier bunker a été camouflé comme une grange, le panzertür est
+      Le premier bunker a été camouflé comme une grange, le Panzertür est
       intégré dans une porte peinte.
 
-      À gauche et à droite, on peut voir les reste de volets de fenêtre peints
+      À gauche et à droite, on peut voir les restes de volets peints
 
-      À gauche de l'entrée: St.
+      À gauche de l'entrée : St.
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dorade-05.jpg
     bijschrift: Detail van de deur van type 728 P 3 van de eerste bunker
-    bijschrift_en: Detail on the 728 P 3 type door of the first bunker
-    bijschrift_fr: Le détail sur porte de type 728 P 3 du premier bunker
+    bijschrift_en: Detail of the 728 P 3 type door of the first bunker
+    bijschrift_fr: Détail de la porte de type 728 P 3 du premier bunker
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dorade-06.jpg
     bijschrift: Detail van de deur van type 728 P 3 van de eerste bunker
-    bijschrift_en: Detail on the 728 P 3 type door of the first bunker
-    bijschrift_fr: Le détail sur porte de type 728 P 3 du premier bunker
+    bijschrift_en: Detail of the 728 P 3 type door of the first bunker
+    bijschrift_fr: Détail de la porte de type 728 P 3 du premier bunker
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dorade-07.jpg
     bijschrift: Een soort Wellblech-schuilplaats achter de bunkers
     bijschrift_en: Some kind of Wellblech shelter behind the bunkers
-    bijschrift_fr: Un abris en Wellblech derrière les bunkers
+    bijschrift_fr: Un abri en Wellblech derrière les bunkers
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dorade-08.jpg
@@ -112,8 +112,8 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-dorade-11.jpg
     bijschrift: "De tweede R 671: deze keer geen schuur maar een boerderij"
-    bijschrift_en: The second R 671 not a barn this time but a farmhouse
-    bijschrift_fr: Deuxième R 671 pas une grange cette fois mais une ferme
+    bijschrift_en: The second R 671, not a barn this time but a farmhouse
+    bijschrift_fr: Deuxième R 671, pas une grange cette fois, mais une ferme
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dorade-12.jpg
@@ -128,22 +128,22 @@ fotos:
 
       A horseshoe in the concrete.
     bijschrift_fr: >-
-      L'entrée originale d'un deuxième abri souterrain, a quelqu'un
-      superstitieux vécu içi?
+      L'entrée originale d'un deuxième abri souterrain, quelqu'un de
+      superstitieux a-t-il vécu ici ?
 
       Un fer à cheval dans le béton.
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dorade-13.jpg
     bijschrift: Nog een constructie in Wellblech
-    bijschrift_en: Another Wellblech like construction
-    bijschrift_fr: Un autre construction en Wellblech
+    bijschrift_en: Another Wellblech-like construction
+    bijschrift_fr: Une autre construction en Wellblech
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dorade-14.jpg
     bijschrift: Nog een constructie in Wellblech
-    bijschrift_en: Another Wellblech like construction
-    bijschrift_fr: Un autre construction en Wellblech
+    bijschrift_en: Another Wellblech-like construction
+    bijschrift_fr: Une autre construction en Wellblech
     concept:
       - bijschrift
 concept: []

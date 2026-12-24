@@ -29,13 +29,13 @@ bezetting:
 fotos:
   - foto: /uploads/kva-b/stp-gravelines-01.jpg
     bijschrift: Een bijna helemaal begraven R 119
-    bijschrift_en: A R 119 almost totally buried
+    bijschrift_en: An R 119 almost totally buried
     bijschrift_fr: Un R 119 couvert
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-02.jpg
     bijschrift: Een bijna helemaal begraven R 119
-    bijschrift_en: A R 119 almost totally buried
+    bijschrift_en: An R 119 almost totally buried
     bijschrift_fr: Un R 119 couvert
     concept:
       - bijschrift
@@ -44,11 +44,11 @@ fotos:
       Langs een van de invalswegen naar Gravelines liggen twee tobruks tegenover
       elkaar, naast het kanaal
     bijschrift_en: >-
-      Along one of the entrance roads to the city of Gravelines, two Tobrouks,
-      opposite to each other next to the canal
+      Along one of the entrance roads to the city of Gravelines, two Tobruks,
+      opposite each other, next to the canal
     bijschrift_fr: >-
-      Sur une route d'entrée à la ville de Gravelines, deux Tobrouks, en face de
-      l'un l'autre à côté du canal
+      Sur une route d'entrée de la ville de Gravelines, deux Tobrouks, l'un en
+      face de l'autre, à côté du canal
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-04.jpg
@@ -56,11 +56,11 @@ fotos:
       Langs een van de invalswegen naar Gravelines liggen twee tobruks tegenover
       elkaar, naast het kanaal
     bijschrift_en: >-
-      Along one of the entrance roads to the city of Gravelines, two Tobrouks,
-      opposite to each other next to the canal
+      Along one of the entrance roads to the city of Gravelines, two Tobruks,
+      opposite each other, next to the canal
     bijschrift_fr: >-
-      Sur une route d'entrée à la ville de Gravelines, deux Tobrouks, en face de
-      l'un l'autre à côté du canal
+      Sur une route d'entrée de la ville de Gravelines, deux Tobrouks, l'un en
+      face de l'autre, à côté du canal
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-05.jpg

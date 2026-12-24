@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import sharp from 'sharp';
 import { controleerInhoud } from '../src/lib/controle.mjs';
-import { schrijfWN } from '../src/lib/schema.mjs';
+import { eenheidSchema, schrijfWN } from '../src/lib/schema.mjs';
 
 let wortel;
 before(() => (wortel = mkdtempSync(join(tmpdir(), 'controle-'))));
@@ -288,6 +288,35 @@ for (const [naam, [bestanden, melding]] of Object.entries(twijfels)) {
     assert.match((await waarschuwingen(alles)).join('\n'), melding);
   });
 }
+test('waarschuwt bij een locatie ver van alle andere in dezelfde KVA, vanaf vier posities', async () => {
+  const drie = {
+    ...kva(''),
+    ...stp('locatie: 51.0834, 2.5267', '', 'adolf'),
+    ...stp('locatie: 51.0707, 2.5246', '', 'annemone'),
+    ...stp('locatie: 50.8341, 3.2222', '', 'bernhard'),
+  };
+  assert.doesNotMatch((await waarschuwingen(drie)).join('\n'), /ligt op de kaart/);
+  const vier = { ...drie, ...stp('locatie: 51.0555, 2.4474', '', 'dahlie') };
+  assert.deepEqual(await fouten(vier), []);
+  const ver = (await waarschuwingen(vier)).filter((w) => w.includes('ligt op de kaart'));
+  assert.equal(ver.length, 1, ver.join('\n'));
+  assert.match(ver[0], /^Stp\. bernhard: ligt op de kaart 5\d km van de dichtste andere positie in KVA B/);
+});
+test('een verborgen locatie telt niet mee: ze staat niet op de kaart', async () => {
+  const w = await waarschuwingen({
+    ...kva(''),
+    ...stp('locatie: 51.0834, 2.5267', '', 'adolf'),
+    ...stp('locatie: 51.0707, 2.5246', '', 'annemone'),
+    ...stp('locatie: 51.0555, 2.4474', '', 'dahlie'),
+    ...stp('locatie: 50.8341, 3.2222\nverberg: [locatie]', '', 'bernhard'),
+  });
+  assert.doesNotMatch(w.join('\n'), /ligt op de kaart/);
+});
+test('een link met een los procentteken houdt de site niet tegen', async () => {
+  const bestanden = { ...kva(''), ...stp('', 'Zie [dit](/stp-100%/).') };
+  assert.deepEqual(await fouten(bestanden), []);
+  assert.match((await waarschuwingen(bestanden)).join('\n'), /de link naar "\/stp-100%\/" .* niet bestaat/);
+});
 test('geen dode links: een andere taal, een anker, een bunkertype, een troep', async () => {
   const w = await waarschuwingen({
     ...kva(''),
@@ -312,6 +341,12 @@ test('"Wn." en "Wn" worden overal "WN"; andere woorden blijven zoals ze zijn', a
   assert.equal(schrijfWN('ZWn Berlin'), 'ZWn Berlin');
 });
 
+test('een gemeente verliest dubbele spaties en een komma achteraan; leeg blijft leeg', () => {
+  const gemeente = (v) => eenheidSchema.parse({ titel: 'WN 1', type: 'WN', gemeente: v }).gemeente;
+  assert.equal(gemeente('Saint-Folquin, '), 'Saint-Folquin');
+  assert.equal(gemeente('De  Panne'), 'De Panne');
+  assert.equal(gemeente(' '), undefined);
+});
 test('na een fout veld wordt de rest van het bestand toch nagekeken', async () => {
   const f = await fouten(wn('titel: WN 1\ntype: WN\nlocatie: "51"\nfotos:\n  - foto: /uploads/weg.jpg\n    bijschrift: x'));
   assert.equal(f.length, 2);

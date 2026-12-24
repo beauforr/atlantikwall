@@ -40,13 +40,13 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-hanna-05.jpg
     bijschrift: Detail van de Scharte
-    bijschrift_en: Detail on the Scharte
+    bijschrift_en: Detail of the Scharte
     bijschrift_fr: Le Scharte en détail
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-hanna-06.jpg
     bijschrift: Detail van de Scharte
-    bijschrift_en: Detail on the Scharte
+    bijschrift_en: Detail of the Scharte
     bijschrift_fr: Le Scharte en détail
     concept:
       - bijschrift
@@ -65,13 +65,13 @@ fotos:
   - foto: /uploads/kva-b/stp-hanna-09.jpg
     bijschrift: Overal in de duinen liggen betonresten
     bijschrift_en: Everywhere in the dunes, concrete remains
-    bijschrift_fr: Par-tout dans les dunes, des restes de concrète
+    bijschrift_fr: Partout dans les dunes, des restes de béton
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-hanna-10.jpg
     bijschrift: Lichte constructies, gebouwd in Formsteine
     bijschrift_en: Light constructions built in Formsteine
-    bijschrift_fr: Construction légère construit en Formsteine
+    bijschrift_fr: Constructions légères construites en Formsteine
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-hanna-11.jpg

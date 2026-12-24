@@ -28,20 +28,20 @@ bewapening:
 fotos:
   - foto: /uploads/kva-b/stp-moritz-01.jpg
     bijschrift: Betonnen MG-post, ingebouwd in de antitankmuur
-    bijschrift_en: Concrete MG post built in AT wall
-    bijschrift_fr: Poste de MG construit dans le mur anti-char
+    bijschrift_en: Concrete MG post built into the AT wall
+    bijschrift_fr: Poste de MG construit dans le mur antichar
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-moritz-02.jpg
     bijschrift: De antitankmuur (richting oost)
     bijschrift_en: The AT wall (eastern direction)
-    bijschrift_fr: Le mur anti-char (direction Est)
+    bijschrift_fr: Le mur antichar (direction est)
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-moritz-03.jpg
     bijschrift: De antitankmuur (richting oost)
     bijschrift_en: The AT wall (eastern direction)
-    bijschrift_fr: Le mur anti-char (direction Est)
+    bijschrift_fr: Le mur antichar (direction est)
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-moritz-04.jpg
@@ -53,55 +53,55 @@ fotos:
   - foto: /uploads/kva-b/stp-moritz-06.jpg
     bijschrift: Eén rail te veel om weg te halen
     bijschrift_en: One rail too many to remove
-    bijschrift_fr: Un rail trop, pour déménager
+    bijschrift_fr: Un rail de trop à enlever
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-moritz-07.jpg
     bijschrift: Bunker ingebouwd in de antitankmuur
-    bijschrift_en: Bunker built into anti-tank wall
-    bijschrift_fr: Bunker introduit dans le mur antichar.
+    bijschrift_en: Bunker built into the anti-tank wall
+    bijschrift_fr: Bunker intégré dans le mur antichar.
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-moritz-08.jpg
     bijschrift: Bunker ingebouwd in de antitankmuur
-    bijschrift_en: Bunker built into anti-tank wall
-    bijschrift_fr: Bunker introduit dans le mur antichar.
+    bijschrift_en: Bunker built into the anti-tank wall
+    bijschrift_fr: Bunker intégré dans le mur antichar.
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-moritz-09.jpg
     bijschrift: Achterkant van de bunker, de gevechtsruimte
-    bijschrift_en: Backside of the bunker, the combat room
-    bijschrift_fr: Le derrière du bunker, la pièce de combat
+    bijschrift_en: Back side of the bunker, the combat room
+    bijschrift_fr: L’arrière du bunker, la pièce de combat
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-moritz-10.jpg
     bijschrift: Achterkant van de bunker, de gevechtsruimte
-    bijschrift_en: Backside of the bunker, the combat room
-    bijschrift_fr: Le derrière du bunker, la pièce de combat
+    bijschrift_en: Back side of the bunker, the combat room
+    bijschrift_fr: L’arrière du bunker, la pièce de combat
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-moritz-11.jpg
     bijschrift: Achterkant van de bunker, de gevechtsruimte
-    bijschrift_en: Backside of the bunker, the combat room
-    bijschrift_fr: Le derrière du bunker, la pièce de combat
+    bijschrift_en: Back side of the bunker, the combat room
+    bijschrift_fr: L’arrière du bunker, la pièce de combat
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-moritz-12.jpg
     bijschrift: Antitankmuur in oostelijke richting
-    bijschrift_en: AT wall in eastern direction
-    bijschrift_fr: Mur anti-char en direction est
+    bijschrift_en: AT wall in an eastern direction
+    bijschrift_fr: Mur antichar en direction est
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-moritz-13.jpg
     bijschrift: Antitankmuur in oostelijke richting
-    bijschrift_en: AT wall in eastern direction
-    bijschrift_fr: Mur anti-char en direction est
+    bijschrift_en: AT wall in an eastern direction
+    bijschrift_fr: Mur antichar en direction est
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-moritz-14.jpg
     bijschrift: Foto’s van een R 612 met een open opstelling op het dak?
-    bijschrift_en: Pictures of a R 612 with an open emplacement on the roof?
-    bijschrift_fr: Photo’s d'un R 612 avec un emplacement ouvert sur le toit?
+    bijschrift_en: Pictures of an R 612 with an open emplacement on the roof?
+    bijschrift_fr: Photos d'un R 612 avec un emplacement ouvert sur le toit ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-moritz-15.jpg

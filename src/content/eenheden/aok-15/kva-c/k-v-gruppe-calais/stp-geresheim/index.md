@@ -19,13 +19,13 @@ fotos:
   - foto: /uploads/kva-c/stp-geresheim-02.jpg
     bijschrift: Met een beschermmuur ervoor
     bijschrift_en: Protective wall in front of it
-    bijschrift_fr: Équipé d’une entrée protégé d’un mur percé de crénaux
+    bijschrift_fr: Équipé d’une entrée protégée par un mur percé de créneaux
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-geresheim-03.jpg
     bijschrift: Met een beschermmuur ervoor
     bijschrift_en: Protective wall in front of it
-    bijschrift_fr: Équipé d’une entrée protégé d’un mur percé de crénaux
+    bijschrift_fr: Équipé d’une entrée protégée par un mur percé de créneaux
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-geresheim-04.jpg

@@ -1,6 +1,7 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { bunkerSlug } from './bunkers.mjs';
 import { meters } from './locatie.mjs';
+import { eenSchrijfwijze } from './plaatsen.mjs';
 import { POSITIE_TYPES, zichtbaar } from './schema.mjs';
 import { bundelTroepen, paginaNamen, troepSleutel } from './troepen.mjs';
 import { link } from './url';
@@ -27,8 +28,11 @@ const opVolgorde = (a: Eenheid, b: Eenheid) =>
 
 async function bouw() {
   const alle = new Map<string, Eenheid>();
-  for (const { id, data, body } of await getCollection('eenheden')) {
+  const bestanden = await getCollection('eenheden');
+  const schrijfGemeente = eenSchrijfwijze(bestanden.map(({ data }) => data.gemeente));
+  for (const { id, data, body } of bestanden) {
     const velden = zichtbaar(data, body ?? '') as Omit<Eenheid, 'pad' | 'kinderen'>;
+    velden.gemeente = schrijfGemeente(velden.gemeente);
     const plek = [...new Set([velden.gemeente, velden.gebied])].filter(Boolean).join(' · ') || undefined;
     alle.set(id, { ...velden, plek, pad: id, kinderen: [] });
   }
@@ -177,12 +181,12 @@ export function posities(eenheden: Eenheid[]): (Eenheid & { locatie: { lat: numb
 const KAART_VANAF = 10;
 /**
  * Is een kaart van deze eenheden de moeite? Niet als maar enkele van de vele posities een locatie
- * hebben: een bijna lege kaart lijkt te zeggen dat er verder niets is.
+ * hebben: een bijna lege kaart lijkt te zeggen dat er verder niets is. Zonder posities is er geen kaart.
  */
 export function kaartZinvol(eenheden: Eenheid[]) {
   const alle = metOnderliggende(eenheden).filter((e) => POSITIE_TYPES.includes(e.type)).length;
   const metPlek = posities(eenheden).length;
-  return metPlek >= KAART_VANAF || metPlek * 2 >= alle;
+  return metPlek >= KAART_VANAF || (metPlek > 0 && metPlek * 2 >= alle);
 }
 
 /**

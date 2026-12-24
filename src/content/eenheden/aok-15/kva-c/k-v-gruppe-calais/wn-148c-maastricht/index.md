@@ -49,31 +49,45 @@ fotos:
     bijschrift_fr: Escaliers vers nulle part…
   - foto: /uploads/kva-c/wn-148c-maastricht-13.jpg
     bijschrift: Vermoedelijke munitieopslag, gebouwd met Siegfried-Schutzblechrahmen
-    bijschrift_en: Probably ammunition storages built with Siegfried corrugated sheet metal frames (Schutzblechrahmen)
-    bijschrift_fr: Probablement dépôt de munitions construit avec des cadres en tôle ondulée Siegfried (Schutzblechrahmen)
+    bijschrift_en: Probably ammunition stores, built with Siegfried corrugated sheet
+      metal frames (Schutzblechrahmen)
+    bijschrift_fr: Probablement un dépôt de munitions, construit avec des cadres en
+      tôle ondulée Siegfried (Schutzblechrahmen)
   - foto: /uploads/kva-c/wn-148c-maastricht-14.jpg
     bijschrift: Vermoedelijke munitieopslag, gebouwd met Siegfried-Schutzblechrahmen
-    bijschrift_en: Probably ammunition storages built with Siegfried corrugated sheet metal frames (Schutzblechrahmen)
-    bijschrift_fr: Probablement dépôt de munitions construit avec des cadres en tôle ondulée Siegfried (Schutzblechrahmen)
+    bijschrift_en: Probably ammunition stores, built with Siegfried corrugated sheet
+      metal frames (Schutzblechrahmen)
+    bijschrift_fr: Probablement un dépôt de munitions, construit avec des cadres en
+      tôle ondulée Siegfried (Schutzblechrahmen)
   - foto: /uploads/kva-c/wn-148c-maastricht-15.jpg
     bijschrift: Vermoedelijke munitieopslag, gebouwd met Siegfried-Schutzblechrahmen
-    bijschrift_en: Probably ammunition storages built with Siegfried corrugated sheet metal frames (Schutzblechrahmen)
-    bijschrift_fr: Probablement dépôt de munitions construit avec des cadres en tôle ondulée Siegfried (Schutzblechrahmen)
+    bijschrift_en: Probably ammunition stores, built with Siegfried corrugated sheet
+      metal frames (Schutzblechrahmen)
+    bijschrift_fr: Probablement un dépôt de munitions, construit avec des cadres en
+      tôle ondulée Siegfried (Schutzblechrahmen)
   - foto: /uploads/kva-c/wn-148c-maastricht-16.jpg
     bijschrift: Vermoedelijke munitieopslag, gebouwd met Siegfried-Schutzblechrahmen
-    bijschrift_en: Probably ammunition storages built with Siegfried corrugated sheet metal frames (Schutzblechrahmen)
-    bijschrift_fr: Probablement dépôt de munitions construit avec des cadres en tôle ondulée Siegfried (Schutzblechrahmen)
+    bijschrift_en: Probably ammunition stores, built with Siegfried corrugated sheet
+      metal frames (Schutzblechrahmen)
+    bijschrift_fr: Probablement un dépôt de munitions, construit avec des cadres en
+      tôle ondulée Siegfried (Schutzblechrahmen)
   - foto: /uploads/kva-c/wn-148c-maastricht-17.jpg
     bijschrift: Vermoedelijke munitieopslag, gebouwd met Siegfried-Schutzblechrahmen
-    bijschrift_en: Probably ammunition storages built with Siegfried corrugated sheet metal frames (Schutzblechrahmen)
-    bijschrift_fr: Probablement dépôt de munitions construit avec des cadres en tôle ondulée Siegfried (Schutzblechrahmen)
+    bijschrift_en: Probably ammunition stores, built with Siegfried corrugated sheet
+      metal frames (Schutzblechrahmen)
+    bijschrift_fr: Probablement un dépôt de munitions, construit avec des cadres en
+      tôle ondulée Siegfried (Schutzblechrahmen)
   - foto: /uploads/kva-c/wn-148c-maastricht-18.jpg
     bijschrift: Vermoedelijke munitieopslag, gebouwd met Siegfried-Schutzblechrahmen
-    bijschrift_en: Probably ammunition storages built with Siegfried corrugated sheet metal frames (Schutzblechrahmen)
-    bijschrift_fr: Probablement dépôt de munitions construit avec des cadres en tôle ondulée Siegfried (Schutzblechrahmen)
+    bijschrift_en: Probably ammunition stores, built with Siegfried corrugated sheet
+      metal frames (Schutzblechrahmen)
+    bijschrift_fr: Probablement un dépôt de munitions, construit avec des cadres en
+      tôle ondulée Siegfried (Schutzblechrahmen)
   - foto: /uploads/kva-c/wn-148c-maastricht-19.jpg
     bijschrift: Vermoedelijke munitieopslag, gebouwd met Siegfried-Schutzblechrahmen
-    bijschrift_en: Probably ammunition storages built with Siegfried corrugated sheet metal frames (Schutzblechrahmen)
-    bijschrift_fr: Probablement dépôt de munitions construit avec des cadres en tôle ondulée Siegfried (Schutzblechrahmen)
+    bijschrift_en: Probably ammunition stores, built with Siegfried corrugated sheet
+      metal frames (Schutzblechrahmen)
+    bijschrift_fr: Probablement un dépôt de munitions, construit avec des cadres en
+      tôle ondulée Siegfried (Schutzblechrahmen)
   - foto: /uploads/kva-c/wn-148c-maastricht-20.jpg
 ---

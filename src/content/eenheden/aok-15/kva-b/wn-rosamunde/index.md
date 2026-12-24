@@ -22,13 +22,13 @@ fotos:
   - foto: /uploads/kva-b/wn-rosamunde-03.jpg
     bijschrift: De achterkant van een van de twee R 680 langs de Digue Taaf
     bijschrift_en: The back of one of two R 680 constructed along the Digue Taaf
-    bijschrift_fr: L’arrière d'un de deux R 680 construit le long du Digue Taaf
+    bijschrift_fr: L’arrière d'un des deux R 680 construits le long de la Digue Taaf
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-rosamunde-04.jpg
     bijschrift: De achterkant van een van de twee R 680 langs de Digue Taaf
     bijschrift_en: The back of one of two R 680 constructed along the Digue Taaf
-    bijschrift_fr: L’arrière d'un de deux R 680 construit le long du Digue Taaf
+    bijschrift_fr: L’arrière d'un des deux R 680 construits le long de la Digue Taaf
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-rosamunde-05.jpg
@@ -40,7 +40,8 @@ fotos:
   - foto: /uploads/kva-b/wn-rosamunde-06.jpg
     bijschrift: De tweede R 680, met een mooie betonnen camouflage, nu in gebruik als observatiepost
     bijschrift_en: The second R 680, with a beautiful concrete camouflage, now in use as an observation post
-    bijschrift_fr: Deuxième R 680, avec un beau camouflage de béton, maintenant utilise comme poste d'observation
+    bijschrift_fr: Deuxième R 680, avec un beau camouflage de béton, maintenant
+      utilisé comme poste d'observation
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-rosamunde-07.jpg

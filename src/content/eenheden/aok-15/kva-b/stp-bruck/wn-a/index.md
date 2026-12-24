@@ -15,7 +15,7 @@ fotos:
     bijschrift: Vf 2a
   - foto: /uploads/kva-b/stp-bruck-wn-a-05.jpg
     bijschrift: Geschutstelling (KwK)
-    bijschrift_en: Gun Emplacement ( KwK)
+    bijschrift_en: Gun emplacement (KwK)
     bijschrift_fr: Encuvement pour canon (KwK)
     concept:
       - bijschrift

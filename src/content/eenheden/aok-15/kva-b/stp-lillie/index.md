@@ -44,19 +44,19 @@ fotos:
   - foto: /uploads/kva-b/stp-lillie-01.jpg
     bijschrift: De twee ingangen van de R 117
     bijschrift_en: The two entrances to the R 117
-    bijschrift_fr: Les deux entrées au R 117
+    bijschrift_fr: Les deux entrées du R 117
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-02.jpg
     bijschrift: De twee ingangen van de R 117
     bijschrift_en: The two entrances to the R 117
-    bijschrift_fr: Les deux entrées au R 117
+    bijschrift_fr: Les deux entrées du R 117
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-03.jpg
     bijschrift: De twee ingangen van de R 117
     bijschrift_en: The two entrances to the R 117
-    bijschrift_fr: Les deux entrées au R 117
+    bijschrift_fr: Les deux entrées du R 117
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-04.jpg
@@ -89,30 +89,32 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-10.jpg
     bijschrift: Doorgang met resten van ventilatiebuizen naar een klein manschappenverblijf
-    bijschrift_en: Doorway with remains of ventilation pipes leading towards a small crew quarter
-    bijschrift_fr: Porche avec reste des tuyaux de ventilation menant vers un petit local troupe
+    bijschrift_en: Doorway with remains of ventilation pipes leading towards small
+      crew quarters
+    bijschrift_fr: Passage avec des restes de tuyaux de ventilation menant vers un
+      petit local troupe
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-11.jpg
     bijschrift: Toegangsdeur van de Fernsprechraum, type 19 P 07
     bijschrift_en: Entrance door to the Fernsprechraum, type 19 P 07
-    bijschrift_fr: Entrée du central téléfonique, porte de type 19 P 07
+    bijschrift_fr: Entrée du central téléphonique, porte de type 19 P 07
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-12.jpg
     bijschrift: Toegangsdeur van de Fernsprechraum, type 19 P 07
     bijschrift_en: Entrance door to the Fernsprechraum, type 19 P 07
-    bijschrift_fr: Entrée du central téléfonique, porte de type 19 P 07
+    bijschrift_fr: Entrée du central téléphonique, porte de type 19 P 07
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-13.jpg
     bijschrift: Binnen in de Fernsprechraum
     bijschrift_en: Inside the Fernsprechraum
-    bijschrift_fr: L’ interieur du Fernsprechraum
+    bijschrift_fr: L’intérieur du Fernsprechraum
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-14.jpg
-    bijschrift: Gewehrschartenverschlu β type 48 P 08
+    bijschrift: Gewehrschartenverschluß type 48 P 08
   - foto: /uploads/kva-b/stp-lillie-15.jpg
     bijschrift: 491 P 02 Gittertür (0,8m x 1,9m)
   - foto: /uploads/kva-b/stp-lillie-16.jpg
@@ -128,13 +130,13 @@ fotos:
   - foto: /uploads/kva-b/stp-lillie-19.jpg
     bijschrift: De observatieruimte met de periscoop
     bijschrift_en: The observation room with the periscope
-    bijschrift_fr: La pièce d'observation avec l'ouverture de périscope
+    bijschrift_fr: La pièce d'observation avec l'ouverture du périscope
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-20.jpg
     bijschrift: De observatieruimte met de periscoop
     bijschrift_en: The observation room with the periscope
-    bijschrift_fr: La pièce d'observation avec l'ouverture de périscope
+    bijschrift_fr: La pièce d'observation avec l'ouverture du périscope
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-21.jpg
@@ -153,14 +155,14 @@ fotos:
     bijschrift: 026 P 08 Gasschutzschiebetür (0,8m x 1,7m)
   - foto: /uploads/kva-b/stp-lillie-24.jpg
     bijschrift: Detail van de deur van type 19 P 07 naar de Funkraum
-    bijschrift_en: Detail on the 19 P 07 door leading to the Funkraum
-    bijschrift_fr: Détail sur le 19 P 07 porte du Funkraum
+    bijschrift_en: Detail of the 19 P 07 door leading to the Funkraum
+    bijschrift_fr: Détail de la porte 19 P 07 du Funkraum
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-25.jpg
     bijschrift: Detail van de deur van type 19 P 07 naar de Funkraum
-    bijschrift_en: Detail on the 19 P 07 door leading to the Funkraum
-    bijschrift_fr: Détail sur le 19 P 07 porte du Funkraum
+    bijschrift_en: Detail of the 19 P 07 door leading to the Funkraum
+    bijschrift_fr: Détail de la porte 19 P 07 du Funkraum
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-26.jpg
@@ -176,20 +178,20 @@ fotos:
     bijschrift: O
   - foto: /uploads/kva-b/stp-lillie-30.png
     bijschrift: De kleuren van de cirkels op de kaart verwijzen naar de foto’s hierboven
-    bijschrift_en: The colours of the circles on the map are referring to the pictures above
-    bijschrift_fr: Les couleurs des cercles sur la carte font allusion aux photo’s ci-dessus
+    bijschrift_en: The colours of the circles on the map refer to the pictures above
+    bijschrift_fr: Les couleurs des cercles sur la carte renvoient aux photos ci-dessus
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-31.png
     bijschrift: De kleuren van de cirkels op de kaart verwijzen naar de foto’s hierboven
-    bijschrift_en: The colours of the circles on the map are referring to the pictures above
-    bijschrift_fr: Les couleurs des cercles sur la carte font allusion aux photo’s ci-dessus
+    bijschrift_en: The colours of the circles on the map refer to the pictures above
+    bijschrift_fr: Les couleurs des cercles sur la carte renvoient aux photos ci-dessus
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-32.jpg
     bijschrift: De kleuren van de cirkels op de kaart verwijzen naar de foto’s hierboven
-    bijschrift_en: The colours of the circles on the map are referring to the pictures above
-    bijschrift_fr: Les couleurs des cercles sur la carte font allusion aux photo’s ci-dessus
+    bijschrift_en: The colours of the circles on the map refer to the pictures above
+    bijschrift_fr: Les couleurs des cercles sur la carte renvoient aux photos ci-dessus
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-33.jpg
@@ -204,10 +206,10 @@ fotos:
       Dit gebouw werd als keukengebouw gebruikt.
       Franse vrouwen moesten voor de soldaten koken
     bijschrift_en: |-
-      This building was taken in use as a kitchen building.
+      This building was taken into use as a kitchen building.
       French women had to cook for the soldiers
     bijschrift_fr: |-
-      Ce bâtiment a été pris en emploi comme bâtiment de cuisine.
+      Ce bâtiment a été utilisé comme bâtiment de cuisine.
       Des femmes françaises ont dû cuisiner pour les soldats
     concept:
       - bijschrift
@@ -216,47 +218,52 @@ fotos:
       Dit gebouw werd als keukengebouw gebruikt.
       Franse vrouwen moesten voor de soldaten koken
     bijschrift_en: |-
-      This building was taken in use as a kitchen building.
+      This building was taken into use as a kitchen building.
       French women had to cook for the soldiers
     bijschrift_fr: |-
-      Ce bâtiment a été pris en emploi comme bâtiment de cuisine.
+      Ce bâtiment a été utilisé comme bâtiment de cuisine.
       Des femmes françaises ont dû cuisiner pour les soldats
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-36.jpg
     bijschrift: De Duitse troepen bouwden een constructie boven een waterput om die te beschermen
-    bijschrift_en: The German troops built a construction above a waterwell to protect it
-    bijschrift_fr: Les troupes allemandes ont construit un bâtiment au-dessus d'un puit d’eau pour le protéger
+    bijschrift_en: The German troops built a construction above a water well to protect it
+    bijschrift_fr: Les troupes allemandes ont construit un bâtiment au-dessus d'un
+      puits d’eau pour le protéger
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-37.jpg
     bijschrift: De Duitse troepen bouwden een constructie boven een waterput om die te beschermen
-    bijschrift_en: The German troops built a construction above a waterwell to protect it
-    bijschrift_fr: Les troupes allemandes ont construit un bâtiment au-dessus d'un puit d’eau pour le protéger
+    bijschrift_en: The German troops built a construction above a water well to protect it
+    bijschrift_fr: Les troupes allemandes ont construit un bâtiment au-dessus d'un
+      puits d’eau pour le protéger
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-38.jpg
     bijschrift: De Duitse troepen bouwden een constructie boven een waterput om die te beschermen
-    bijschrift_en: The German troops built a construction above a waterwell to protect it
-    bijschrift_fr: Les troupes allemandes ont construit un bâtiment au-dessus d'un puit d’eau pour le protéger
+    bijschrift_en: The German troops built a construction above a water well to protect it
+    bijschrift_fr: Les troupes allemandes ont construit un bâtiment au-dessus d'un
+      puits d’eau pour le protéger
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-39.jpg
     bijschrift: De Duitse troepen bouwden een constructie boven een waterput om die te beschermen
-    bijschrift_en: The German troops built a construction above a waterwell to protect it
-    bijschrift_fr: Les troupes allemandes ont construit un bâtiment au-dessus d'un puit d’eau pour le protéger
+    bijschrift_en: The German troops built a construction above a water well to protect it
+    bijschrift_fr: Les troupes allemandes ont construit un bâtiment au-dessus d'un
+      puits d’eau pour le protéger
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-40.jpg
     bijschrift: De Duitse troepen bouwden een constructie boven een waterput om die te beschermen
-    bijschrift_en: The German troops built a construction above a waterwell to protect it
-    bijschrift_fr: Les troupes allemandes ont construit un bâtiment au-dessus d'un puit d’eau pour le protéger
+    bijschrift_en: The German troops built a construction above a water well to protect it
+    bijschrift_fr: Les troupes allemandes ont construit un bâtiment au-dessus d'un
+      puits d’eau pour le protéger
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-41.jpg
     bijschrift: Nog een gemetselde constructie, gebruikt als ???
-    bijschrift_en: Another masonry built construction used as???
-    bijschrift_fr: Un autre bâtiment en maçonnerie utilise comme ???
+    bijschrift_en: Another masonry-built construction used as ???
+    bijschrift_fr: Un autre bâtiment en maçonnerie utilisé comme ???
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-42.jpg
@@ -268,13 +275,13 @@ fotos:
     bijschrift_en: |-
       Troop quarters or the refectory?
       According to the farmer the troops stayed in wooden sheds in the meadow beside this bunker
-      In this construction they could stay never long because of the groundwater
+      In this construction they could never stay long because of the groundwater
       It was therefore only used in case of alarm
     bijschrift_fr: |-
-      Quartiers d’hommes ou le réfectoire?
-      Selon le fermier les troupes sont restées dans des baraques en bois dans le prairie à côté de ce bunker
-      Dans cette construction ils ne pouvaient rester jamais longs à cause de l’ humidité
-      Il a été donc seulement utilisé en cas de l'alarme
+      Quartiers d’hommes ou réfectoire ?
+      Selon le fermier, les troupes logeaient dans des baraques en bois dans la prairie à côté de ce bunker
+      Dans cette construction, ils ne pouvaient jamais rester longtemps à cause de l’humidité
+      Il n’a donc été utilisé qu’en cas d’alarme
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-43.jpg
@@ -286,49 +293,49 @@ fotos:
     bijschrift_en: |-
       Troop quarters or the refectory?
       According to the farmer the troops stayed in wooden sheds in the meadow beside this bunker
-      In this construction they could stay never long because of the groundwater
+      In this construction they could never stay long because of the groundwater
       It was therefore only used in case of alarm
     bijschrift_fr: |-
-      Quartiers d’hommes ou le réfectoire?
-      Selon le fermier les troupes sont restées dans des baraques en bois dans le prairie à côté de ce bunker
-      Dans cette construction ils ne pouvaient rester jamais longs à cause de l’ humidité
-      Il a été donc seulement utilisé en cas de l'alarme
+      Quartiers d’hommes ou réfectoire ?
+      Selon le fermier, les troupes logeaient dans des baraques en bois dans la prairie à côté de ce bunker
+      Dans cette construction, ils ne pouvaient jamais rester longtemps à cause de l’humidité
+      Il n’a donc été utilisé qu’en cas d’alarme
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-44.jpg
     bijschrift: Resten van muurversieringen
     bijschrift_en: Remains of wall decorations
-    bijschrift_fr: Reste des décorations de mur
+    bijschrift_fr: Restes des décorations murales
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-45.jpg
     bijschrift: Resten van muurversieringen
     bijschrift_en: Remains of wall decorations
-    bijschrift_fr: Reste des décorations de mur
+    bijschrift_fr: Restes des décorations murales
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-46.jpg
     bijschrift: Resten van muurversieringen
     bijschrift_en: Remains of wall decorations
-    bijschrift_fr: Reste des décorations de mur
+    bijschrift_fr: Restes des décorations murales
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-47.jpg
     bijschrift: Resten van muurversieringen
     bijschrift_en: Remains of wall decorations
-    bijschrift_fr: Reste des décorations de mur
+    bijschrift_fr: Restes des décorations murales
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-48.jpg
     bijschrift: Resten van muurversieringen
     bijschrift_en: Remains of wall decorations
-    bijschrift_fr: Reste des décorations de mur
+    bijschrift_fr: Restes des décorations murales
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-49.jpg
     bijschrift: Resten van muurversieringen
     bijschrift_en: Remains of wall decorations
-    bijschrift_fr: Reste des décorations de mur
+    bijschrift_fr: Restes des décorations murales
     concept:
       - bijschrift
 ---

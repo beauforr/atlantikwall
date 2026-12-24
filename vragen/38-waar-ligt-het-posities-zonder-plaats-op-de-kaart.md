@@ -3,58 +3,29 @@ titel: 38. Waar ligt het? Posities zonder plaats op de kaart
 ---
 **Uw vorige antwoord:** "ja was ik nog van plan". Deze vraag blijft staan als geheugensteun: u hoeft hier niets in te vullen.
 
-Van de 83 posities staat er maar 1 op de kaart. Zodra er 10 een plaats hebben, komt de kaart vanzelf op de startpagina.
+Van de 83 posities staan er nu 30 op de kaart, en de kaart staat ook op de startpagina. De 53 posities hieronder hebben nog geen plaats.
 
-Zo doet u het: klik in Google Maps met de rechtermuisknop op de plek, klik op de twee getallen, en plak ze in het veld **Locatie op de kaart**. Vul meteen ook **Gemeente** in: die is nog bij geen enkele positie ingevuld, en bezoekers zoeken vaak op een plaatsnaam.
+Zo doet u het: klik in Google Maps met de rechtermuisknop op de plek, klik op de twee getallen, en plak ze in het veld **Locatie op de kaart**. Vul meteen ook **Gemeente** in: die ontbreekt bij deze posities ook nog, en bezoekers zoeken vaak op een plaatsnaam.
 
 Bent u niet zeker van de plek? Laat het vak dan leeg.
 
-### [KVA B](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/) (62)
+### [KVA B](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/) (33)
 
-- [Batterie Simon](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/batterie-simon/)
-- [Stp. Adolf](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-adolf/)
-- [Stp. Annemone](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-annemone/)
-- [Stp. Arnika](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-arnika/)
-- [Stp. August](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-august/)
-- [Stp. Begonie](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-begonie/)
-- [Stp. Bernhard](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-bernhard/)
-- [Stp. Berthold](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-berthold/)
-- [Stp. Blei](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-blei/)
-- [Stp. Brassen](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-brassen/)
 - [Stp. Brück](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-bruck/)
 - [Stp. Brück, WN a](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-bruck/wn-a/)
 - [Stp. Brück, WN b](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-bruck/wn-b/)
 - [Stp. Brück, WN c](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-bruck/wn-c/)
 - [Stp. Brück, WN e](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-bruck/wn-e/)
 - [Stp. Brück, WN g](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-bruck/wn-g/)
-- [Stp. Brünhilde](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-brunhilde/)
-- [Stp. Btte. Oye-Plage](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-btte-oye-plage/)
-- [Stp. Dahlie](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-dahlie/)
-- [Stp. Delphin](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-delphin/)
-- [Stp. Dieter](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-dieter/)
-- [Stp. Dorade](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-dorade/)
-- [Stp. E 696](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-e-696/)
 - [Stp. e](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-e/)
-- [Stp. Eduard](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-eduard/)
-- [Stp. Gr. Sanatorium](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-gr-sanatorium/)
 - [Stp. Gr. Sanatorium, WN Beate](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-gr-sanatorium/wn-beate/)
-- [Stp. Graf](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-graf/)
-- [Stp. Gravelines Molenfuß Ost](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-gravelines-molenfuss-ost/)
-- [Stp. Gravelines](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-gravelines/)
-- [Stp. Hanna](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-hanna/)
-- [Stp. Hecht](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-hecht/)
 - [Stp. Horst](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-horst/)
-- [Stp. Karpfen](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-karpfen/)
 - [Stp. Klein Dahlie](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-klein-dahlie/)
 - [Stp. Kurt](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-kurt/)
 - [Stp. Lillie](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-lillie/)
 - [Stp. Marine Park](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-marine-park/)
 - [Stp. Martha](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-martha/)
 - [Stp. Molenfuß Ost Dünkirchen](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-molenfuss-ost-dunkirchen/)
-- [Stp. Molenfuß West](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-molenfuss-west/)
-- [Stp. Moritz](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-moritz/)
-- [Stp. Müncheberg](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-muncheberg/)
-- [Stp. Muräne](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-murane/)
 - [Stp. Nikolaus](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-nikolaus/)
 - [Stp. Norbert](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-norbert/)
 - [Stp. Rheinsalm](https://belgianatlantikwallbunkersite.be/aok-15/kva-b/stp-rheinsalm/)

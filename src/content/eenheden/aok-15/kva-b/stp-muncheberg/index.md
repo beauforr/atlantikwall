@@ -59,7 +59,7 @@ fotos:
     bijschrift_en: >-
       On the left the entrance towards the ammunition room, on the right the
       entrance to the crew room
-    bijschrift_fr: À gauche l'entrée vers la pièce de munitions à droite la pièce d'équipage
+    bijschrift_fr: À gauche l'entrée vers la pièce de munitions, à droite la pièce d'équipage
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-muncheberg-07.jpg
@@ -69,7 +69,7 @@ fotos:
     bijschrift_en: >-
       On the left the entrance towards the ammunition room, on the right the
       entrance to the crew room
-    bijschrift_fr: À gauche l'entrée vers la pièce de munitions à droite la pièce d'équipage
+    bijschrift_fr: À gauche l'entrée vers la pièce de munitions, à droite la pièce d'équipage
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-muncheberg-08.jpg
@@ -79,7 +79,7 @@ fotos:
     bijschrift_en: >-
       On the left the entrance towards the ammunition room, on the right the
       entrance to the crew room
-    bijschrift_fr: À gauche l'entrée vers la pièce de munitions à droite la pièce d'équipage
+    bijschrift_fr: À gauche l'entrée vers la pièce de munitions, à droite la pièce d'équipage
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-muncheberg-09.jpg
@@ -89,19 +89,19 @@ fotos:
     bijschrift_en: >-
       On the left the entrance towards the ammunition room, on the right the
       entrance to the crew room
-    bijschrift_fr: À gauche l'entrée vers la pièce de munitions à droite la pièce d'équipage
+    bijschrift_fr: À gauche l'entrée vers la pièce de munitions, à droite la pièce d'équipage
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-muncheberg-10.jpg
     bijschrift: Foto genomen door de Eingangsscharte
-    bijschrift_en: Picture taken through Eingangsscharte
-    bijschrift_fr: Photo prise par Eingangsscharte
+    bijschrift_en: Picture taken through the Eingangsscharte
+    bijschrift_fr: Photo prise à travers l’Eingangsscharte
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-muncheberg-11.jpg
     bijschrift: L 409, niet toegankelijk
     bijschrift_en: L 409 not accessible
-    bijschrift_fr: L 409 pas accessible
+    bijschrift_fr: L 409, non accessible
     concept:
       - bijschrift
 concept: []

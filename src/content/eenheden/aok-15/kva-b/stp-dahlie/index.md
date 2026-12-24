@@ -44,30 +44,27 @@ fotos:
     bijschrift: >-
       Schade aan de ingang van het Fort des Dunes, veroorzaakt door een
       STUKA-aanval
-    bijschrift_en: Damage on the entrance of Fort des Dunes, caused by a STUKA attack
+    bijschrift_en: Damage to the entrance of Fort des Dunes, caused by a STUKA attack
     bijschrift_fr: >-
-      Dommage à l'entrée de fort des les Dunes, provoqué par une attaque de
-      STUKA
+      Dommages à l'entrée du Fort des Dunes, provoqués par une attaque de STUKA
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dahlie-02.jpg
     bijschrift: >-
       Schade aan de ingang van het Fort des Dunes, veroorzaakt door een
       STUKA-aanval
-    bijschrift_en: Damage on the entrance of Fort des Dunes, caused by a STUKA attack
+    bijschrift_en: Damage to the entrance of Fort des Dunes, caused by a STUKA attack
     bijschrift_fr: >-
-      Dommage à l'entrée de fort des les Dunes, provoqué par une attaque de
-      STUKA
+      Dommages à l'entrée du Fort des Dunes, provoqués par une attaque de STUKA
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dahlie-03.jpg
     bijschrift: >-
       Schade aan de ingang van het Fort des Dunes, veroorzaakt door een
       STUKA-aanval
-    bijschrift_en: Damage on the entrance of Fort des Dunes, caused by a STUKA attack
+    bijschrift_en: Damage to the entrance of Fort des Dunes, caused by a STUKA attack
     bijschrift_fr: >-
-      Dommage à l'entrée de fort des les Dunes, provoqué par une attaque de
-      STUKA
+      Dommages à l'entrée du Fort des Dunes, provoqués par une attaque de STUKA
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dahlie-04.jpg
@@ -75,23 +72,23 @@ fotos:
       Zijaanzicht van de R 612 “Schartenstand für Lande- und
       Sturmabwehrgeschütze ohne Nebenräume”, gebouwd op het fort
     bijschrift_en: >-
-      Side view on the R 612 “Schartenstand für Lande- und Sturmabwehrgeschütze
+      Side view of the R 612 “Schartenstand für Lande- und Sturmabwehrgeschütze
       ohne Nebenräume” built on the fortress
     bijschrift_fr: >-
-      Le profil sur le R 612 “Schartenstand für Lande-und Sturmabwehrgeschütze
-      ohne Nebenräume“construit sûr la forteresse.
+      Le profil du R 612 “Schartenstand für Lande- und Sturmabwehrgeschütze ohne
+      Nebenräume” construit sur la forteresse.
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dahlie-05.jpg
     bijschrift: Detail van de betonnen camouflage van dezelfde R 612
-    bijschrift_en: Detail on the concrete camouflage of the same R 612
-    bijschrift_fr: Le détail sur le camouflage de béton sur même R 612
+    bijschrift_en: Detail of the concrete camouflage of the same R 612
+    bijschrift_fr: Détail du camouflage en béton du même R 612
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dahlie-06.jpg
     bijschrift: Achterkant van dezelfde bunker
     bijschrift_en: Back side view of the same bunker
-    bijschrift_fr: Vue de face arrière du même bunker
+    bijschrift_fr: Vue de la face arrière du même bunker
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dahlie-07.jpg

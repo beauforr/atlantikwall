@@ -45,7 +45,8 @@ fotos:
   - foto: /uploads/kva-c/wn-otter-03.jpg
     bijschrift: Observatieposten, met elkaar verbonden door overdekte betonnen loopgraven
     bijschrift_en: Observation posts connected to each other by covered concrete trenches
-    bijschrift_fr: Des postes d’observation raccordés l’un à l’autre par des tranchées couvertes en béton
+    bijschrift_fr: Des postes d’observation raccordés les uns aux autres par des
+      tranchées couvertes en béton
     concept:
       - bijschrift
   - foto: /uploads/kva-c/wn-otter-04.jpg

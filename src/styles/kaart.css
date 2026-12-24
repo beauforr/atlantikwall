@@ -163,55 +163,38 @@ html:not(.js) .kaart-vlak {
 .teken .kern {
   fill: var(--krijt);
 }
-.positie,
-.groep {
+.positie {
   display: grid;
   place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--krijt);
-  cursor: pointer;
+  /* Enkel het teken zelf vangt de muis: uitgezoomd liggen de knoppen over elkaar. Een klik net
+     ernaast vangt de kaart op (zie RAAK in kaart.ts). */
+  pointer-events: none;
 }
-.positie {
-  /* Ruim raakvlak rond een klein teken */
-  width: 2.5rem;
-  height: 2.5rem;
+.positie[hidden] {
+  display: none;
+}
+/* --schaal volgt de zoom (zie schaalBij in kaart.ts). */
+.positie .teken {
+  scale: var(--schaal, 1);
+  pointer-events: auto;
+  cursor: pointer;
 }
 .positie:hover,
 .positie:focus-visible {
   z-index: 2;
 }
 .positie:hover .teken {
-  scale: 1.2;
+  scale: calc(var(--schaal, 1) * 1.2);
 }
-.positie:focus-visible,
-.groep:focus-visible {
+.positie:focus-visible {
   outline: 3px solid var(--signaal);
   outline-offset: -2px;
   box-shadow: 0 0 0 3px var(--zwart);
-}
-.groep {
-  --maat: 2.5rem;
-  width: var(--maat);
-  height: var(--maat);
-  background: var(--zwart);
-  border: 5px solid;
-  border-color: #6f6e69 #86847e #c4c2bb #7c7a75;
-  outline: 2px solid var(--zwart);
-  font: 600 var(--t-m)/1 var(--smal);
-}
-.groep[data-grootte='midden'] {
-  --maat: 3rem;
-  font-size: var(--t-l);
-}
-.groep[data-grootte='groot'] {
-  --maat: 3.5rem;
-  font-size: var(--t-xl);
-}
-.groep:hover {
-  background: var(--krijt);
-  color: var(--zwart);
 }
 
 .kaart-vlak .maplibregl-ctrl-group {
@@ -340,15 +323,18 @@ html:not(.js) .kaart-vlak {
     transition: scale 0.15s;
   }
 }
-/* Een markering die je in de lijst aanwees (zie toonUitLijst in kaart.ts). */
+/* Een markering die je in de lijst aanwees (zie toonUitLijst in kaart.ts). Op het teken, niet op de
+   knop: MapLibre zet de knop met transform op haar plaats, en scale vergroot ook die verschuiving. */
 .kaart-vlak .positie.oplichten {
   z-index: 2;
+}
+.kaart-vlak .positie.oplichten .teken {
   animation: oplichten 0.9s ease-out 2;
 }
 @keyframes oplichten {
   30% {
     filter: drop-shadow(0 0 0.35rem var(--krijt)) drop-shadow(0 0 0.15rem var(--zwart));
-    scale: 1.45;
+    scale: calc(var(--schaal, 1) * 1.45);
   }
 }
 

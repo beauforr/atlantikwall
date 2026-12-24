@@ -1,7 +1,7 @@
 ---
 titel: Stp. August
 type: Stp.
-gemeente: Bray Dunes
+gemeente: Bray-Dunes
 gebied: Duinkerke
 locatie: 51.07589, 2.50507
 bunkers:
@@ -116,28 +116,28 @@ fotos:
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-august-07.jpg
     bijschrift: Overal in de duinen liggen resten van gemetselde verblijven enz.
-    bijschrift_en: The dunes are scattered with remains of masonry built quarters etc…
+    bijschrift_en: The dunes are scattered with remains of masonry-built quarters etc.
     bijschrift_fr: Les dunes sont parsemées de restes de constructions en maçonnerie, etc.
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-august-08.jpg
     bijschrift: Overal in de duinen liggen resten van gemetselde verblijven enz.
-    bijschrift_en: The dunes are scattered with remains of masonry built quarters etc…
+    bijschrift_en: The dunes are scattered with remains of masonry-built quarters etc.
     bijschrift_fr: Les dunes sont parsemées de restes de constructions en maçonnerie, etc.
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-august-09.jpg
     bijschrift: Overal in de duinen liggen resten van gemetselde verblijven enz.
-    bijschrift_en: The dunes are scattered with remains of masonry built quarters etc…
+    bijschrift_en: The dunes are scattered with remains of masonry-built quarters etc.
     bijschrift_fr: Les dunes sont parsemées de restes de constructions en maçonnerie, etc.
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-august-10.jpg
     bijschrift: Overal in de duinen liggen resten van gemetselde verblijven enz.
-    bijschrift_en: The dunes are scattered with remains of masonry built quarters etc…
+    bijschrift_en: The dunes are scattered with remains of masonry-built quarters etc.
     bijschrift_fr: Les dunes sont parsemées de restes de constructions en maçonnerie, etc.
     concept:
       - bijschrift
@@ -166,14 +166,14 @@ fotos:
   - foto: /uploads/kva-b/stp-august-14.jpg
     bijschrift: De eerste van twee R 622
     bijschrift_en: The first of two R 622
-    bijschrift_fr: Le premier de deux R 622
+    bijschrift_fr: Le premier des deux R 622
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-august-15.jpg
     bijschrift: De eerste van twee R 622
     bijschrift_en: The first of two R 622
-    bijschrift_fr: Le premier de deux R 622
+    bijschrift_fr: Le premier des deux R 622
     concept:
       - bijschrift
       - bijschrift_fr
@@ -209,7 +209,7 @@ fotos:
     bijschrift: >-
       R 668, helemaal dichtgestoven met zand; het nummer is nauwelijks leesbaar:
       4/012
-    bijschrift_en: R 668 totally choked up with sand and its number hardly readable 4/012
+    bijschrift_en: "R 668 totally choked up with sand and its number hardly readable: 4/012"
     bijschrift_fr: "R 668 complètement ensablé, son numéro à peine lisible : 4/012"
     concept:
       - bijschrift
@@ -218,7 +218,7 @@ fotos:
     bijschrift: >-
       R 668, helemaal dichtgestoven met zand; het nummer is nauwelijks leesbaar:
       4/012
-    bijschrift_en: R 668 totally choked up with sand and its number hardly readable 4/012
+    bijschrift_en: "R 668 totally choked up with sand and its number hardly readable: 4/012"
     bijschrift_fr: "R 668 complètement ensablé, son numéro à peine lisible : 4/012"
     concept:
       - bijschrift
@@ -227,7 +227,7 @@ fotos:
     bijschrift: >-
       R 668, helemaal dichtgestoven met zand; het nummer is nauwelijks leesbaar:
       4/012
-    bijschrift_en: R 668 totally choked up with sand and its number hardly readable 4/012
+    bijschrift_en: "R 668 totally choked up with sand and its number hardly readable: 4/012"
     bijschrift_fr: "R 668 complètement ensablé, son numéro à peine lisible : 4/012"
     concept:
       - bijschrift

@@ -34,7 +34,6 @@
   --r-4: 1rem;
   --r-5: 1.5rem;
   --r-6: 2rem;
-  --r-7: 3rem;
   /* Tussen de grote delen van een pagina: ruimer dan tussen een kop en wat eronder staat. */
   --sectie: clamp(2.25rem, 6vw, 3.5rem);
 
@@ -45,8 +44,6 @@
   --schaduw-1: 0 1px 0 rgb(0 0 0 / 0.12), 0 0.4rem 1rem -0.4rem rgb(0 0 0 / 0.35);
   --schaduw-2: 0 0.5rem 1.5rem rgb(0 0 0 / 0.4);
   --schaduw-3: 0 0.75rem 2.5rem rgb(0 0 0 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.15);
-  /* De bovenrand van iets dat uitsteekt, vangt licht. */
-  --bovenlicht: inset 0 1px rgb(255 255 255 / 0.14);
 
   /*
    * Kleuren met een betekenis, licht en donker. Zonder keuze volgt de site het systeem; de knop in

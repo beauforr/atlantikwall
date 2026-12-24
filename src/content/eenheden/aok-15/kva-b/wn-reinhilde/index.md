@@ -10,26 +10,26 @@ bezetting:
 fotos:
   - foto: /uploads/kva-b/wn-reinhilde-01.jpg
     bijschrift: Overal op het terrein liggen betonnen Tetraeder
-    bijschrift_en: Concrete Tetraeder are scattered along the site
+    bijschrift_en: Concrete Tetraeder are scattered across the site
     bijschrift_fr: Des Tetraeder en béton sont dispersés sur le site
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-reinhilde-02.jpg
     bijschrift: Enkele betonnen MG-posten, “paddenstoelen”
     bijschrift_en: Some concrete MG posts, “mushrooms”
-    bijschrift_fr: Un poste pour MG, en béton "des Champignons"
+    bijschrift_fr: Des postes pour MG en béton, des “champignons”
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-reinhilde-03.jpg
     bijschrift: Enkele betonnen MG-posten, “paddenstoelen”
     bijschrift_en: Some concrete MG posts, “mushrooms”
-    bijschrift_fr: Un poste pour MG, en béton "des Champignons"
+    bijschrift_fr: Des postes pour MG en béton, des “champignons”
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-reinhilde-04.jpg
     bijschrift: Enkele betonnen MG-posten, “paddenstoelen”
     bijschrift_en: Some concrete MG posts, “mushrooms”
-    bijschrift_fr: Un poste pour MG, en béton "des Champignons"
+    bijschrift_fr: Des postes pour MG en béton, des “champignons”
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-reinhilde-05.jpg
@@ -52,14 +52,14 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/wn-reinhilde-08.jpg
     bijschrift: Voor- en achteraanzicht van een Doppelschartenstand van type 219
-    bijschrift_en: Frontal and back side view from a Doppelschartenstand type 219
-    bijschrift_fr: La face arrière et frontale du type 219 de Doppelschartenstand
+    bijschrift_en: Frontal and back side view of a Doppelschartenstand type 219
+    bijschrift_fr: Les faces arrière et frontale du Doppelschartenstand de type 219
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-reinhilde-09.jpg
     bijschrift: Voor- en achteraanzicht van een Doppelschartenstand van type 219
-    bijschrift_en: Frontal and back side view from a Doppelschartenstand type 219
-    bijschrift_fr: La face arrière et frontale du type 219 de Doppelschartenstand
+    bijschrift_en: Frontal and back side view of a Doppelschartenstand type 219
+    bijschrift_fr: Les faces arrière et frontale du Doppelschartenstand de type 219
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-reinhilde-10.jpg
@@ -70,14 +70,14 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/wn-reinhilde-11.jpg
     bijschrift: Een Vf-manschappenverblijf tegen de duinen
-    bijschrift_en: A Vf troop quarter built against the dunes
-    bijschrift_fr: Bâtiment pour le troupe en Vf dans les dunes
+    bijschrift_en: Vf troop quarters built against the dunes
+    bijschrift_fr: Bâtiment pour la troupe en Vf dans les dunes
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-reinhilde-12.jpg
     bijschrift: Een Vf-manschappenverblijf tegen de duinen
-    bijschrift_en: A Vf troop quarter built against the dunes
-    bijschrift_fr: Bâtiment pour le troupe en Vf dans les dunes
+    bijschrift_en: Vf troop quarters built against the dunes
+    bijschrift_fr: Bâtiment pour la troupe en Vf dans les dunes
     concept:
       - bijschrift
 ---

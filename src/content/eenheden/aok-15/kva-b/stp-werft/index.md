@@ -26,8 +26,8 @@ bezetting:
 fotos:
   - foto: /uploads/kva-b/stp-werft-01.jpg
     bijschrift: Zicht op de afbraakwerken in oktober 1994
-    bijschrift_en: View on the demolition works, in October 1994
-    bijschrift_fr: Vue sur les travaux de démolition, en octobre de 1994
+    bijschrift_en: View of the demolition works, in October 1994
+    bijschrift_fr: Vue sur les travaux de démolition, en octobre 1994
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-werft-02.jpg
@@ -36,8 +36,8 @@ fotos:
       Een bunkertype dat heel vaak gebouwd werd, oorspronkelijk voor het Westwall-programma.
       De R 505 kan gezien worden als de voorloper van alle latere PaK-Stände.
     bijschrift_en: |-
-      Superb view on the 485 P 2 Schartenplatte für 3,7 cm PaK of the demolished R 505
-      A very often built bunker type, originally built for the Westwall program.
+      Superb view of the 485 P 2 Schartenplatte für 3,7 cm PaK of the demolished R 505
+      A very often built bunker type, originally built for the Westwall programme.
       The R 505 can be seen as the precursor of all the later designed PaK-Stände.
     bijschrift_fr: |-
       Vue superbe sur la Schartenplatte für 3,7 cm PaK de type 485 P 2 du R 505 démoli
@@ -107,7 +107,7 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-werft-13.jpg
     bijschrift: Detail van de observatiespleet
-    bijschrift_en: Detail on the observation slit
+    bijschrift_en: Detail of the observation slit
     bijschrift_fr: Gros plan sur la fente d’observation
     concept:
       - bijschrift
@@ -177,7 +177,7 @@ fotos:
   - foto: /uploads/kva-b/stp-werft-24.jpg
     bijschrift: Ansaugleitung
   - foto: /uploads/kva-b/stp-werft-25.jpg
-    bijschrift: 48 P 08 Gewehrschartenverslüß
+    bijschrift: 48 P 08 Gewehrschartenverschluß
   - foto: /uploads/kva-b/stp-werft-26.jpg
     bijschrift: Gewehrschartenverschluss 57 P 8, gebruikt in de Nahkampfraum
     bijschrift_en: 57 P 8 Gewehrschartenverschluss used in the Nahkampfraum

@@ -10,11 +10,11 @@ fotos:
       Foto’s van de eerste van twee SK-Schartenstände van type 219, gebouwd om de batterij te beveiligen
       De foto rechts toont blijkbaar een S(t)?
     bijschrift_en: |-
-      Pictures showing the first of two SK Schartestände type 219 built to secure the battery
-      The picture on the right seems to show a S(t)?
+      Pictures showing the first of two SK Schartenstände type 219 built to secure the battery
+      The picture on the right seems to show an S(t)?
     bijschrift_fr: |-
-      Des photos en montrant le premier de deux type 219 Schartestände SK construit pour protéger la batterie
-      La photo à droite montrer un S (t)?
+      Photos montrant le premier des deux Schartenstände SK de type 219 construits pour protéger la batterie
+      La photo à droite semble montrer un S(t) ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-ruth-wn-a-02.jpg
@@ -22,11 +22,11 @@ fotos:
       Foto’s van de eerste van twee SK-Schartenstände van type 219, gebouwd om de batterij te beveiligen
       De foto rechts toont blijkbaar een S(t)?
     bijschrift_en: |-
-      Pictures showing the first of two SK Schartestände type 219 built to secure the battery
-      The picture on the right seems to show a S(t)?
+      Pictures showing the first of two SK Schartenstände type 219 built to secure the battery
+      The picture on the right seems to show an S(t)?
     bijschrift_fr: |-
-      Des photos en montrant le premier de deux type 219 Schartestände SK construit pour protéger la batterie
-      La photo à droite montrer un S (t)?
+      Photos montrant le premier des deux Schartenstände SK de type 219 construits pour protéger la batterie
+      La photo à droite semble montrer un S(t) ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-ruth-wn-a-03.jpg
@@ -34,11 +34,11 @@ fotos:
       Foto’s van de eerste van twee SK-Schartenstände van type 219, gebouwd om de batterij te beveiligen
       De foto rechts toont blijkbaar een S(t)?
     bijschrift_en: |-
-      Pictures showing the first of two SK Schartestände type 219 built to secure the battery
-      The picture on the right seems to show a S(t)?
+      Pictures showing the first of two SK Schartenstände type 219 built to secure the battery
+      The picture on the right seems to show an S(t)?
     bijschrift_fr: |-
-      Des photos en montrant le premier de deux type 219 Schartestände SK construit pour protéger la batterie
-      La photo à droite montrer un S (t)?
+      Photos montrant le premier des deux Schartenstände SK de type 219 construits pour protéger la batterie
+      La photo à droite semble montrer un S(t) ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-ruth-wn-a-04.jpg

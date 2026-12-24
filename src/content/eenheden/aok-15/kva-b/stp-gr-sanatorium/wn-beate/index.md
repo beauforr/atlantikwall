@@ -29,26 +29,26 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/wn-beate-03.jpg
     bijschrift: Resten van betonnen Tetraeder bij de vroegere ingang van het Wn.
-    bijschrift_en: Remains of concrete Tetraeders at the former entrance of the Wn.
-    bijschrift_fr: Reste de Tetraeders concrèt à ancienne entrée du Wn.
+    bijschrift_en: Remains of concrete Tetraeder at the former entrance of the Wn.
+    bijschrift_fr: Restes de Tetraeder en béton à l’ancienne entrée du Wn.
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-beate-04.jpg
     bijschrift: Resten van betonnen Tetraeder bij de vroegere ingang van het Wn.
-    bijschrift_en: Remains of concrete Tetraeders at the former entrance of the Wn.
-    bijschrift_fr: Reste de Tetraeders concrèt à ancienne entrée du Wn.
+    bijschrift_en: Remains of concrete Tetraeder at the former entrance of the Wn.
+    bijschrift_fr: Restes de Tetraeder en béton à l’ancienne entrée du Wn.
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-beate-05.jpg
     bijschrift: Er werd een betonnen weg aangelegd naar de bunkers boven op de duin
     bijschrift_en: A concrete road was constructed towards the bunkers on top of the dune
-    bijschrift_fr: Une route concrète a été construite vers les bunkers sur le haut de la dune
+    bijschrift_fr: Une route en béton a été construite vers les bunkers en haut de la dune
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-beate-06.jpg
     bijschrift: "Halverwege: gemetselde verblijven"
-    bijschrift_en: Halfway, masonry built quarters
-    bijschrift_fr: À mi-chemin, des quartiers construit en maçonnerie
+    bijschrift_en: Halfway, masonry-built quarters
+    bijschrift_fr: À mi-chemin, des quartiers construits en maçonnerie
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-beate-07.jpg
@@ -83,14 +83,14 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/wn-beate-12.jpg
     bijschrift: Een tweede Wellblech-schuilplaats, maar helemaal dichtgestoven met zand
-    bijschrift_en: A second Wellblech shelter but totally choked up with sand
-    bijschrift_fr: Un deuxième Wellblech, mais complètement bouché avec du sable
+    bijschrift_en: A second Wellblech shelter, but totally choked up with sand
+    bijschrift_fr: Un deuxième Wellblech, mais complètement bouché par le sable
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-beate-13.jpg
     bijschrift: Een tweede Wellblech-schuilplaats, maar helemaal dichtgestoven met zand
-    bijschrift_en: A second Wellblech shelter but totally choked up with sand
-    bijschrift_fr: Un deuxième Wellblech, mais complètement bouché avec du sable
+    bijschrift_en: A second Wellblech shelter, but totally choked up with sand
+    bijschrift_fr: Un deuxième Wellblech, mais complètement bouché par le sable
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-beate-14.jpg
@@ -118,4 +118,3 @@ fotos:
     concept:
       - bijschrift
 ---
-Wn. Beate

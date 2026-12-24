@@ -31,7 +31,7 @@ fotos:
   - foto: /uploads/kva-b/stp-norbert-02.jpg
     bijschrift: Flankerende kazemat?
     bijschrift_en: Flanking casemate?
-    bijschrift_fr: Casemate de flanquement?
+    bijschrift_fr: Casemate de flanquement ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-norbert-03.jpg
@@ -93,19 +93,19 @@ fotos:
   - foto: /uploads/kva-b/stp-norbert-13.jpg
     bijschrift: Tweede open opstelling
     bijschrift_en: Second open emplacement
-    bijschrift_fr: Deuxième emplacement ouverte
+    bijschrift_fr: Deuxième emplacement ouvert
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-norbert-14.jpg
     bijschrift: MG-opstelling of munitieopslag?
     bijschrift_en: MG position or ammunition storage?
-    bijschrift_fr: Poste MG ou soute pour munitions?
+    bijschrift_fr: Poste MG ou soute pour munitions ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-norbert-15.jpg
     bijschrift: MG-opstelling of munitieopslag?
     bijschrift_en: MG position or ammunition storage?
-    bijschrift_fr: Poste MG ou soute pour munitions?
+    bijschrift_fr: Poste MG ou soute pour munitions ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-norbert-16.jpg
@@ -129,25 +129,25 @@ fotos:
   - foto: /uploads/kva-b/stp-norbert-19.jpg
     bijschrift: Kleine bunker met twee ruimtes, met sporen van camouflageverf?
     bijschrift_en: Small bunker with two rooms, with traces of camouflage paint?
-    bijschrift_fr: Petit bunker avec deux pieces et des traces de camouflage?
+    bijschrift_fr: Petit bunker avec deux pièces et des traces de camouflage ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-norbert-20.jpg
     bijschrift: Kleine bunker met twee ruimtes, met sporen van camouflageverf?
     bijschrift_en: Small bunker with two rooms, with traces of camouflage paint?
-    bijschrift_fr: Petit bunker avec deux pieces et des traces de camouflage?
+    bijschrift_fr: Petit bunker avec deux pièces et des traces de camouflage ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-norbert-21.jpg
     bijschrift: Kleine bunker met twee ruimtes, met sporen van camouflageverf?
     bijschrift_en: Small bunker with two rooms, with traces of camouflage paint?
-    bijschrift_fr: Petit bunker avec deux pieces et des traces de camouflage?
+    bijschrift_fr: Petit bunker avec deux pièces et des traces de camouflage ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-norbert-22.jpg
     bijschrift: Kleine bunker met twee ruimtes, met sporen van camouflageverf?
     bijschrift_en: Small bunker with two rooms, with traces of camouflage paint?
-    bijschrift_fr: Petit bunker avec deux pieces et des traces de camouflage?
+    bijschrift_fr: Petit bunker avec deux pièces et des traces de camouflage ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-norbert-23.jpg
@@ -186,25 +186,25 @@ fotos:
   - foto: /uploads/kva-b/stp-norbert-33.jpg
     bijschrift: Een geschilderd venster?
     bijschrift_en: A painted window?
-    bijschrift_fr: Fenêtre?
+    bijschrift_fr: Fenêtre ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-norbert-34.jpg
     bijschrift: Een geschilderd venster?
     bijschrift_en: A painted window?
-    bijschrift_fr: Fenêtre?
+    bijschrift_fr: Fenêtre ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-norbert-35.jpg
     bijschrift: Een geschilderd venster?
     bijschrift_en: A painted window?
-    bijschrift_fr: Fenêtre?
+    bijschrift_fr: Fenêtre ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-norbert-36.jpg
     bijschrift: Een geschilderd venster?
     bijschrift_en: A painted window?
-    bijschrift_fr: Fenêtre?
+    bijschrift_fr: Fenêtre ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-norbert-37.jpg

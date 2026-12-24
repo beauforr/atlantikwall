@@ -26,20 +26,21 @@ bezetting:
 fotos:
   - foto: /uploads/kva-b/stp-klein-dahlie-01.jpg
     bijschrift: Zicht op de achterkant van de R 680 Schartenstand für 7.5 cm PaK 40 ohne Nebenräume
-    bijschrift_en: View on the backside of the R 680 Schartenstand für 7.5 cm PaK 40 ohne Nebenräume
+    bijschrift_en: View of the back side of the R 680 Schartenstand für 7.5 cm PaK
+      40 ohne Nebenräume
     bijschrift_fr: Vue sur l’arrière du R 680 Schartenstand für 7.5 cm PaK 40 ohne Nebenräume
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-klein-dahlie-02.jpg
     bijschrift: Vooraanzicht van de “Mauerscharte”
-    bijschrift_en: Front view on the “Mauerscharte”
-    bijschrift_fr: Vue frontale sur le "Mauerscharte"
+    bijschrift_en: Front view of the “Mauerscharte”
+    bijschrift_fr: Vue frontale du "Mauerscharte"
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-klein-dahlie-03.jpg
     bijschrift: Vooraanzicht van de “Mauerscharte”
-    bijschrift_en: Front view on the “Mauerscharte”
-    bijschrift_fr: Vue frontale sur le "Mauerscharte"
+    bijschrift_en: Front view of the “Mauerscharte”
+    bijschrift_fr: Vue frontale du "Mauerscharte"
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-klein-dahlie-04.jpg

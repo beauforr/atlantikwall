@@ -31,7 +31,7 @@ fotos:
     bijschrift: Gewehrschartenverschluß 48 P 8
   - foto: /uploads/kva-b/stp-bruck-wn-b-13.jpg
     bijschrift: Stalen deur 434 P 01
-    bijschrift_en: 434 P 01 Steel door
+    bijschrift_en: 434 P 01 steel door
     bijschrift_fr: Porte en acier 434 P 01
     concept:
       - bijschrift

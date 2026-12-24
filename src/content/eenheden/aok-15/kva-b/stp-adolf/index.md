@@ -55,8 +55,8 @@ concept:
   - tekst_fr
 fotos:
   - foto: /uploads/kva-b/stp-adolf-01.jpg
-    bijschrift: Een betonnen MG 5 –Schartenstand vóór de R 637
-    bijschrift_en: A concrete MG 5 –Schartenstand in front of the R 637
+    bijschrift: Een betonnen MG 5-Schartenstand vóór de R 637
+    bijschrift_en: A concrete MG 5-Schartenstand in front of the R 637
     bijschrift_fr: Poste MG en béton
     concept:
       - bijschrift
@@ -68,7 +68,7 @@ fotos:
       The R 637 that served as Leitstand for the Batterie Simon
       Frontal and back side view
     bijschrift_fr: |-
-      Le R 637 qui a servi comme Leitstand pour la batterie Simon
+      Le R 637 qui a servi de Leitstand pour la batterie Simon
       Vue frontale et vue de l’arrière du bunker
     concept:
       - bijschrift
@@ -80,7 +80,7 @@ fotos:
       The R 637 that served as Leitstand for the Batterie Simon
       Frontal and back side view
     bijschrift_fr: |-
-      Le R 637 qui a servi comme Leitstand pour la batterie Simon
+      Le R 637 qui a servi de Leitstand pour la batterie Simon
       Vue frontale et vue de l’arrière du bunker
     concept:
       - bijschrift
@@ -92,7 +92,7 @@ fotos:
       The R 637 that served as Leitstand for the Batterie Simon
       Frontal and back side view
     bijschrift_fr: |-
-      Le R 637 qui a servi comme Leitstand pour la batterie Simon
+      Le R 637 qui a servi de Leitstand pour la batterie Simon
       Vue frontale et vue de l’arrière du bunker
     concept:
       - bijschrift
@@ -112,14 +112,14 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-09.jpg
-    bijschrift: Een Vf – toiletbunker
-    bijschrift_en: A Vf – toiletbunker
+    bijschrift: Een Vf-toiletbunker
+    bijschrift_en: A Vf toilet bunker
     bijschrift_fr: Bunker sanitaire
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-10.jpg
-    bijschrift: Een Vf – toiletbunker
-    bijschrift_en: A Vf – toiletbunker
+    bijschrift: Een Vf-toiletbunker
+    bijschrift_en: A Vf toilet bunker
     bijschrift_fr: Bunker sanitaire
     concept:
       - bijschrift
@@ -129,7 +129,7 @@ fotos:
       heeft)
     bijschrift_en: >-
       According to the smell inside the bunker everybody must know which
-      function it had ( or has )
+      function it had (or has)
     bijschrift_fr: >-
       Selon l'odeur à l'intérieur du bunker chacun doit savoir quelle fonction
       il avait (ou a)
@@ -178,7 +178,7 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-21.jpg
     bijschrift: De Bereitschaftsraum aan de rechterkant
-    bijschrift_en: The Bereitschaftsraum on the right hand side
+    bijschrift_en: The Bereitschaftsraum on the right-hand side
     bijschrift_fr: Le Bereitschaftsraum à droite
     concept:
       - bijschrift
@@ -256,20 +256,20 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-37.jpg
     bijschrift: Stelling voor een 5 cm KwK
-    bijschrift_en: Emplacement for 5 cm KwK
-    bijschrift_fr: Encuvement pour KWK de 5 cm
+    bijschrift_en: Emplacement for a 5 cm KwK
+    bijschrift_fr: Encuvement pour KwK de 5 cm
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-38.jpg
     bijschrift: Stelling voor een 5 cm KwK
-    bijschrift_en: Emplacement for 5 cm KwK
-    bijschrift_fr: Encuvement pour KWK de 5 cm
+    bijschrift_en: Emplacement for a 5 cm KwK
+    bijschrift_fr: Encuvement pour KwK de 5 cm
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-39.jpg
     bijschrift: Stelling voor een 5 cm KwK
-    bijschrift_en: Emplacement for 5 cm KwK
-    bijschrift_fr: Encuvement pour KWK de 5 cm
+    bijschrift_en: Emplacement for a 5 cm KwK
+    bijschrift_fr: Encuvement pour KwK de 5 cm
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-40.jpg
@@ -289,10 +289,10 @@ fotos:
       Op het terrein liggen verschillende Tobruks; deze twee foto’s tonen een
       Tobruk voor een mortier
     bijschrift_en: >-
-      There are several tobruks constructed on the site, these two pictures are
-      showing a Tobruk for Mortar
+      There are several Tobruks constructed on the site, these two pictures show
+      a Tobruk for a mortar
     bijschrift_fr: >-
-      Il y a plusieurs tobruks construits sur le site, ces deux photos montrent
+      Il y a plusieurs Tobruks construits sur le site, ces deux photos montrent
       un Tobruk pour mortier
     concept:
       - bijschrift
@@ -301,23 +301,23 @@ fotos:
       Op het terrein liggen verschillende Tobruks; deze twee foto’s tonen een
       Tobruk voor een mortier
     bijschrift_en: >-
-      There are several tobruks constructed on the site, these two pictures are
-      showing a Tobruk for Mortar
+      There are several Tobruks constructed on the site, these two pictures show
+      a Tobruk for a mortar
     bijschrift_fr: >-
-      Il y a plusieurs tobruks construits sur le site, ces deux photos montrent
+      Il y a plusieurs Tobruks construits sur le site, ces deux photos montrent
       un Tobruk pour mortier
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-44.jpg
     bijschrift: Nog een Tobruk voor een mortier
-    bijschrift_en: Another Tobruk for a Mortar
-    bijschrift_fr: Un autre Tobruk pour un Mortier
+    bijschrift_en: Another Tobruk for a mortar
+    bijschrift_fr: Un autre Tobruk pour un mortier
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-45.jpg
     bijschrift: Nog een Tobruk voor een mortier
-    bijschrift_en: Another Tobruk for a Mortar
-    bijschrift_fr: Un autre Tobruk pour un Mortier
+    bijschrift_en: Another Tobruk for a mortar
+    bijschrift_fr: Un autre Tobruk pour un mortier
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-46.jpg
@@ -337,8 +337,8 @@ fotos:
       Een soort MG-Stellung met een gemetselde loopgraaf naar een verblijf of
       wachtlokaal achter de duin
     bijschrift_en: >-
-      Some kind of MG-Stellung with a masonry built trench connecting it with a
-      living- or guard quarter behind the dune
+      Some kind of MG-Stellung with a masonry-built trench connecting it with
+      living or guard quarters behind the dune
     bijschrift_fr: >-
       Une sorte de MG-Stellung, reliée par une tranchée maçonnée à un logement
       ou un poste de garde derrière la dune
@@ -350,8 +350,8 @@ fotos:
       Een soort MG-Stellung met een gemetselde loopgraaf naar een verblijf of
       wachtlokaal achter de duin
     bijschrift_en: >-
-      Some kind of MG-Stellung with a masonry built trench connecting it with a
-      living- or guard quarter behind the dune
+      Some kind of MG-Stellung with a masonry-built trench connecting it with
+      living or guard quarters behind the dune
     bijschrift_fr: >-
       Une sorte de MG-Stellung, reliée par une tranchée maçonnée à un logement
       ou un poste de garde derrière la dune
@@ -363,8 +363,8 @@ fotos:
       Een soort MG-Stellung met een gemetselde loopgraaf naar een verblijf of
       wachtlokaal achter de duin
     bijschrift_en: >-
-      Some kind of MG-Stellung with a masonry built trench connecting it with a
-      living- or guard quarter behind the dune
+      Some kind of MG-Stellung with a masonry-built trench connecting it with
+      living or guard quarters behind the dune
     bijschrift_fr: >-
       Une sorte de MG-Stellung, reliée par une tranchée maçonnée à un logement
       ou un poste de garde derrière la dune
@@ -373,31 +373,31 @@ fotos:
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-adolf-51.jpg
     bijschrift: De resten van het verblijf
-    bijschrift_en: The remains of the quarter
+    bijschrift_en: The remains of the quarters
     bijschrift_fr: Les ruines d’une construction
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-52.jpg
     bijschrift: Een tweede stelling op dezelfde duin, deels gemetseld en deels in beton
-    bijschrift_en: A second emplacement on the same dune a mixture of masonry and concrete
+    bijschrift_en: A second emplacement on the same dune, a mixture of masonry and concrete
     bijschrift_fr: >-
-      Un deuxième emplacement sur la même dune une mixture de maçonnerie et
+      Un deuxième emplacement sur la même dune, un mélange de maçonnerie et de
       béton
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-53.jpg
     bijschrift: Een tweede stelling op dezelfde duin, deels gemetseld en deels in beton
-    bijschrift_en: A second emplacement on the same dune a mixture of masonry and concrete
+    bijschrift_en: A second emplacement on the same dune, a mixture of masonry and concrete
     bijschrift_fr: >-
-      Un deuxième emplacement sur la même dune une mixture de maçonnerie et
+      Un deuxième emplacement sur la même dune, un mélange de maçonnerie et de
       béton
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-54.jpg
     bijschrift: Een tweede stelling op dezelfde duin, deels gemetseld en deels in beton
-    bijschrift_en: A second emplacement on the same dune a mixture of masonry and concrete
+    bijschrift_en: A second emplacement on the same dune, a mixture of masonry and concrete
     bijschrift_fr: >-
-      Un deuxième emplacement sur la même dune une mixture de maçonnerie et
+      Un deuxième emplacement sur la même dune, un mélange de maçonnerie et de
       béton
     concept:
       - bijschrift
@@ -409,14 +409,14 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-56.jpg
     bijschrift: Een gemetseld verblijf, wellicht met een dak van Wellblech
-    bijschrift_en: A masonry built quarter, possibly had a Wellblech roof
-    bijschrift_fr: Une construction, en maçonnerie, avait probablement un toit en Wellblech
+    bijschrift_en: Masonry-built quarters, possibly had a Wellblech roof
+    bijschrift_fr: Une construction en maçonnerie, avait probablement un toit en Wellblech
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-57.jpg
     bijschrift: Een gemetseld verblijf, wellicht met een dak van Wellblech
-    bijschrift_en: A masonry built quarter, possibly had a Wellblech roof
-    bijschrift_fr: Une construction, en maçonnerie, avait probablement un toit en Wellblech
+    bijschrift_en: Masonry-built quarters, possibly had a Wellblech roof
+    bijschrift_fr: Une construction en maçonnerie, avait probablement un toit en Wellblech
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-58.jpg

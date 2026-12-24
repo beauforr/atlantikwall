@@ -60,20 +60,20 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-bremen-07.jpg
     bijschrift: Eerst een mooie betonnen gang, daarna gewoon galerijen in kalksteen
-    bijschrift_en: Nice concrete constructed hallway at first, but then, pure chalkstone galleries
-    bijschrift_fr: Au début, des galeries en béton, ensuite, galleries en craie
+    bijschrift_en: Nice concrete hallway at first, but then pure chalkstone galleries
+    bijschrift_fr: Au début, des galeries en béton, ensuite des galeries en craie
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-bremen-08.jpg
     bijschrift: Eerst een mooie betonnen gang, daarna gewoon galerijen in kalksteen
-    bijschrift_en: Nice concrete constructed hallway at first, but then, pure chalkstone galleries
-    bijschrift_fr: Au début, des galeries en béton, ensuite, galleries en craie
+    bijschrift_en: Nice concrete hallway at first, but then pure chalkstone galleries
+    bijschrift_fr: Au début, des galeries en béton, ensuite des galeries en craie
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-bremen-09.jpg
     bijschrift: FRETHUN, origineel of niet?
     bijschrift_en: FRETHUN, original or not?
-    bijschrift_fr: FRETHUN, l'original ou non?
+    bijschrift_fr: FRETHUN, original ou non ?
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-bremen-10.jpg
@@ -91,37 +91,43 @@ fotos:
   - foto: /uploads/kva-c/stp-bremen-12.jpg
     bijschrift: Een waterput in de galerijen
     bijschrift_en: A well inside the galleries
-    bijschrift_fr: Puit d’eau dans les galleries
+    bijschrift_fr: Puits d’eau dans les galeries
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-bremen-13.jpg
     bijschrift: Een waterput in de galerijen
     bijschrift_en: A well inside the galleries
-    bijschrift_fr: Puit d’eau dans les galleries
+    bijschrift_fr: Puits d’eau dans les galeries
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-bremen-14.jpg
     bijschrift: Een waterput in de galerijen
     bijschrift_en: A well inside the galleries
-    bijschrift_fr: Puit d’eau dans les galleries
+    bijschrift_fr: Puits d’eau dans les galeries
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-bremen-15.jpg
     bijschrift: De trap achter de waterput leidt naar een enorm waterreservoir boven de andere galerijen
-    bijschrift_en: The stairs behind the water pit are leading towards a huge water reservoir above the other galleries
-    bijschrift_fr: Les escaliers derrière la mine d'eau mènent vers un énorme réservoir d'eau au- dessus des autres galeries
+    bijschrift_en: The stairs behind the well lead towards a huge water reservoir
+      above the other galleries
+    bijschrift_fr: Les escaliers derrière le puits mènent vers un énorme réservoir
+      d'eau au-dessus des autres galeries
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-bremen-16.jpg
     bijschrift: De trap achter de waterput leidt naar een enorm waterreservoir boven de andere galerijen
-    bijschrift_en: The stairs behind the water pit are leading towards a huge water reservoir above the other galleries
-    bijschrift_fr: Les escaliers derrière la mine d'eau mènent vers un énorme réservoir d'eau au- dessus des autres galeries
+    bijschrift_en: The stairs behind the well lead towards a huge water reservoir
+      above the other galleries
+    bijschrift_fr: Les escaliers derrière le puits mènent vers un énorme réservoir
+      d'eau au-dessus des autres galeries
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-bremen-17.jpg
     bijschrift: De trap achter de waterput leidt naar een enorm waterreservoir boven de andere galerijen
-    bijschrift_en: The stairs behind the water pit are leading towards a huge water reservoir above the other galleries
-    bijschrift_fr: Les escaliers derrière la mine d'eau mènent vers un énorme réservoir d'eau au- dessus des autres galeries
+    bijschrift_en: The stairs behind the well lead towards a huge water reservoir
+      above the other galleries
+    bijschrift_fr: Les escaliers derrière le puits mènent vers un énorme réservoir
+      d'eau au-dessus des autres galeries
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-bremen-18.jpg
@@ -162,7 +168,8 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-bremen-24.jpg
     bijschrift: Over de hele lengte van de tunnel staan namen in krijt; de meeste van na de oorlog, maar sommige lijken oud
-    bijschrift_en: All along the tunnel, names written in chalk, most of them post war but others seem to be old
+    bijschrift_en: All along the tunnel, names written in chalk, most of them
+      post-war but others seem to be old
     bijschrift_fr: Tout le long du tunnel, des noms écrits à la craie, la plupart d’après-guerre, mais d’autres semblent être anciens
     concept:
       - bijschrift

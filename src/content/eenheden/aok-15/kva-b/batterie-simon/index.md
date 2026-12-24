@@ -11,7 +11,7 @@ tekst_en: >-
   itself was probably there.
 tekst_fr: >-
   Mentionnée au [Stp. Adolf](/aok-15/kva-b/stp-adolf/) : son R 637 « a servi
-  comme Leitstand pour la batterie Simon ». Le [Stp.
+  de Leitstand pour la batterie Simon ». Le [Stp.
   Karpfen](/aok-15/kva-b/stp-karpfen/) cite « Btte. 4/AR Simon 182 Inf. Div »
   parmi ses occupants ; la batterie elle-même s’y trouvait donc probablement.
 concept:

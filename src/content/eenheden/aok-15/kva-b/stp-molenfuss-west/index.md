@@ -41,14 +41,14 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-molenfuss-west-03.jpg
     bijschrift: Verschillende zichten op de bunker
-    bijschrift_en: Several views on the bunker
-    bijschrift_fr: Le bunker, vu de coins différents
+    bijschrift_en: Several views of the bunker
+    bijschrift_fr: Le bunker, vu sous différents angles
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-molenfuss-west-04.jpg
     bijschrift: Verschillende zichten op de bunker
-    bijschrift_en: Several views on the bunker
-    bijschrift_fr: Le bunker, vu de coins différents
+    bijschrift_en: Several views of the bunker
+    bijschrift_fr: Le bunker, vu sous différents angles
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-molenfuss-west-05.jpg
@@ -68,10 +68,10 @@ fotos:
       Het bunkernummer 9/144
       Op de foto rechts mogelijk een Stahltür van type 882P7
     bijschrift_en: |-
-      The bunkernumber 9/144
+      The bunker number 9/144
       Picture on the right possibly a Stahltür 882P7 type door
     bijschrift_fr: |-
-      Le bunkernumber 9/144
+      Le numéro de bunker 9/144
       Photo à droite peut-être un Stahltür 882P7
     concept:
       - bijschrift
@@ -80,10 +80,10 @@ fotos:
       Het bunkernummer 9/144
       Op de foto rechts mogelijk een Stahltür van type 882P7
     bijschrift_en: |-
-      The bunkernumber 9/144
+      The bunker number 9/144
       Picture on the right possibly a Stahltür 882P7 type door
     bijschrift_fr: |-
-      Le bunkernumber 9/144
+      Le numéro de bunker 9/144
       Photo à droite peut-être un Stahltür 882P7
     concept:
       - bijschrift
@@ -91,20 +91,20 @@ fotos:
     bijschrift: "Gewehrschartenverschluss 48P8 aan de linkerkant: 40 mm dik, 250 kg zwaar"
     bijschrift_en: >-
       Gewehrschartenverschluß 48P8 on the left side, thickness 40 mm, weight 250
-      Kg.
+      kg.
     bijschrift_fr: >-
-      Gewehrschartenverschluß 48P8 sur le côté gauche, épaisseur: 40
-      millimètres, poids: 250 Kg.
+      Gewehrschartenverschluß 48P8 sur le côté gauche, épaisseur : 40
+      millimètres, poids : 250 kg.
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-molenfuss-west-10.jpg
     bijschrift: "Gewehrschartenverschluss 48P8 aan de linkerkant: 40 mm dik, 250 kg zwaar"
     bijschrift_en: >-
       Gewehrschartenverschluß 48P8 on the left side, thickness 40 mm, weight 250
-      Kg.
+      kg.
     bijschrift_fr: >-
-      Gewehrschartenverschluß 48P8 sur le côté gauche, épaisseur: 40
-      millimètres, poids: 250 Kg.
+      Gewehrschartenverschluß 48P8 sur le côté gauche, épaisseur : 40
+      millimètres, poids : 250 kg.
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-molenfuss-west-11.jpg
@@ -125,11 +125,10 @@ fotos:
       19 P 7 heeft nog een rode cirkel net onder het kijkglas
     bijschrift_en: >-
       Doorway towards the combat room, almost invisible but the 19 P 7 door
-      still has a red circle painted on it just beneath the looking glass
+      still has a red circle painted on it just beneath the peephole
     bijschrift_fr: >-
-      Porte vers la pièce de combat, presque invisible mais la porte 19 P 7 est
-      toujours retoucher d’ un cercle rouge juste au-dessous de la petite
-      fenêtre
+      Porte vers la pièce de combat, presque invisible, mais la porte 19 P 7 a
+      toujours un cercle rouge peint juste au-dessous de la petite fenêtre
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-molenfuss-west-14.jpg
@@ -138,11 +137,10 @@ fotos:
       19 P 7 heeft nog een rode cirkel net onder het kijkglas
     bijschrift_en: >-
       Doorway towards the combat room, almost invisible but the 19 P 7 door
-      still has a red circle painted on it just beneath the looking glass
+      still has a red circle painted on it just beneath the peephole
     bijschrift_fr: >-
-      Porte vers la pièce de combat, presque invisible mais la porte 19 P 7 est
-      toujours retoucher d’ un cercle rouge juste au-dessous de la petite
-      fenêtre
+      Porte vers la pièce de combat, presque invisible, mais la porte 19 P 7 a
+      toujours un cercle rouge peint juste au-dessous de la petite fenêtre
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-molenfuss-west-15.jpg
@@ -151,11 +149,10 @@ fotos:
       19 P 7 heeft nog een rode cirkel net onder het kijkglas
     bijschrift_en: >-
       Doorway towards the combat room, almost invisible but the 19 P 7 door
-      still has a red circle painted on it just beneath the looking glass
+      still has a red circle painted on it just beneath the peephole
     bijschrift_fr: >-
-      Porte vers la pièce de combat, presque invisible mais la porte 19 P 7 est
-      toujours retoucher d’ un cercle rouge juste au-dessous de la petite
-      fenêtre
+      Porte vers la pièce de combat, presque invisible, mais la porte 19 P 7 a
+      toujours un cercle rouge peint juste au-dessous de la petite fenêtre
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-molenfuss-west-16.jpg
@@ -164,11 +161,10 @@ fotos:
       19 P 7 heeft nog een rode cirkel net onder het kijkglas
     bijschrift_en: >-
       Doorway towards the combat room, almost invisible but the 19 P 7 door
-      still has a red circle painted on it just beneath the looking glass
+      still has a red circle painted on it just beneath the peephole
     bijschrift_fr: >-
-      Porte vers la pièce de combat, presque invisible mais la porte 19 P 7 est
-      toujours retoucher d’ un cercle rouge juste au-dessous de la petite
-      fenêtre
+      Porte vers la pièce de combat, presque invisible, mais la porte 19 P 7 a
+      toujours un cercle rouge peint juste au-dessous de la petite fenêtre
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-molenfuss-west-17.jpg
@@ -178,15 +174,15 @@ fotos:
 
       200 mm dik en 18 ton zwaar.
     bijschrift_en: >-
-      Details on the Schwere Stahlschartenplatte für MG 78P9 it had two openings
-      for optics (Panzerbeobachtungswinkelfernrohr).
+      Details of the Schwere Stahlschartenplatte für MG 78P9; it had two
+      openings for optics (Panzerbeobachtungswinkelfernrohr).
 
-      200 mm Thick and a weight of 18 tons.
+      200 mm thick and a weight of 18 tons.
     bijschrift_fr: >-
-      Gros plan sur le Schwere Stahlschartenplatte für le MG 78P9 il avait deux
+      Gros plan sur la Schwere Stahlschartenplatte für MG 78P9 ; elle avait deux
       ouvertures pour l'optique (Panzerbeobachtungswinkelfernrohr).
 
-      200 millimètres de épaisseur et un poids de 18 tonnes.
+      200 millimètres d’épaisseur et un poids de 18 tonnes.
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-molenfuss-west-18.jpg
@@ -196,15 +192,15 @@ fotos:
 
       200 mm dik en 18 ton zwaar.
     bijschrift_en: >-
-      Details on the Schwere Stahlschartenplatte für MG 78P9 it had two openings
-      for optics (Panzerbeobachtungswinkelfernrohr).
+      Details of the Schwere Stahlschartenplatte für MG 78P9; it had two
+      openings for optics (Panzerbeobachtungswinkelfernrohr).
 
-      200 mm Thick and a weight of 18 tons.
+      200 mm thick and a weight of 18 tons.
     bijschrift_fr: >-
-      Gros plan sur le Schwere Stahlschartenplatte für le MG 78P9 il avait deux
+      Gros plan sur la Schwere Stahlschartenplatte für MG 78P9 ; elle avait deux
       ouvertures pour l'optique (Panzerbeobachtungswinkelfernrohr).
 
-      200 millimètres de épaisseur et un poids de 18 tonnes.
+      200 millimètres d’épaisseur et un poids de 18 tonnes.
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-molenfuss-west-19.jpg

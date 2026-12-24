@@ -1,7 +1,7 @@
 ---
 titel: Stp. Begonie
 type: Stp.
-gemeente: Bray Dunes
+gemeente: Bray-Dunes
 gebied: Bray-Dunes – Zuydcoote
 locatie: 51°4.1′ N 2°29.8′ E
 bunkers:
@@ -58,7 +58,7 @@ fotos:
     bijschrift: Vf 51 a Halbgruppenunterstand
     concept: []
   - foto: /uploads/kva-b/stp-begonie-02.jpg
-    bijschrift: Vf 2a Gruppenunterstand splittersicher (Hoyerbalken )
+    bijschrift: Vf 2a Gruppenunterstand splittersicher (Hoyerbalken)
     concept: []
   - foto: /uploads/kva-b/stp-begonie-03.jpg
     bijschrift: De tweede Vf 2a, nu in gebruik als opslagplaats
@@ -68,21 +68,21 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-begonie-04.jpg
     bijschrift: >-
-      Aan de overkant van de weg liggen de andere resten van StP. Begonie
+      Aan de overkant van de weg liggen de andere resten van Stp. Begonie
 
       Goed verborgen tussen de duinen en de bomen een Vf 2a
 
       In de ingang een L, wat betekent dat de bunker niet „ständig” (bomvrij)
       is.
     bijschrift_en: >-
-      On the other side of the road you can find the other remains of the StP.
+      On the other side of the road you can find the other remains of the Stp.
       Begonie
 
       Well hidden between the dunes and the trees a Vf 2a
 
-      In the entrance, L meaning that the bunker isn’t bomb proof.
+      In the entrance, an L, meaning that the bunker isn’t bombproof.
     bijschrift_fr: >-
-      De l'autre côté de la route vous pouvez trouver les autres restes du StP.
+      De l'autre côté de la route vous pouvez trouver les autres restes du Stp.
       Begonie
 
       Bien caché dans les dunes et les arbres un Vf 2a
@@ -94,21 +94,21 @@ fotos:
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-begonie-05.jpg
     bijschrift: >-
-      Aan de overkant van de weg liggen de andere resten van StP. Begonie
+      Aan de overkant van de weg liggen de andere resten van Stp. Begonie
 
       Goed verborgen tussen de duinen en de bomen een Vf 2a
 
       In de ingang een L, wat betekent dat de bunker niet „ständig” (bomvrij)
       is.
     bijschrift_en: >-
-      On the other side of the road you can find the other remains of the StP.
+      On the other side of the road you can find the other remains of the Stp.
       Begonie
 
       Well hidden between the dunes and the trees a Vf 2a
 
-      In the entrance, L meaning that the bunker isn’t bomb proof.
+      In the entrance, an L, meaning that the bunker isn’t bombproof.
     bijschrift_fr: >-
-      De l'autre côté de la route vous pouvez trouver les autres restes du StP.
+      De l'autre côté de la route vous pouvez trouver les autres restes du Stp.
       Begonie
 
       Bien caché dans les dunes et les arbres un Vf 2a
@@ -120,21 +120,21 @@ fotos:
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-begonie-06.jpg
     bijschrift: >-
-      Aan de overkant van de weg liggen de andere resten van StP. Begonie
+      Aan de overkant van de weg liggen de andere resten van Stp. Begonie
 
       Goed verborgen tussen de duinen en de bomen een Vf 2a
 
       In de ingang een L, wat betekent dat de bunker niet „ständig” (bomvrij)
       is.
     bijschrift_en: >-
-      On the other side of the road you can find the other remains of the StP.
+      On the other side of the road you can find the other remains of the Stp.
       Begonie
 
       Well hidden between the dunes and the trees a Vf 2a
 
-      In the entrance, L meaning that the bunker isn’t bomb proof.
+      In the entrance, an L, meaning that the bunker isn’t bombproof.
     bijschrift_fr: >-
-      De l'autre côté de la route vous pouvez trouver les autres restes du StP.
+      De l'autre côté de la route vous pouvez trouver les autres restes du Stp.
       Begonie
 
       Bien caché dans les dunes et les arbres un Vf 2a
@@ -146,7 +146,7 @@ fotos:
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-begonie-07.jpg
     bijschrift: Vooraanzicht van de R 680
-    bijschrift_en: Frontal view on the R 680
+    bijschrift_en: Frontal view of the R 680
     bijschrift_fr: Vue frontale du R 680
     concept:
       - bijschrift

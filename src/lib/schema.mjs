@@ -21,6 +21,9 @@ const tekst = z.preprocess(alsTekst, z.string({ error: 'moet tekst zijn' }).trim
 export const schrijfWN = (v) =>
   typeof v === 'string' ? v.replace(/(?<![\p{L}\d])W[Nn]\.(?=\s+[\p{L}\d])/gu, 'WN').replace(/(?<![\p{L}\d])Wn(?![\p{L}\d])/gu, 'WN') : v;
 
+/** Een plaatsnaam zonder dubbele spaties of een komma die achteraan bleef staan ("Saint-Folquin,"). */
+const plaatsnaam = tekst.transform((v) => v?.replace(/\s+/g, ' ').replace(/[\s,;]+$/, '') || undefined);
+
 const verplichteTekst = (melding, max = 100) =>
   z.preprocess(
     alsTekst,
@@ -141,7 +144,7 @@ export const eenheidSchema = z
   .object({
     titel: verplichteTekst('is verplicht').transform(schrijfWN),
     type: z.enum(types, { error: `is verplicht en moet een van deze zijn: ${types.join(', ')}` }),
-    gemeente: tekst,
+    gemeente: plaatsnaam,
     gebied: tekst,
     locatie,
     toestand: keuze(toestanden),

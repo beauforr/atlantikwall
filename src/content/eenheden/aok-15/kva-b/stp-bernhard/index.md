@@ -51,11 +51,11 @@ fotos:
       Achter de bepleisterde muren verschuilt zich een bunker, type onbekend,
       maar de Beobachtungsstand is nog zichtbaar
     bijschrift_en: >-
-      Behind the plastered walls is a bunker hiding, no idea which type, but the
+      Behind the plastered walls a bunker is hiding, no idea which type, but the
       Beobachtungsstand is still visible
     bijschrift_fr: >-
-      Derrière les murs plâtrés est un bunker, aucune idée quel type, mais le
-      Beobachtungsstand est toujours visible
+      Derrière les murs plâtrés se cache un bunker, aucune idée de quel type,
+      mais le Beobachtungsstand est toujours visible
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-bernhard-02.jpg
@@ -63,34 +63,34 @@ fotos:
       Achter de bepleisterde muren verschuilt zich een bunker, type onbekend,
       maar de Beobachtungsstand is nog zichtbaar
     bijschrift_en: >-
-      Behind the plastered walls is a bunker hiding, no idea which type, but the
+      Behind the plastered walls a bunker is hiding, no idea which type, but the
       Beobachtungsstand is still visible
     bijschrift_fr: >-
-      Derrière les murs plâtrés est un bunker, aucune idée quel type, mais le
-      Beobachtungsstand est toujours visible
+      Derrière les murs plâtrés se cache un bunker, aucune idée de quel type,
+      mais le Beobachtungsstand est toujours visible
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-bernhard-03.jpg
     bijschrift: Verschillende zichten op een R 607 Munitionsunterstand II
-    bijschrift_en: Several views on a R 607 Munitionsunterstand II
+    bijschrift_en: Several views of an R 607 Munitionsunterstand II
     bijschrift_fr: Plusieurs vues d’un R 607 Munitionsunterstand II
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-bernhard-04.jpg
     bijschrift: Verschillende zichten op een R 607 Munitionsunterstand II
-    bijschrift_en: Several views on a R 607 Munitionsunterstand II
+    bijschrift_en: Several views of an R 607 Munitionsunterstand II
     bijschrift_fr: Plusieurs vues d’un R 607 Munitionsunterstand II
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-bernhard-05.jpg
     bijschrift: Verschillende zichten op een R 607 Munitionsunterstand II
-    bijschrift_en: Several views on a R 607 Munitionsunterstand II
+    bijschrift_en: Several views of an R 607 Munitionsunterstand II
     bijschrift_fr: Plusieurs vues d’un R 607 Munitionsunterstand II
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-bernhard-06.jpg
     bijschrift: Verschillende zichten op een R 607 Munitionsunterstand II
-    bijschrift_en: Several views on a R 607 Munitionsunterstand II
+    bijschrift_en: Several views of an R 607 Munitionsunterstand II
     bijschrift_fr: Plusieurs vues d’un R 607 Munitionsunterstand II
     concept:
       - bijschrift

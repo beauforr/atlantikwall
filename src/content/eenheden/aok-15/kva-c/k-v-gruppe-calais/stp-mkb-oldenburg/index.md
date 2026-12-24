@@ -147,49 +147,56 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-28.jpg
     bijschrift: Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht naar de kazemat)
-    bijschrift_en: Ammunition storages in the back of the casemate (right hand side wing when facing casemate)
+    bijschrift_en: Ammunition stores in the back of the casemate (right-hand wing
+      when facing the casemate)
     bijschrift_fr: Stockage des munitions à l’arrière de la casemate (aile droite, face à la casemate)
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-c/stp-mkb-oldenburg-29.jpg
     bijschrift: Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht naar de kazemat)
-    bijschrift_en: Ammunition storages in the back of the casemate (right hand side wing when facing casemate)
+    bijschrift_en: Ammunition stores in the back of the casemate (right-hand wing
+      when facing the casemate)
     bijschrift_fr: Stockage des munitions à l’arrière de la casemate (aile droite, face à la casemate)
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-c/stp-mkb-oldenburg-30.jpg
     bijschrift: Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht naar de kazemat)
-    bijschrift_en: Ammunition storages in the back of the casemate (right hand side wing when facing casemate)
+    bijschrift_en: Ammunition stores in the back of the casemate (right-hand wing
+      when facing the casemate)
     bijschrift_fr: Stockage des munitions à l’arrière de la casemate (aile droite, face à la casemate)
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-c/stp-mkb-oldenburg-31.jpg
     bijschrift: Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht naar de kazemat)
-    bijschrift_en: Ammunition storages in the back of the casemate (right hand side wing when facing casemate)
+    bijschrift_en: Ammunition stores in the back of the casemate (right-hand wing
+      when facing the casemate)
     bijschrift_fr: Stockage des munitions à l’arrière de la casemate (aile droite, face à la casemate)
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-c/stp-mkb-oldenburg-32.jpg
     bijschrift: Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht naar de kazemat)
-    bijschrift_en: Ammunition storages in the back of the casemate (right hand side wing when facing casemate)
+    bijschrift_en: Ammunition stores in the back of the casemate (right-hand wing
+      when facing the casemate)
     bijschrift_fr: Stockage des munitions à l’arrière de la casemate (aile droite, face à la casemate)
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-c/stp-mkb-oldenburg-33.jpg
     bijschrift: Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht naar de kazemat)
-    bijschrift_en: Ammunition storages in the back of the casemate (right hand side wing when facing casemate)
+    bijschrift_en: Ammunition stores in the back of the casemate (right-hand wing
+      when facing the casemate)
     bijschrift_fr: Stockage des munitions à l’arrière de la casemate (aile droite, face à la casemate)
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-c/stp-mkb-oldenburg-34.jpg
     bijschrift: Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht naar de kazemat)
-    bijschrift_en: Ammunition storages in the back of the casemate (right hand side wing when facing casemate)
+    bijschrift_en: Ammunition stores in the back of the casemate (right-hand wing
+      when facing the casemate)
     bijschrift_fr: Stockage des munitions à l’arrière de la casemate (aile droite, face à la casemate)
     concept:
       - bijschrift
@@ -202,8 +209,8 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-36.jpg
     bijschrift: Kleine bergruimte onder de trap
-    bijschrift_en: Small storage underneath the stairs
-    bijschrift_fr: Petit entreposage au-dessous des escaliers
+    bijschrift_en: Small storage space underneath the stairs
+    bijschrift_fr: Petit dépôt au-dessous des escaliers
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-37.jpg
@@ -218,8 +225,8 @@ fotos:
   - foto: /uploads/kva-c/stp-mkb-oldenburg-46.jpg
   - foto: /uploads/kva-c/stp-mkb-oldenburg-47.jpg
     bijschrift: Kleine bergruimte onder de trap
-    bijschrift_en: Small storage underneath the stairs
-    bijschrift_fr: Petit entreposage au-dessous des escaliers
+    bijschrift_en: Small storage space underneath the stairs
+    bijschrift_fr: Petit dépôt au-dessous des escaliers
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-48.jpg
@@ -587,13 +594,13 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-130.jpg
     bijschrift: Sanitair
-    bijschrift_en: Sanitary
+    bijschrift_en: Sanitary facilities
     bijschrift_fr: Local sanitaire
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-131.jpg
     bijschrift: Sanitair
-    bijschrift_en: Sanitary
+    bijschrift_en: Sanitary facilities
     bijschrift_fr: Local sanitaire
     concept:
       - bijschrift
@@ -631,13 +638,13 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-138.jpg
     bijschrift: De garage-ingang is dichtgeslibd met zand
-    bijschrift_en: The garage entrance is choked-up with sand
+    bijschrift_en: The garage entrance is choked up with sand
     bijschrift_fr: L’entrée du garage est obstruée par le sable
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-139.jpg
     bijschrift: Manschappenbunker, marinetype
-    bijschrift_en: Crew bunker marine type
+    bijschrift_en: Crew bunker, marine type
     bijschrift_fr: Bunker pour personnel, type marin
     concept:
       - bijschrift
@@ -647,13 +654,13 @@ fotos:
     bijschrift: R 629
   - foto: /uploads/kva-c/stp-mkb-oldenburg-142.jpg
     bijschrift: De derde, ten westen van de tweede Turm
-    bijschrift_en: Third one, situated westwards from the second Turm
+    bijschrift_en: Third one, situated west of the second Turm
     bijschrift_fr: Le troisième, situé à l’ouest de la deuxième Turm
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-143.jpg
     bijschrift: De derde, ten westen van de tweede Turm
-    bijschrift_en: Third one, situated westwards from the second Turm
+    bijschrift_en: Third one, situated west of the second Turm
     bijschrift_fr: Le troisième, situé à l’ouest de la deuxième Turm
     concept:
       - bijschrift
@@ -677,14 +684,14 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-147.jpg
     bijschrift: Leitstand van de batterij, nooit afgewerkt en gebruikt als ziekenboeg
-    bijschrift_en: Leitstand of the battery, but never finished and used as infirmary
-    bijschrift_fr: Leitstand de la batterie, mais jamais fini et utilisé comme l'infirmerie
+    bijschrift_en: Leitstand of the battery, but never finished and used as an infirmary
+    bijschrift_fr: Leitstand de la batterie, mais jamais fini et utilisé comme infirmerie
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-148.jpg
     bijschrift: Leitstand van de batterij, nooit afgewerkt en gebruikt als ziekenboeg
-    bijschrift_en: Leitstand of the battery, but never finished and used as infirmary
-    bijschrift_fr: Leitstand de la batterie, mais jamais fini et utilisé comme l'infirmerie
+    bijschrift_en: Leitstand of the battery, but never finished and used as an infirmary
+    bijschrift_fr: Leitstand de la batterie, mais jamais fini et utilisé comme infirmerie
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-149.jpg

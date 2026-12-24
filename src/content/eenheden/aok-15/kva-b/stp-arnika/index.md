@@ -78,31 +78,31 @@ fotos:
       Zicht door de gassluis (de rechtse, met het gezicht naar de bunker) naar
       de ingang van de nabijverdediging
     bijschrift_en: >-
-      Looking through the gas lock ( the one on the right when facing the bunker
-      ), towards the entrance of the close combat defence
+      Looking through the gas lock (the one on the right when facing the
+      bunker), towards the entrance of the close combat defence
     bijschrift_fr: >-
-      Vue à travers le sas anti-gaz (celui de droite quand on fait face au
+      Vue à travers le sas antigaz (celui de droite quand on fait face au
       bunker), vers l’entrée de la défense rapprochée
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-arnika-12.jpg
     bijschrift: Ingang aan de rechterkant van de bunker
-    bijschrift_en: Entrance on the right hand - side of the bunker
+    bijschrift_en: Entrance on the right-hand side of the bunker
     bijschrift_fr: L’entrée à droite du bunker
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-13.jpg
     bijschrift: Het kader voor een deur van type 882P7
     bijschrift_en: The frame for a door of type 882P7
-    bijschrift_fr: l'encadrement pour une porte de type 882P7
+    bijschrift_fr: L'encadrement pour une porte de type 882P7
     concept:
       - bijschrift
       - bijschrift_en
   - foto: /uploads/kva-b/stp-arnika-14.jpg
     bijschrift: De tegels in de behandelkamer zijn deels verdwenen
     bijschrift_en: The tiles of the treatment room are partially gone
-    bijschrift_fr: Les tuiles de la pièce de traitement ont partiellement disparu
+    bijschrift_fr: Les carreaux de la pièce de traitement ont partiellement disparu
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-15.jpg
@@ -137,22 +137,22 @@ fotos:
       Behandelkamer met de doorgang naar de kamer voor patiënten met
       gasvergiftiging
     bijschrift_en: >-
-      Treatment room with the doorway towards the room for gas contaminated
+      Treatment room with the doorway towards the room for gas-contaminated
       patients
     bijschrift_fr: >-
-      La pièce de traitement avec le porche vers la pièce pour les contaminés au
-      gaz
+      La pièce de traitement avec le passage vers la pièce pour les contaminés
+      par le gaz
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-21.jpg
     bijschrift: Verblijf voor het verplegend personeel
-    bijschrift_en: Quarters for Nursing Personnel
+    bijschrift_en: Quarters for nursing personnel
     bijschrift_fr: Salle pour le personnel sanitaire
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-22.jpg
     bijschrift: Verblijf voor het verplegend personeel
-    bijschrift_en: Quarters for Nursing Personnel
+    bijschrift_en: Quarters for nursing personnel
     bijschrift_fr: Salle pour le personnel sanitaire
     concept:
       - bijschrift
@@ -179,13 +179,13 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-27.jpg
     bijschrift: Ziekenkamer
-    bijschrift_en: Sick Room
+    bijschrift_en: Sick room
     bijschrift_fr: Salle de repos
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-28.jpg
     bijschrift: Ziekenkamer
-    bijschrift_en: Sick Room
+    bijschrift_en: Sick room
     bijschrift_fr: Salle de repos
     concept:
       - bijschrift
@@ -222,43 +222,43 @@ fotos:
   - foto: /uploads/kva-b/stp-arnika-34.jpg
     bijschrift: Keuken?
     bijschrift_en: Kitchen?
-    bijschrift_fr: Cuisine?
+    bijschrift_fr: Cuisine ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-35.jpg
     bijschrift: Keuken?
     bijschrift_en: Kitchen?
-    bijschrift_fr: Cuisine?
+    bijschrift_fr: Cuisine ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-36.jpg
     bijschrift: Keuken?
     bijschrift_en: Kitchen?
-    bijschrift_fr: Cuisine?
+    bijschrift_fr: Cuisine ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-37.jpg
     bijschrift: Keuken?
     bijschrift_en: Kitchen?
-    bijschrift_fr: Cuisine?
+    bijschrift_fr: Cuisine ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-38.jpg
     bijschrift: Keuken?
     bijschrift_en: Kitchen?
-    bijschrift_fr: Cuisine?
+    bijschrift_fr: Cuisine ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-39.jpg
     bijschrift: Keuken?
     bijschrift_en: Kitchen?
-    bijschrift_fr: Cuisine?
+    bijschrift_fr: Cuisine ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-40.jpg
     bijschrift: Keuken?
     bijschrift_en: Kitchen?
-    bijschrift_fr: Cuisine?
+    bijschrift_fr: Cuisine ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-41.jpg

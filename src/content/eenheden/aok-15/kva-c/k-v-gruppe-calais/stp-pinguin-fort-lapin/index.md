@@ -16,7 +16,7 @@ fotos:
   - foto: /uploads/kva-c/stp-pinguin-fort-lapin-01.jpg
     bijschrift: Geschutskazemat M 176
     bijschrift_en: M 176 gun casemate
-    bijschrift_fr: M 176 casemate pour canon
+    bijschrift_fr: Casemate pour canon M 176
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-pinguin-fort-lapin-02.jpg

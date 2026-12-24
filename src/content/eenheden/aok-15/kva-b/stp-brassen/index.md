@@ -74,7 +74,7 @@ fotos:
       Het is duidelijk welke functie de bunker had: het is een R 134 van het
       type S
     bijschrift_en: "It’s obvious what function the bunker had: it’s an R 134 S type"
-    bijschrift_fr: Il est évident quelle fonction le bunker avait; c'est un R 134 de type S
+    bijschrift_fr: "On voit bien quelle fonction le bunker avait : c'est un R 134 de type S"
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-02.jpg
@@ -82,7 +82,7 @@ fotos:
       Het is duidelijk welke functie de bunker had: het is een R 134 van het
       type S
     bijschrift_en: "It’s obvious what function the bunker had: it’s an R 134 S type"
-    bijschrift_fr: Il est évident quelle fonction le bunker avait; c'est un R 134 de type S
+    bijschrift_fr: "On voit bien quelle fonction le bunker avait : c'est un R 134 de type S"
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-03.jpg
@@ -90,7 +90,7 @@ fotos:
       Het is duidelijk welke functie de bunker had: het is een R 134 van het
       type S
     bijschrift_en: "It’s obvious what function the bunker had: it’s an R 134 S type"
-    bijschrift_fr: Il est évident quelle fonction le bunker avait; c'est un R 134 de type S
+    bijschrift_fr: "On voit bien quelle fonction le bunker avait : c'est un R 134 de type S"
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-04.jpg
@@ -98,7 +98,7 @@ fotos:
       Het is duidelijk welke functie de bunker had: het is een R 134 van het
       type S
     bijschrift_en: "It’s obvious what function the bunker had: it’s an R 134 S type"
-    bijschrift_fr: Il est évident quelle fonction le bunker avait; c'est un R 134 de type S
+    bijschrift_fr: "On voit bien quelle fonction le bunker avait : c'est un R 134 de type S"
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-05.jpg
@@ -106,7 +106,7 @@ fotos:
       Het is duidelijk welke functie de bunker had: het is een R 134 van het
       type S
     bijschrift_en: "It’s obvious what function the bunker had: it’s an R 134 S type"
-    bijschrift_fr: Il est évident quelle fonction le bunker avait; c'est un R 134 de type S
+    bijschrift_fr: "On voit bien quelle fonction le bunker avait : c'est un R 134 de type S"
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-06.jpg
@@ -117,20 +117,20 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-07.jpg
     bijschrift: Panoramisch zicht op het terrein van de batterij
-    bijschrift_en: Panoramic view on the battery grounds
+    bijschrift_en: Panoramic view of the battery grounds
     bijschrift_fr: Vue panoramique sur les terres de la batterie
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-08.jpg
     bijschrift: Een van de munitieopslagplaatsen naast de open geschutsopstellingen
-    bijschrift_en: One of the ammunitions storages next to the open emplacements
-    bijschrift_fr: Un des entreposages de munitions à côté des emplacements ouverts
+    bijschrift_en: One of the ammunition stores next to the open emplacements
+    bijschrift_fr: Un des dépôts de munitions à côté des emplacements ouverts
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-09.jpg
     bijschrift: Een van de munitieopslagplaatsen naast de open geschutsopstellingen
-    bijschrift_en: One of the ammunitions storages next to the open emplacements
-    bijschrift_fr: Un des entreposages de munitions à côté des emplacements ouverts
+    bijschrift_en: One of the ammunition stores next to the open emplacements
+    bijschrift_fr: Un des dépôts de munitions à côté des emplacements ouverts
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-10.jpg
@@ -148,13 +148,13 @@ fotos:
   - foto: /uploads/kva-b/stp-brassen-12.jpg
     bijschrift: De Leichte Stahlschartenplatte für MG 422P01
     bijschrift_en: The Leichte Stahlschartenplatte für MG 422P01
-    bijschrift_fr: Les Leichte Stahlschartenplatte für MG 422P01
+    bijschrift_fr: La Leichte Stahlschartenplatte für MG 422P01
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-13.jpg
     bijschrift: De Leichte Stahlschartenplatte für MG 422P01
     bijschrift_en: The Leichte Stahlschartenplatte für MG 422P01
-    bijschrift_fr: Les Leichte Stahlschartenplatte für MG 422P01
+    bijschrift_fr: La Leichte Stahlschartenplatte für MG 422P01
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-14.jpg
@@ -163,44 +163,44 @@ fotos:
       The protective wood, to avoid deviation of incoming bullets, is still in
       place
     bijschrift_fr: >-
-      Le bois protective, pour éviter la déviation de balles entrantes, est
+      Le bois de protection, pour éviter la déviation des balles entrantes, est
       toujours en place
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-15.jpg
     bijschrift: Gasdichte deur van type 19 P 07
-    bijschrift_en: 19 P 07 Gas proof door
+    bijschrift_en: 19 P 07 gas-proof door
     bijschrift_fr: Porte de type 19 P 07
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-16.jpg
     bijschrift: Gasdichte deur van type 19 P 07
-    bijschrift_en: 19 P 07 Gas proof door
+    bijschrift_en: 19 P 07 gas-proof door
     bijschrift_fr: Porte de type 19 P 07
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-17.jpg
     bijschrift: Gasdichte deur van type 19 P 07
-    bijschrift_en: 19 P 07 Gas proof door
+    bijschrift_en: 19 P 07 gas-proof door
     bijschrift_fr: Porte de type 19 P 07
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-18.jpg
     bijschrift: Gasdichte deur van type 19 P 07
-    bijschrift_en: 19 P 07 Gas proof door
+    bijschrift_en: 19 P 07 gas-proof door
     bijschrift_fr: Porte de type 19 P 07
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-19.jpg
-    bijschrift: R 134 munitiebunker
-    bijschrift_en: R 134 Ammunition bunker
-    bijschrift_fr: R 134 bunker de Munitions
+    bijschrift: R 134-munitiebunker
+    bijschrift_en: R 134 ammunition bunker
+    bijschrift_fr: R 134, bunker de munitions
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-20.jpg
-    bijschrift: R 134 munitiebunker
-    bijschrift_en: R 134 Ammunition bunker
-    bijschrift_fr: R 134 bunker de Munitions
+    bijschrift: R 134-munitiebunker
+    bijschrift_en: R 134 ammunition bunker
+    bijschrift_fr: R 134, bunker de munitions
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-21.jpg
@@ -226,7 +226,8 @@ fotos:
       Binnen vonden we enkele teksten, mogelijk gemaakt door Duitse
       krijgsgevangenen
     bijschrift_en: Inside we found some texts, possibly made by German POWs
-    bijschrift_fr: À l'intérieur nous avons trouvé un texte, peut-être fait par POW allemand
+    bijschrift_fr: À l'intérieur nous avons trouvé quelques textes, peut-être écrits
+      par des prisonniers de guerre allemands
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-25.jpg
@@ -234,7 +235,8 @@ fotos:
       Binnen vonden we enkele teksten, mogelijk gemaakt door Duitse
       krijgsgevangenen
     bijschrift_en: Inside we found some texts, possibly made by German POWs
-    bijschrift_fr: À l'intérieur nous avons trouvé un texte, peut-être fait par POW allemand
+    bijschrift_fr: À l'intérieur nous avons trouvé quelques textes, peut-être écrits
+      par des prisonniers de guerre allemands
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-26.jpg
@@ -247,25 +249,25 @@ fotos:
   - foto: /uploads/kva-b/stp-brassen-27.jpg
     bijschrift: Wat betekent het?
     bijschrift_en: What does it mean?
-    bijschrift_fr: Que signifie-t-il?
+    bijschrift_fr: Qu’est-ce que cela signifie ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-28.jpg
     bijschrift: Wat betekent het?
     bijschrift_en: What does it mean?
-    bijschrift_fr: Que signifie-t-il?
+    bijschrift_fr: Qu’est-ce que cela signifie ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-29.jpg
     bijschrift: Wat betekent het?
     bijschrift_en: What does it mean?
-    bijschrift_fr: Que signifie-t-il?
+    bijschrift_fr: Qu’est-ce que cela signifie ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-30.jpg
     bijschrift: Wat betekent het?
     bijschrift_en: What does it mean?
-    bijschrift_fr: Que signifie-t-il?
+    bijschrift_fr: Qu’est-ce que cela signifie ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-31.jpg

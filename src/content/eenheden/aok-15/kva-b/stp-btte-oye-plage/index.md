@@ -37,7 +37,7 @@ fotos:
   - foto: /uploads/kva-b/stp-btte-oye-plage-01.jpg
     bijschrift: De bekende “kerktoren”
     bijschrift_en: The famous “church” tower
-    bijschrift_fr: La tour "d'église"
+    bijschrift_fr: Le fameux “clocher”
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-btte-oye-plage-02.jpg

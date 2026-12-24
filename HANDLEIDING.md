@@ -32,11 +32,13 @@ Dit kan enkel bij een Stp., WN of Batterie.
 
 Op de telefoon kunt u in Google Maps op **Delen** tikken en de link in dat veld plakken.
 
-Typt u de getallen zelf en staat er een punt of komma verkeerd? Dan verbetert de site dat meestal vanzelf, door te kijken naar de andere posities in de buurt. Kijk daarna wel even op de kaart of de plek klopt.
+Typt u de getallen zelf en staat er een punt of komma verkeerd? Dan verbetert de site dat meestal vanzelf, door te kijken naar de andere posities in de buurt.
+
+**Kijk na het bewaren altijd even op de kaart of het teken op de juiste plek staat.** Een verkeerd cijfer zet een positie zo in zee of in een andere streek.
 
 Vul ook **Gemeente** in, bv. *Bray-Dunes*. Bezoekers zoeken vaak op een plaatsnaam. Van bekende plaatsen vindt de site ook de naam in een andere taal: wie *Dunkerque* of *Dunkirk* zoekt, vindt ook *Duinkerke*.
 
-Zodra 10 posities op de kaart staan, verschijnt de kaart ook op de startpagina.
+Elke positie met een locatie staat op de kaart op de startpagina en op de pagina **Kaart**.
 
 ## Foto's toevoegen
 

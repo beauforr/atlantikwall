@@ -68,7 +68,7 @@ fotos:
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-05.jpg
     bijschrift: Twee bunkers (Vf 1a?) in L-vorm tegen elkaar gebouwd
-    bijschrift_en: Two bunkers (Vf 1a?) built against each other in a L shape
+    bijschrift_en: Two bunkers (Vf 1a?) built against each other in an L shape
     bijschrift_fr: Deux bunkers (Vf 1a ?) construits l’un contre l’autre en forme de L
     concept:
       - bijschrift
@@ -309,56 +309,56 @@ fotos:
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-36.jpg
     bijschrift: Kleine munitieopslagplaatsen; andere zijn door de boer afgebroken
-    bijschrift_en: Small ammunition storages, others have been demolished by the farmer
+    bijschrift_en: Small ammunition stores, others have been demolished by the farmer
     bijschrift_fr: Petits dépôts de munitions ; d’autres ont été démolis par l’agriculteur
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-37.jpg
     bijschrift: Kleine munitieopslagplaatsen; andere zijn door de boer afgebroken
-    bijschrift_en: Small ammunition storages, others have been demolished by the farmer
+    bijschrift_en: Small ammunition stores, others have been demolished by the farmer
     bijschrift_fr: Petits dépôts de munitions ; d’autres ont été démolis par l’agriculteur
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-38.jpg
     bijschrift: Tobruk voor een mortier, gemetseld met een betonnen dakplaat
-    bijschrift_en: Tobrouk for a Mortar, built in masonry with a concrete roof plate
+    bijschrift_en: Tobruk for a mortar, built in masonry with a concrete roof plate
     bijschrift_fr: Tobrouk pour un mortier, en maçonnerie avec une dalle de toit en béton
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-39.jpg
     bijschrift: Tobruk voor een mortier, gemetseld met een betonnen dakplaat
-    bijschrift_en: Tobrouk for a Mortar, built in masonry with a concrete roof plate
+    bijschrift_en: Tobruk for a mortar, built in masonry with a concrete roof plate
     bijschrift_fr: Tobrouk pour un mortier, en maçonnerie avec une dalle de toit en béton
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-40.jpg
     bijschrift: Tobruk voor een mortier, gemetseld met een betonnen dakplaat
-    bijschrift_en: Tobrouk for a Mortar, built in masonry with a concrete roof plate
+    bijschrift_en: Tobruk for a mortar, built in masonry with a concrete roof plate
     bijschrift_fr: Tobrouk pour un mortier, en maçonnerie avec une dalle de toit en béton
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-41.jpg
     bijschrift: Een soort opslagplaats
-    bijschrift_en: Kind of storage
+    bijschrift_en: Some kind of storage
     bijschrift_fr: Une sorte de dépôt
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-42.jpg
     bijschrift: Een soort opslagplaats
-    bijschrift_en: Kind of storage
+    bijschrift_en: Some kind of storage
     bijschrift_fr: Une sorte de dépôt
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-delphin-43.jpg
     bijschrift: Een soort opslagplaats
-    bijschrift_en: Kind of storage
+    bijschrift_en: Some kind of storage
     bijschrift_fr: Une sorte de dépôt
     concept:
       - bijschrift

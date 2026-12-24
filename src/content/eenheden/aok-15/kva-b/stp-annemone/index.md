@@ -1,7 +1,7 @@
 ---
 titel: Stp. Annemone
 type: Stp.
-gemeente: Bray Dunes
+gemeente: Bray-Dunes
 gebied: Duinkerke
 locatie: 51.070682299862696, 2.5246053923487715
 bunkers:
@@ -51,27 +51,27 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-annemone-03.jpg
     bijschrift: De tweede Wellblech, ten noorden van de boerderij
-    bijschrift_en: The second Wellblech situated north from the farm
+    bijschrift_en: The second Wellblech situated north of the farm
     bijschrift_fr: Deuxième Wellblech situé au nord de la ferme
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-annemone-04.jpg
     bijschrift: De tweede Wellblech, ten noorden van de boerderij
-    bijschrift_en: The second Wellblech situated north from the farm
+    bijschrift_en: The second Wellblech situated north of the farm
     bijschrift_fr: Deuxième Wellblech situé au nord de la ferme
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-annemone-05.jpg
     bijschrift: De derde Wellblech, ten westen van de boerderijgebouwen
-    bijschrift_en: The third Wellblech, Westwards from the farm buildings
+    bijschrift_en: The third Wellblech, west of the farm buildings
     bijschrift_fr: Troisième Wellblech situé à l’ouest de la ferme
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-annemone-06.jpg
     bijschrift: De derde Wellblech, ten westen van de boerderijgebouwen
-    bijschrift_en: The third Wellblech, Westwards from the farm buildings
+    bijschrift_en: The third Wellblech, west of the farm buildings
     bijschrift_fr: Troisième Wellblech situé à l’ouest de la ferme
     concept:
       - bijschrift

@@ -42,7 +42,7 @@ bewapening:
 fotos:
   - foto: /uploads/kva-b/stp-berthold-01.jpg
     bijschrift: Bakstenen observatiepost
-    bijschrift_en: A masonry built observation stand
+    bijschrift_en: A masonry-built observation stand
     bijschrift_fr: Un poste d’observation en maçonnerie
     concept: []
   - foto: /uploads/kva-b/stp-berthold-02.jpg
@@ -57,18 +57,18 @@ fotos:
     concept: []
   - foto: /uploads/kva-b/stp-berthold-04.jpg
     bijschrift: Vreemde constructie, kent iemand de functie? Een garage?
-    bijschrift_en: Strange kind of construction, does anyone know its purpose? A Garage?
-    bijschrift_fr: Étrange sorte de construction, quelqu'un sait-il son but ? Un Garage ?
+    bijschrift_en: Strange kind of construction, does anyone know its purpose? A garage?
+    bijschrift_fr: Étrange sorte de construction, quelqu'un connaît-il son but ? Un garage ?
     concept: []
   - foto: /uploads/kva-b/stp-berthold-05.jpg
     bijschrift: Vreemde constructie, kent iemand de functie? Een garage?
-    bijschrift_en: Strange kind of construction, does anyone know its purpose? A Garage?
-    bijschrift_fr: Étrange sorte de construction, quelqu'un sait-il son but ? Un Garage ?
+    bijschrift_en: Strange kind of construction, does anyone know its purpose? A garage?
+    bijschrift_fr: Étrange sorte de construction, quelqu'un connaît-il son but ? Un garage ?
     concept: []
   - foto: /uploads/kva-b/stp-berthold-06.jpg
     bijschrift: Vreemde constructie, kent iemand de functie? Een garage?
-    bijschrift_en: Strange kind of construction, does anyone know its purpose? A Garage?
-    bijschrift_fr: Étrange sorte de construction, quelqu'un sait-il son but ? Un Garage ?
+    bijschrift_en: Strange kind of construction, does anyone know its purpose? A garage?
+    bijschrift_fr: Étrange sorte de construction, quelqu'un connaît-il son but ? Un garage ?
     concept: []
   - foto: /uploads/kva-b/stp-berthold-07.jpg
     bijschrift: Tobruk

@@ -29,8 +29,8 @@ bezetting:
 fotos:
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-01.jpg
     bijschrift: De grote bunker bij de vuurtoren
-    bijschrift_en: The large bunker near the light tower
-    bijschrift_fr: Le bunker près du semaphore
+    bijschrift_en: The large bunker near the lighthouse
+    bijschrift_fr: Le bunker près du sémaphore
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-02.jpg
@@ -41,25 +41,25 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-03.jpg
     bijschrift: Twee kleine ruimtes, sterk gelijkend op een R 134
-    bijschrift_en: Two small rooms, very much alike to a R 134
+    bijschrift_en: Two small rooms, very much like an R 134
     bijschrift_fr: Deux petites pièces, comme dans un R 134
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-04.jpg
     bijschrift: Twee kleine ruimtes, sterk gelijkend op een R 134
-    bijschrift_en: Two small rooms, very much alike to a R 134
+    bijschrift_en: Two small rooms, very much like an R 134
     bijschrift_fr: Deux petites pièces, comme dans un R 134
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-05.jpg
     bijschrift: Twee kleine ruimtes, sterk gelijkend op een R 134
-    bijschrift_en: Two small rooms, very much alike to a R 134
+    bijschrift_en: Two small rooms, very much like an R 134
     bijschrift_fr: Deux petites pièces, comme dans un R 134
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-06.jpg
     bijschrift: De tweede ingang is afgesloten door een nieuw gebouwde trap
-    bijschrift_en: The second entrance is closed by new built stairs
+    bijschrift_en: The second entrance is closed by newly built stairs
     bijschrift_fr: La deuxième entrée est fermée par un escalier construit récemment
     concept:
       - bijschrift
@@ -71,7 +71,7 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-08.jpg
     bijschrift: De naam van de fabrikant staat nog op de deur
-    bijschrift_en: The manufacturers name is still on the door
+    bijschrift_en: The manufacturer’s name is still on the door
     bijschrift_fr: Le nom du fabricant est toujours sur la porte
     concept:
       - bijschrift
@@ -87,13 +87,13 @@ fotos:
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-12.jpg
     bijschrift: Binnen in de Entgiftungsraum
     bijschrift_en: Inside the Entgiftungsraum
-    bijschrift_fr: L’interièur du Entgiftungsraum
+    bijschrift_fr: L’intérieur de l’Entgiftungsraum
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-13.jpg
     bijschrift: Eén grote ruimte; de doorgang naar het tweede deel is dichtgemaakt
     bijschrift_en: One large room, the doorway to the second part has been closed
-    bijschrift_fr: Une grande pièce, le porche à la deuxième partie a été fermé
+    bijschrift_fr: Une grande pièce, le passage vers la deuxième partie a été fermé
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-14.jpg
@@ -123,13 +123,13 @@ fotos:
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-18.jpg
     bijschrift: Houten deur van de douche- of wasruimte
     bijschrift_en: Wooden door of the shower or washing room
-    bijschrift_fr: Porte en bois dans le local des douches?
+    bijschrift_fr: Porte en bois dans le local des douches ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-19.jpg
     bijschrift: Houten deur van de douche- of wasruimte
     bijschrift_en: Wooden door of the shower or washing room
-    bijschrift_fr: Porte en bois dans le local des douches?
+    bijschrift_fr: Porte en bois dans le local des douches ?
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-20.jpg

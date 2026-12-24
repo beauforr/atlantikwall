@@ -20,52 +20,49 @@ bezetting:
     concept: []
 fotos:
   - foto: /uploads/kva-b/stp-brunhilde-01.jpg
-    bijschrift: De bunker voor PAK en Tobruk gezien vanaf de voet van de duin
+    bijschrift: De bunker voor PaK en Tobruk gezien vanaf de voet van de duin
     bijschrift_en: The PaK-Schartenstand and Tobruk seen from the foot of the dune
-    bijschrift_fr: Le PaK-Schartenstand et Tobruk vu du pied de la dune
+    bijschrift_fr: Le PaK-Schartenstand et le Tobruk vus du pied de la dune
     concept: []
   - foto: /uploads/kva-b/stp-brunhilde-02.jpg
-    bijschrift: Achterzijde (l), zijwand (m) en vooraanzicht op de Vf-constructie.
-    bijschrift_en: Backside (l), side-wall (m) and frontal view on the Vf construction
+    bijschrift: Achterzijde (l), zijwand (m) en vooraanzicht van de Vf-constructie.
+    bijschrift_en: Back side (l), side wall (m) and frontal view of the Vf construction
     bijschrift_fr: >-
-      Le derrière (l), le mur de côté (m) et la vue frontale sur la construction
-      Vf
+      L’arrière (g), le mur latéral (m) et la vue frontale de la construction Vf
     concept: []
   - foto: /uploads/kva-b/stp-brunhilde-03.jpg
-    bijschrift: Achterzijde (l), zijwand (m) en vooraanzicht op de Vf-constructie.
-    bijschrift_en: Backside (l), side-wall (m) and frontal view on the Vf construction
+    bijschrift: Achterzijde (l), zijwand (m) en vooraanzicht van de Vf-constructie.
+    bijschrift_en: Back side (l), side wall (m) and frontal view of the Vf construction
     bijschrift_fr: >-
-      Le derrière (l), le mur de côté (m) et la vue frontale sur la construction
-      Vf
+      L’arrière (g), le mur latéral (m) et la vue frontale de la construction Vf
     concept: []
   - foto: /uploads/kva-b/stp-brunhilde-04.jpg
-    bijschrift: Achterzijde (l), zijwand (m) en vooraanzicht op de Vf-constructie.
-    bijschrift_en: Backside (l), side-wall (m) and frontal view on the Vf construction
+    bijschrift: Achterzijde (l), zijwand (m) en vooraanzicht van de Vf-constructie.
+    bijschrift_en: Back side (l), side wall (m) and frontal view of the Vf construction
     bijschrift_fr: >-
-      Le derrière (l), le mur de côté (m) et la vue frontale sur la construction
-      Vf
+      L’arrière (g), le mur latéral (m) et la vue frontale de la construction Vf
     concept: []
   - foto: /uploads/kva-b/stp-brunhilde-05.jpg
     bijschrift: >-
       Door de bewegende duin is de zijwand afgebroken, zicht op de betonnen
       dakplaat (foto rechts)
     bijschrift_en: >-
-      On the right hand side, the side wall collapsed due to the moving dune,
-      view on the roof plate ( picture on the right )
+      On the right-hand side, the side wall collapsed due to the moving dune,
+      view of the roof plate (picture on the right)
     bijschrift_fr: >-
-      À droite, le mur de côté s'est effondré en raison de la dune bougeante, la
-      vue sur la plaque de toit (la photo à droite)
+      À droite, le mur latéral s'est effondré en raison de la dune mouvante, vue
+      sur la plaque de toit (photo à droite)
     concept: []
   - foto: /uploads/kva-b/stp-brunhilde-06.jpg
     bijschrift: >-
       Door de bewegende duin is de zijwand afgebroken, zicht op de betonnen
       dakplaat (foto rechts)
     bijschrift_en: >-
-      On the right hand side, the side wall collapsed due to the moving dune,
-      view on the roof plate ( picture on the right )
+      On the right-hand side, the side wall collapsed due to the moving dune,
+      view of the roof plate (picture on the right)
     bijschrift_fr: >-
-      À droite, le mur de côté s'est effondré en raison de la dune bougeante, la
-      vue sur la plaque de toit (la photo à droite)
+      À droite, le mur latéral s'est effondré en raison de la dune mouvante, vue
+      sur la plaque de toit (photo à droite)
     concept: []
   - foto: /uploads/kva-b/stp-brunhilde-07.jpg
     bijschrift: Munitieopslag
@@ -99,20 +96,19 @@ fotos:
 
       Rechts in de tunnel een kleine ruimte
 
-      De volledige tunnel is opgetrokken in baksteen met een betonlaag er
-      bovenop
+      De volledige tunnel is opgetrokken in baksteen met een betonlaag erbovenop
     bijschrift_en: >-
-      Behind the Schartenstand there’s a tunnel, maybe used as garage for the
+      Behind the Schartenstand there’s a tunnel, maybe used as a garage for the
       gun?
 
-      On the right hand side of the tunnel there’s a small quarter.
+      On the right-hand side of the tunnel there’s a small room.
 
       The whole tunnel is built in masonry with a concrete layer on top of it
     bijschrift_fr: >-
-      Derrière le Schartenstand il y a un tunnel, peut-être utilisé comme le
-      garage pour le canon ?
+      Derrière le Schartenstand il y a un tunnel, peut-être utilisé comme garage
+      pour le canon ?
 
-      À droite du tunnel il y a un petit quartier.
+      À droite du tunnel il y a une petite pièce.
 
       Le tunnel entier est construit en maçonnerie avec une couche de béton sur
       le toit

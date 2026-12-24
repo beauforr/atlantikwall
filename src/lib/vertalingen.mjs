@@ -530,7 +530,6 @@ export const KAART = {
     op: ', op {afstand}',
     geenToestemming: 'Uw browser geeft uw locatie niet door. Geef deze site toestemming en probeer opnieuw.',
     geenLocatie: 'Uw locatie kon niet bepaald worden. Probeer het later opnieuw.',
-    groep: '{n} posities, inzoomen',
     details: '{naam}, details tonen',
     bekijk: 'Bekijk deze positie',
   },
@@ -551,7 +550,6 @@ export const KAART = {
     op: ', {afstand} away',
     geenToestemming: 'Your browser does not share your location. Allow this site and try again.',
     geenLocatie: 'Your location could not be determined. Please try again later.',
-    groep: '{n} positions, zoom in',
     details: '{naam}, show details',
     bekijk: 'View this position',
   },
@@ -573,7 +571,6 @@ export const KAART = {
     geenToestemming:
       'Votre navigateur ne transmet pas votre position. Autorisez ce site et réessayez.',
     geenLocatie: 'Votre position n’a pas pu être déterminée. Réessayez plus tard.',
-    groep: '{n} positions, zoomer',
     details: '{naam}, afficher les détails',
     bekijk: 'Voir cette position',
   },

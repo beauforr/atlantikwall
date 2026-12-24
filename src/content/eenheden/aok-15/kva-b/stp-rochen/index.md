@@ -10,7 +10,7 @@ bewapening:
 fotos:
   - foto: /uploads/kva-b/stp-rochen-01.jpg
     bijschrift: Vf-bunker voor manschappen
-    bijschrift_en: Vf Crew bunker
+    bijschrift_en: Vf crew bunker
     bijschrift_fr: Bunker pour personnel type Vf
     concept:
       - bijschrift
@@ -58,10 +58,10 @@ fotos:
       De eerste van twee kamers; elke kamer heeft een klein venster in een van de hoeken
       De ingang is links
     bijschrift_en: |-
-      The first out of two rooms, each room has a small window in one of the corners
+      The first of two rooms, each room has a small window in one of the corners
       The entrance is on the left-hand side
     bijschrift_fr: |-
-      La première de deux chambres, chaque chambre a une petite fenêtre dans un des coins
+      La première des deux chambres, chaque chambre a une petite fenêtre dans un des coins
       L’entrée est à gauche
     concept:
       - bijschrift
@@ -71,10 +71,10 @@ fotos:
       De eerste van twee kamers; elke kamer heeft een klein venster in een van de hoeken
       De ingang is links
     bijschrift_en: |-
-      The first out of two rooms, each room has a small window in one of the corners
+      The first of two rooms, each room has a small window in one of the corners
       The entrance is on the left-hand side
     bijschrift_fr: |-
-      La première de deux chambres, chaque chambre a une petite fenêtre dans un des coins
+      La première des deux chambres, chaque chambre a une petite fenêtre dans un des coins
       L’entrée est à gauche
     concept:
       - bijschrift
@@ -94,37 +94,43 @@ fotos:
   - foto: /uploads/kva-b/stp-rochen-11.jpg
     bijschrift: Gang terug naar de eerste kamer
     bijschrift_en: Corridor leading back to the first room
-    bijschrift_fr: Le corridor menant à la première chamber
+    bijschrift_fr: Le corridor menant à la première chambre
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-12.jpg
     bijschrift: Munitieopslag; de kleine ruimte werd door een betonnen binnenmuur in twee verdeeld
-    bijschrift_en: Ammunitions storage, the small room was divided into two by a concrete inner wall
-    bijschrift_fr: L'entreposage de munitions, la petite pièce a été divisée en deux par un mur en béton
+    bijschrift_en: Ammunition storage, the small room was divided into two by a
+      concrete inner wall
+    bijschrift_fr: Le dépôt de munitions, la petite pièce a été divisée en deux par
+      un mur en béton
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-13.jpg
     bijschrift: Munitieopslag; de kleine ruimte werd door een betonnen binnenmuur in twee verdeeld
-    bijschrift_en: Ammunitions storage, the small room was divided into two by a concrete inner wall
-    bijschrift_fr: L'entreposage de munitions, la petite pièce a été divisée en deux par un mur en béton
+    bijschrift_en: Ammunition storage, the small room was divided into two by a
+      concrete inner wall
+    bijschrift_fr: Le dépôt de munitions, la petite pièce a été divisée en deux par
+      un mur en béton
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-14.jpg
     bijschrift: Munitieopslag; de kleine ruimte werd door een betonnen binnenmuur in twee verdeeld
-    bijschrift_en: Ammunitions storage, the small room was divided into two by a concrete inner wall
-    bijschrift_fr: L'entreposage de munitions, la petite pièce a été divisée en deux par un mur en béton
+    bijschrift_en: Ammunition storage, the small room was divided into two by a
+      concrete inner wall
+    bijschrift_fr: Le dépôt de munitions, la petite pièce a été divisée en deux par
+      un mur en béton
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-15.jpg
     bijschrift: Deze keer is de munitieopslag tegen de bunker aan gebouwd
-    bijschrift_en: This time the ammunition storage is built-up against the bunker
-    bijschrift_fr: Cette fois l'entreposage de munitions est construit contre le bunker
+    bijschrift_en: This time the ammunition storage is built up against the bunker
+    bijschrift_fr: Cette fois le dépôt de munitions est construit contre le bunker
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-16.jpg
     bijschrift: Deze keer is de munitieopslag tegen de bunker aan gebouwd
-    bijschrift_en: This time the ammunition storage is built-up against the bunker
-    bijschrift_fr: Cette fois l'entreposage de munitions est construit contre le bunker
+    bijschrift_en: This time the ammunition storage is built up against the bunker
+    bijschrift_fr: Cette fois le dépôt de munitions est construit contre le bunker
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-17.jpg
@@ -136,13 +142,13 @@ fotos:
   - foto: /uploads/kva-b/stp-rochen-18.jpg
     bijschrift: Met Hoyerbalken werd een soort geraamte gemaakt
     bijschrift_en: Hoyerbalken were used to construct some sort of framework
-    bijschrift_fr: Hoyerbalken ont été utilisés pour construire une sorte de cadre
+    bijschrift_fr: Des Hoyerbalken ont été utilisés pour construire une sorte de cadre
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-19.jpg
     bijschrift: Met Hoyerbalken werd een soort geraamte gemaakt
     bijschrift_en: Hoyerbalken were used to construct some sort of framework
-    bijschrift_fr: Hoyerbalken ont été utilisés pour construire une sorte de cadre
+    bijschrift_fr: Des Hoyerbalken ont été utilisés pour construire une sorte de cadre
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-20.jpg
@@ -244,7 +250,7 @@ fotos:
   - foto: /uploads/kva-b/stp-rochen-34.jpg
     bijschrift: Het andere deel werd donkergeel geschilderd
     bijschrift_en: The other part was painted in dark yellow
-    bijschrift_fr: L'autre partie a été peinte en jaune sombre
+    bijschrift_fr: L'autre partie a été peinte en jaune foncé
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-35.jpg
@@ -261,7 +267,7 @@ fotos:
       Ground plan (not to scale) of the construction
       Light grey is the window
     bijschrift_fr: |-
-      Le plan (pas sur l'échelle) de la construction
+      Le plan (pas à l'échelle) de la construction
       Le gris clair est la fenêtre
     concept:
       - bijschrift
@@ -280,30 +286,32 @@ fotos:
   - foto: /uploads/kva-b/stp-rochen-39.jpg
     bijschrift: In het gebouw zit een FlaK-opstelling verwerkt
     bijschrift_en: There’s a Flak emplacement integrated into the building
-    bijschrift_fr: Il y a un emplacement d'Artillerie anti-aérienne intégré dans le bâtiment
+    bijschrift_fr: Il y a un emplacement d'artillerie antiaérienne intégré dans le bâtiment
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-40.jpg
     bijschrift: In het gebouw zit een FlaK-opstelling verwerkt
     bijschrift_en: There’s a Flak emplacement integrated into the building
-    bijschrift_fr: Il y a un emplacement d'Artillerie anti-aérienne intégré dans le bâtiment
+    bijschrift_fr: Il y a un emplacement d'artillerie antiaérienne intégré dans le bâtiment
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-41.jpg
     bijschrift: De opstelling zelf ligt vol brokken beton
     bijschrift_en: The emplacement itself is filled with pieces of concrete
-    bijschrift_fr: L'emplacement lui-même est rempli des morceaux de béton
+    bijschrift_fr: L'emplacement lui-même est rempli de morceaux de béton
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-42.jpg
     bijschrift: Vanuit het manschappenverblijf leidt een trap naar de FlaK-opstelling
-    bijschrift_en: From within the crew room there’s a stair leading to the FlaK emplacement
+    bijschrift_en: From within the crew room there’s a staircase leading to the FlaK
+      emplacement
     bijschrift_fr: De l’intérieur de la chambre d’équipage, un escalier mène à l’emplacement de DCA
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-43.jpg
     bijschrift: Vanuit het manschappenverblijf leidt een trap naar de FlaK-opstelling
-    bijschrift_en: From within the crew room there’s a stair leading to the FlaK emplacement
+    bijschrift_en: From within the crew room there’s a staircase leading to the FlaK
+      emplacement
     bijschrift_fr: De l’intérieur de la chambre d’équipage, un escalier mène à l’emplacement de DCA
     concept:
       - bijschrift

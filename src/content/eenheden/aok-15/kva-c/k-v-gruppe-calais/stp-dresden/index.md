@@ -22,18 +22,18 @@ fotos:
   - foto: /uploads/kva-c/stp-dresden-02.jpg
     bijschrift: Binnen in de bovenste verdieping van de Leitstand
     bijschrift_en: Inside the uppermost level of the Leitstand
-    bijschrift_fr: À l'intérieur du niveau le plus supérieur du Leitstand
+    bijschrift_fr: À l'intérieur du niveau supérieur du Leitstand
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-dresden-03.jpg
     bijschrift: Binnen in de bovenste verdieping van de Leitstand
     bijschrift_en: Inside the uppermost level of the Leitstand
-    bijschrift_fr: À l'intérieur du niveau le plus supérieur du Leitstand
+    bijschrift_fr: À l'intérieur du niveau supérieur du Leitstand
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-dresden-04.jpg
     bijschrift: Achterkant van de Leitstand
-    bijschrift_en: Back-side of the Leitstand
+    bijschrift_en: Back side of the Leitstand
     bijschrift_fr: Face arrière du Leitstand
     concept:
       - bijschrift
@@ -114,7 +114,7 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-dresden-17.jpg
     bijschrift: Een Wellblech-constructie met aanbouw
-    bijschrift_en: A Wellblech construction with annex
+    bijschrift_en: A Wellblech construction with an annex
     bijschrift_fr: Une construction Wellblech avec annexe
     concept:
       - bijschrift

@@ -50,25 +50,25 @@ fotos:
       © Patrick Fleuridas
   - foto: /uploads/kva-b/stp-rheinsalm-07.jpg
     bijschrift: Detail van de Todt-front
-    bijschrift_en: Detail on the Todt-front
+    bijschrift_en: Detail of the Todt-front
     bijschrift_fr: Gros plan sur le Todt-front
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rheinsalm-08.jpg
     bijschrift: Detail van de Todt-front
-    bijschrift_en: Detail on the Todt-front
+    bijschrift_en: Detail of the Todt-front
     bijschrift_fr: Gros plan sur le Todt-front
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rheinsalm-09.jpg
     bijschrift: Detail van de Todt-front
-    bijschrift_en: Detail on the Todt-front
+    bijschrift_en: Detail of the Todt-front
     bijschrift_fr: Gros plan sur le Todt-front
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rheinsalm-10.jpg
     bijschrift: Achterkant van de eerste kazemat
-    bijschrift_en: Backside of the first casemate
+    bijschrift_en: Back side of the first casemate
     bijschrift_fr: Face arrière de la première casemate
     concept:
       - bijschrift

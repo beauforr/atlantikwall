@@ -40,7 +40,7 @@ fotos:
       - bijschrift_fr
   - foto: /uploads/kva-b/wn-aster-02.jpg
     bijschrift: Een Vf 1a die als kantine diende
-    bijschrift_en: A Vf 1a that served as canteen
+    bijschrift_en: A Vf 1a that served as a canteen
     bijschrift_fr: Un Vf 1a utilisé comme cantine
     concept:
       - bijschrift

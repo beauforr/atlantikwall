@@ -63,13 +63,13 @@ fotos:
   - foto: /uploads/kva-b/stp-hecht-04.jpg
     bijschrift: De eerste van drie R 134
     bijschrift_en: First of three R 134
-    bijschrift_fr: Premier de trois R 134
+    bijschrift_fr: Premier des trois R 134
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-hecht-05.jpg
     bijschrift: Een van de twee R 622 die op de batterij gebouwd werden
     bijschrift_en: One of the two R 622 built on the battery
-    bijschrift_fr: Un de deux R 622 construit dans la batterie
+    bijschrift_fr: Un des deux R 622 construits dans la batterie
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-hecht-06.jpg
@@ -83,11 +83,11 @@ fotos:
       Een van de overgebleven open geschutsopstellingen achter een R 669;
       daarmee kon de batterij in een cirkel van 360° vuren
     bijschrift_en: >-
-      One of the remaining open emplacements situated behind a R 669, it gave
+      One of the remaining open emplacements situated behind an R 669, it gave
       the battery the possibility to achieve a 360° field of fire
     bijschrift_fr: >-
       Un des emplacements ouverts situés derrière un R 669, il donnait à la
-      batterie la possibilité d’accomplir un champ de tir de 360°
+      batterie la possibilité d’obtenir un champ de tir de 360°
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-hecht-08.jpg

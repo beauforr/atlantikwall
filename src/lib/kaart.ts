@@ -7,7 +7,6 @@ import {
   NavigationControl,
   Popup,
   setWorkerUrl,
-  type GeoJSONSource,
   type LngLatBoundsLike,
 } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
@@ -31,7 +30,20 @@ interface Positie {
 }
 type Punt = GeoJSON.Feature<GeoJSON.Point, Positie>;
 
-const BRON = 'posities';
+/**
+ * Alle posities staan altijd op de kaart, nooit samengevat in een getal. Uitgezoomd zijn de tekens
+ * klein, zodat ze langs de kust naast elkaar passen; ze groeien mee tot hun volle maat.
+ */
+const KLEIN = { zoom: 7, schaal: 0.45 };
+const VOL = { zoom: 12, schaal: 1 };
+const schaalBij = (zoom: number) => {
+  const deel = Math.min(1, Math.max(0, (zoom - KLEIN.zoom) / (VOL.zoom - KLEIN.zoom)));
+  return KLEIN.schaal + deel * (VOL.schaal - KLEIN.schaal);
+};
+/** Zo ver (in pixels) mag een klik of tik naast een teken vallen. */
+const RAAK = 22;
+
+const plekVan = (punt: Punt) => punt.geometry.coordinates as [number, number];
 
 /** Vult {naam} in een tekst. */
 const vul = (tekst: string, waarden: Record<string, string | number>) =>
@@ -89,17 +101,18 @@ export async function maakKaart(vlak: HTMLElement) {
 
   kaart.once('style.load', () => {
     kaart.addImage(BETON, betonBeeld, { pixelRatio: 2 });
-    kaart.addSource(BRON, {
-      type: 'geojson',
-      data: { type: 'FeatureCollection', features: gekozen },
-      cluster: true,
-      clusterRadius: 46,
-      clusterMaxZoom: 15,
-    });
-    // Onzichtbaar, maar nodig: MapLibre geeft enkel punten terug van een bron met een laag.
-    kaart.addLayer({ id: BRON, type: 'circle', source: BRON, paint: { 'circle-opacity': 0 } });
-    kaart.on('render', () => {
-      if (kaart.isSourceLoaded(BRON)) toonMarkeringen();
+    for (const punt of punten)
+      markeringen.set(punt.properties.pad, new Marker({ element: positie(punt) }).setLngLat(plekVan(punt)).addTo(kaart));
+    toonMarkeringen();
+    kaart.on('move', toonMarkeringen);
+    kaart.on('resize', toonMarkeringen);
+    // Naast een teken geklikt of getikt: de dichtste positie, want uitgezoomd zijn de tekens klein.
+    kaart.on('click', ({ point }) => {
+      const [dichtste] = gekozen
+        .map((punt) => ({ punt, ver: kaart.project(plekVan(punt)).dist(point) }))
+        .sort((a, b) => a.ver - b.ver);
+      if (dichtste && dichtste.ver <= RAAK) open(dichtste.punt);
+      else venster.remove();
     });
     // Het zoekvenster mag nu posities op deze kaart tonen (zie zoeken.ts).
     if (vol !== undefined) {
@@ -121,12 +134,14 @@ export async function maakKaart(vlak: HTMLElement) {
   function vliegNaar(pad: string, focus = false) {
     const punt = alle.features.find((f) => f.properties.pad === pad);
     if (!punt) return false;
-    const plek = punt.geometry.coordinates as [number, number];
+    const plek = plekVan(punt);
     venster.remove();
     // Rustig uitzoomen, overvliegen en weer inzoomen; nooit langer dan drie seconden, ook niet van
     // de ene kant van de kust naar de andere. MapLibre springt meteen bij prefers-reduced-motion.
     kaart.flyTo({ center: plek, zoom: Math.max(kaart.getZoom(), 16), speed: 1.1, curve: 1.42, maxDuration: 3000 });
-    kaart.once('moveend', () => {
+    naBeweging(() => {
+      // Onderweg onderbroken (gesleept, een ander teken of een andere zoekopdracht): dan niet meer openen.
+      if (kaart.getCenter().distanceTo(LngLat.convert(plek)) > 5) return;
       // Even landen: eerst licht de markering op, dan pas komt het venster erboven.
       lichtOp(pad);
       setTimeout(
@@ -143,10 +158,16 @@ export async function maakKaart(vlak: HTMLElement) {
 
   const rustig = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /** Doet iets zodra de kaart stilstaat. Bij prefers-reduced-motion springt ze en staat ze al stil. */
+  function naBeweging(doe: () => void) {
+    if (kaart.isMoving()) kaart.once('moveend', doe);
+    else doe();
+  }
+
   /** De markering van een positie licht even op, zodat het oog haar vindt. */
   function lichtOp(pad: string) {
-    const el = inBeeld.get(pad)?.getElement();
-    if (!el || rustig()) return;
+    const el = markeringen.get(pad)?.getElement();
+    if (!el || el.hidden || rustig()) return;
     el.classList.remove('oplichten');
     void el.offsetWidth;
     el.classList.add('oplichten');
@@ -177,8 +198,8 @@ export async function maakKaart(vlak: HTMLElement) {
     const punt = gekozen.find((f) => f.properties.pad === pad);
     if (!punt) return;
     venster.remove();
-    // Ver genoeg ingezoomd dat de positie niet in een groep zit (zie clusterMaxZoom).
-    kaart.easeTo({ center: punt.geometry.coordinates as [number, number], zoom: Math.max(kaart.getZoom(), 15.5), duration: 700 });
+    // Dichtbij genoeg om de plek te herkennen.
+    kaart.easeTo({ center: plekVan(punt), zoom: Math.max(kaart.getZoom(), 15.5), duration: 700 });
     kaart.once('idle', () => lichtOp(pad));
   }
 
@@ -207,9 +228,7 @@ export async function maakKaart(vlak: HTMLElement) {
     );
     venster.remove();
     ik?.remove();
-    void kaart
-      .getSource<GeoJSONSource>(BRON)
-      ?.setData({ type: 'FeatureCollection', features: gekozen });
+    toonMarkeringen();
     stand.textContent = keuzes.some((k) => k.value)
       ? gekozen.length
         ? vul(teksten.gefilterd, { n: gekozen.length, van: punten.length })
@@ -232,7 +251,7 @@ export async function maakKaart(vlak: HTMLElement) {
         const [{ punt, meter }] = gekozen
           .map((punt) => ({
             punt,
-            meter: hier.distanceTo(LngLat.convert(punt.geometry.coordinates as [number, number])),
+            meter: hier.distanceTo(LngLat.convert(plekVan(punt))),
           }))
           .sort((a, b) => a.meter - b.meter);
 
@@ -248,7 +267,7 @@ export async function maakKaart(vlak: HTMLElement) {
         naam.textContent = punt.properties.titel;
         stand.replaceChildren(teksten.dichtstbij, naam, vul(teksten.op, { afstand: afstand(meter, taal!) }));
         kaart.fitBounds(
-          new LngLatBounds(hier, hier).extend(punt.geometry.coordinates as [number, number]),
+          new LngLatBounds(hier, hier).extend(plekVan(punt)),
           { padding: 70, maxZoom: 14 },
         );
       },
@@ -264,63 +283,50 @@ export async function maakKaart(vlak: HTMLElement) {
         : teksten.geenLocatie;
   }
 
-  const inBeeld = new Map<string, Marker>();
+  /** De markering van elke positie, op pad. */
+  const markeringen = new Map<string, Marker>();
 
-  /** Zet voor elk zichtbaar punt en elke groep een HTML-markering, en ruimt de rest op. */
+  /**
+   * Geeft de tekens de maat die bij de zoom past. Wat weggefilterd is of buiten beeld ligt, gaat uit:
+   * anders springt wie met de tabtoets werkt naar markeringen die niet te zien zijn.
+   */
   function toonMarkeringen() {
-    const nodig = new Set<string>();
-    for (const punt of kaart.querySourceFeatures(BRON)) {
-      const { properties } = punt;
-      const sleutel = properties.cluster ? `groep-${properties.cluster_id}` : properties.pad;
-      if (nodig.has(sleutel)) continue;
-      nodig.add(sleutel);
-      if (inBeeld.has(sleutel)) continue;
-      const plek = (punt.geometry as GeoJSON.Point).coordinates as [number, number];
-      const element = properties.cluster
-        ? groep(properties.cluster_id, properties.point_count, plek)
-        : positie(punt as unknown as Punt, plek);
-      inBeeld.set(sleutel, new Marker({ element }).setLngLat(plek).addTo(kaart));
-    }
-    for (const [sleutel, marker] of inBeeld) {
-      if (nodig.has(sleutel)) continue;
-      marker.remove();
-      inBeeld.delete(sleutel);
+    vlak.style.setProperty('--schaal', schaalBij(kaart.getZoom()).toFixed(3));
+    const { clientWidth, clientHeight } = kaart.getContainer();
+    // Een half teken op volle maat: verder ligt het helemaal buiten beeld.
+    const rand = 14;
+    const blijft = new Set(gekozen.map((punt) => punt.properties.pad));
+    for (const [pad, marker] of markeringen) {
+      const { x, y } = kaart.project(marker.getLngLat());
+      const inBeeld = x > -rand && y > -rand && x < clientWidth + rand && y < clientHeight + rand;
+      const el = marker.getElement();
+      el.hidden = !inBeeld || !blijft.has(pad);
+      // Verborgen stopt de animatie zonder animationend: anders licht het teken later opnieuw op.
+      if (el.hidden) el.classList.remove('oplichten');
     }
   }
 
-  function knop(klasse: string, label: string, bijKlik: () => void) {
+  function positie(punt: Punt) {
+    const { titel, type } = punt.properties;
     const el = document.createElement('button');
     el.type = 'button';
-    el.className = klasse;
-    el.setAttribute('aria-label', label);
+    el.className = 'positie';
+    el.setAttribute('aria-label', vul(teksten.details, { naam: titel }));
+    el.innerHTML = tekens[type] ?? '';
     el.addEventListener('click', (e) => {
       e.stopPropagation();
-      bijKlik();
+      open(punt);
     });
     return el;
   }
 
-  function groep(id: number, aantal: number, plek: [number, number]) {
-    const el = knop('groep', vul(teksten.groep, { n: aantal }), async () => {
-      const zoom = await kaart.getSource<GeoJSONSource>(BRON)!.getClusterExpansionZoom(id);
-      kaart.easeTo({ center: plek, zoom, duration: 650, easing: zacht });
-    });
-    const getal = document.createElement('span');
-    getal.textContent = String(aantal);
-    el.append(getal);
-    el.dataset.grootte = aantal < 10 ? 'klein' : aantal < 50 ? 'midden' : 'groot';
-    return el;
-  }
-
-  function positie({ properties }: Punt, plek: [number, number]) {
-    const el = knop('positie', vul(teksten.details, { naam: properties.titel }), () => {
-      venster.setLngLat(plek).setDOMContent(inhoud(properties)).addTo(kaart);
-      // De kaart glijdt naar de positie, iets onder het midden: zo past het venster erboven.
-      kaart.easeTo({ center: plek, offset: [0, kaart.getContainer().clientHeight * 0.22], duration: 550, easing: zacht });
-      kaart.once('moveend', pasVensterIn);
-    });
-    el.innerHTML = tekens[properties.type] ?? '';
-    return el;
+  /** Opent het venster van een positie. */
+  function open(punt: Punt) {
+    const plek = plekVan(punt);
+    venster.setLngLat(plek).setDOMContent(inhoud(punt.properties)).addTo(kaart);
+    // De kaart glijdt naar de positie, iets onder het midden: zo past het venster erboven.
+    kaart.easeTo({ center: plek, offset: [0, kaart.getContainer().clientHeight * 0.22], duration: 550, easing: zacht });
+    naBeweging(pasVensterIn);
   }
 
   /** Snel vertrekken en zacht landen, zoals de rest van de site (cubic-bezier 0.2, 0.8, 0.2, 1). */
@@ -332,10 +338,21 @@ export async function maakKaart(vlak: HTMLElement) {
     offset: 18,
     maxWidth: '260px',
     className: 'venster',
+    // Een klik op de kaart regelen we zelf: die kan ook een ander venster openen.
+    closeOnClick: false,
+  });
+  // Met de sluitknop gesloten: de focus terug naar het teken. Anders begint de tabtoets weer bovenaan de pagina.
+  venster.on('close', () => {
+    if (document.activeElement !== document.body) return;
+    const plek = venster.getLngLat();
+    const punt = gekozen.find((p) => LngLat.convert(plekVan(p)).distanceTo(plek) < 1);
+    if (punt) markeringen.get(punt.properties.pad)?.getElement().focus({ preventScroll: true });
   });
 
   /** Schuift de kaart op als het venster er deels buiten valt. */
   function pasVensterIn() {
+    // Intussen gesloten, bijvoorbeeld door een filter.
+    if (!venster.isOpen()) return;
     const marge = 12;
     const v = venster.getElement().getBoundingClientRect();
     const k = kaart.getContainer().getBoundingClientRect();

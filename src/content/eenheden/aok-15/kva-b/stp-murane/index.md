@@ -1,7 +1,7 @@
 ---
 titel: Stp. Muräne
 type: Stp.
-gemeente: Saint-Folquin,
+gemeente: Saint-Folquin
 gebied: Duinkerke
 locatie: 50.968451, 2.109707
 bunkers:
@@ -39,13 +39,13 @@ bewapening:
 fotos:
   - foto: /uploads/kva-b/stp-murane-01.jpg
     bijschrift: Zicht op de Scharte van de R 669, gebouwd in Formsteine
-    bijschrift_en: View on the Scharte of the R 669 built in Formsteine
+    bijschrift_en: View of the Scharte of the R 669 built in Formsteine
     bijschrift_fr: Vue sur le “Scharte” du R 669, construit en Formsteine
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-murane-02.jpg
     bijschrift: Zicht op de Scharte van de R 669, gebouwd in Formsteine
-    bijschrift_en: View on the Scharte of the R 669 built in Formsteine
+    bijschrift_en: View of the Scharte of the R 669 built in Formsteine
     bijschrift_fr: Vue sur le “Scharte” du R 669, construit en Formsteine
     concept:
       - bijschrift
@@ -63,8 +63,8 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-murane-05.jpg
     bijschrift: De achterkant van de bunker liep zware schade op
-    bijschrift_en: The backside of the bunker sustained some important damage
-    bijschrift_fr: L'arrière du bunker a attrapé des grands dommages
+    bijschrift_en: The back side of the bunker sustained some serious damage
+    bijschrift_fr: L'arrière du bunker a subi de gros dommages
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-murane-06.jpg
@@ -81,22 +81,22 @@ fotos:
       It looks as if the roof plate was lifted up by an explosion and fell back
       in its original place afterwards
     bijschrift_fr: >-
-      Il semble comme si la plaque de toit a été soulevée par une explosion et a
-      pris son place original ensuite
+      On dirait que la plaque de toit a été soulevée par une explosion et a
+      ensuite repris sa place originale
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-murane-08.jpg
     bijschrift: Binnen in de Kampfraum een onderstel voor een 2 cm FlaK
     bijschrift_en: Inside the Kampfraum, a carriage for a 2 cm FlaK
-    bijschrift_fr: Dans l'espace de combat, une charrette pour DCA 2cm
+    bijschrift_fr: Dans l'espace de combat, un affût pour DCA de 2 cm
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-murane-09.jpg
     bijschrift: |-
       Naast de bunker vonden we een geschutsopstelling,
-      waarschijnlijk de open opstelling voor het 7.62 cm-kanon
+      waarschijnlijk de open opstelling voor het 7,62 cm-kanon
     bijschrift_en: |-
-      Next to the bunker we found a emplacement for a gun,
+      Next to the bunker we found an emplacement for a gun,
       probably the open emplacement for the 7.62 cm gun
     bijschrift_fr: |-
       À côté du bunker nous avons trouvé un emplacement pour un canon,
@@ -107,8 +107,8 @@ fotos:
     bijschrift: >-
       De beschermende muren eromheen blijken overdekte munitieopslagplaatsen te
       zijn
-    bijschrift_en: The protective walls around it seemed to be covered ammunition storages
-    bijschrift_fr: Les mûrs autour de l’emplacement sont des couloirs couverts
+    bijschrift_en: The protective walls around it seemed to be covered ammunition stores
+    bijschrift_fr: Les murs autour de l’emplacement sont des couloirs couverts
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-murane-11.jpg

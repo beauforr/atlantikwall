@@ -10,7 +10,7 @@ fotos:
   - foto: /uploads/kva-b/stp-bruck-wn-g-02.jpg
     bijschrift: Ingang en gassluis
     bijschrift_en: Entrance and gas lock
-    bijschrift_fr: L’ entrée et caponnière d’accès
+    bijschrift_fr: L’entrée et caponnière d’accès
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-bruck-wn-g-03.jpg

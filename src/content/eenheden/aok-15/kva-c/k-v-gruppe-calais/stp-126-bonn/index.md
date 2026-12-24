@@ -95,19 +95,19 @@ fotos:
       We often find a 48P8 Gewehrschartenverschluss instead of this type
     bijschrift_fr: |-
       57P8 Gewehrschartenverschluss
-      On retrouve souvent un Gewehrschartenverschluss type 48P8 en place de ce modèle
+      On retrouve souvent un Gewehrschartenverschluss type 48P8 à la place de ce modèle
   - foto: /uploads/kva-c/stp-126-bonn-12.jpg
     bijschrift: De afdruk van een gewerenrek in de gassluis van de tweede R 637
     bijschrift_en: The imprint of a rifle rack in the gas lock of the second R 637
-    bijschrift_fr: L’empreinte d’un râtelier à fusils dans la Gasschleuse de la seconde R 637
+    bijschrift_fr: L’empreinte d’un râtelier à fusils dans la Gasschleuse du second R 637
   - foto: /uploads/kva-c/stp-126-bonn-13.jpg
     bijschrift: De afdruk van een gewerenrek in de gassluis van de tweede R 637
     bijschrift_en: The imprint of a rifle rack in the gas lock of the second R 637
-    bijschrift_fr: L’empreinte d’un râtelier à fusils dans la Gasschleuse de la seconde R 637
+    bijschrift_fr: L’empreinte d’un râtelier à fusils dans la Gasschleuse du second R 637
   - foto: /uploads/kva-c/stp-126-bonn-14.jpg
     bijschrift: De afdruk van een gewerenrek in de gassluis van de tweede R 637
     bijschrift_en: The imprint of a rifle rack in the gas lock of the second R 637
-    bijschrift_fr: L’empreinte d’un râtelier à fusils dans la Gasschleuse de la seconde R 637
+    bijschrift_fr: L’empreinte d’un râtelier à fusils dans la Gasschleuse du second R 637
   - foto: /uploads/kva-c/stp-126-bonn-15.jpg
     bijschrift: De observatieruimte
     bijschrift_en: Observation room

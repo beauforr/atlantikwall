@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import sharp from 'sharp';
 import { bunkerSlug } from './bunkers.mjs';
 import { EENHEDEN, FOTOFORMATEN, OMLEIDINGEN, UPLOADS, leesBestand, leesOmleidingen, lijst } from './bestanden.mjs';
+import { meters, toonAfstand } from './locatie.mjs';
 import {
   GERESERVEERD,
   INFOPAGINA,
@@ -369,9 +370,41 @@ export async function controleerInhoud(wortel = '.') {
       `${onvertaald.length} ${onvertaald.length === 1 ? 'tekst bestaat' : 'teksten bestaan'} niet in alle drie de talen; bezoekers zien daar een andere taal: ${opsomming(onvertaald)}`,
     );
   }
-  waarschuwingen.push(...historisch(mappen, eenheid), ...dodeLinks(gelezen, namen, mappen, wortel));
+  waarschuwingen.push(...verreLocaties(mappen, eenheid), ...historisch(mappen, eenheid), ...dodeLinks(gelezen, namen, mappen, wortel));
 
   return { fouten, waarschuwingen, eenheden: mappen.size, fotos: gebruikteFotos.size };
+}
+
+/** Verder dan dit van elke andere positie in dezelfde KVA, in meter: dan is er allicht iets mis. */
+const VER = 25_000;
+
+/**
+ * Een locatie ver van alle andere in dezelfde KVA: meestal een verkeerd cijfer of de verkeerde plek
+ * gekopieerd. Pas vanaf vier posities, want met minder valt er weinig te vergelijken.
+ */
+function verreLocaties(mappen, eenheid) {
+  const perKva = new Map(); // map van de KVA -> [{ titel, locatie }]
+  for (const map of mappen) {
+    const { titel, locatie, verberg = [] } = eenheid(map) ?? {};
+    // Een verborgen locatie staat niet op de kaart.
+    if (!locatie || verberg.includes('locatie')) continue;
+    const delen = map.split('/');
+    const kva = delen.map((_, n) => delen.slice(0, n + 1).join('/')).find((m) => eenheid(m)?.type === 'KVA');
+    if (kva) perKva.set(kva, [...(perKva.get(kva) ?? []), { titel, locatie }]);
+  }
+  const gevonden = [];
+  for (const [kva, posities] of perKva) {
+    if (posities.length < 4) continue;
+    for (const p of posities) {
+      const dichtst = Math.min(...posities.filter((q) => q !== p).map((q) => meters(p.locatie, q.locatie)));
+      if (dichtst > VER)
+        gevonden.push({
+          waar: p.titel,
+          wat: `ligt op de kaart ${toonAfstand(dichtst, 'nl-BE')} van de dichtste andere positie in ${eenheid(kva).titel}. Kijk "Locatie op de kaart" na`,
+        });
+    }
+  }
+  return gevonden;
 }
 
 /**
@@ -423,6 +456,15 @@ function historisch(mappen, eenheid) {
   return gevonden;
 }
 
+/** Een webadres leesbaar maken. Een los procentteken ("/stp-100%/") is geen geldige code: dan blijft het staan. */
+function leesbaar(adres) {
+  try {
+    return decodeURI(adres);
+  } catch {
+    return adres;
+  }
+}
+
 /** Links in teksten naar een pagina van deze site die niet bestaat. */
 function dodeLinks(gelezen, namen, mappen, wortel) {
   const alle = [...gelezen.values()];
@@ -444,7 +486,7 @@ function dodeLinks(gelezen, namen, mappen, wortel) {
     ];
     const dood = new Set();
     for (const [, doel] of teksten.join('\n').matchAll(/\]\(<?(\/[^)\s>]*)/g)) {
-      const kort = decodeURI(doel.replace(/[?#].*$/, '')).replace(/^\/|\/$/g, '').replace(/^(en|fr)(\/|$)/, '');
+      const kort = leesbaar(doel.replace(/[?#].*$/, '')).replace(/^\/|\/$/g, '').replace(/^(en|fr)(\/|$)/, '');
       if (!doel.startsWith('/uploads/') && !bestaat.has(kort)) dood.add(doel);
     }
     for (const doel of dood) gevonden.push({ waar: namen.get(pad), wat: `de link naar "${doel}" in de tekst wijst naar een pagina die niet bestaat` });

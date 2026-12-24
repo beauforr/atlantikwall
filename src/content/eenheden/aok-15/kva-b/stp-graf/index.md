@@ -28,10 +28,10 @@ fotos:
       R 114a
     bijschrift_en: >-
       The only remaining thing to see, the armoured turret “Sechsschartenturm”
-      of a R 114a
+      of an R 114a
     bijschrift_fr: >-
-      La seule chose de conservation à voir, la tourelle blindée
-      “Sechsschartenturm” d'un R114a
+      La seule chose qui reste à voir, la tourelle blindée “Sechsschartenturm”
+      d'un R 114a
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-graf-02.jpg
@@ -40,10 +40,10 @@ fotos:
       R 114a
     bijschrift_en: >-
       The only remaining thing to see, the armoured turret “Sechsschartenturm”
-      of a R 114a
+      of an R 114a
     bijschrift_fr: >-
-      La seule chose de conservation à voir, la tourelle blindée
-      “Sechsschartenturm” d'un R114a
+      La seule chose qui reste à voir, la tourelle blindée “Sechsschartenturm”
+      d'un R 114a
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-graf-03.jpg
@@ -51,17 +51,17 @@ fotos:
       Detail van een Busch-Optik, die in de Panzeratlas het Panzerteilnummer 35
       P 8 kreeg
     bijschrift_en: >-
-      Detail on a Busch-Optik, which received Panzerteilnummer 35 P 8 in the
+      Detail of a Busch-Optik, which received Panzerteilnummer 35 P 8 in the
       Panzeratlas
     bijschrift_fr: >-
-      Détail sur un Busch-Optik, qui a reçu le Panzerteilnummer 35 P 8 dans le
+      Détail d’un Busch-Optik, qui a reçu le Panzerteilnummer 35 P 8 dans le
       Panzeratlas
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-graf-04.jpg
     bijschrift: Binnen in de koepel
     bijschrift_en: Inside the cupola
-    bijschrift_fr: Interièur de la cloche blindée
+    bijschrift_fr: Intérieur de la cloche blindée
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-graf-05.jpg

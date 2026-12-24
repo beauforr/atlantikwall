@@ -45,8 +45,8 @@ fotos:
   - foto: /uploads/kva-b/stp-martha-04.jpg
     bijschrift: R 630
   - foto: /uploads/kva-b/stp-martha-05.jpg
-    bijschrift: R 120 observatiebunker
-    bijschrift_en: R 120 Observation bunker
+    bijschrift: R 120-observatiebunker
+    bijschrift_en: R 120 observation bunker
     bijschrift_fr: Bunker d’observation type R 120
     concept:
       - bijschrift

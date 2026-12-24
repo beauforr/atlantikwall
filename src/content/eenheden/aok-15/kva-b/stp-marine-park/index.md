@@ -23,7 +23,7 @@ bezetting:
 fotos:
   - foto: /uploads/kva-b/stp-marine-park-01.jpg
     bijschrift: Zicht op een van de overgebleven bunkers in het park
-    bijschrift_en: View on one of the remaining bunkers in the park
+    bijschrift_en: View of one of the remaining bunkers in the park
     bijschrift_fr: Vue sur un des bunkers encore en place dans le parc
     concept:
       - bijschrift

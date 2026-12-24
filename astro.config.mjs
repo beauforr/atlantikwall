@@ -13,6 +13,8 @@ export default defineConfig({
   trailingSlash: 'always',
   cacheDir: './.astro-cache',
   devToolbar: { enabled: false },
+  // Er staat nergens programmacode op de site, en de kleuren daarvoor botsen met de CSP hieronder.
+  markdown: { syntaxHighlight: false },
   // Een link laden zodra iemand erover beweegt of erop focust: de klik voelt dan meteen. Astro slaat
   // dit over bij "databesparing" of een trage verbinding.
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },

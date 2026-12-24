@@ -38,7 +38,8 @@ fotos:
   - foto: /uploads/kva-c/stp-neuss-01.jpg
   - foto: /uploads/kva-c/stp-neuss-02.jpg
     bijschrift: Een van de kanonnen SK C/34 van 40,7 cm onder een stalen koepel, voor het door een kazemat beschermd werd
-    bijschrift_en: One of the 40,7 cm SK C/34 guns under a steel turret, before it was protected by a casemate
+    bijschrift_en: One of the 40.7 cm SK C/34 guns under a steel turret, before it
+      was protected by a casemate
     bijschrift_fr: Un des canons SK C/34 de 40,7 cm sous tourelle d’acier, avant qu’il soit protégé par une casemate
     concept:
       - bijschrift
@@ -79,14 +80,14 @@ fotos:
   - foto: /uploads/kva-c/stp-neuss-12.jpg
   - foto: /uploads/kva-c/stp-neuss-13.jpg
     bijschrift: Zicht op de ingang van de Leitstand van Lindemann
-    bijschrift_en: View on the entrance of the Lindemann Leitstand
-    bijschrift_fr: Vue sur l'entrée du Lindemann Leitstand
+    bijschrift_en: View of the entrance of the Lindemann Leitstand
+    bijschrift_fr: Vue sur l'entrée du Leitstand Lindemann
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-14.jpg
     bijschrift: Zicht op de ingang van de Leitstand van Lindemann
-    bijschrift_en: View on the entrance of the Lindemann Leitstand
-    bijschrift_fr: Vue sur l'entrée du Lindemann Leitstand
+    bijschrift_en: View of the entrance of the Lindemann Leitstand
+    bijschrift_fr: Vue sur l'entrée du Leitstand Lindemann
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-15.jpg
@@ -110,19 +111,19 @@ fotos:
   - foto: /uploads/kva-c/stp-neuss-18.jpg
     bijschrift: De plaats van de afstandsmeter onder een stalen koepel
     bijschrift_en: The emplacement for the rangefinder under a steel turret
-    bijschrift_fr: L'emplacement pour le Télémètre sous tourelle d'acier
+    bijschrift_fr: L'emplacement pour le télémètre sous tourelle d'acier
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-19.jpg
     bijschrift: De plaats van de afstandsmeter onder een stalen koepel
     bijschrift_en: The emplacement for the rangefinder under a steel turret
-    bijschrift_fr: L'emplacement pour le Télémètre sous tourelle d'acier
+    bijschrift_fr: L'emplacement pour le télémètre sous tourelle d'acier
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-20.jpg
     bijschrift: De plaats van de afstandsmeter onder een stalen koepel
     bijschrift_en: The emplacement for the rangefinder under a steel turret
-    bijschrift_fr: L'emplacement pour le Télémètre sous tourelle d'acier
+    bijschrift_fr: L'emplacement pour le télémètre sous tourelle d'acier
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-21.jpg
@@ -426,49 +427,49 @@ fotos:
   - foto: /uploads/kva-c/stp-neuss-69.jpg
     bijschrift: Ingestorte ingang van een tunnelstelsel
     bijschrift_en: Collapsed entrance of a tunnel system
-    bijschrift_fr: Entrée démoli du complexe souterrain
+    bijschrift_fr: Entrée démolie du complexe souterrain
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-70.jpg
     bijschrift: Ingestorte ingang van een tunnelstelsel
     bijschrift_en: Collapsed entrance of a tunnel system
-    bijschrift_fr: Entrée démoli du complexe souterrain
+    bijschrift_fr: Entrée démolie du complexe souterrain
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-71.jpg
     bijschrift: Ingestorte ingang van een tunnelstelsel
     bijschrift_en: Collapsed entrance of a tunnel system
-    bijschrift_fr: Entrée démoli du complexe souterrain
+    bijschrift_fr: Entrée démolie du complexe souterrain
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-72.jpg
     bijschrift: Ingestorte ingang van een tunnelstelsel
     bijschrift_en: Collapsed entrance of a tunnel system
-    bijschrift_fr: Entrée démoli du complexe souterrain
+    bijschrift_fr: Entrée démolie du complexe souterrain
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-73.jpg
     bijschrift: Ingestorte ingang van een tunnelstelsel
     bijschrift_en: Collapsed entrance of a tunnel system
-    bijschrift_fr: Entrée démoli du complexe souterrain
+    bijschrift_fr: Entrée démolie du complexe souterrain
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-74.jpg
     bijschrift: Ingestorte ingang van een tunnelstelsel
     bijschrift_en: Collapsed entrance of a tunnel system
-    bijschrift_fr: Entrée démoli du complexe souterrain
+    bijschrift_fr: Entrée démolie du complexe souterrain
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-75.jpg
     bijschrift: Ingestorte ingang van een tunnelstelsel
     bijschrift_en: Collapsed entrance of a tunnel system
-    bijschrift_fr: Entrée démoli du complexe souterrain
+    bijschrift_fr: Entrée démolie du complexe souterrain
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-76.jpg
     bijschrift: Ingestorte ingang van een tunnelstelsel
     bijschrift_en: Collapsed entrance of a tunnel system
-    bijschrift_fr: Entrée démoli du complexe souterrain
+    bijschrift_fr: Entrée démolie du complexe souterrain
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-77.jpg
@@ -492,19 +493,19 @@ fotos:
   - foto: /uploads/kva-c/stp-neuss-80.jpg
     bijschrift: Voormalige Franse kazerne, door de Duitsers hergebruikt
     bijschrift_en: Former French barracks reused by the Germans
-    bijschrift_fr: Ex casernement français réemployé par les allemands
+    bijschrift_fr: Ancien casernement français réemployé par les Allemands
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-81.jpg
     bijschrift: Voormalige Franse kazerne, door de Duitsers hergebruikt
     bijschrift_en: Former French barracks reused by the Germans
-    bijschrift_fr: Ex casernement français réemployé par les allemands
+    bijschrift_fr: Ancien casernement français réemployé par les Allemands
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-82.jpg
     bijschrift: Voormalige Franse kazerne, door de Duitsers hergebruikt
     bijschrift_en: Former French barracks reused by the Germans
-    bijschrift_fr: Ex casernement français réemployé par les allemands
+    bijschrift_fr: Ancien casernement français réemployé par les Allemands
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-83.jpg

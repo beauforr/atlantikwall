@@ -35,13 +35,13 @@ fotos:
   - foto: /uploads/kva-c/stp-elbe-transmission-bunker-03.jpg
     bijschrift: Achter de bunker een kleine opslagruimte
     bijschrift_en: Behind the bunker, a small storage room
-    bijschrift_fr: Derrière le bunker un petit entreposage
+    bijschrift_fr: Derrière le bunker un petit dépôt
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-elbe-transmission-bunker-04.jpg
     bijschrift: Achter de bunker een kleine opslagruimte
     bijschrift_en: Behind the bunker, a small storage room
-    bijschrift_fr: Derrière le bunker un petit entreposage
+    bijschrift_fr: Derrière le bunker un petit dépôt
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-elbe-transmission-bunker-05.jpg

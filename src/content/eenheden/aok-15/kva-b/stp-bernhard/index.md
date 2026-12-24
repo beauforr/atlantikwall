@@ -1,6 +1,9 @@
 ---
 titel: Stp. Bernhard
 type: Stp.
+gemeente: Bray-Dunes
+gebied: Duinkerke
+locatie: 50.8341120, 3.2221974
 bunkers:
   - type: R607
     aantal: 1
@@ -44,15 +47,27 @@ bewapening:
     wapen: Pistolen
 fotos:
   - foto: /uploads/kva-b/stp-bernhard-01.jpg
-    bijschrift: Achter de bepleisterde muren verschuilt zich een bunker, type onbekend, maar de Beobachtungsstand is nog zichtbaar
-    bijschrift_en: Behind the plastered walls is a bunker hiding, no idea which type, but the Beobachtungsstand is still visible
-    bijschrift_fr: Derrière les murs plâtrés est un bunker, aucune idée quel type, mais le Beobachtungsstand est toujours visible
+    bijschrift: >-
+      Achter de bepleisterde muren verschuilt zich een bunker, type onbekend,
+      maar de Beobachtungsstand is nog zichtbaar
+    bijschrift_en: >-
+      Behind the plastered walls is a bunker hiding, no idea which type, but the
+      Beobachtungsstand is still visible
+    bijschrift_fr: >-
+      Derrière les murs plâtrés est un bunker, aucune idée quel type, mais le
+      Beobachtungsstand est toujours visible
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-bernhard-02.jpg
-    bijschrift: Achter de bepleisterde muren verschuilt zich een bunker, type onbekend, maar de Beobachtungsstand is nog zichtbaar
-    bijschrift_en: Behind the plastered walls is a bunker hiding, no idea which type, but the Beobachtungsstand is still visible
-    bijschrift_fr: Derrière les murs plâtrés est un bunker, aucune idée quel type, mais le Beobachtungsstand est toujours visible
+    bijschrift: >-
+      Achter de bepleisterde muren verschuilt zich een bunker, type onbekend,
+      maar de Beobachtungsstand is nog zichtbaar
+    bijschrift_en: >-
+      Behind the plastered walls is a bunker hiding, no idea which type, but the
+      Beobachtungsstand is still visible
+    bijschrift_fr: >-
+      Derrière les murs plâtrés est un bunker, aucune idée quel type, mais le
+      Beobachtungsstand est toujours visible
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-bernhard-03.jpg
@@ -81,6 +96,10 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-bernhard-07.jpg
     bijschrift: R 668
+    concept: []
   - foto: /uploads/kva-b/stp-bernhard-08.jpg
     bijschrift: R 668
+    concept: []
+concept: []
+verberg: []
 ---

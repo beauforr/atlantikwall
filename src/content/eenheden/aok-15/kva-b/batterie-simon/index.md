@@ -2,6 +2,7 @@
 titel: Stp. Batterie Simon
 type: Stp.
 gemeente: Steene
+gebied: Duinkerke
 locatie: 50.95915, 2.34501
 tekst_en: >-
   Mentioned at [Stp. Adolf](/aok-15/kva-b/stp-adolf/): its R 637 “served as

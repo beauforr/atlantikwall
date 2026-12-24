@@ -1,6 +1,6 @@
 ---
-titel: Batterie Simon
-type: Batterie
+titel: Stp. Batterie Simon
+type: Stp.
 gemeente: Steene
 locatie: 50.95915, 2.34501
 tekst_en: >-

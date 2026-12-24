@@ -1,6 +1,9 @@
 ---
 titel: Stp. Hanna
 type: Stp.
+gemeente: Loon-Plage
+gebied: Duinkerke
+locatie: 51.06455474527339, 2.207892473849201
 bunkers:
   - type: Type 219
     aantal: 1
@@ -9,6 +12,7 @@ bezetting:
     paginas:
       - Inf. Rgt. 573
     van: 1941-12-10
+    concept: []
 fotos:
   - foto: /uploads/kva-b/stp-hanna-01.jpg
     bijschrift: Schartenstand van type 219, gebouwd in Formsteine
@@ -82,4 +86,6 @@ fotos:
     bijschrift_fr: Un autre bâtiment effondré
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

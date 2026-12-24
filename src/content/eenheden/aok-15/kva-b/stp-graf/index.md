@@ -1,6 +1,9 @@
 ---
 titel: Stp. Graf
 type: Stp.
+gemeente: Duinkerke
+gebied: Duinkerke
+locatie: 51.054759279062814, 2.3725828363956536
 bunkers:
   - type: R114a
     aantal: 1
@@ -17,23 +20,42 @@ bezetting:
       - opmerking_fr
   - eenheid: III./Luftwaffenjäger-Regiment 35
     van: 1944-06-01
+    concept: []
 fotos:
   - foto: /uploads/kva-b/stp-graf-01.jpg
-    bijschrift: "Het enige wat nog te zien is: de pantserkoepel “Sechsschartenturm” van een R 114a"
-    bijschrift_en: The only remaining thing to see, the armoured turret “Sechsschartenturm” of a R 114a
-    bijschrift_fr: La seule chose de conservation à voir, la tourelle blindée “Sechsschartenturm” d'un R114a
+    bijschrift: >-
+      Het enige wat nog te zien is: de pantserkoepel “Sechsschartenturm” van een
+      R 114a
+    bijschrift_en: >-
+      The only remaining thing to see, the armoured turret “Sechsschartenturm”
+      of a R 114a
+    bijschrift_fr: >-
+      La seule chose de conservation à voir, la tourelle blindée
+      “Sechsschartenturm” d'un R114a
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-graf-02.jpg
-    bijschrift: "Het enige wat nog te zien is: de pantserkoepel “Sechsschartenturm” van een R 114a"
-    bijschrift_en: The only remaining thing to see, the armoured turret “Sechsschartenturm” of a R 114a
-    bijschrift_fr: La seule chose de conservation à voir, la tourelle blindée “Sechsschartenturm” d'un R114a
+    bijschrift: >-
+      Het enige wat nog te zien is: de pantserkoepel “Sechsschartenturm” van een
+      R 114a
+    bijschrift_en: >-
+      The only remaining thing to see, the armoured turret “Sechsschartenturm”
+      of a R 114a
+    bijschrift_fr: >-
+      La seule chose de conservation à voir, la tourelle blindée
+      “Sechsschartenturm” d'un R114a
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-graf-03.jpg
-    bijschrift: Detail van een Busch-Optik, die in de Panzeratlas het Panzerteilnummer 35 P 8 kreeg
-    bijschrift_en: Detail on a Busch-Optik, which received Panzerteilnummer 35 P 8 in the Panzeratlas
-    bijschrift_fr: Détail sur un Busch-Optik, qui a reçu le Panzerteilnummer 35 P 8 dans le Panzeratlas
+    bijschrift: >-
+      Detail van een Busch-Optik, die in de Panzeratlas het Panzerteilnummer 35
+      P 8 kreeg
+    bijschrift_en: >-
+      Detail on a Busch-Optik, which received Panzerteilnummer 35 P 8 in the
+      Panzeratlas
+    bijschrift_fr: >-
+      Détail sur un Busch-Optik, qui a reçu le Panzerteilnummer 35 P 8 dans le
+      Panzeratlas
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-graf-04.jpg
@@ -72,4 +94,6 @@ fotos:
     bijschrift_fr: Scharte
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

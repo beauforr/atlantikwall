@@ -1,6 +1,9 @@
 ---
 titel: Stp. Hecht
 type: Stp.
+gemeente: Loon-Plage
+gebied: Duinkerke
+locatie: 51.005961, 2.202951
 bunkers:
   - type: R669
     aantal: 3
@@ -30,6 +33,7 @@ bezetting:
   - eenheid: 6./18
     paginas:
       - 18 Luftw. Art. Rgt.
+    concept: []
 bewapening:
   - aantal: 4
     wapen: 155 mm s.F.H. 414 (f)
@@ -75,9 +79,15 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-hecht-07.jpg
-    bijschrift: Een van de overgebleven open geschutsopstellingen achter een R 669; daarmee kon de batterij in een cirkel van 360° vuren
-    bijschrift_en: One of the remaining open emplacements situated behind a R 669, it gave the battery the possibility to achieve a 360° field of fire
-    bijschrift_fr: Un des emplacements ouverts situés derrière un R 669, il donnait à la batterie la possibilité d’accomplir un champ de tir de 360°
+    bijschrift: >-
+      Een van de overgebleven open geschutsopstellingen achter een R 669;
+      daarmee kon de batterij in een cirkel van 360° vuren
+    bijschrift_en: >-
+      One of the remaining open emplacements situated behind a R 669, it gave
+      the battery the possibility to achieve a 360° field of fire
+    bijschrift_fr: >-
+      Un des emplacements ouverts situés derrière un R 669, il donnait à la
+      batterie la possibilité d’accomplir un champ de tir de 360°
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-hecht-08.jpg
@@ -92,5 +102,6 @@ fotos:
     bijschrift_fr: Deux structures DCA situées dans les champs autour de la batterie
     concept:
       - bijschrift
+verberg: []
 ---
 Alle R 669-bunkers waren als huizen gecamoufleerd.

@@ -1,6 +1,9 @@
 ---
 titel: Stp. Adolf
 type: Stp.
+gemeente: Bray-Dunes
+gebied: Duinkerke
+locatie: 51.08344756650301, 2.5266501436163438
 bunkers:
   - type: R637
     aantal: 1
@@ -21,6 +24,7 @@ bezetting:
       - opmerking_fr
   - eenheid: III./Luftwaffenjäger-Regiment 35
     van: 1944-06-01
+    concept: []
 bewapening:
   - aantal: 2
     wapen: 7,5 cm Beutegeschütz (b)
@@ -94,10 +98,13 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-05.jpg
     bijschrift: Vf 6b Meßstelle
+    concept: []
   - foto: /uploads/kva-b/stp-adolf-06.jpg
     bijschrift: Vf 6b Meßstelle
+    concept: []
   - foto: /uploads/kva-b/stp-adolf-07.jpg
     bijschrift: Vf 6b Meßstelle
+    concept: []
   - foto: /uploads/kva-b/stp-adolf-08.jpg
     bijschrift: Overdekte loopgraaf in beton
     bijschrift_en: Concrete covered trench
@@ -117,9 +124,15 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-11.jpg
-    bijschrift: Aan de geur binnenin weet iedereen welke functie deze bunker had (of heeft)
-    bijschrift_en: According to the smell inside the bunker everybody must know which function it had ( or has )
-    bijschrift_fr: Selon l'odeur à l'intérieur du bunker chacun doit savoir quelle fonction il avait (ou a)
+    bijschrift: >-
+      Aan de geur binnenin weet iedereen welke functie deze bunker had (of
+      heeft)
+    bijschrift_en: >-
+      According to the smell inside the bunker everybody must know which
+      function it had ( or has )
+    bijschrift_fr: >-
+      Selon l'odeur à l'intérieur du bunker chacun doit savoir quelle fonction
+      il avait (ou a)
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-12.jpg
@@ -130,16 +143,21 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-13.jpg
     bijschrift: R 502 Doppelgruppenunterstand
+    concept: []
   - foto: /uploads/kva-b/stp-adolf-14.jpg
     bijschrift: R 502 Doppelgruppenunterstand
+    concept: []
   - foto: /uploads/kva-b/stp-adolf-15.jpg
     bijschrift: Gasschleuse
+    concept: []
   - foto: /uploads/kva-b/stp-adolf-16.jpg
     bijschrift: Gasschleuse
+    concept: []
   - foto: /uploads/kva-b/stp-adolf-17.jpg
     bijschrift: |-
       Grüss Gott
       Tritt ein bring Glück her ein
+    concept: []
   - foto: /uploads/kva-b/stp-adolf-18.jpg
     bijschrift: De pantserplaten zijn verwijderd
     bijschrift_en: The armoured plates have been removed
@@ -221,10 +239,15 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-31.jpg
+    concept: []
   - foto: /uploads/kva-b/stp-adolf-32.jpg
+    concept: []
   - foto: /uploads/kva-b/stp-adolf-33.jpg
+    concept: []
   - foto: /uploads/kva-b/stp-adolf-34.jpg
+    concept: []
   - foto: /uploads/kva-b/stp-adolf-35.jpg
+    concept: []
   - foto: /uploads/kva-b/stp-adolf-36.jpg
     bijschrift: Resten van een stelling
     bijschrift_en: Remains of an emplacement
@@ -262,15 +285,27 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-42.jpg
-    bijschrift: Op het terrein liggen verschillende Tobruks; deze twee foto’s tonen een Tobruk voor een mortier
-    bijschrift_en: There are several tobruks constructed on the site, these two pictures are showing a Tobruk for Mortar
-    bijschrift_fr: Il y a plusieurs tobruks construits sur le site, ces deux photos montrent un Tobruk pour mortier
+    bijschrift: >-
+      Op het terrein liggen verschillende Tobruks; deze twee foto’s tonen een
+      Tobruk voor een mortier
+    bijschrift_en: >-
+      There are several tobruks constructed on the site, these two pictures are
+      showing a Tobruk for Mortar
+    bijschrift_fr: >-
+      Il y a plusieurs tobruks construits sur le site, ces deux photos montrent
+      un Tobruk pour mortier
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-43.jpg
-    bijschrift: Op het terrein liggen verschillende Tobruks; deze twee foto’s tonen een Tobruk voor een mortier
-    bijschrift_en: There are several tobruks constructed on the site, these two pictures are showing a Tobruk for Mortar
-    bijschrift_fr: Il y a plusieurs tobruks construits sur le site, ces deux photos montrent un Tobruk pour mortier
+    bijschrift: >-
+      Op het terrein liggen verschillende Tobruks; deze twee foto’s tonen een
+      Tobruk voor een mortier
+    bijschrift_en: >-
+      There are several tobruks constructed on the site, these two pictures are
+      showing a Tobruk for Mortar
+    bijschrift_fr: >-
+      Il y a plusieurs tobruks construits sur le site, ces deux photos montrent
+      un Tobruk pour mortier
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-44.jpg
@@ -298,23 +333,41 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-48.jpg
-    bijschrift: Een soort MG-Stellung met een gemetselde loopgraaf naar een verblijf of wachtlokaal achter de duin
-    bijschrift_en: Some kind of MG-Stellung with a masonry built trench connecting it with a living- or guard quarter behind the dune
-    bijschrift_fr: Une sorte de MG-Stellung, reliée par une tranchée maçonnée à un logement ou un poste de garde derrière la dune
+    bijschrift: >-
+      Een soort MG-Stellung met een gemetselde loopgraaf naar een verblijf of
+      wachtlokaal achter de duin
+    bijschrift_en: >-
+      Some kind of MG-Stellung with a masonry built trench connecting it with a
+      living- or guard quarter behind the dune
+    bijschrift_fr: >-
+      Une sorte de MG-Stellung, reliée par une tranchée maçonnée à un logement
+      ou un poste de garde derrière la dune
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-adolf-49.jpg
-    bijschrift: Een soort MG-Stellung met een gemetselde loopgraaf naar een verblijf of wachtlokaal achter de duin
-    bijschrift_en: Some kind of MG-Stellung with a masonry built trench connecting it with a living- or guard quarter behind the dune
-    bijschrift_fr: Une sorte de MG-Stellung, reliée par une tranchée maçonnée à un logement ou un poste de garde derrière la dune
+    bijschrift: >-
+      Een soort MG-Stellung met een gemetselde loopgraaf naar een verblijf of
+      wachtlokaal achter de duin
+    bijschrift_en: >-
+      Some kind of MG-Stellung with a masonry built trench connecting it with a
+      living- or guard quarter behind the dune
+    bijschrift_fr: >-
+      Une sorte de MG-Stellung, reliée par une tranchée maçonnée à un logement
+      ou un poste de garde derrière la dune
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-adolf-50.jpg
-    bijschrift: Een soort MG-Stellung met een gemetselde loopgraaf naar een verblijf of wachtlokaal achter de duin
-    bijschrift_en: Some kind of MG-Stellung with a masonry built trench connecting it with a living- or guard quarter behind the dune
-    bijschrift_fr: Une sorte de MG-Stellung, reliée par une tranchée maçonnée à un logement ou un poste de garde derrière la dune
+    bijschrift: >-
+      Een soort MG-Stellung met een gemetselde loopgraaf naar een verblijf of
+      wachtlokaal achter de duin
+    bijschrift_en: >-
+      Some kind of MG-Stellung with a masonry built trench connecting it with a
+      living- or guard quarter behind the dune
+    bijschrift_fr: >-
+      Une sorte de MG-Stellung, reliée par une tranchée maçonnée à un logement
+      ou un poste de garde derrière la dune
     concept:
       - bijschrift
       - bijschrift_fr
@@ -327,19 +380,25 @@ fotos:
   - foto: /uploads/kva-b/stp-adolf-52.jpg
     bijschrift: Een tweede stelling op dezelfde duin, deels gemetseld en deels in beton
     bijschrift_en: A second emplacement on the same dune a mixture of masonry and concrete
-    bijschrift_fr: Un deuxième emplacement sur la même dune une mixture de maçonnerie et béton
+    bijschrift_fr: >-
+      Un deuxième emplacement sur la même dune une mixture de maçonnerie et
+      béton
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-53.jpg
     bijschrift: Een tweede stelling op dezelfde duin, deels gemetseld en deels in beton
     bijschrift_en: A second emplacement on the same dune a mixture of masonry and concrete
-    bijschrift_fr: Un deuxième emplacement sur la même dune une mixture de maçonnerie et béton
+    bijschrift_fr: >-
+      Un deuxième emplacement sur la même dune une mixture de maçonnerie et
+      béton
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-54.jpg
     bijschrift: Een tweede stelling op dezelfde duin, deels gemetseld en deels in beton
     bijschrift_en: A second emplacement on the same dune a mixture of masonry and concrete
-    bijschrift_fr: Un deuxième emplacement sur la même dune une mixture de maçonnerie et béton
+    bijschrift_fr: >-
+      Un deuxième emplacement sur la même dune une mixture de maçonnerie et
+      béton
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-adolf-55.jpg
@@ -366,6 +425,7 @@ fotos:
     bijschrift_fr: Emplacement ouvert
     concept:
       - bijschrift
+verberg: []
 ---
-De Stp. diende als commandopost voor de 5e Kom. II./35  
+Stp. diende als commandopost voor de 5e Kom. II./35  
 Observatiepost voor de A/182 Btte bij [Stp. Blei](/aok-15/kva-b/stp-blei/)

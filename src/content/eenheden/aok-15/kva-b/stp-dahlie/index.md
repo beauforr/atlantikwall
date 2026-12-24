@@ -1,6 +1,9 @@
 ---
 titel: Stp. Dahlie
 type: Stp.
+gemeente: Leffrinckoucke
+gebied: Duinkerke
+locatie: 51.055522, 2.447389
 bunkers:
   - type: R612
     aantal: 1
@@ -38,27 +41,45 @@ bewapening:
     wapen: Pistolen
 fotos:
   - foto: /uploads/kva-b/stp-dahlie-01.jpg
-    bijschrift: Schade aan de ingang van het Fort des Dunes, veroorzaakt door een STUKA-aanval
+    bijschrift: >-
+      Schade aan de ingang van het Fort des Dunes, veroorzaakt door een
+      STUKA-aanval
     bijschrift_en: Damage on the entrance of Fort des Dunes, caused by a STUKA attack
-    bijschrift_fr: Dommage à l'entrée de fort des les Dunes, provoqué par une attaque de STUKA
+    bijschrift_fr: >-
+      Dommage à l'entrée de fort des les Dunes, provoqué par une attaque de
+      STUKA
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dahlie-02.jpg
-    bijschrift: Schade aan de ingang van het Fort des Dunes, veroorzaakt door een STUKA-aanval
+    bijschrift: >-
+      Schade aan de ingang van het Fort des Dunes, veroorzaakt door een
+      STUKA-aanval
     bijschrift_en: Damage on the entrance of Fort des Dunes, caused by a STUKA attack
-    bijschrift_fr: Dommage à l'entrée de fort des les Dunes, provoqué par une attaque de STUKA
+    bijschrift_fr: >-
+      Dommage à l'entrée de fort des les Dunes, provoqué par une attaque de
+      STUKA
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dahlie-03.jpg
-    bijschrift: Schade aan de ingang van het Fort des Dunes, veroorzaakt door een STUKA-aanval
+    bijschrift: >-
+      Schade aan de ingang van het Fort des Dunes, veroorzaakt door een
+      STUKA-aanval
     bijschrift_en: Damage on the entrance of Fort des Dunes, caused by a STUKA attack
-    bijschrift_fr: Dommage à l'entrée de fort des les Dunes, provoqué par une attaque de STUKA
+    bijschrift_fr: >-
+      Dommage à l'entrée de fort des les Dunes, provoqué par une attaque de
+      STUKA
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dahlie-04.jpg
-    bijschrift: Zijaanzicht van de R 612 “Schartenstand für Lande- und Sturmabwehrgeschütze ohne Nebenräume”, gebouwd op het fort
-    bijschrift_en: Side view on the R 612 “Schartenstand für Lande- und Sturmabwehrgeschütze ohne Nebenräume” built on the fortress
-    bijschrift_fr: Le profil sur le R 612 “Schartenstand für Lande-und Sturmabwehrgeschütze ohne Nebenräume“construit sûr la forteresse.
+    bijschrift: >-
+      Zijaanzicht van de R 612 “Schartenstand für Lande- und
+      Sturmabwehrgeschütze ohne Nebenräume”, gebouwd op het fort
+    bijschrift_en: >-
+      Side view on the R 612 “Schartenstand für Lande- und Sturmabwehrgeschütze
+      ohne Nebenräume” built on the fortress
+    bijschrift_fr: >-
+      Le profil sur le R 612 “Schartenstand für Lande-und Sturmabwehrgeschütze
+      ohne Nebenräume“construit sûr la forteresse.
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-dahlie-05.jpg
@@ -79,4 +100,6 @@ fotos:
     bijschrift_fr: Le fossé sec autour du vieux Fort
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

@@ -1,6 +1,9 @@
 ---
 titel: Stp. Muräne
 type: Stp.
+gemeente: Saint-Folquin,
+gebied: Duinkerke
+locatie: 50.968451, 2.109707
 bunkers:
   - type: R669
     aantal: 1
@@ -25,9 +28,11 @@ bezetting:
       - opmerking_fr
   - eenheid: Inf. Rgt. 36
     opmerking: "1944"
+    concept: []
   - eenheid: 2./18 Luftw. Art. Rgt.
     paginas:
       - 18 Luftw. Art. Rgt.
+    concept: []
 bewapening:
   - aantal: 4
     wapen: 7,62 cm Fk 39 (r)
@@ -69,9 +74,15 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-murane-07.jpg
-    bijschrift: Het lijkt alsof de dakplaat door een explosie opgetild werd en daarna weer op haar plaats viel
-    bijschrift_en: It looks as if the roof plate was lifted up by an explosion and fell back in its original place afterwards
-    bijschrift_fr: Il semble comme si la plaque de toit a été soulevée par une explosion et a pris son place original ensuite
+    bijschrift: >-
+      Het lijkt alsof de dakplaat door een explosie opgetild werd en daarna weer
+      op haar plaats viel
+    bijschrift_en: >-
+      It looks as if the roof plate was lifted up by an explosion and fell back
+      in its original place afterwards
+    bijschrift_fr: >-
+      Il semble comme si la plaque de toit a été soulevée par une explosion et a
+      pris son place original ensuite
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-murane-08.jpg
@@ -93,7 +104,9 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-murane-10.jpg
-    bijschrift: De beschermende muren eromheen blijken overdekte munitieopslagplaatsen te zijn
+    bijschrift: >-
+      De beschermende muren eromheen blijken overdekte munitieopslagplaatsen te
+      zijn
     bijschrift_en: The protective walls around it seemed to be covered ammunition storages
     bijschrift_fr: Les mûrs autour de l’emplacement sont des couloirs couverts
     concept:
@@ -110,4 +123,6 @@ fotos:
     bijschrift_fr: Dans chaque tunnel il y avait quelques fentes d'observation
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

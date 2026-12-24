@@ -1,6 +1,9 @@
 ---
 titel: Stp. Gravelines Molenfuß Ost
 type: Stp.
+gemeente: Petit Fort Philippe
+gebied: Duinkerke
+locatie: 51.004789, 2.111007
 bunkers:
   - type: R134
     aantal: 1
@@ -74,10 +77,13 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-09.jpg
     bijschrift: Zum Abwaschen
+    concept: []
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-10.jpg
     bijschrift: Zum Entgiftung
+    concept: []
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-11.jpg
     bijschrift: Entgiftungsraum
+    concept: []
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-12.jpg
     bijschrift: Binnen in de Entgiftungsraum
     bijschrift_en: Inside the Entgiftungsraum
@@ -158,6 +164,11 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-25.jpg
     bijschrift: Nur für licht
+    concept: []
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-26.jpg
+    concept: []
   - foto: /uploads/kva-b/stp-gravelines-molenfuss-ost-27.jpg
+    concept: []
+concept: []
+verberg: []
 ---

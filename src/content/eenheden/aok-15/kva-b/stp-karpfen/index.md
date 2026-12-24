@@ -1,6 +1,9 @@
 ---
 titel: Stp. Karpfen
 type: Stp.
+gemeente: Gravelines
+gebied: Duinkerke
+locatie: "50.984044, 2.164819 "
 bunkers:
   - type: R669
     aantal: 2
@@ -26,8 +29,11 @@ bezetting:
   - eenheid: Btte. 8/304
     paginas:
       - Artillerie Regiment 304
+    concept: []
   - eenheid: Btte. 4/AR Simon 182 Inf. Div
+    concept: []
   - eenheid: Btte. 3./I/18 Luft. Feld. Div.
+    concept: []
 bewapening:
   - aantal: 4
     wapen: 7.62 cm Fk 39 (r)
@@ -63,22 +69,30 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-karpfen-06.jpg
-    bijschrift: "De gevechtsruimte (foto links), de ingang van de munitieopslag: let op het nummer 120 op de balk"
+    bijschrift: >-
+      De gevechtsruimte (foto links), de ingang van de munitieopslag: let op het
+      nummer 120 op de balk
     bijschrift_en: |-
       The combat room (picture on the left), the entrance of the ammunition
       storage pay attention to the number 120 on the beam
-    bijschrift_fr: |-
-      La pièce de combat (photo à gauche), l'entrée de l'entreposage de munitions
+    bijschrift_fr: >-
+      La pièce de combat (photo à gauche), l'entrée de l'entreposage de
+      munitions
+
       fait l'attention au numéro 120 sur le lenteau (photo à droite)
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-karpfen-07.jpg
-    bijschrift: "De gevechtsruimte (foto links), de ingang van de munitieopslag: let op het nummer 120 op de balk"
+    bijschrift: >-
+      De gevechtsruimte (foto links), de ingang van de munitieopslag: let op het
+      nummer 120 op de balk
     bijschrift_en: |-
       The combat room (picture on the left), the entrance of the ammunition
       storage pay attention to the number 120 on the beam
-    bijschrift_fr: |-
-      La pièce de combat (photo à gauche), l'entrée de l'entreposage de munitions
+    bijschrift_fr: >-
+      La pièce de combat (photo à gauche), l'entrée de l'entreposage de
+      munitions
+
       fait l'attention au numéro 120 sur le lenteau (photo à droite)
     concept:
       - bijschrift
@@ -103,13 +117,17 @@ fotos:
   - foto: /uploads/kva-b/stp-karpfen-11.jpg
     bijschrift: Overal op het terrein van de batterij liggen kleine munitieopslagplaatsen
     bijschrift_en: Scattered all over the battery grounds, small ammunition storages
-    bijschrift_fr: Dispersé partout dans les terres de batterie, les petits entreposages de munitions
+    bijschrift_fr: >-
+      Dispersé partout dans les terres de batterie, les petits entreposages de
+      munitions
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-karpfen-12.jpg
     bijschrift: Overal op het terrein van de batterij liggen kleine munitieopslagplaatsen
     bijschrift_en: Scattered all over the battery grounds, small ammunition storages
-    bijschrift_fr: Dispersé partout dans les terres de batterie, les petits entreposages de munitions
+    bijschrift_fr: >-
+      Dispersé partout dans les terres de batterie, les petits entreposages de
+      munitions
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-karpfen-13.jpg
@@ -151,24 +169,38 @@ fotos:
   - foto: /uploads/kva-b/stp-karpfen-19.jpg
     bijschrift: Als je heel goed kijkt, zie je de resten van een open geschutsopstelling
     bijschrift_en: If you look very carefully, one can see the remains of a open emplacement
-    bijschrift_fr: Si vous regardez soigneusement, on peut voir les restes d'un emplacement ouvert
+    bijschrift_fr: >-
+      Si vous regardez soigneusement, on peut voir les restes d'un emplacement
+      ouvert
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-karpfen-20.jpg
-    bijschrift: "Vreemde constructie: een Vf-bunker met een soort open opstelling op het dak"
-    bijschrift_en: Strange structure, a Vf bunker with some kind of open emplacement on the roof
+    bijschrift: >-
+      Vreemde constructie: een Vf-bunker met een soort open opstelling op het
+      dak
+    bijschrift_en: >-
+      Strange structure, a Vf bunker with some kind of open emplacement on the
+      roof
     bijschrift_fr: Structure étrange, bunker de type Vf, avec un emplacement sur le toit
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-karpfen-21.jpg
-    bijschrift: "Vreemde constructie: een Vf-bunker met een soort open opstelling op het dak"
-    bijschrift_en: Strange structure, a Vf bunker with some kind of open emplacement on the roof
+    bijschrift: >-
+      Vreemde constructie: een Vf-bunker met een soort open opstelling op het
+      dak
+    bijschrift_en: >-
+      Strange structure, a Vf bunker with some kind of open emplacement on the
+      roof
     bijschrift_fr: Structure étrange, bunker de type Vf, avec un emplacement sur le toit
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-karpfen-22.jpg
-    bijschrift: "Vreemde constructie: een Vf-bunker met een soort open opstelling op het dak"
-    bijschrift_en: Strange structure, a Vf bunker with some kind of open emplacement on the roof
+    bijschrift: >-
+      Vreemde constructie: een Vf-bunker met een soort open opstelling op het
+      dak
+    bijschrift_en: >-
+      Strange structure, a Vf bunker with some kind of open emplacement on the
+      roof
     bijschrift_fr: Structure étrange, bunker de type Vf, avec un emplacement sur le toit
     concept:
       - bijschrift
@@ -244,4 +276,6 @@ fotos:
     bijschrift_fr: Un Wellblech démoli
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

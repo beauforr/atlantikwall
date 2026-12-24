@@ -1,17 +1,21 @@
 ---
 titel: Stp. E 696
 type: Stp.
+gemeente: Duinkerke
+locatie: 51.038147.2348595
 bunkers:
   - type: R600
     aantal: 1
 bezetting:
   - eenheid: E. Btt. 696
+    concept: []
 bewapening:
   - aantal: 2
     wapen: 28 cm. L/40 Kurze Bruno
 fotos:
   - foto: /uploads/kva-b/stp-e-696-01.jpg
     bijschrift: 28 cm L/40 Kurze Bruno
+    concept: []
   - foto: /uploads/kva-b/stp-e-696-02.jpg
     bijschrift: Het beschermde brandstofreservoir
     bijschrift_en: The protected fuel reservoir
@@ -42,4 +46,6 @@ fotos:
     bijschrift_fr: La face arrière du R 600
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

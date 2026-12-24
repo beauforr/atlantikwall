@@ -1,6 +1,9 @@
 ---
 titel: Stp. Eduard
 type: Stp.
+gemeente: Duinkerke
+gebied: Duinkerke
+locatie: 51.05205, 2.35521
 bunkers:
   - type: R621
     aantal: 1
@@ -21,6 +24,7 @@ bezetting:
       - opmerking_fr
   - eenheid: III./Luftwaffenjäger-Regiment 35
     van: 1944-06-01
+    concept: []
 bewapening:
   - aantal: 2
     wapen: l. F.H.14/19 (t)
@@ -49,10 +53,13 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-eduard-03.jpg
     bijschrift: Stand für 7.5 cm PaK
+    concept: []
   - foto: /uploads/kva-b/stp-eduard-04.jpg
     bijschrift: Stand für 7.5 cm PaK
+    concept: []
   - foto: /uploads/kva-b/stp-eduard-05.jpg
     bijschrift: Stand für 7.5 cm PaK
+    concept: []
   - foto: /uploads/kva-b/stp-eduard-06.jpg
     bijschrift: De tweede Stand für 7.5 cm PaK
     bijschrift_en: The second Stand für 7.5 cm PaK
@@ -66,27 +73,39 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-eduard-08.jpg
-    bijschrift: |-
+    bijschrift: >-
       Binnen in de Kampfraum
-      Twee doorgangen: links een kleine munitienis, rechts de doorgang naar de tobruk
-    bijschrift_en: |-
+
+      Twee doorgangen: links een kleine munitienis, rechts de doorgang naar de
+      tobruk
+    bijschrift_en: >-
       Inside the Kampfraum
-      Two doorways, the one on the left is a little ammunition niche, the one on the right is leading towards the tobrouk
-    bijschrift_fr: |-
+
+      Two doorways, the one on the left is a little ammunition niche, the one on
+      the right is leading towards the tobrouk
+    bijschrift_fr: >-
       À l'intérieur du Kampfraum
-      Deux porches, celui est à gauche une petite niche de munitions, celui mène à droite vers le tobrouk
+
+      Deux porches, celui est à gauche une petite niche de munitions, celui mène
+      à droite vers le tobrouk
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-eduard-09.jpg
-    bijschrift: |-
+    bijschrift: >-
       Binnen in de Kampfraum
-      Twee doorgangen: links een kleine munitienis, rechts de doorgang naar de tobruk
-    bijschrift_en: |-
+
+      Twee doorgangen: links een kleine munitienis, rechts de doorgang naar de
+      tobruk
+    bijschrift_en: >-
       Inside the Kampfraum
-      Two doorways, the one on the left is a little ammunition niche, the one on the right is leading towards the tobrouk
-    bijschrift_fr: |-
+
+      Two doorways, the one on the left is a little ammunition niche, the one on
+      the right is leading towards the tobrouk
+    bijschrift_fr: >-
       À l'intérieur du Kampfraum
-      Deux porches, celui est à gauche une petite niche de munitions, celui mène à droite vers le tobrouk
+
+      Deux porches, celui est à gauche une petite niche de munitions, celui mène
+      à droite vers le tobrouk
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-eduard-10.jpg
@@ -144,14 +163,20 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-eduard-19.jpg
-    bijschrift: |-
-      Zicht in de Bereitschaftsraum van de R 621; rechts van de deur staan resten van de tekst:
+    bijschrift: >-
+      Zicht in de Bereitschaftsraum van de R 621; rechts van de deur staan
+      resten van de tekst:
+
       Bei Gasgefahr Verbindungsstück mit o herausnehmen. Raumfilter einsetzen
-    bijschrift_en: |-
-      View inside the Bereitschaftsraum of the R 621, on the right side of the door one can find the remains of the text:
+    bijschrift_en: >-
+      View inside the Bereitschaftsraum of the R 621, on the right side of the
+      door one can find the remains of the text:
+
       Bei Gasgefahr verbindungsstück mit o herausnehmen. Raumfilter einsetzen
-    bijschrift_fr: |-
-      Vue à l'intérieur du Bereitschaftsraum du R 621, à droite de la porte on peut trouver le texte:
+    bijschrift_fr: >-
+      Vue à l'intérieur du Bereitschaftsraum du R 621, à droite de la porte on
+      peut trouver le texte:
+
       Bei Gasgefahr verbindungsstück mit o herausnehmen. Raumfilter einsetzen
     concept:
       - bijschrift
@@ -174,35 +199,64 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-eduard-23.jpg
-    bijschrift: Gassluis gezien vanaf de tweede ingang (rechts als je naar de bunker kijkt)
+    bijschrift: >-
+      Gassluis gezien vanaf de tweede ingang (rechts als je naar de bunker
+      kijkt)
     bijschrift_en: Gas Lock seen from second entry (right hand-side when facing the bunker)
-    bijschrift_fr: La Serrure du Gaz vue de la deuxième entrée (le côté droite en faisant face au bunker)
+    bijschrift_fr: >-
+      La Serrure du Gaz vue de la deuxième entrée (le côté droite en faisant
+      face au bunker)
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-eduard-24.jpg
     bijschrift: R 501 Gruppenunterstand
+    concept: []
   - foto: /uploads/kva-b/stp-eduard-25.jpg
-    bijschrift: De toegangsdeur (34 P 01), de kleppen in de gassluis en de deur van type 19 P 07 naar het manschappenverblijf
-    bijschrift_en: The entrance door (34 P 01), the valves inside the gas lock and the 19 P 07 type door towards the crew room
-    bijschrift_fr: La porte d'entrée (34 P 01), les valves à l'intérieur de la serrure du gaz et le porte de type 19 P 07 vers la pièce d'équipage
+    bijschrift: >-
+      De toegangsdeur (34 P 01), de kleppen in de gassluis en de deur van type
+      19 P 07 naar het manschappenverblijf
+    bijschrift_en: >-
+      The entrance door (34 P 01), the valves inside the gas lock and the 19 P
+      07 type door towards the crew room
+    bijschrift_fr: >-
+      La porte d'entrée (34 P 01), les valves à l'intérieur de la serrure du gaz
+      et le porte de type 19 P 07 vers la pièce d'équipage
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-eduard-26.jpg
-    bijschrift: De toegangsdeur (34 P 01), de kleppen in de gassluis en de deur van type 19 P 07 naar het manschappenverblijf
-    bijschrift_en: The entrance door (34 P 01), the valves inside the gas lock and the 19 P 07 type door towards the crew room
-    bijschrift_fr: La porte d'entrée (34 P 01), les valves à l'intérieur de la serrure du gaz et le porte de type 19 P 07 vers la pièce d'équipage
+    bijschrift: >-
+      De toegangsdeur (34 P 01), de kleppen in de gassluis en de deur van type
+      19 P 07 naar het manschappenverblijf
+    bijschrift_en: >-
+      The entrance door (34 P 01), the valves inside the gas lock and the 19 P
+      07 type door towards the crew room
+    bijschrift_fr: >-
+      La porte d'entrée (34 P 01), les valves à l'intérieur de la serrure du gaz
+      et le porte de type 19 P 07 vers la pièce d'équipage
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-eduard-27.jpg
-    bijschrift: De toegangsdeur (34 P 01), de kleppen in de gassluis en de deur van type 19 P 07 naar het manschappenverblijf
-    bijschrift_en: The entrance door (34 P 01), the valves inside the gas lock and the 19 P 07 type door towards the crew room
-    bijschrift_fr: La porte d'entrée (34 P 01), les valves à l'intérieur de la serrure du gaz et le porte de type 19 P 07 vers la pièce d'équipage
+    bijschrift: >-
+      De toegangsdeur (34 P 01), de kleppen in de gassluis en de deur van type
+      19 P 07 naar het manschappenverblijf
+    bijschrift_en: >-
+      The entrance door (34 P 01), the valves inside the gas lock and the 19 P
+      07 type door towards the crew room
+    bijschrift_fr: >-
+      La porte d'entrée (34 P 01), les valves à l'intérieur de la serrure du gaz
+      et le porte de type 19 P 07 vers la pièce d'équipage
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-eduard-28.jpg
-    bijschrift: De toegangsdeur (34 P 01), de kleppen in de gassluis en de deur van type 19 P 07 naar het manschappenverblijf
-    bijschrift_en: The entrance door (34 P 01), the valves inside the gas lock and the 19 P 07 type door towards the crew room
-    bijschrift_fr: La porte d'entrée (34 P 01), les valves à l'intérieur de la serrure du gaz et le porte de type 19 P 07 vers la pièce d'équipage
+    bijschrift: >-
+      De toegangsdeur (34 P 01), de kleppen in de gassluis en de deur van type
+      19 P 07 naar het manschappenverblijf
+    bijschrift_en: >-
+      The entrance door (34 P 01), the valves inside the gas lock and the 19 P
+      07 type door towards the crew room
+    bijschrift_fr: >-
+      La porte d'entrée (34 P 01), les valves à l'intérieur de la serrure du gaz
+      et le porte de type 19 P 07 vers la pièce d'équipage
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-eduard-29.jpg
@@ -279,6 +333,7 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-eduard-41.jpg
     bijschrift: R 134 Munitionsunterstand
+    concept: []
   - foto: /uploads/kva-b/stp-eduard-42.jpg
     bijschrift: Gevuld met water en afval
     bijschrift_en: Filled with water and rubbish
@@ -357,4 +412,6 @@ fotos:
     bijschrift_fr: Intérieur
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

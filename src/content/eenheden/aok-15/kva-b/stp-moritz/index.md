@@ -1,6 +1,9 @@
 ---
 titel: Stp. Moritz
 type: Stp.
+gemeente: Les Huttes d'Oye
+gebied: Duinkerke
+locatie: 50.997220684280315, 2.0384734380304055
 bunkers:
   - type: Vf5b
     aantal: 1
@@ -9,7 +12,9 @@ bunkers:
 bezetting:
   - eenheid: Inf. Rgt. 36
     opmerking: "1944"
+    concept: []
   - eenheid: 5./II/36 Inf. Rgt.
+    concept: []
 bewapening:
   - aantal: 1
     wapen: 7.5 cm FK (b)
@@ -41,8 +46,10 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-moritz-04.jpg
     bijschrift: Vf 5b neu
+    concept: []
   - foto: /uploads/kva-b/stp-moritz-05.jpg
     bijschrift: Vf 5b neu
+    concept: []
   - foto: /uploads/kva-b/stp-moritz-06.jpg
     bijschrift: Eén rail te veel om weg te halen
     bijschrift_en: One rail too many to remove
@@ -98,5 +105,9 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-moritz-15.jpg
+    concept: []
   - foto: /uploads/kva-b/stp-moritz-16.jpg
+    concept: []
+concept: []
+verberg: []
 ---

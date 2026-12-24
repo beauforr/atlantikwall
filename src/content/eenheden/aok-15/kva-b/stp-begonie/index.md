@@ -1,7 +1,9 @@
 ---
 titel: Stp. Begonie
 type: Stp.
+gemeente: Bray Dunes
 gebied: Bray-Dunes – Zuydcoote
+locatie: 51°4.1′ N 2°29.8′ E
 bunkers:
   - type: Vf2a
     aantal: 4
@@ -22,6 +24,7 @@ bezetting:
       - opmerking_fr
   - eenheid: III./Luftwaffenjäger-Rgt. 35
     van: 1944-06-01
+    concept: []
 bewapening:
   - wapen: Skoda 100 mm houfnice vz 14 and houfnice vz 14/19
   - aantal: 2
@@ -40,15 +43,23 @@ bewapening:
     wapen: Mp
   - aantal: 8
     wapen: Pistolen
-tekst_en: The following bunkers are situated behind Ferme Fonteyne and are part of StP Begonie of which the other bunkers are to be found on the opposite side of the road leading from Bray Dunes towards Zuydcoote.
-tekst_fr: Les bunkers suivants sont situés derrière la Ferme Fonteyne et font partie de StP Begonie. D’autres bunkers peuvent être trouvés sur le côté opposé de la route menant de Bray Dunes vers Zuydcoote.
+tekst_en: >-
+  The following bunkers are situated behind Ferme Fonteyne and are part of StP
+  Begonie of which the other bunkers are to be found on the opposite side of the
+  road leading from Bray Dunes towards Zuydcoote.
+tekst_fr: >-
+  Les bunkers suivants sont situés derrière la Ferme Fonteyne et font partie de
+  StP Begonie. D’autres bunkers peuvent être trouvés sur le côté opposé de la
+  route menant de Bray Dunes vers Zuydcoote.
 concept:
   - tekst
 fotos:
   - foto: /uploads/kva-b/stp-begonie-01.jpg
     bijschrift: Vf 51 a Halbgruppenunterstand
+    concept: []
   - foto: /uploads/kva-b/stp-begonie-02.jpg
     bijschrift: Vf 2a Gruppenunterstand splittersicher (Hoyerbalken )
+    concept: []
   - foto: /uploads/kva-b/stp-begonie-03.jpg
     bijschrift: De tweede Vf 2a, nu in gebruik als opslagplaats
     bijschrift_en: The second Vf 2a now in use as storage
@@ -56,50 +67,80 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-begonie-04.jpg
-    bijschrift: |-
+    bijschrift: >-
       Aan de overkant van de weg liggen de andere resten van StP. Begonie
+
       Goed verborgen tussen de duinen en de bomen een Vf 2a
-      In de ingang een L, wat betekent dat de bunker niet „ständig” (bomvrij) is.
-    bijschrift_en: |-
-      On the other side of the road you can find the other remains of the StP. Begonie
+
+      In de ingang een L, wat betekent dat de bunker niet „ständig” (bomvrij)
+      is.
+    bijschrift_en: >-
+      On the other side of the road you can find the other remains of the StP.
+      Begonie
+
       Well hidden between the dunes and the trees a Vf 2a
+
       In the entrance, L meaning that the bunker isn’t bomb proof.
-    bijschrift_fr: |-
-      De l'autre côté de la route vous pouvez trouver les autres restes du StP. Begonie
+    bijschrift_fr: >-
+      De l'autre côté de la route vous pouvez trouver les autres restes du StP.
+      Begonie
+
       Bien caché dans les dunes et les arbres un Vf 2a
-      Dans l’entrée, un L, qui signifie que le bunker n’est pas « ständig » (à l’épreuve des bombes)
+
+      Dans l’entrée, un L, qui signifie que le bunker n’est pas « ständig » (à
+      l’épreuve des bombes)
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-begonie-05.jpg
-    bijschrift: |-
+    bijschrift: >-
       Aan de overkant van de weg liggen de andere resten van StP. Begonie
+
       Goed verborgen tussen de duinen en de bomen een Vf 2a
-      In de ingang een L, wat betekent dat de bunker niet „ständig” (bomvrij) is.
-    bijschrift_en: |-
-      On the other side of the road you can find the other remains of the StP. Begonie
+
+      In de ingang een L, wat betekent dat de bunker niet „ständig” (bomvrij)
+      is.
+    bijschrift_en: >-
+      On the other side of the road you can find the other remains of the StP.
+      Begonie
+
       Well hidden between the dunes and the trees a Vf 2a
+
       In the entrance, L meaning that the bunker isn’t bomb proof.
-    bijschrift_fr: |-
-      De l'autre côté de la route vous pouvez trouver les autres restes du StP. Begonie
+    bijschrift_fr: >-
+      De l'autre côté de la route vous pouvez trouver les autres restes du StP.
+      Begonie
+
       Bien caché dans les dunes et les arbres un Vf 2a
-      Dans l’entrée, un L, qui signifie que le bunker n’est pas « ständig » (à l’épreuve des bombes)
+
+      Dans l’entrée, un L, qui signifie que le bunker n’est pas « ständig » (à
+      l’épreuve des bombes)
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-begonie-06.jpg
-    bijschrift: |-
+    bijschrift: >-
       Aan de overkant van de weg liggen de andere resten van StP. Begonie
+
       Goed verborgen tussen de duinen en de bomen een Vf 2a
-      In de ingang een L, wat betekent dat de bunker niet „ständig” (bomvrij) is.
-    bijschrift_en: |-
-      On the other side of the road you can find the other remains of the StP. Begonie
+
+      In de ingang een L, wat betekent dat de bunker niet „ständig” (bomvrij)
+      is.
+    bijschrift_en: >-
+      On the other side of the road you can find the other remains of the StP.
+      Begonie
+
       Well hidden between the dunes and the trees a Vf 2a
+
       In the entrance, L meaning that the bunker isn’t bomb proof.
-    bijschrift_fr: |-
-      De l'autre côté de la route vous pouvez trouver les autres restes du StP. Begonie
+    bijschrift_fr: >-
+      De l'autre côté de la route vous pouvez trouver les autres restes du StP.
+      Begonie
+
       Bien caché dans les dunes et les arbres un Vf 2a
-      Dans l’entrée, un L, qui signifie que le bunker n’est pas « ständig » (à l’épreuve des bombes)
+
+      Dans l’entrée, un L, qui signifie que le bunker n’est pas « ständig » (à
+      l’épreuve des bombes)
     concept:
       - bijschrift
       - bijschrift_fr
@@ -148,7 +189,10 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-begonie-tekening-skoda-100-mm-houfnice-vz-14.png
     bijschrift: Skoda 100 mm houfnice vz 14
+    concept: []
   - foto: /uploads/kva-b/stp-begonie-tekening-3-7-cm-pak.png
     bijschrift: 3,7 cm Pak
+    concept: []
+verberg: []
 ---
 De volgende bunkers liggen achter de Ferme Fonteyne en horen bij StP Begonie. De andere bunkers van deze Stp. liggen aan de overkant van de weg van Bray-Dunes naar Zuydcoote.

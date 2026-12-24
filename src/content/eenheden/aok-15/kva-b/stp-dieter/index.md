@@ -1,6 +1,9 @@
 ---
 titel: Stp. Dieter
 type: Stp.
+gemeente: Duinkerke
+gebied: Duinkerke
+locatie: 51.055226, 2.422748
 bezetting:
   - eenheid: Inf. Rgt. 575 - III. / 575 - 11. Kp.
     paginas:
@@ -42,4 +45,6 @@ fotos:
     bijschrift_fr: C'est tout ce qui reste de Stp. Dieter
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

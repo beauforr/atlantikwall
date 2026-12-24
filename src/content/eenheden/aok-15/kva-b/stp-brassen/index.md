@@ -1,6 +1,9 @@
 ---
 titel: Stp. Brassen
 type: Stp.
+gemeente: Uxem
+gebied: Duinkerke
+locatie: 51°1.9′ N 2°28.8′ E
 bunkers:
   - type: R134
     aantal: 3
@@ -29,12 +32,15 @@ bezetting:
     paginas:
       - Artillerie Regiment 304
     van: 1941-12-10
+    concept: []
   - eenheid: 1./H.K.A.A. 282
     van: 1943-02-06
+    concept: []
   - eenheid: 8./18. Lw Art.
     paginas:
       - 18 Luftw. Art. Rgt.
     van: 1944-06-01
+    concept: []
 bewapening:
   - aantal: 4
     wapen: sFH 15,5 cm 414 (f)
@@ -44,43 +50,61 @@ bewapening:
     wapen: Gewehre
   - aantal: 4
     wapen: Pistolen
-tekst_en: |-
-  The 5./Art. Rgt. 304 (Res.) took position approximately 1 km south-east of Leffrinckoucke.
+tekst_en: >-
+  The 5./Art. Rgt. 304 (Res.) took position approximately 1 km south-east of
+  Leffrinckoucke.
+
   The battery became operational on July 8th 1942.
-  When the 1./H.K.A.A. 282 took over the position in 1943, it kept its “Tarnname”: Brassen.
-tekst_fr: |-
-  Le 5./Art. Rgt. 304 (Res.) a pris position à environ 1 km au sud-est de Leffrinckoucke.
+
+  When the 1./H.K.A.A. 282 took over the position in 1943, it kept its
+  “Tarnname”: Brassen.
+tekst_fr: >-
+  Le 5./Art. Rgt. 304 (Res.) a pris position à environ 1 km au sud-est de
+  Leffrinckoucke.
+
   La batterie est devenue opérationnelle le 8 juillet 1942.
-  Quand le 1./H.K.A.A. 282 a repris la position en 1943, elle a gardé le “Tarnname” : Brassen.
+
+  Quand le 1./H.K.A.A. 282 a repris la position en 1943, elle a gardé le
+  “Tarnname” : Brassen.
 concept:
   - tekst
 fotos:
   - foto: /uploads/kva-b/stp-brassen-01.jpg
-    bijschrift: "Het is duidelijk welke functie de bunker had: het is een R 134 van het type S"
+    bijschrift: >-
+      Het is duidelijk welke functie de bunker had: het is een R 134 van het
+      type S
     bijschrift_en: "It’s obvious what function the bunker had: it’s an R 134 S type"
     bijschrift_fr: Il est évident quelle fonction le bunker avait; c'est un R 134 de type S
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-02.jpg
-    bijschrift: "Het is duidelijk welke functie de bunker had: het is een R 134 van het type S"
+    bijschrift: >-
+      Het is duidelijk welke functie de bunker had: het is een R 134 van het
+      type S
     bijschrift_en: "It’s obvious what function the bunker had: it’s an R 134 S type"
     bijschrift_fr: Il est évident quelle fonction le bunker avait; c'est un R 134 de type S
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-03.jpg
-    bijschrift: "Het is duidelijk welke functie de bunker had: het is een R 134 van het type S"
+    bijschrift: >-
+      Het is duidelijk welke functie de bunker had: het is een R 134 van het
+      type S
     bijschrift_en: "It’s obvious what function the bunker had: it’s an R 134 S type"
     bijschrift_fr: Il est évident quelle fonction le bunker avait; c'est un R 134 de type S
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-04.jpg
-    bijschrift: "Het is duidelijk welke functie de bunker had: het is een R 134 van het type S"
+    bijschrift: >-
+      Het is duidelijk welke functie de bunker had: het is een R 134 van het
+      type S
     bijschrift_en: "It’s obvious what function the bunker had: it’s an R 134 S type"
     bijschrift_fr: Il est évident quelle fonction le bunker avait; c'est un R 134 de type S
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-05.jpg
-    bijschrift: "Het is duidelijk welke functie de bunker had: het is een R 134 van het type S"
+    bijschrift: >-
+      Het is duidelijk welke functie de bunker had: het is een R 134 van het
+      type S
     bijschrift_en: "It’s obvious what function the bunker had: it’s an R 134 S type"
     bijschrift_fr: Il est évident quelle fonction le bunker avait; c'est un R 134 de type S
     concept:
@@ -135,8 +159,12 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-14.jpg
     bijschrift: Het beschermende hout, dat afketsende kogels moest tegenhouden, zit er nog
-    bijschrift_en: The protective wood, to avoid deviation of incoming bullets, is still in place
-    bijschrift_fr: Le bois protective, pour éviter la déviation de balles entrantes, est toujours en place
+    bijschrift_en: >-
+      The protective wood, to avoid deviation of incoming bullets, is still in
+      place
+    bijschrift_fr: >-
+      Le bois protective, pour éviter la déviation de balles entrantes, est
+      toujours en place
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-15.jpg
@@ -194,13 +222,17 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-24.jpg
-    bijschrift: Binnen vonden we enkele teksten, mogelijk gemaakt door Duitse krijgsgevangenen
+    bijschrift: >-
+      Binnen vonden we enkele teksten, mogelijk gemaakt door Duitse
+      krijgsgevangenen
     bijschrift_en: Inside we found some texts, possibly made by German POWs
     bijschrift_fr: À l'intérieur nous avons trouvé un texte, peut-être fait par POW allemand
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-brassen-25.jpg
-    bijschrift: Binnen vonden we enkele teksten, mogelijk gemaakt door Duitse krijgsgevangenen
+    bijschrift: >-
+      Binnen vonden we enkele teksten, mogelijk gemaakt door Duitse
+      krijgsgevangenen
     bijschrift_en: Inside we found some texts, possibly made by German POWs
     bijschrift_fr: À l'intérieur nous avons trouvé un texte, peut-être fait par POW allemand
     concept:
@@ -242,6 +274,7 @@ fotos:
     bijschrift_fr: Instruction concernant la ventilation
     concept:
       - bijschrift
+verberg: []
 ---
 De 5./Art. Rgt. 304 (Res.) nam positie in ongeveer 1 km ten zuidoosten van Leffrinckoucke.
 De batterij werd operationeel op 8 juli 1942.

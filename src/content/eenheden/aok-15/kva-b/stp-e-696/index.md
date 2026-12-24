@@ -1,5 +1,5 @@
 ---
-titel: Stp. E 696
+titel: "Stp. Saint- Pol E 696 "
 type: Stp.
 gemeente: Duinkerke
 locatie: 51.038147.2348595

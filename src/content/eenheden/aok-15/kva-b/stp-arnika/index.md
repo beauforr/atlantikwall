@@ -1,6 +1,9 @@
 ---
 titel: Stp. Arnika
 type: Stp.
+gemeente: Ghyvelde
+gebied: Duinkerke
+locatie: 51°03'25.2"N 2°31'48.2"E
 bunkers:
   - type: R118c
     aantal: 1
@@ -8,11 +11,14 @@ bezetting:
   - eenheid: I./../ 182 Inf. Div.
     paginas:
       - 182. Inf. Div.
+    concept: []
   - eenheid: III./Luftwaffenjäger-Regiment 35
     van: 1944-06-01
+    concept: []
   - eenheid: III/18 Art. Abt.
     paginas:
       - 18 Luftw. Art. Rgt.
+    concept: []
 fotos:
   - foto: /uploads/kva-b/stp-arnika-01.jpg
     bijschrift: De ingang
@@ -34,6 +40,7 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-04.jpg
     bijschrift: 194…
+    concept: []
   - foto: /uploads/kva-b/stp-arnika-05.jpg
     bijschrift: De binnenmuren zijn verdwenen
     bijschrift_en: The inner walls have disappeared
@@ -48,10 +55,12 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-07.jpg
     bijschrift: R 118c
+    concept: []
   - foto: /uploads/kva-b/stp-arnika-08.jpg
     bijschrift: |-
       Plan R 118c
       © Patrick Fleuridas
+    concept: []
   - foto: /uploads/kva-b/stp-arnika-09.jpg
     bijschrift: Ingangsverdediging 48 P 08
     bijschrift_en: 48 P 08 entrance defence
@@ -65,9 +74,15 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-11.jpg
-    bijschrift: Zicht door de gassluis (de rechtse, met het gezicht naar de bunker) naar de ingang van de nabijverdediging
-    bijschrift_en: Looking through the gas lock ( the one on the right when facing the bunker ), towards the entrance of the close combat defence
-    bijschrift_fr: Vue à travers le sas anti-gaz (celui de droite quand on fait face au bunker), vers l’entrée de la défense rapprochée
+    bijschrift: >-
+      Zicht door de gassluis (de rechtse, met het gezicht naar de bunker) naar
+      de ingang van de nabijverdediging
+    bijschrift_en: >-
+      Looking through the gas lock ( the one on the right when facing the bunker
+      ), towards the entrance of the close combat defence
+    bijschrift_fr: >-
+      Vue à travers le sas anti-gaz (celui de droite quand on fait face au
+      bunker), vers l’entrée de la défense rapprochée
     concept:
       - bijschrift
       - bijschrift_fr
@@ -92,6 +107,7 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-15.jpg
     bijschrift: Überdruckventil
+    concept: []
   - foto: /uploads/kva-b/stp-arnika-16.jpg
     bijschrift: Ingangsverdediging in de behandelkamer
     bijschrift_en: Entrance defence in the treatment room
@@ -117,9 +133,15 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-20.jpg
-    bijschrift: Behandelkamer met de doorgang naar de kamer voor patiënten met gasvergiftiging
-    bijschrift_en: Treatment room with the doorway towards the room for gas contaminated patients
-    bijschrift_fr: La pièce de traitement avec le porche vers la pièce pour les contaminés au gaz
+    bijschrift: >-
+      Behandelkamer met de doorgang naar de kamer voor patiënten met
+      gasvergiftiging
+    bijschrift_en: >-
+      Treatment room with the doorway towards the room for gas contaminated
+      patients
+    bijschrift_fr: >-
+      La pièce de traitement avec le porche vers la pièce pour les contaminés au
+      gaz
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-21.jpg
@@ -136,6 +158,7 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-arnika-23.jpg
     bijschrift: Notabort
+    concept: []
   - foto: /uploads/kva-b/stp-arnika-24.jpg
     bijschrift: De opnamekamer
     bijschrift_en: The intake room
@@ -310,4 +333,6 @@ fotos:
     bijschrift_fr: Ruines d'un petit bâtiment
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

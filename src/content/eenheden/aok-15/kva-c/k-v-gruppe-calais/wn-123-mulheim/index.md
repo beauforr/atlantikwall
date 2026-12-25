@@ -1,5 +1,5 @@
 ---
-titel: WN 123 Mülheim
+titel: Wn. 123 Mülheim
 type: WN
 gemeente: Calais - Digue Royale ouest
 gebied: Calais

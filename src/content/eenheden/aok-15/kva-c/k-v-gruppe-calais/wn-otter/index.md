@@ -1,35 +1,56 @@
 ---
 titel: WN 79 Otter
 type: WN
+gemeente: Blériot-Plage
+gebied: Calais
+locatie: 50.960785, 1.817845
 bezetting:
   - eenheid: Inf. Rgt. 103
     paginas:
       - Gren. Rgt. 103
+    concept: []
   - eenheid: HQ 244 MAA
     paginas:
       - M.A.A. 244
-tekst_en: |-
-  This SK served as Gefechtsstand for M.A.A. 244. It stood under the direct command of the Seeko Pas de Calais.
+    concept: []
+tekst_en: >-
+  This SK served as Gefechtsstand for M.A.A. 244. It stood under the direct
+  command of the Seeko Pas de Calais.
 
-  M.A.A. 244 consisted of the following batteries: Waldam, Oldenburg, Bastion (Calais Bastion II), Lapin, Sangatte and Lindemann. Those batteries received their orders directly from this bunker.
+
+  M.A.A. 244 consisted of the following batteries: Waldam, Oldenburg, Bastion
+  (Calais Bastion II), Lapin, Sangatte and Lindemann. Those batteries received
+  their orders directly from this bunker.
+
 
   This Gefechtsstand also gave direct orders to M.A.A. 242 and M.A.A. 240:
 
+
   - M.A.A. 242: Todt, Gris Nez, Grosser Kurfürst and Wissant
+
   - M.A.A. 240: Flugplatz, Couple, La Crèche I and La Crèche II
-tekst_fr: |-
-  Ce SK a servi comme Gefechtsstand pour le M.A.A. 244. Il était sous l’ordre direct du Seeko Pas de Calais.
+tekst_fr: >-
+  Ce SK a servi comme Gefechtsstand pour le M.A.A. 244. Il était sous l’ordre
+  direct du Seeko Pas de Calais.
 
-  Le M.A.A. 244 se composait des batteries suivantes : Waldam, Oldenburg, le Bastion (le Bastion de Calais II), Lapin, Sangatte et Lindemann. Ces batteries recevaient leurs ordres directement de ce bunker.
 
-  Ce Gefechtsstand a aussi donné des ordres directs au M.A.A. 242 et au M.A.A. 240 :
+  Le M.A.A. 244 se composait des batteries suivantes : Waldam, Oldenburg, le
+  Bastion (le Bastion de Calais II), Lapin, Sangatte et Lindemann. Ces batteries
+  recevaient leurs ordres directement de ce bunker.
+
+
+  Ce Gefechtsstand a aussi donné des ordres directs au M.A.A. 242 et au M.A.A.
+  240 :
+
 
   - M.A.A. 242 : Todt, Gris Nez, Grosser Kurfürst et Wissant
+
   - M.A.A. 240 : Flugplatz, Couple, La Crèche I et La Crèche II
 concept:
   - tekst
 fotos:
   - foto: /uploads/kva-c/wn-otter-01.jpg
+    concept: []
   - foto: /uploads/kva-c/wn-otter-02.jpg
     bijschrift: |-
       Fresco van een vrouwenhoofd met een bloem
@@ -45,11 +66,14 @@ fotos:
   - foto: /uploads/kva-c/wn-otter-03.jpg
     bijschrift: Observatieposten, met elkaar verbonden door overdekte betonnen loopgraven
     bijschrift_en: Observation posts connected to each other by covered concrete trenches
-    bijschrift_fr: Des postes d’observation raccordés les uns aux autres par des
-      tranchées couvertes en béton
+    bijschrift_fr: >-
+      Des postes d’observation raccordés les uns aux autres par des tranchées
+      couvertes en béton
     concept:
       - bijschrift
   - foto: /uploads/kva-c/wn-otter-04.jpg
+    concept: []
+verberg: []
 ---
 Deze SK diende als Gefechtsstand voor M.A.A. 244 en stond onder het directe bevel van de Seeko Pas de Calais.
 

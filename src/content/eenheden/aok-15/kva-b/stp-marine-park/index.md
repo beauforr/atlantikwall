@@ -1,6 +1,9 @@
 ---
 titel: Stp. Marine Park
 type: Stp.
+gemeente: Duinkerke
+gebied: Duinkerke
+locatie: 51.03329889814236, 2.372879963236277
 bezetting:
   - eenheid: Inf. Rgt. 574 - I. / 574 - 2. Kp.
     paginas:
@@ -34,6 +37,11 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-marine-park-03.jpg
+    concept: []
   - foto: /uploads/kva-b/stp-marine-park-04.jpg
+    concept: []
   - foto: /uploads/kva-b/stp-marine-park-05.jpg
+    concept: []
+concept: []
+verberg: []
 ---

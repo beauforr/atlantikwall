@@ -1,6 +1,9 @@
 ---
 titel: Stp. MKB Oldenburg
 type: Stp.
+gemeente: Calais
+gebied: Calais
+locatie: 50.975992, 1.904963
 bunkers:
   - type: R629
     aantal: 1
@@ -8,6 +11,7 @@ bezetting:
   - eenheid: 2./M.A.A. 244
     paginas:
       - M.A.A. 244
+    concept: []
 bewapening:
   - aantal: 2
     wapen: 24 cm SK L/50
@@ -21,8 +25,10 @@ fotos:
       - bijschrift_fr
   - foto: /uploads/kva-c/stp-mkb-oldenburg-02.jpg
     bijschrift: Turm Ost
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-03.jpg
     bijschrift: Turm Ost
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-04.jpg
     bijschrift: Todt-front van Turm Ost
     bijschrift_en: Todt front of Turm Ost
@@ -72,7 +78,9 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-12.jpg
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-13.jpg
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-14.jpg
     bijschrift: Schrapnelmijn S.Mi. 300 (tekening © Wikipedia)
     bijschrift_en: Shrapnel mine S.Mi. 300 (drawing © Wikipedia)
@@ -93,11 +101,15 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-17.jpg
     bijschrift: Notlampe stehen lassen
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-18.jpg
     bijschrift: Notlampe stehen lassen
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-19.jpg
     bijschrift: Hoofdgang aan de linkerkant van de kazemat, de ingang voor het personeel
-    bijschrift_en: Main corridor on the left-hand side of the casemate, the entrance for personnel
+    bijschrift_en: >-
+      Main corridor on the left-hand side of the casemate, the entrance for
+      personnel
     bijschrift_fr: Le corridor principal à gauche de la casemate, l'entrée pour le personnel
     concept:
       - bijschrift
@@ -115,6 +127,7 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-22.jpg
     bijschrift: "2"
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-23.jpg
     bijschrift: Gelijkvloers; de personeelsingang is rechts op de foto
     bijschrift_en: Ground level, the personnel entrance is on the right of the photo
@@ -146,65 +159,106 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-28.jpg
-    bijschrift: Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht naar de kazemat)
-    bijschrift_en: Ammunition stores in the back of the casemate (right-hand wing
-      when facing the casemate)
-    bijschrift_fr: Stockage des munitions à l’arrière de la casemate (aile droite, face à la casemate)
+    bijschrift: >-
+      Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht
+      naar de kazemat)
+    bijschrift_en: >-
+      Ammunition stores in the back of the casemate (right-hand wing when facing
+      the casemate)
+    bijschrift_fr: >-
+      Stockage des munitions à l’arrière de la casemate (aile droite, face à la
+      casemate)
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-c/stp-mkb-oldenburg-29.jpg
-    bijschrift: Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht naar de kazemat)
-    bijschrift_en: Ammunition stores in the back of the casemate (right-hand wing
-      when facing the casemate)
-    bijschrift_fr: Stockage des munitions à l’arrière de la casemate (aile droite, face à la casemate)
+    bijschrift: >-
+      Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht
+      naar de kazemat)
+    bijschrift_en: >-
+      Ammunition stores in the back of the casemate (right-hand wing when facing
+      the casemate)
+    bijschrift_fr: >-
+      Stockage des munitions à l’arrière de la casemate (aile droite, face à la
+      casemate)
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-c/stp-mkb-oldenburg-30.jpg
-    bijschrift: Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht naar de kazemat)
-    bijschrift_en: Ammunition stores in the back of the casemate (right-hand wing
-      when facing the casemate)
-    bijschrift_fr: Stockage des munitions à l’arrière de la casemate (aile droite, face à la casemate)
+    bijschrift: >-
+      Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht
+      naar de kazemat)
+    bijschrift_en: >-
+      Ammunition stores in the back of the casemate (right-hand wing when facing
+      the casemate)
+    bijschrift_fr: >-
+      Stockage des munitions à l’arrière de la casemate (aile droite, face à la
+      casemate)
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-c/stp-mkb-oldenburg-31.jpg
-    bijschrift: Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht naar de kazemat)
-    bijschrift_en: Ammunition stores in the back of the casemate (right-hand wing
-      when facing the casemate)
-    bijschrift_fr: Stockage des munitions à l’arrière de la casemate (aile droite, face à la casemate)
+    bijschrift: >-
+      Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht
+      naar de kazemat)
+    bijschrift_en: >-
+      Ammunition stores in the back of the casemate (right-hand wing when facing
+      the casemate)
+    bijschrift_fr: >-
+      Stockage des munitions à l’arrière de la casemate (aile droite, face à la
+      casemate)
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-c/stp-mkb-oldenburg-32.jpg
-    bijschrift: Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht naar de kazemat)
-    bijschrift_en: Ammunition stores in the back of the casemate (right-hand wing
-      when facing the casemate)
-    bijschrift_fr: Stockage des munitions à l’arrière de la casemate (aile droite, face à la casemate)
+    bijschrift: >-
+      Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht
+      naar de kazemat)
+    bijschrift_en: >-
+      Ammunition stores in the back of the casemate (right-hand wing when facing
+      the casemate)
+    bijschrift_fr: >-
+      Stockage des munitions à l’arrière de la casemate (aile droite, face à la
+      casemate)
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-c/stp-mkb-oldenburg-33.jpg
-    bijschrift: Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht naar de kazemat)
-    bijschrift_en: Ammunition stores in the back of the casemate (right-hand wing
-      when facing the casemate)
-    bijschrift_fr: Stockage des munitions à l’arrière de la casemate (aile droite, face à la casemate)
+    bijschrift: >-
+      Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht
+      naar de kazemat)
+    bijschrift_en: >-
+      Ammunition stores in the back of the casemate (right-hand wing when facing
+      the casemate)
+    bijschrift_fr: >-
+      Stockage des munitions à l’arrière de la casemate (aile droite, face à la
+      casemate)
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-c/stp-mkb-oldenburg-34.jpg
-    bijschrift: Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht naar de kazemat)
-    bijschrift_en: Ammunition stores in the back of the casemate (right-hand wing
-      when facing the casemate)
-    bijschrift_fr: Stockage des munitions à l’arrière de la casemate (aile droite, face à la casemate)
+    bijschrift: >-
+      Munitieopslag achteraan in de kazemat (rechtervleugel, met het gezicht
+      naar de kazemat)
+    bijschrift_en: >-
+      Ammunition stores in the back of the casemate (right-hand wing when facing
+      the casemate)
+    bijschrift_fr: >-
+      Stockage des munitions à l’arrière de la casemate (aile droite, face à la
+      casemate)
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-c/stp-mkb-oldenburg-35.jpg
-    bijschrift: Hoofdgang met rechts de munitieruimtes (rechtervleugel van de kazemat, met het gezicht ernaartoe)
-    bijschrift_en: Main corridor with the ammunition rooms on the right (right wing of the casemate, when facing it)
-    bijschrift_fr: Le corridor principal avec les chambres de munitions à droite (la droite de la casemate, en y faisant face)
+    bijschrift: >-
+      Hoofdgang met rechts de munitieruimtes (rechtervleugel van de kazemat, met
+      het gezicht ernaartoe)
+    bijschrift_en: >-
+      Main corridor with the ammunition rooms on the right (right wing of the
+      casemate, when facing it)
+    bijschrift_fr: >-
+      Le corridor principal avec les chambres de munitions à droite (la droite
+      de la casemate, en y faisant face)
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-36.jpg
@@ -214,15 +268,25 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-37.jpg
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-38.jpg
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-39.jpg
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-40.jpg
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-41.jpg
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-42.jpg
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-43.jpg
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-44.jpg
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-45.jpg
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-46.jpg
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-47.jpg
     bijschrift: Kleine bergruimte onder de trap
     bijschrift_en: Small storage space underneath the stairs
@@ -257,14 +321,19 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-52.jpg
     bijschrift: 24c
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-53.jpg
     bijschrift: 24c
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-54.jpg
     bijschrift: 24c
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-55.jpg
     bijschrift: 24d
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-56.jpg
     bijschrift: 24e
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-57.jpg
     bijschrift: Uitgang van de machinebunker, maar opgevuld met aarde
     bijschrift_en: Exit of the machine bunker, but filled with earth
@@ -369,16 +438,22 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-74.jpg
     bijschrift: "17"
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-75.jpg
     bijschrift: "20"
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-76.jpg
     bijschrift: "22"
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-77.jpg
     bijschrift: "22"
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-78.jpg
     bijschrift: FEUERLÖSER
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-79.jpg
     bijschrift: FEUERLÖSER
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-80.jpg
     bijschrift: Manschappenverblijf 2 (-1)
     bijschrift_en: Crew room 2 (-1)
@@ -423,10 +498,15 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-87.jpg
     bijschrift: Entgiftungsgerät
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-88.jpg
     bijschrift: Gang rechts van Turm West; vooraan op de foto de munitieruimte
-    bijschrift_en: Corridor on the right of Turm West; in the front of the picture the ammunition room
-    bijschrift_fr: Le corridor dans l’aile droite de Turm West ; au premier plan de la photo, le local de munitions
+    bijschrift_en: >-
+      Corridor on the right of Turm West; in the front of the picture the
+      ammunition room
+    bijschrift_fr: >-
+      Le corridor dans l’aile droite de Turm West ; au premier plan de la photo,
+      le local de munitions
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-89.jpg
@@ -443,10 +523,13 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-91.jpg
     bijschrift: Notlampe stehen lassen!
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-92.jpg
     bijschrift: Notlampe stehen lassen!
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-93.jpg
     bijschrift: Notlampe stehen lassen!
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-94.jpg
     bijschrift: Het interieur van een van de ruimtes
     bijschrift_en: The interior of one of the rooms
@@ -473,28 +556,40 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-98.jpg
     bijschrift: "43"
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-99.jpg
     bijschrift: "43"
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-100.jpg
     bijschrift: "43"
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-101.jpg
     bijschrift: "43"
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-102.jpg
     bijschrift: "43"
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-103.jpg
     bijschrift: "43"
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-104.jpg
     bijschrift: "44"
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-105.jpg
     bijschrift: "44"
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-106.jpg
     bijschrift: "48"
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-107.jpg
     bijschrift: "48"
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-108.jpg
     bijschrift: "48"
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-109.jpg
     bijschrift: "48"
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-110.jpg
     bijschrift: De manschappenverblijven
     bijschrift_en: The crew rooms
@@ -551,6 +646,7 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-119.jpg
     bijschrift: Hart wie Kruppstahl!
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-120.jpg
     bijschrift: Tekening van een soldatenhoofd
     bijschrift_en: Drawing of a soldier’s head
@@ -560,30 +656,49 @@ fotos:
       - bijschrift_fr
   - foto: /uploads/kva-c/stp-mkb-oldenburg-121.jpg
     bijschrift: Zähe wie Leder
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-122.jpg
     bijschrift: Flink wie die Windhunde
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-123.jpg
     bijschrift: Wer nichts wagt, der darf nicht hoffen
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-124.jpg
     bijschrift: Wann nur der Mut taugt, versagen die Waffen nicht!
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-125.jpg
-    bijschrift: Widerstände sind nicht da, daß man von ihnen kaputuliert, sondern daß man Sie Bricht!
+    bijschrift: >-
+      Widerstände sind nicht da, daß man von ihnen kaputuliert, sondern daß man
+      Sie Bricht!
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-126.jpg
-    bijschrift: De gang werd zwaar beschadigd door proeven met springstof door de geallieerden
+    bijschrift: >-
+      De gang werd zwaar beschadigd door proeven met springstof door de
+      geallieerden
     bijschrift_en: The corridor sustained heavy damage from explosives tests by the Allies
-    bijschrift_fr: Le corridor a subi de lourds dommages en raison des essais d’explosifs par les Alliés
+    bijschrift_fr: >-
+      Le corridor a subi de lourds dommages en raison des essais d’explosifs par
+      les Alliés
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-127.jpg
-    bijschrift: De gang werd zwaar beschadigd door proeven met springstof door de geallieerden
+    bijschrift: >-
+      De gang werd zwaar beschadigd door proeven met springstof door de
+      geallieerden
     bijschrift_en: The corridor sustained heavy damage from explosives tests by the Allies
-    bijschrift_fr: Le corridor a subi de lourds dommages en raison des essais d’explosifs par les Alliés
+    bijschrift_fr: >-
+      Le corridor a subi de lourds dommages en raison des essais d’explosifs par
+      les Alliés
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-128.jpg
-    bijschrift: De gang werd zwaar beschadigd door proeven met springstof door de geallieerden
+    bijschrift: >-
+      De gang werd zwaar beschadigd door proeven met springstof door de
+      geallieerden
     bijschrift_en: The corridor sustained heavy damage from explosives tests by the Allies
-    bijschrift_fr: Le corridor a subi de lourds dommages en raison des essais d’explosifs par les Alliés
+    bijschrift_fr: >-
+      Le corridor a subi de lourds dommages en raison des essais d’explosifs par
+      les Alliés
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-129.jpg
@@ -630,6 +745,7 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-136.jpg
     bijschrift: R 629 Pakunterstellraum mit Betondecke
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-137.jpg
     bijschrift: Plan (© Patrick Fleuridas)
     bijschrift_en: Plan (© Patrick Fleuridas)
@@ -650,8 +766,10 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-140.jpg
     bijschrift: R 629
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-141.jpg
     bijschrift: R 629
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-142.jpg
     bijschrift: De derde, ten westen van de tweede Turm
     bijschrift_en: Third one, situated west of the second Turm
@@ -696,6 +814,7 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-149.jpg
     bijschrift: Eintritt Streng Verboten
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-150.jpg
     bijschrift: Ingang van de bovenverdieping van de Leitstand
     bijschrift_en: Entrance to the upper level of the Leitstand
@@ -709,5 +828,9 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-mkb-oldenburg-152.jpg
+    concept: []
   - foto: /uploads/kva-c/stp-mkb-oldenburg-153.jpg
+    concept: []
+concept: []
+verberg: []
 ---

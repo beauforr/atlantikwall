@@ -1,14 +1,19 @@
 ---
 titel: Stp. Dresden – MKB Sangatte M II
 type: Stp.
+gemeente: Sangatte
+gebied: Calais
+locatie: 50.943348, 1.747373
 bunkers:
   - type: M270
     aantal: 2
 bezetting:
   - eenheid: Gren. Rgt. 115
+    concept: []
   - eenheid: 5./M.A.A. 244
     paginas:
       - M.A.A. 244
+    concept: []
 bewapening:
   - aantal: 4
     wapen: 17 cm SK L/40 mdle 1902
@@ -118,4 +123,6 @@ fotos:
     bijschrift_fr: Une construction Wellblech avec annexe
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

@@ -1,9 +1,14 @@
 ---
 titel: Stp. Rochen
 type: Stp.
+gemeente: Waldam
+gebied: Duinkerke
+locatie: 50.979112, 1.976538
 bezetting:
   - eenheid: Inf. Rgt. 36
+    concept: []
   - eenheid: Stellungsbatterie K 309
+    concept: []
 bewapening:
   - aantal: 4
     wapen: 10cm. (t)
@@ -27,18 +32,27 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-04.jpg
-    bijschrift: |-
+    bijschrift: >-
       Grondplan (niet op schaal) van de bunker
+
       Donkergrijs zijn de vensters
-      Alle bunkers zijn min of meer gelijk: twee kamers en een grote nis in de ingang.
-    bijschrift_en: |-
+
+      Alle bunkers zijn min of meer gelijk: twee kamers en een grote nis in de
+      ingang.
+    bijschrift_en: >-
       Ground plan (not to scale) of the bunker
+
       Dark grey are the windows
-      All bunkers are more or less the same: two rooms and a big niche in the entrance.
-    bijschrift_fr: |-
+
+      All bunkers are more or less the same: two rooms and a big niche in the
+      entrance.
+    bijschrift_fr: >-
       Le plan (pas à l’échelle) du bunker
+
       Le gris sombre indique les fenêtres
-      Tous les bunkers sont plus ou moins pareils : deux chambres et une grande niche dans l’entrée.
+
+      Tous les bunkers sont plus ou moins pareils : deux chambres et une grande
+      niche dans l’entrée.
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-05.jpg
@@ -54,27 +68,35 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-07.jpg
-    bijschrift: |-
-      De eerste van twee kamers; elke kamer heeft een klein venster in een van de hoeken
+    bijschrift: >-
+      De eerste van twee kamers; elke kamer heeft een klein venster in een van
+      de hoeken
+
       De ingang is links
     bijschrift_en: |-
       The first of two rooms, each room has a small window in one of the corners
       The entrance is on the left-hand side
-    bijschrift_fr: |-
-      La première des deux chambres, chaque chambre a une petite fenêtre dans un des coins
+    bijschrift_fr: >-
+      La première des deux chambres, chaque chambre a une petite fenêtre dans un
+      des coins
+
       L’entrée est à gauche
     concept:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-rochen-08.jpg
-    bijschrift: |-
-      De eerste van twee kamers; elke kamer heeft een klein venster in een van de hoeken
+    bijschrift: >-
+      De eerste van twee kamers; elke kamer heeft een klein venster in een van
+      de hoeken
+
       De ingang is links
     bijschrift_en: |-
       The first of two rooms, each room has a small window in one of the corners
       The entrance is on the left-hand side
-    bijschrift_fr: |-
-      La première des deux chambres, chaque chambre a une petite fenêtre dans un des coins
+    bijschrift_fr: >-
+      La première des deux chambres, chaque chambre a une petite fenêtre dans un
+      des coins
+
       L’entrée est à gauche
     concept:
       - bijschrift
@@ -98,27 +120,39 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-12.jpg
-    bijschrift: Munitieopslag; de kleine ruimte werd door een betonnen binnenmuur in twee verdeeld
-    bijschrift_en: Ammunition storage, the small room was divided into two by a
-      concrete inner wall
-    bijschrift_fr: Le dépôt de munitions, la petite pièce a été divisée en deux par
-      un mur en béton
+    bijschrift: >-
+      Munitieopslag; de kleine ruimte werd door een betonnen binnenmuur in twee
+      verdeeld
+    bijschrift_en: >-
+      Ammunition storage, the small room was divided into two by a concrete
+      inner wall
+    bijschrift_fr: >-
+      Le dépôt de munitions, la petite pièce a été divisée en deux par un mur en
+      béton
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-13.jpg
-    bijschrift: Munitieopslag; de kleine ruimte werd door een betonnen binnenmuur in twee verdeeld
-    bijschrift_en: Ammunition storage, the small room was divided into two by a
-      concrete inner wall
-    bijschrift_fr: Le dépôt de munitions, la petite pièce a été divisée en deux par
-      un mur en béton
+    bijschrift: >-
+      Munitieopslag; de kleine ruimte werd door een betonnen binnenmuur in twee
+      verdeeld
+    bijschrift_en: >-
+      Ammunition storage, the small room was divided into two by a concrete
+      inner wall
+    bijschrift_fr: >-
+      Le dépôt de munitions, la petite pièce a été divisée en deux par un mur en
+      béton
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-14.jpg
-    bijschrift: Munitieopslag; de kleine ruimte werd door een betonnen binnenmuur in twee verdeeld
-    bijschrift_en: Ammunition storage, the small room was divided into two by a
-      concrete inner wall
-    bijschrift_fr: Le dépôt de munitions, la petite pièce a été divisée en deux par
-      un mur en béton
+    bijschrift: >-
+      Munitieopslag; de kleine ruimte werd door een betonnen binnenmuur in twee
+      verdeeld
+    bijschrift_en: >-
+      Ammunition storage, the small room was divided into two by a concrete
+      inner wall
+    bijschrift_fr: >-
+      Le dépôt de munitions, la petite pièce a été divisée en deux par un mur en
+      béton
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-15.jpg
@@ -159,10 +193,13 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-21.jpg
     bijschrift: Leichte Drehlafette (v. Busse-Liessfeld) 16 t (thanks Jos).
+    concept: []
   - foto: /uploads/kva-b/stp-rochen-22.jpg
     bijschrift: Leichte Drehlafette (v. Busse-Liessfeld) 16 t (thanks Jos).
+    concept: []
   - foto: /uploads/kva-b/stp-rochen-23.jpg
     bijschrift: Leichte Drehlafette (v. Busse-Liessfeld) 16 t (thanks Jos).
+    concept: []
   - foto: /uploads/kva-b/stp-rochen-24.jpg
     bijschrift: Dezelfde soort nis in de ingang
     bijschrift_en: Same kind of niche in the entrance
@@ -303,16 +340,22 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-42.jpg
     bijschrift: Vanuit het manschappenverblijf leidt een trap naar de FlaK-opstelling
-    bijschrift_en: From within the crew room there’s a staircase leading to the FlaK
+    bijschrift_en: >-
+      From within the crew room there’s a staircase leading to the FlaK
       emplacement
-    bijschrift_fr: De l’intérieur de la chambre d’équipage, un escalier mène à l’emplacement de DCA
+    bijschrift_fr: >-
+      De l’intérieur de la chambre d’équipage, un escalier mène à l’emplacement
+      de DCA
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-43.jpg
     bijschrift: Vanuit het manschappenverblijf leidt een trap naar de FlaK-opstelling
-    bijschrift_en: From within the crew room there’s a staircase leading to the FlaK
+    bijschrift_en: >-
+      From within the crew room there’s a staircase leading to the FlaK
       emplacement
-    bijschrift_fr: De l’intérieur de la chambre d’équipage, un escalier mène à l’emplacement de DCA
+    bijschrift_fr: >-
+      De l’intérieur de la chambre d’équipage, un escalier mène à l’emplacement
+      de DCA
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-44.jpg
@@ -328,4 +371,7 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rochen-46.jpg
+    concept: []
+concept: []
+verberg: []
 ---

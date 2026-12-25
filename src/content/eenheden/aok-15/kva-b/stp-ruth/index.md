@@ -1,6 +1,9 @@
 ---
 titel: Stp. Ruth
 type: Stp.
+gemeente: Marck - Le Fort Vert
+gebied: Calais
+locatie: 50.98109, 1.90965
 bezetting:
   - eenheid: Inf. Rgt. 574 - I. / 574 - 2. Kp.
     paginas:
@@ -20,4 +23,6 @@ bezetting:
     concept:
       - opmerking_en
       - opmerking_fr
+concept: []
+verberg: []
 ---

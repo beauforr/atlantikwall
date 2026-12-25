@@ -1,14 +1,20 @@
 ---
 titel: Stp. Geresheim
 type: Stp.
+gemeente: Sangatte
+gebied: Calais
+locatie: 50.929029, 1.741074
 bezetting:
   - eenheid: Gren. Rgt. 26
     opmerking: 1943-1944
+    concept: []
   - eenheid: Gren. Rgt. 115
     opmerking: "1944"
+    concept: []
   - eenheid: 6. Komp. Inf. Rgt. 26
     paginas:
       - Gren. Rgt. 26
+    concept: []
 fotos:
   - foto: /uploads/kva-c/stp-geresheim-01.jpg
     bijschrift: Manschappenbunker op de hellingen van de heuvel Noires Mottes
@@ -40,4 +46,6 @@ fotos:
     bijschrift_fr: Petites constructions en Vf
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

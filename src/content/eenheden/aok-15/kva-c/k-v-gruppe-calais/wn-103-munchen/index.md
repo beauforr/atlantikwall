@@ -1,6 +1,9 @@
 ---
-titel: WN 103 München
+titel: Wn. 103 München
 type: WN
+gemeente: Sangatte
+gebied: Calais
+locatie: 50.949735, 1.763611
 bunkers:
   - type: R667
     aantal: 1
@@ -11,17 +14,21 @@ bezetting:
     paginas:
       - Gren. Rgt. 115
     opmerking: "1944"
+    concept: []
   - eenheid: 1./I./Res. Grenadier Regiment 26
     paginas:
       - Gren. Rgt. 26
     opmerking: "1943"
+    concept: []
   - eenheid: 4./I./Res. Grenadier Regiment 26
     paginas:
       - Gren. Rgt. 26
+    concept: []
   - eenheid: 5./II./Gr. Rgt. 103
     paginas:
       - Gren. Rgt. 103
     opmerking: "1944"
+    concept: []
 bewapening:
   - aantal: 22
     wapen: Gewehre
@@ -73,48 +80,90 @@ bewapening:
     wapen: GrW
   - aantal: 12
     wapen: Flammenwerfer
-tekst_en: |-
+tekst_en: >-
   Armament by unit:
 
-  - 1./I./Res. Grenadier Regiment 26 (1943): 22 × Gewehre; 1 × Zielfernrohrgewehr; 1 × lGrW 36; 1 × lMG 34; 1 × MP 40; 1 × Pistole 7,65 mm; 1 × Handscheinwerfer
-  - 4./I./Res. Grenadier Regiment 26: 1 × Pistole 08; 1 × Pistole 38; 7 × Gewehre; 1 × le.MG (t); 3 × s.GrW (f); 1 × Panzerbüchse (e); 10 × OT Gewehre; 8 × Flammenwerfer (r); 1 × KwK 3,7 (f); 1 × KwK 7,5 cm (f); 1 × KwK 5 cm; 1 × Leuchtpistole
-  - 5./II./Gr. Rgt. 103 (1944): 1 × 5 cm KwK; 1 × 3,7 cm KwK; 2 × 2,5 cm KwK; 18 × MG; 5 × GrW; 12 × Flammenwerfer
-tekst_fr: |-
+
+  - 1./I./Res. Grenadier Regiment 26 (1943): 22 × Gewehre; 1 ×
+  Zielfernrohrgewehr; 1 × lGrW 36; 1 × lMG 34; 1 × MP 40; 1 × Pistole 7,65 mm; 1
+  × Handscheinwerfer
+
+  - 4./I./Res. Grenadier Regiment 26: 1 × Pistole 08; 1 × Pistole 38; 7 ×
+  Gewehre; 1 × le.MG (t); 3 × s.GrW (f); 1 × Panzerbüchse (e); 10 × OT Gewehre;
+  8 × Flammenwerfer (r); 1 × KwK 3,7 (f); 1 × KwK 7,5 cm (f); 1 × KwK 5 cm; 1 ×
+  Leuchtpistole
+
+  - 5./II./Gr. Rgt. 103 (1944): 1 × 5 cm KwK; 1 × 3,7 cm KwK; 2 × 2,5 cm KwK; 18
+  × MG; 5 × GrW; 12 × Flammenwerfer
+tekst_fr: >-
   Armement par unité :
 
-  - 1./I./Res. Grenadier Regiment 26 (1943): 22 × Gewehre; 1 × Zielfernrohrgewehr; 1 × lGrW 36; 1 × lMG 34; 1 × MP 40; 1 × Pistole 7,65 mm; 1 × Handscheinwerfer
-  - 4./I./Res. Grenadier Regiment 26: 1 × Pistole 08; 1 × Pistole 38; 7 × Gewehre; 1 × le.MG (t); 3 × s.GrW (f); 1 × Panzerbüchse (e); 10 × OT Gewehre; 8 × Flammenwerfer (r); 1 × KwK 3,7 (f); 1 × KwK 7,5 cm (f); 1 × KwK 5 cm; 1 × Leuchtpistole
-  - 5./II./Gr. Rgt. 103 (1944): 1 × 5 cm KwK; 1 × 3,7 cm KwK; 2 × 2,5 cm KwK; 18 × MG; 5 × GrW; 12 × Flammenwerfer
+
+  - 1./I./Res. Grenadier Regiment 26 (1943): 22 × Gewehre; 1 ×
+  Zielfernrohrgewehr; 1 × lGrW 36; 1 × lMG 34; 1 × MP 40; 1 × Pistole 7,65 mm; 1
+  × Handscheinwerfer
+
+  - 4./I./Res. Grenadier Regiment 26: 1 × Pistole 08; 1 × Pistole 38; 7 ×
+  Gewehre; 1 × le.MG (t); 3 × s.GrW (f); 1 × Panzerbüchse (e); 10 × OT Gewehre;
+  8 × Flammenwerfer (r); 1 × KwK 3,7 (f); 1 × KwK 7,5 cm (f); 1 × KwK 5 cm; 1 ×
+  Leuchtpistole
+
+  - 5./II./Gr. Rgt. 103 (1944): 1 × 5 cm KwK; 1 × 3,7 cm KwK; 2 × 2,5 cm KwK; 18
+  × MG; 5 × GrW; 12 × Flammenwerfer
 concept:
   - tekst
   - tekst_en
   - tekst_fr
 fotos:
   - foto: /uploads/kva-c/wn-103-munchen-01.jpg
-    bijschrift: R 667 Kleinstschartenstand für 5-cm KwK en R 600b Geschützstellung für 5-cm KwK
-    bijschrift_en: R 667 Kleinstschartenstand für 5-cm KwK and R 600b Geschützstellung für 5-cm KwK
-    bijschrift_fr: R 667 Kleinstschartenstand für 5-cm KwK et R 600b Geschützstellung für 5-cm KwK
+    bijschrift: >-
+      R 667 Kleinstschartenstand für 5-cm KwK en R 600b Geschützstellung für
+      5-cm KwK
+    bijschrift_en: >-
+      R 667 Kleinstschartenstand für 5-cm KwK and R 600b Geschützstellung für
+      5-cm KwK
+    bijschrift_fr: >-
+      R 667 Kleinstschartenstand für 5-cm KwK et R 600b Geschützstellung für
+      5-cm KwK
     concept:
       - bijschrift_en
       - bijschrift_fr
   - foto: /uploads/kva-c/wn-103-munchen-02.jpg
-    bijschrift: R 667 Kleinstschartenstand für 5-cm KwK en R 600b Geschützstellung für 5-cm KwK
-    bijschrift_en: R 667 Kleinstschartenstand für 5-cm KwK and R 600b Geschützstellung für 5-cm KwK
-    bijschrift_fr: R 667 Kleinstschartenstand für 5-cm KwK et R 600b Geschützstellung für 5-cm KwK
+    bijschrift: >-
+      R 667 Kleinstschartenstand für 5-cm KwK en R 600b Geschützstellung für
+      5-cm KwK
+    bijschrift_en: >-
+      R 667 Kleinstschartenstand für 5-cm KwK and R 600b Geschützstellung für
+      5-cm KwK
+    bijschrift_fr: >-
+      R 667 Kleinstschartenstand für 5-cm KwK et R 600b Geschützstellung für
+      5-cm KwK
     concept:
       - bijschrift_en
       - bijschrift_fr
   - foto: /uploads/kva-c/wn-103-munchen-03.jpg
-    bijschrift: R 667 Kleinstschartenstand für 5-cm KwK en R 600b Geschützstellung für 5-cm KwK
-    bijschrift_en: R 667 Kleinstschartenstand für 5-cm KwK and R 600b Geschützstellung für 5-cm KwK
-    bijschrift_fr: R 667 Kleinstschartenstand für 5-cm KwK et R 600b Geschützstellung für 5-cm KwK
+    bijschrift: >-
+      R 667 Kleinstschartenstand für 5-cm KwK en R 600b Geschützstellung für
+      5-cm KwK
+    bijschrift_en: >-
+      R 667 Kleinstschartenstand für 5-cm KwK and R 600b Geschützstellung für
+      5-cm KwK
+    bijschrift_fr: >-
+      R 667 Kleinstschartenstand für 5-cm KwK et R 600b Geschützstellung für
+      5-cm KwK
     concept:
       - bijschrift_en
       - bijschrift_fr
   - foto: /uploads/kva-c/wn-103-munchen-04.jpg
-    bijschrift: R 667 Kleinstschartenstand für 5-cm KwK en R 600b Geschützstellung für 5-cm KwK
-    bijschrift_en: R 667 Kleinstschartenstand für 5-cm KwK and R 600b Geschützstellung für 5-cm KwK
-    bijschrift_fr: R 667 Kleinstschartenstand für 5-cm KwK et R 600b Geschützstellung für 5-cm KwK
+    bijschrift: >-
+      R 667 Kleinstschartenstand für 5-cm KwK en R 600b Geschützstellung für
+      5-cm KwK
+    bijschrift_en: >-
+      R 667 Kleinstschartenstand für 5-cm KwK and R 600b Geschützstellung für
+      5-cm KwK
+    bijschrift_fr: >-
+      R 667 Kleinstschartenstand für 5-cm KwK et R 600b Geschützstellung für
+      5-cm KwK
     concept:
       - bijschrift_en
       - bijschrift_fr
@@ -170,10 +219,13 @@ fotos:
     bijschrift: Een vernielde geschutsstand
     bijschrift_en: A demolished emplacement
     bijschrift_fr: Un emplacement démoli
+    concept: []
   - foto: /uploads/kva-c/wn-103-munchen-14.jpg
     bijschrift: Een vernielde geschutsstand
     bijschrift_en: A demolished emplacement
     bijschrift_fr: Un emplacement démoli
+    concept: []
+verberg: []
 ---
 Bewapening per eenheid:
 

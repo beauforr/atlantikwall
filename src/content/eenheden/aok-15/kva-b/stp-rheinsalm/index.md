@@ -1,6 +1,9 @@
 ---
 titel: Stp. Rheinsalm
 type: Stp.
+gemeente: Nouvelle-Église - Offekerque
+gebied: Duinkerke
+locatie: 50.94206, 2.03714
 bunkers:
   - type: R692
     aantal: 2
@@ -8,12 +11,14 @@ bezetting:
   - eenheid: 6./HKAA 1244
     paginas:
       - HKAA 1244
+    concept: []
 bewapening:
   - aantal: 4
     wapen: FlaK M31 (r)
 fotos:
   - foto: /uploads/kva-b/stp-rheinsalm-01.jpg
     bijschrift: FlaK M31 (r)
+    concept: []
   - foto: /uploads/kva-b/stp-rheinsalm-02.jpg
     bijschrift: Een soort wachtpost, gebouwd in Formsteine
     bijschrift_en: Some kind of guard post built in Formsteine
@@ -48,6 +53,7 @@ fotos:
     bijschrift_fr: |-
       Plan
       © Patrick Fleuridas
+    concept: []
   - foto: /uploads/kva-b/stp-rheinsalm-07.jpg
     bijschrift: Detail van de Todt-front
     bijschrift_en: Detail of the Todt-front
@@ -97,4 +103,7 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-rheinsalm-15.jpg
+    concept: []
+concept: []
+verberg: []
 ---

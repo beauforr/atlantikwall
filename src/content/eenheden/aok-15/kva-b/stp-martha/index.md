@@ -1,7 +1,7 @@
 ---
 titel: Stp. Martha
 type: Stp.
-gemeente: Platier d'Oye
+gemeente: " Escardinnes"
 gebied: Duinkerke
 locatie: 51.006062, 2.061204
 bunkers:

@@ -1,12 +1,17 @@
 ---
 titel: Wn. Reinhilde
 type: WN
+gemeente: Hemmes de Marck
+gebied: Duinkerke
+locatie: 50,984169, 1,951144
 bunkers:
   - type: Type 219
     aantal: 1
 bezetting:
   - eenheid: 36 Inf. Rgt.
+    concept: []
   - eenheid: 3. Komp. I./36 Inf. Rgt
+    concept: []
 fotos:
   - foto: /uploads/kva-b/wn-reinhilde-01.jpg
     bijschrift: Overal op het terrein liggen betonnen Tetraeder
@@ -80,4 +85,6 @@ fotos:
     bijschrift_fr: Bâtiment pour la troupe en Vf dans les dunes
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

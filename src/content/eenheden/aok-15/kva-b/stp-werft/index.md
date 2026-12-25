@@ -1,6 +1,9 @@
 ---
 titel: Stp. Werft
 type: Stp.
+gemeente: Duinkerke
+gebied: Duinkerke
+locatie: 51.04334, 2.37864
 bunkers:
   - type: R505
     aantal: 2
@@ -31,18 +34,32 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-werft-02.jpg
-    bijschrift: |-
-      Prachtig zicht op de Schartenplatte für 3,7 cm PaK van type 485 P 2 van de afgebroken R 505
-      Een bunkertype dat heel vaak gebouwd werd, oorspronkelijk voor het Westwall-programma.
+    bijschrift: >-
+      Prachtig zicht op de Schartenplatte für 3,7 cm PaK van type 485 P 2 van de
+      afgebroken R 505
+
+      Een bunkertype dat heel vaak gebouwd werd, oorspronkelijk voor het
+      Westwall-programma.
+
       De R 505 kan gezien worden als de voorloper van alle latere PaK-Stände.
-    bijschrift_en: |-
-      Superb view of the 485 P 2 Schartenplatte für 3,7 cm PaK of the demolished R 505
-      A very often built bunker type, originally built for the Westwall programme.
-      The R 505 can be seen as the precursor of all the later designed PaK-Stände.
-    bijschrift_fr: |-
-      Vue superbe sur la Schartenplatte für 3,7 cm PaK de type 485 P 2 du R 505 démoli
-      Un type de bunker très souvent construit, à l’origine pour le programme Westwall.
-      Le R 505 peut être vu comme le précurseur de tous les PaK-Stände plus tardifs.
+    bijschrift_en: >-
+      Superb view of the 485 P 2 Schartenplatte für 3,7 cm PaK of the demolished
+      R 505
+
+      A very often built bunker type, originally built for the Westwall
+      programme.
+
+      The R 505 can be seen as the precursor of all the later designed
+      PaK-Stände.
+    bijschrift_fr: >-
+      Vue superbe sur la Schartenplatte für 3,7 cm PaK de type 485 P 2 du R 505
+      démoli
+
+      Un type de bunker très souvent construit, à l’origine pour le programme
+      Westwall.
+
+      Le R 505 peut être vu comme le précurseur de tous les PaK-Stände plus
+      tardifs.
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-werft-03.jpg
@@ -55,10 +72,17 @@ fotos:
     bijschrift_fr: |-
       Plan
       © Patrick Fleuridas
+    concept: []
   - foto: /uploads/kva-b/stp-werft-04.jpg
-    bijschrift: De Schartenplatte für 3,7 cm PaK van type 485 P 2 of FPzK 2308 van de overgebleven R 505
-    bijschrift_en: The 485 P 2 Schartenplatte für 3,7 cm PaK or FPzK 2308 of the remaining R 505
-    bijschrift_fr: La Schartenplatte für 3,7 cm PaK de type 485 P 2 ou FPzK 2308 du R 505 encore en place
+    bijschrift: >-
+      De Schartenplatte für 3,7 cm PaK van type 485 P 2 of FPzK 2308 van de
+      overgebleven R 505
+    bijschrift_en: >-
+      The 485 P 2 Schartenplatte für 3,7 cm PaK or FPzK 2308 of the remaining R
+      505
+    bijschrift_fr: >-
+      La Schartenplatte für 3,7 cm PaK de type 485 P 2 ou FPzK 2308 du R 505
+      encore en place
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-werft-05.jpg
@@ -75,6 +99,7 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-werft-07.jpg
     bijschrift: Standig
+    concept: []
   - foto: /uploads/kva-b/stp-werft-08.jpg
     bijschrift: De ingang met de ingangsverdediging.
     bijschrift_en: The entrance with the entrance defence.
@@ -174,10 +199,13 @@ fotos:
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-werft-23.jpg
     bijschrift: Ansaugleitung
+    concept: []
   - foto: /uploads/kva-b/stp-werft-24.jpg
     bijschrift: Ansaugleitung
+    concept: []
   - foto: /uploads/kva-b/stp-werft-25.jpg
     bijschrift: 48 P 08 Gewehrschartenverschluß
+    concept: []
   - foto: /uploads/kva-b/stp-werft-26.jpg
     bijschrift: Gewehrschartenverschluss 57 P 8, gebruikt in de Nahkampfraum
     bijschrift_en: 57 P 8 Gewehrschartenverschluss used in the Nahkampfraum
@@ -186,5 +214,9 @@ fotos:
       - bijschrift
       - bijschrift_fr
   - foto: /uploads/kva-b/stp-werft-27.jpg
+    concept: []
   - foto: /uploads/kva-b/stp-werft-28.jpg
+    concept: []
+concept: []
+verberg: []
 ---

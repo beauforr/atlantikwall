@@ -1,6 +1,9 @@
 ---
 titel: Wn. Luise
 type: WN
+gemeente: Grand-Fort-Philippe
+gebied: Duinkerke
+locatie: 51.001553, 2.094111
 bunkers:
   - type: R612
     aantal: 1
@@ -11,6 +14,7 @@ bunkers:
 bezetting:
   - eenheid: Inf. Rgt. 36
     opmerking: "1944"
+    concept: []
 bewapening:
   - aantal: 1
     wapen: Pak 3,7 cm
@@ -69,8 +73,10 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/wn-luise-08.jpg
     bijschrift: Vf 2a
+    concept: []
   - foto: /uploads/kva-b/wn-luise-09.jpg
     bijschrift: Vf 2a
+    concept: []
   - foto: /uploads/kva-b/wn-luise-10.jpg
     bijschrift: R 134, met de pantserdeur van binnenuit gezien
     bijschrift_en: R 134 with its armoured door seen from within the room
@@ -134,37 +140,54 @@ fotos:
   - foto: /uploads/kva-b/wn-luise-20.jpg
     bijschrift: In de gevechtsruimtes een tabel met richtinstructies (afstanden?)
     bijschrift_en: Inside the combat rooms a schedule with aiming instructions (distances?)
-    bijschrift_fr: Dans la salle de combat un tableau avec des chiffres pour le
-      pointage du canon
+    bijschrift_fr: >-
+      Dans la salle de combat un tableau avec des chiffres pour le pointage du
+      canon
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-luise-21.jpg
     bijschrift: In de gevechtsruimtes een tabel met richtinstructies (afstanden?)
     bijschrift_en: Inside the combat rooms a schedule with aiming instructions (distances?)
-    bijschrift_fr: Dans la salle de combat un tableau avec des chiffres pour le
-      pointage du canon
+    bijschrift_fr: >-
+      Dans la salle de combat un tableau avec des chiffres pour le pointage du
+      canon
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-luise-22.jpg
     bijschrift: |-
       Lande Sperrfeuer auf ga..ze
       Front fur L F.H. 16 …. (….)
+    concept: []
   - foto: /uploads/kva-b/wn-luise-23.jpg
-    bijschrift: De foto links toont de ingangen naar de munitieopslag (l.) en naar de Beobachter
-    bijschrift_en: Picture on the left showing the entrances towards the ammunition storage (l.) and towards the Beobachter
-    bijschrift_fr: Photo de gauche, l’entrée de la soute à munitions (g.) et
-      l’entrée vers le poste d’observation
+    bijschrift: >-
+      De foto links toont de ingangen naar de munitieopslag (l.) en naar de
+      Beobachter
+    bijschrift_en: >-
+      Picture on the left showing the entrances towards the ammunition storage
+      (l.) and towards the Beobachter
+    bijschrift_fr: >-
+      Photo de gauche, l’entrée de la soute à munitions (g.) et l’entrée vers le
+      poste d’observation
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-luise-24.jpg
-    bijschrift: De foto links toont de ingangen naar de munitieopslag (l.) en naar de Beobachter
-    bijschrift_en: Picture on the left showing the entrances towards the ammunition storage (l.) and towards the Beobachter
-    bijschrift_fr: Photo de gauche, l’entrée de la soute à munitions (g.) et
-      l’entrée vers le poste d’observation
+    bijschrift: >-
+      De foto links toont de ingangen naar de munitieopslag (l.) en naar de
+      Beobachter
+    bijschrift_en: >-
+      Picture on the left showing the entrances towards the ammunition storage
+      (l.) and towards the Beobachter
+    bijschrift_fr: >-
+      Photo de gauche, l’entrée de la soute à munitions (g.) et l’entrée vers le
+      poste d’observation
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-luise-25.jpg
     bijschrift: Tobrouk
+    concept: []
   - foto: /uploads/kva-b/wn-luise-26.jpg
     bijschrift: Tobrouk
+    concept: []
+concept: []
+verberg: []
 ---

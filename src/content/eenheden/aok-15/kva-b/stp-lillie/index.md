@@ -1,6 +1,9 @@
 ---
 titel: Stp. Lillie
 type: Stp.
+gemeente: Gravelines
+gebied: Duinkerke
+locatie: 50.987662, 2.106155
 bunkers:
   - type: R117
     aantal: 1
@@ -25,19 +28,30 @@ bezetting:
       - opmerking_fr
   - eenheid: II/574/ 304 Inf. Div.
     opmerking: 07/1942
+    concept: []
   - eenheid: II/B (Plehn)/182 Res. Div.
     paginas:
       - 182. Inf. Div.
+    concept: []
   - eenheid: HQ II./36/ 18 Luftwaffe Feld Division
     opmerking: 05/1943
-tekst_en: |-
-  According to the actual owner, it took the Germans almost two years to finish the bunker entirely
+    concept: []
+tekst_en: >-
+  According to the actual owner, it took the Germans almost two years to finish
+  the bunker entirely
+
   It was built in the extension of an existent barn
-  The roof of the barn was later extended so that the bunker was invisible from above
-tekst_fr: |-
-  Selon le propriétaire actuel, il y avait presque deux ans nécessaire pour finir le bunker entièrement
+
+  The roof of the barn was later extended so that the bunker was invisible from
+  above
+tekst_fr: >-
+  Selon le propriétaire actuel, il y avait presque deux ans nécessaire pour
+  finir le bunker entièrement
+
   Il a été bâti dans le prolongement d'une grange existante
-  Le toit de la grange a été prolongé plus tard pour que le bunker était invisible d'en haut
+
+  Le toit de la grange a été prolongé plus tard pour que le bunker était
+  invisible d'en haut
 concept:
   - tekst
 fotos:
@@ -67,8 +81,10 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-05.jpg
     bijschrift: 483P2 Stahlschartenplatte für MG
+    concept: []
   - foto: /uploads/kva-b/stp-lillie-06.jpg
     bijschrift: 483P2 Stahlschartenplatte für MG
+    concept: []
   - foto: /uploads/kva-b/stp-lillie-07.jpg
     bijschrift: Deur van type 19 P 07 naar de Nachrichtenraum
     bijschrift_en: 19 P 07 type door leading to the Nachrichtenraum
@@ -88,11 +104,15 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-10.jpg
-    bijschrift: Doorgang met resten van ventilatiebuizen naar een klein manschappenverblijf
-    bijschrift_en: Doorway with remains of ventilation pipes leading towards small
-      crew quarters
-    bijschrift_fr: Passage avec des restes de tuyaux de ventilation menant vers un
-      petit local troupe
+    bijschrift: >-
+      Doorgang met resten van ventilatiebuizen naar een klein
+      manschappenverblijf
+    bijschrift_en: >-
+      Doorway with remains of ventilation pipes leading towards small crew
+      quarters
+    bijschrift_fr: >-
+      Passage avec des restes de tuyaux de ventilation menant vers un petit
+      local troupe
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-11.jpg
@@ -115,12 +135,16 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-14.jpg
     bijschrift: Gewehrschartenverschluß type 48 P 08
+    concept: []
   - foto: /uploads/kva-b/stp-lillie-15.jpg
     bijschrift: 491 P 02 Gittertür (0,8m x 1,9m)
+    concept: []
   - foto: /uploads/kva-b/stp-lillie-16.jpg
     bijschrift: 019 P 07 Gasschutztür (0,8m x 1,7m)
+    concept: []
   - foto: /uploads/kva-b/stp-lillie-17.jpg
     bijschrift: Überdruckventil
+    concept: []
   - foto: /uploads/kva-b/stp-lillie-18.jpg
     bijschrift: Verblijf van de artillerieofficier
     bijschrift_en: Quarters of the artillery officer
@@ -153,6 +177,7 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-23.jpg
     bijschrift: 026 P 08 Gasschutzschiebetür (0,8m x 1,7m)
+    concept: []
   - foto: /uploads/kva-b/stp-lillie-24.jpg
     bijschrift: Detail van de deur van type 19 P 07 naar de Funkraum
     bijschrift_en: Detail of the 19 P 07 door leading to the Funkraum
@@ -170,12 +195,16 @@ fotos:
       … Obgfr. Vlastrik
       Hier 30.4.43
       18.8.44
+    concept: []
   - foto: /uploads/kva-b/stp-lillie-27.jpg
     bijschrift: O O
+    concept: []
   - foto: /uploads/kva-b/stp-lillie-28.jpg
     bijschrift: O O
+    concept: []
   - foto: /uploads/kva-b/stp-lillie-29.jpg
     bijschrift: O
+    concept: []
   - foto: /uploads/kva-b/stp-lillie-30.png
     bijschrift: De kleuren van de cirkels op de kaart verwijzen naar de foto’s hierboven
     bijschrift_en: The colours of the circles on the map refer to the pictures above
@@ -226,38 +255,53 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-36.jpg
-    bijschrift: De Duitse troepen bouwden een constructie boven een waterput om die te beschermen
+    bijschrift: >-
+      De Duitse troepen bouwden een constructie boven een waterput om die te
+      beschermen
     bijschrift_en: The German troops built a construction above a water well to protect it
-    bijschrift_fr: Les troupes allemandes ont construit un bâtiment au-dessus d'un
-      puits d’eau pour le protéger
+    bijschrift_fr: >-
+      Les troupes allemandes ont construit un bâtiment au-dessus d'un puits
+      d’eau pour le protéger
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-37.jpg
-    bijschrift: De Duitse troepen bouwden een constructie boven een waterput om die te beschermen
+    bijschrift: >-
+      De Duitse troepen bouwden een constructie boven een waterput om die te
+      beschermen
     bijschrift_en: The German troops built a construction above a water well to protect it
-    bijschrift_fr: Les troupes allemandes ont construit un bâtiment au-dessus d'un
-      puits d’eau pour le protéger
+    bijschrift_fr: >-
+      Les troupes allemandes ont construit un bâtiment au-dessus d'un puits
+      d’eau pour le protéger
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-38.jpg
-    bijschrift: De Duitse troepen bouwden een constructie boven een waterput om die te beschermen
+    bijschrift: >-
+      De Duitse troepen bouwden een constructie boven een waterput om die te
+      beschermen
     bijschrift_en: The German troops built a construction above a water well to protect it
-    bijschrift_fr: Les troupes allemandes ont construit un bâtiment au-dessus d'un
-      puits d’eau pour le protéger
+    bijschrift_fr: >-
+      Les troupes allemandes ont construit un bâtiment au-dessus d'un puits
+      d’eau pour le protéger
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-39.jpg
-    bijschrift: De Duitse troepen bouwden een constructie boven een waterput om die te beschermen
+    bijschrift: >-
+      De Duitse troepen bouwden een constructie boven een waterput om die te
+      beschermen
     bijschrift_en: The German troops built a construction above a water well to protect it
-    bijschrift_fr: Les troupes allemandes ont construit un bâtiment au-dessus d'un
-      puits d’eau pour le protéger
+    bijschrift_fr: >-
+      Les troupes allemandes ont construit un bâtiment au-dessus d'un puits
+      d’eau pour le protéger
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-40.jpg
-    bijschrift: De Duitse troepen bouwden een constructie boven een waterput om die te beschermen
+    bijschrift: >-
+      De Duitse troepen bouwden een constructie boven een waterput om die te
+      beschermen
     bijschrift_en: The German troops built a construction above a water well to protect it
-    bijschrift_fr: Les troupes allemandes ont construit un bâtiment au-dessus d'un
-      puits d’eau pour le protéger
+    bijschrift_fr: >-
+      Les troupes allemandes ont construit un bâtiment au-dessus d'un puits
+      d’eau pour le protéger
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-41.jpg
@@ -267,38 +311,64 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-42.jpg
-    bijschrift: |-
+    bijschrift: >-
       Manschappenverblijf of refter?
-      Volgens de boer verbleven de troepen in houten barakken in de weide naast deze bunker
+
+      Volgens de boer verbleven de troepen in houten barakken in de weide naast
+      deze bunker
+
       In deze constructie konden ze het nooit lang uithouden door het grondwater
+
       Hij werd daarom enkel bij alarm gebruikt
-    bijschrift_en: |-
+    bijschrift_en: >-
       Troop quarters or the refectory?
-      According to the farmer the troops stayed in wooden sheds in the meadow beside this bunker
+
+      According to the farmer the troops stayed in wooden sheds in the meadow
+      beside this bunker
+
       In this construction they could never stay long because of the groundwater
+
       It was therefore only used in case of alarm
-    bijschrift_fr: |-
+    bijschrift_fr: >-
       Quartiers d’hommes ou réfectoire ?
-      Selon le fermier, les troupes logeaient dans des baraques en bois dans la prairie à côté de ce bunker
-      Dans cette construction, ils ne pouvaient jamais rester longtemps à cause de l’humidité
+
+      Selon le fermier, les troupes logeaient dans des baraques en bois dans la
+      prairie à côté de ce bunker
+
+      Dans cette construction, ils ne pouvaient jamais rester longtemps à cause
+      de l’humidité
+
       Il n’a donc été utilisé qu’en cas d’alarme
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-lillie-43.jpg
-    bijschrift: |-
+    bijschrift: >-
       Manschappenverblijf of refter?
-      Volgens de boer verbleven de troepen in houten barakken in de weide naast deze bunker
+
+      Volgens de boer verbleven de troepen in houten barakken in de weide naast
+      deze bunker
+
       In deze constructie konden ze het nooit lang uithouden door het grondwater
+
       Hij werd daarom enkel bij alarm gebruikt
-    bijschrift_en: |-
+    bijschrift_en: >-
       Troop quarters or the refectory?
-      According to the farmer the troops stayed in wooden sheds in the meadow beside this bunker
+
+      According to the farmer the troops stayed in wooden sheds in the meadow
+      beside this bunker
+
       In this construction they could never stay long because of the groundwater
+
       It was therefore only used in case of alarm
-    bijschrift_fr: |-
+    bijschrift_fr: >-
       Quartiers d’hommes ou réfectoire ?
-      Selon le fermier, les troupes logeaient dans des baraques en bois dans la prairie à côté de ce bunker
-      Dans cette construction, ils ne pouvaient jamais rester longtemps à cause de l’humidité
+
+      Selon le fermier, les troupes logeaient dans des baraques en bois dans la
+      prairie à côté de ce bunker
+
+      Dans cette construction, ils ne pouvaient jamais rester longtemps à cause
+      de l’humidité
+
       Il n’a donc été utilisé qu’en cas d’alarme
     concept:
       - bijschrift
@@ -338,6 +408,7 @@ fotos:
     bijschrift_fr: Restes des décorations murales
     concept:
       - bijschrift
+verberg: []
 ---
 Volgens de huidige eigenaar deden de Duitsers bijna twee jaar over de afwerking van de bunker
 Hij werd gebouwd in het verlengde van een bestaande schuur

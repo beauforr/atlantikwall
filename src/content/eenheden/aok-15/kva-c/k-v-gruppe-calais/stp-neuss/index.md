@@ -1,83 +1,150 @@
 ---
 titel: Stp. Neuß – MKB Lindemann
 type: Stp.
+gemeente: Sangatte
+gebied: calais
+locatie: 50.93074, 1.74049
 bezetting:
   - eenheid: Gren. Rgt. 26
+    concept: []
   - eenheid: M.A.A. 244
+    concept: []
   - eenheid: 1./Reserve Grenadier Regiment 26
     paginas:
       - Gren. Rgt. 26
+    concept: []
   - eenheid: 6. Kompanie West
+    concept: []
   - eenheid: T.N. Cäsar
+    concept: []
 bewapening:
   - aantal: 3
     wapen: 40,7 cm SK C/34
-tekst_en: |-
-  Situated west of Sangatte, this battery may have been the most legendary of all. It first received the name “Groß-Deutschland” and was later renamed Lindemann.
+tekst_en: >-
+  Situated west of Sangatte, this battery may have been the most legendary of
+  all. It first received the name “Groß-Deutschland” and was later renamed
+  Lindemann.
 
-  Construction started in 1940; in June–July 1942 the installations could be tested. At that time the gun casemates were still under construction. The battery was inaugurated in the presence of Admiral Frisius. Although ready to fire on 9 November, it was not completely finished until 1943. The three 40,7 cm SK C/34 guns were produced by Krupp at Essen in 1934.
+
+  Construction started in 1940; in June–July 1942 the installations could be
+  tested. At that time the gun casemates were still under construction. The
+  battery was inaugurated in the presence of Admiral Frisius. Although ready to
+  fire on 9 November, it was not completely finished until 1943. The three 40,7
+  cm SK C/34 guns were produced by Krupp at Essen in 1934.
+
 
   Commander: Kapitänleutnant Lokau. Strength: 4 officers, 38 NCOs and 354 men.
 
-  When Field Marshal Montgomery decided on 5 September 1944 to take Boulogne, the fate of the battery was sealed. From 1 to 5 September the battery fought a duel with the British guns at Dover. During that duel, on 5 September, the barrel of the Bruno gun exploded. After a failed attack by the 2nd Canadian A.C., the RAF came to help; although they dropped some 5600 bombs, the battery sustained only minor damage. On 25 September the 8th Canadian Inf. Bde. launched an attack, and the battery surrendered on 26 September.
+
+  When Field Marshal Montgomery decided on 5 September 1944 to take Boulogne,
+  the fate of the battery was sealed. From 1 to 5 September the battery fought a
+  duel with the British guns at Dover. During that duel, on 5 September, the
+  barrel of the Bruno gun exploded. After a failed attack by the 2nd Canadian
+  A.C., the RAF came to help; although they dropped some 5600 bombs, the battery
+  sustained only minor damage. On 25 September the 8th Canadian Inf. Bde.
+  launched an attack, and the battery surrendered on 26 September.
+
 
   And then the works for the Channel Tunnel began …
-tekst_fr: |-
-  Située à l’ouest de Sangatte, cette batterie était peut-être la plus légendaire de toutes. Elle a d’abord reçu le nom “Groß-Deutschland”, puis a été rebaptisée Lindemann.
+tekst_fr: >-
+  Située à l’ouest de Sangatte, cette batterie était peut-être la plus
+  légendaire de toutes. Elle a d’abord reçu le nom “Groß-Deutschland”, puis a
+  été rebaptisée Lindemann.
 
-  La construction a commencé en 1940 ; en juin–juillet 1942, les installations ont pu être testées. À ce moment, les casemates des canons étaient encore en construction. La batterie a été inaugurée en présence de l’amiral Frisius. Bien que prête à tirer le 9 novembre, elle n’a été complètement achevée qu’en 1943. Les trois canons SK C/34 de 40,7 cm ont été produits par Krupp à Essen en 1934.
 
-  Commandant : Kapitänleutnant Lokau. Effectif : 4 officiers, 38 sous-officiers et 354 hommes.
+  La construction a commencé en 1940 ; en juin–juillet 1942, les installations
+  ont pu être testées. À ce moment, les casemates des canons étaient encore en
+  construction. La batterie a été inaugurée en présence de l’amiral Frisius.
+  Bien que prête à tirer le 9 novembre, elle n’a été complètement achevée qu’en
+  1943. Les trois canons SK C/34 de 40,7 cm ont été produits par Krupp à Essen
+  en 1934.
 
-  Quand le maréchal Montgomery a décidé, le 5 septembre 1944, de prendre Boulogne, le sort de la batterie était scellé. Du 1er au 5 septembre, la batterie a livré un duel aux canons britanniques de Douvres. Pendant ce duel, le 5 septembre, le tube du canon Bruno a explosé. Après une attaque manquée du 2e A.C. canadien, la RAF est venue en aide ; bien qu’elle ait largué environ 5600 bombes, la batterie n’a subi que des dommages mineurs. Le 25 septembre, la 8e Bde. Inf. canadienne a lancé une attaque et la batterie a capitulé le 26 septembre.
+
+  Commandant : Kapitänleutnant Lokau. Effectif : 4 officiers, 38 sous-officiers
+  et 354 hommes.
+
+
+  Quand le maréchal Montgomery a décidé, le 5 septembre 1944, de prendre
+  Boulogne, le sort de la batterie était scellé. Du 1er au 5 septembre, la
+  batterie a livré un duel aux canons britanniques de Douvres. Pendant ce duel,
+  le 5 septembre, le tube du canon Bruno a explosé. Après une attaque manquée du
+  2e A.C. canadien, la RAF est venue en aide ; bien qu’elle ait largué environ
+  5600 bombes, la batterie n’a subi que des dommages mineurs. Le 25 septembre,
+  la 8e Bde. Inf. canadienne a lancé une attaque et la batterie a capitulé le 26
+  septembre.
+
 
   Et ensuite les travaux pour le “Chunnel” ont commencé …
 concept:
   - tekst
 fotos:
   - foto: /uploads/kva-c/stp-neuss-01.jpg
+    concept: []
   - foto: /uploads/kva-c/stp-neuss-02.jpg
-    bijschrift: Een van de kanonnen SK C/34 van 40,7 cm onder een stalen koepel, voor het door een kazemat beschermd werd
-    bijschrift_en: One of the 40.7 cm SK C/34 guns under a steel turret, before it
-      was protected by a casemate
-    bijschrift_fr: Un des canons SK C/34 de 40,7 cm sous tourelle d’acier, avant qu’il soit protégé par une casemate
+    bijschrift: >-
+      Een van de kanonnen SK C/34 van 40,7 cm onder een stalen koepel, voor het
+      door een kazemat beschermd werd
+    bijschrift_en: >-
+      One of the 40.7 cm SK C/34 guns under a steel turret, before it was
+      protected by a casemate
+    bijschrift_fr: >-
+      Un des canons SK C/34 de 40,7 cm sous tourelle d’acier, avant qu’il soit
+      protégé par une casemate
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-03.jpg
     bijschrift: Turm Anton met de schade van de ontploffing van 3150 kg springstof
-    bijschrift_en: Turm Anton with the damage caused by the explosion of 3150 kg of explosives
+    bijschrift_en: >-
+      Turm Anton with the damage caused by the explosion of 3150 kg of
+      explosives
     bijschrift_fr: Turm Anton avec les traces de l’explosion de 3150 kg d’explosifs
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-04.jpg
     bijschrift: Turm Anton met de schade van de ontploffing van 3150 kg springstof
-    bijschrift_en: Turm Anton with the damage caused by the explosion of 3150 kg of explosives
+    bijschrift_en: >-
+      Turm Anton with the damage caused by the explosion of 3150 kg of
+      explosives
     bijschrift_fr: Turm Anton avec les traces de l’explosion de 3150 kg d’explosifs
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-05.jpg
     bijschrift: Turm Anton met de schade van de ontploffing van 3150 kg springstof
-    bijschrift_en: Turm Anton with the damage caused by the explosion of 3150 kg of explosives
+    bijschrift_en: >-
+      Turm Anton with the damage caused by the explosion of 3150 kg of
+      explosives
     bijschrift_fr: Turm Anton avec les traces de l’explosion de 3150 kg d’explosifs
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-06.jpg
     bijschrift: Turm Anton
+    concept: []
   - foto: /uploads/kva-c/stp-neuss-07.jpg
     bijschrift: Turm Bruno
+    concept: []
   - foto: /uploads/kva-c/stp-neuss-08.jpg
     bijschrift: Turm Caesar
+    concept: []
   - foto: /uploads/kva-c/stp-neuss-09.jpg
     bijschrift: Turm Caesar
+    concept: []
   - foto: /uploads/kva-c/stp-neuss-10.jpg
     bijschrift: Turm Caesar
+    concept: []
   - foto: /uploads/kva-c/stp-neuss-11.jpg
-    bijschrift: "Turm Bruno: het dak werd verschoven door een ontploffing van 900 kg plastic springstof"
-    bijschrift_en: "Turm Bruno: the roof was moved by an explosion of 900 kg of plastic explosives"
-    bijschrift_fr: "Turm Bruno : le toit a été déplacé par une explosion de 900 kg d’explosif plastique"
+    bijschrift: >-
+      Turm Bruno: het dak werd verschoven door een ontploffing van 900 kg
+      plastic springstof
+    bijschrift_en: >-
+      Turm Bruno: the roof was moved by an explosion of 900 kg of plastic
+      explosives
+    bijschrift_fr: >-
+      Turm Bruno : le toit a été déplacé par une explosion de 900 kg d’explosif
+      plastique
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-12.jpg
+    concept: []
   - foto: /uploads/kva-c/stp-neuss-13.jpg
     bijschrift: Zicht op de ingang van de Leitstand van Lindemann
     bijschrift_en: View of the entrance of the Lindemann Leitstand
@@ -171,7 +238,9 @@ fotos:
   - foto: /uploads/kva-c/stp-neuss-28.jpg
     bijschrift: "De reden waarom we hierheen kwamen: de beroemde Windjammer"
     bijschrift_en: The reason we came to the site, the famous Windjammer.
-    bijschrift_fr: "La raison pour laquelle nous sommes venus sur le site : le célèbre Windjammer"
+    bijschrift_fr: >-
+      La raison pour laquelle nous sommes venus sur le site : le célèbre
+      Windjammer
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-29.jpg
@@ -569,6 +638,8 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-c/stp-neuss-93.jpg
+    concept: []
+verberg: []
 ---
 Deze batterij, ten westen van Sangatte, is misschien wel de meest legendarische van allemaal. Ze kreeg eerst de naam “Groß-Deutschland” en werd later omgedoopt tot Lindemann.
 

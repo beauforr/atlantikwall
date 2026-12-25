@@ -1,6 +1,9 @@
 ---
 titel: Stp. Molenfuß Ost Dünkirchen
 type: Stp.
+gemeente: Duinkerke
+gebied: Duinkerke
+locatie: 51.048091° N, 2.366698°
 bunkers:
   - type: R631
     aantal: 1
@@ -17,6 +20,7 @@ bezetting:
       - opmerking_fr
   - eenheid: III./Luftwaffenjäger-Regiment 35
     van: 1944-06-01
+    concept: []
 fotos:
   - foto: /uploads/kva-b/stp-molenfuss-ost-dunkirchen-01.jpg
     bijschrift: De R 631 gezien vanaf Stp. Graf
@@ -54,4 +58,6 @@ fotos:
     bijschrift_fr: Le poste d’observation
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

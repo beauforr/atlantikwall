@@ -1,6 +1,9 @@
 ---
 titel: Wn. Aster
 type: WN
+gemeente: Bray-Dunes
+gebied: Duinkerke
+locatie: 51.134300306667775, 2.530588905542785
 bunkers:
   - type: Vf1a
     aantal: 1
@@ -17,6 +20,7 @@ bezetting:
       - opmerking_fr
   - eenheid: III./Luftwaffenjäger-Regiment 35
     van: 1944-06-01
+    concept: []
 bewapening:
   - aantal: 1
     wapen: 10 cm Haubitze (t)
@@ -53,6 +57,7 @@ fotos:
       - bijschrift_fr
   - foto: /uploads/kva-b/wn-aster-04.jpg
     bijschrift: Fasse dich rund und Verschwinde
+    concept: []
   - foto: /uploads/kva-b/wn-aster-05.jpg
     bijschrift: |-
       “Selten erntet Lob und Dank
@@ -76,4 +81,6 @@ fotos:
     concept:
       - bijschrift
       - bijschrift_fr
+concept: []
+verberg: []
 ---

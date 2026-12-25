@@ -1,6 +1,9 @@
 ---
 titel: Stp. Klein Dahlie
 type: Stp.
+gemeente: Leffrinckoucke
+gebied: Duinkerke
+locatie: 51.05596, 2.44824
 bunkers:
   - type: R680
     aantal: 1
@@ -25,9 +28,12 @@ bezetting:
       - opmerking_fr
 fotos:
   - foto: /uploads/kva-b/stp-klein-dahlie-01.jpg
-    bijschrift: Zicht op de achterkant van de R 680 Schartenstand für 7.5 cm PaK 40 ohne Nebenräume
-    bijschrift_en: View of the back side of the R 680 Schartenstand für 7.5 cm PaK
-      40 ohne Nebenräume
+    bijschrift: >-
+      Zicht op de achterkant van de R 680 Schartenstand für 7.5 cm PaK 40 ohne
+      Nebenräume
+    bijschrift_en: >-
+      View of the back side of the R 680 Schartenstand für 7.5 cm PaK 40 ohne
+      Nebenräume
     bijschrift_fr: Vue sur l’arrière du R 680 Schartenstand für 7.5 cm PaK 40 ohne Nebenräume
     concept:
       - bijschrift
@@ -49,4 +55,6 @@ fotos:
     bijschrift_fr: Vue latérale
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

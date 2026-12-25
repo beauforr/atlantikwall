@@ -1,6 +1,9 @@
 ---
 titel: Stp. Kurt
 type: Stp.
+gemeente: "Petit-Fort-Philippe "
+gebied: Duinkerke
+locatie: 50.9865, 2.1281
 bunkers:
   - type: R502
     aantal: 1
@@ -44,6 +47,7 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-kurt-04.jpg
     bijschrift: R 502?
+    concept: []
   - foto: /uploads/kva-b/stp-kurt-05.jpg
     bijschrift: Volgens de eigenaar een toiletbunker
     bijschrift_en: According to the owner, a toilet bunker
@@ -75,4 +79,7 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-kurt-10.jpg
+    concept: []
+concept: []
+verberg: []
 ---

@@ -1,6 +1,9 @@
 ---
 titel: Stp. Simon
 type: Stp.
+gemeente: Steene
+gebied: Duinkerke
+locatie: 50.95915, 2.34501
 bunkers:
   - type: R117
     aantal: 1
@@ -27,6 +30,7 @@ bezetting:
       - opmerking_fr
   - eenheid: HQ 304 Inf. Div.
     van: 1942-07-24
+    concept: []
   - eenheid: Div. Staff 18. Luftw. Feld. Div.
     opmerking: van mei 1943 tot mei 1944
     opmerking_en: from May 1943 to May 1944
@@ -36,6 +40,7 @@ bezetting:
       - opmerking_en
       - opmerking_fr
   - eenheid: Staff 1./202/Rgt.79
+    concept: []
 fotos:
   - foto: /uploads/kva-b/stp-simon-01.jpg
     bijschrift: |-
@@ -139,4 +144,6 @@ fotos:
     bijschrift_fr: Trois places dans chaque pièce
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

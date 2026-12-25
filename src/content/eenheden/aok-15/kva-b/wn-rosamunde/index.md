@@ -1,11 +1,15 @@
 ---
 titel: Wn. Rosamunde
 type: WN
+gemeente: Fort-Vert
+gebied: Duinkerke
+locatie: 50.98152, 1.93745
 bunkers:
   - type: R680
     aantal: 2
 bezetting:
   - eenheid: Inf. Rgt. 36
+    concept: []
 fotos:
   - foto: /uploads/kva-b/wn-rosamunde-01.jpg
     bijschrift: De eerste R 680
@@ -38,10 +42,15 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-rosamunde-06.jpg
-    bijschrift: De tweede R 680, met een mooie betonnen camouflage, nu in gebruik als observatiepost
-    bijschrift_en: The second R 680, with a beautiful concrete camouflage, now in use as an observation post
-    bijschrift_fr: Deuxième R 680, avec un beau camouflage de béton, maintenant
-      utilisé comme poste d'observation
+    bijschrift: >-
+      De tweede R 680, met een mooie betonnen camouflage, nu in gebruik als
+      observatiepost
+    bijschrift_en: >-
+      The second R 680, with a beautiful concrete camouflage, now in use as an
+      observation post
+    bijschrift_fr: >-
+      Deuxième R 680, avec un beau camouflage de béton, maintenant utilisé comme
+      poste d'observation
     concept:
       - bijschrift
   - foto: /uploads/kva-b/wn-rosamunde-07.jpg
@@ -62,4 +71,6 @@ fotos:
     bijschrift_fr: Quelques constructions Vf à côté du R 680
     concept:
       - bijschrift
+concept: []
+verberg: []
 ---

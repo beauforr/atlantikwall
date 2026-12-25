@@ -1,6 +1,9 @@
 ---
 titel: Stp. Norbert
 type: Stp.
+gemeente: Oye-Plage
+gebied: Duinkerke
+locatie: 50.988416, 2.020164
 bezetting:
   - eenheid: 226. Inf. Div.
     opmerking: Actief in de verdediging van Festung Dünkirchen na de inname van Calais
@@ -11,13 +14,21 @@ bezetting:
       - opmerking
       - opmerking_fr
   - eenheid: Inf. Rgt. 36
+    concept: []
   - eenheid: 2./HKAA 827
     paginas:
       - 2./HKAA 827
       - HKAA 1244
-    opmerking: In Norbert vanaf februari 1943, vermoedelijk tot september 1944. Opgericht in Landshut (WK VII) op 27.12.1940; op 19.12.1943 omgevormd tot HKAA 1244
-    opmerking_en: In Norbert from February 1943, presumably until September 1944. Formed in Landshut (WK VII) on 27.12.1940; changed into HKAA 1244 on 19.12.1943
-    opmerking_fr: À Norbert à partir de février 1943, probablement jusqu’en septembre 1944. Formée à Landshut (WK VII) le 27.12.1940 ; transformée en HKAA 1244 le 19.12.1943
+    opmerking: >-
+      In Norbert vanaf februari 1943, vermoedelijk tot september 1944. Opgericht
+      in Landshut (WK VII) op 27.12.1940; op 19.12.1943 omgevormd tot HKAA 1244
+    opmerking_en: >-
+      In Norbert from February 1943, presumably until September 1944. Formed in
+      Landshut (WK VII) on 27.12.1940; changed into HKAA 1244 on 19.12.1943
+    opmerking_fr: >-
+      À Norbert à partir de février 1943, probablement jusqu’en septembre 1944.
+      Formée à Landshut (WK VII) le 27.12.1940 ; transformée en HKAA 1244 le
+      19.12.1943
     concept:
       - opmerking
       - opmerking_en
@@ -28,6 +39,7 @@ bewapening:
 fotos:
   - foto: /uploads/kva-b/stp-norbert-01.jpg
     bijschrift: 15.5 cm 418 (f)
+    concept: []
   - foto: /uploads/kva-b/stp-norbert-02.jpg
     bijschrift: Flankerende kazemat?
     bijschrift_en: Flanking casemate?
@@ -54,6 +66,7 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-norbert-06.jpg
     bijschrift: "?"
+    concept: []
   - foto: /uploads/kva-b/stp-norbert-07.jpg
     bijschrift: Wellblech-bunker voor manschappen
     bijschrift_en: Wellblech personnel bunker
@@ -152,18 +165,25 @@ fotos:
       - bijschrift
   - foto: /uploads/kva-b/stp-norbert-23.jpg
     bijschrift: Wellblech
+    concept: []
   - foto: /uploads/kva-b/stp-norbert-24.jpg
     bijschrift: Wellblech
+    concept: []
   - foto: /uploads/kva-b/stp-norbert-25.jpg
     bijschrift: Wellblech
+    concept: []
   - foto: /uploads/kva-b/stp-norbert-26.jpg
     bijschrift: Wellblech
+    concept: []
   - foto: /uploads/kva-b/stp-norbert-27.jpg
     bijschrift: Wellblech
+    concept: []
   - foto: /uploads/kva-b/stp-norbert-28.jpg
     bijschrift: Wellblech
+    concept: []
   - foto: /uploads/kva-b/stp-norbert-29.jpg
     bijschrift: Wellblech
+    concept: []
   - foto: /uploads/kva-b/stp-norbert-30.jpg
     bijschrift: Wellblech met twee kleine aanbouwen ertegenaan
     bijschrift_en: Wellblech with two small annexes built against it
@@ -214,4 +234,7 @@ fotos:
     concept:
       - bijschrift
   - foto: /uploads/kva-b/stp-norbert-38.jpg
+    concept: []
+concept: []
+verberg: []
 ---

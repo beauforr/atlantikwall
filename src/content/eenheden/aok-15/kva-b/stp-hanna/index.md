@@ -3,7 +3,7 @@ titel: Stp. Hanna
 type: Stp.
 gemeente: Loon-Plage
 gebied: Duinkerke
-locatie: 51.06455474527339, 2.207892473849201
+locatie: 51.02978, 2.20912
 bunkers:
   - type: Type 219
     aantal: 1

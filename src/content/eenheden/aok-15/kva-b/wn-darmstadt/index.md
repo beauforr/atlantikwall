@@ -1,6 +1,9 @@
 ---
 titel: Wn. Darmstadt
 type: WN
+gemeente: Leffrinckoucke
+gebied: Duinkerke
+locatie: 51.06082, 2.44436
 bezetting:
   - eenheid: Inf. Rgt. 574 - I. / 574 - 2. Kp.
     paginas:
@@ -37,5 +40,6 @@ fotos:
     bijschrift_fr: Abri de type Wellblech
     concept:
       - bijschrift
+verberg: []
 ---
 Op het strand tussen de batterij Mâlo Terminus en Malo-les-Bains

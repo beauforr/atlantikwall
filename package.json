@@ -22,7 +22,7 @@
     "maplibre-gl": "^6.22.0",
     "marked": "^18.4.2",
     "sanitize-html": "^2.19.0",
-    "satori": "^0.66.1",
+    "satori": "^0.67.1",
     "sharp": "^0.35.6",
     "yaml": "^2.9.1"
   },

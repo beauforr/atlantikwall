@@ -15,7 +15,7 @@
     "logo": "node scripts/maak-logo.mjs"
   },
   "dependencies": {
-    "@fontsource/barlow": "^5.3.1",
+    "@fontsource/barlow": "^6.0.0",
     "@fontsource/barlow-condensed": "^5.3.1",
     "@fontsource/big-shoulders-stencil": "^5.3.1",
     "astro": "^7.5.2",

@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import { parseDocument } from 'yaml';
 
 export const EENHEDEN = 'src/content/eenheden';
+/** De pagina's van de rubriek "Buiten de Atlantikwall". */
+export const BUITENMAP = 'src/content/buiten';
 export const UPLOADS = 'src/uploads';
 export const OMLEIDINGEN = 'omleidingen.json';
 /** Wat een foto echt moet zijn, los van de extensie in haar naam. */

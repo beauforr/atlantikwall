@@ -1,0 +1,17 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { buitenRoutes, type Buitenpagina } from '../../lib/buiten';
+import Rubriek from '../../paginas/Buiten.astro';
+import Pagina from '../../paginas/Buitenpagina.astro';
+
+export const getStaticPaths = (async () =>
+  (await buitenRoutes()).map(({ slug, pagina }) => ({ params: { slug }, props: { pagina } }))) satisfies GetStaticPaths;
+
+interface Props {
+  /** Zonder dit de rubriek zelf. */
+  pagina?: Buitenpagina;
+}
+const { pagina } = Astro.props;
+---
+
+{pagina ? <Pagina pagina={pagina} taal="nl" /> : <Rubriek taal="nl" />}

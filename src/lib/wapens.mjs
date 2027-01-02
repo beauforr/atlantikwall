@@ -3,7 +3,7 @@
  * één oogopslag. Eén tekening per soort, niet per model. Wat niet met zekerheid te herkennen is,
  * krijgt geen tekening: liever niets dan een verkeerd wapen.
  *
- * Bewust zonder tekening (zie test/wapens.test.mjs):
+ * Bewust zonder tekening (zie wapenlijst.mjs):
  * - "LAG 7,5 cm (b)", "KwMG (f)", "R.R.H" en "F.M. Gerät": niet zeker wat het is (vragen/45 tot 48);
  * - "88cm FlaK": het kaliber wordt nagevraagd (vragen/44);
  * - "10cm. (t)": een Tsjechisch stuk van 10 cm, maar kanon of houwitser staat er niet.

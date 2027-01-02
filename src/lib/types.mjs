@@ -12,6 +12,11 @@ export const toestanden = waarden('toestand');
 export const toegangen = waarden('toegang');
 export const verbergbaar = waarden('verberg');
 
+// De keuzelijst "Land" bij Buiten de Atlantikwall.
+export const landen = config.content
+  .find((c) => c.name === 'buiten')
+  .fields.find((f) => f.name === 'land').options.values;
+
 // De keuzelijst "Kenmerk" bij Bunkertypes.
 const bunkertypes = config.content.find((c) => c.name === 'bunkertypes').fields[0].fields;
 export const kenmerken = bunkertypes

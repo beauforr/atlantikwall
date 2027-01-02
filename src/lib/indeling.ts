@@ -1,6 +1,7 @@
 import { laadBegrippen } from './begrippen';
 import { verklein } from './fotos';
 import { bunkerHref, bunkertypes, eenheidHref, heeftInfopagina, laadBoom, troepen, troepHref, volleNaam } from './boom';
+import { buitenHref, laadBuiten } from './buiten';
 import { groepeer } from './fotogroepen.mjs';
 import { andereNamen } from './plaatsen.mjs';
 import { vertaald } from './talen.mjs';
@@ -10,7 +11,7 @@ import { vertaler } from './vertalingen.mjs';
 
 /**
  * Wat het zoekvenster nodig heeft, in één taal: alle eenheden in de volgorde van de boom, de
- * bunkertypes, de troepen en de bijschriften. Klein gehouden: een bijschrift verwijst met het pad
+ * bunkertypes, de troepen, de rubriek "Buiten de Atlantikwall" en de bijschriften. Klein gehouden: een bijschrift verwijst met het pad
  * naar zijn eenheid en het nummer van de foto; de browser maakt er het adres (#foto-12) van.
  */
 export async function indeling(taal: string) {
@@ -75,6 +76,20 @@ export async function indeling(taal: string) {
     ...(b.ook.length && { extra: b.ook.join(' · ') }),
   }));
 
+  // Buiten de Atlantikwall: ook vindbaar op de bijschriften van de foto's.
+  const buiten = await Promise.all((await laadBuiten()).map(async (p) => {
+    const bijschriften = new Set(p.fotos.map((f) => vertaald(f, 'bijschrift', taal)?.tekst).filter(Boolean));
+    return {
+      href: buitenHref(taal, p.slug),
+      titel: vertaald(p, 'titel', taal)!.tekst,
+      k: 'buiten' as const,
+      soort: t('buiten'),
+      ...(p.land && { gebied: t.keuze(p.land) }),
+      ...(p.fotos[0] && { beeld: (await verklein(p.fotos[0].foto, 176)).src }),
+      ...(bijschriften.size && { extra: [...bijschriften].join(' · ') }),
+    };
+  }));
+
   // Per reeks foto's één regel per bijschrift, met de foto klein erbij; een herhaald bijschrift telt één keer.
   const fotos = (await Promise.all(alle.flatMap((e) => {
     const reeksen: [Record<string, unknown>[], boolean][] = [[e.fotos, false]];
@@ -91,5 +106,5 @@ export async function indeling(taal: string) {
     });
   }))).filter((f) => f !== undefined);
 
-  return { eenheden, types, troepen: troep, begrippen, fotos };
+  return { eenheden, types, troepen: troep, begrippen, buiten, fotos };
 }

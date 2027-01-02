@@ -2,24 +2,32 @@ import { z } from 'astro/zod';
 import { leesLocatie } from './locatie.mjs';
 import { bunkerSlug, leesBunkertype } from './bunkers.mjs';
 import { TALEN, veldVoor } from './talen.mjs';
-import { kenmerken, toegangen, toestanden, types, verbergbaar } from './types.mjs';
+import { vereenvoudig } from './zoektekst.mjs';
+import { kenmerken, landen, toegangen, toestanden, types, verbergbaar } from './types.mjs';
 
 /** Enkel deze types krijgen een eigen positie; hogere eenheden leiden hun kaart daarvan af. */
 export const POSITIE_TYPES = ['Stp.', 'WN', 'Batterie'];
 
 // Pages CMS bewaart een leeg veld soms als "" of null: behandel dat als "niet ingevuld".
 const leegIsWeg = (v) => (v === null || (typeof v === 'string' && !v.trim()) ? undefined : v);
-// Een naam als "1944" leest YAML als getal.
-const alsTekst = (v) => (typeof v === 'number' ? String(v) : leegIsWeg(v));
+// Een naam als "1944" leest YAML als getal. Een bijschrift als 1944-06-06 leest Astro als datum (de
+// controle niet): zonder deze regel mislukt de build zonder uitleg.
+const alsTekst = (v) => {
+  if (v instanceof Date) return v.toISOString().slice(0, 19).replace('T', ' ').replace(' 00:00:00', '');
+  return typeof v === 'number' ? String(v) : leegIsWeg(v);
+};
 const lijst = (schema, melding) => z.preprocess((v) => v ?? [], z.array(schema, { error: melding }));
 
 const tekst = z.preprocess(alsTekst, z.string({ error: 'moet tekst zijn' }).trim().optional());
+/** Adressen in een tekst: ](/uploads/x.jpg), ](</uploads/x y.jpg>), [a]: /x, https://... en HTML-tags. */
+const ADRES = String.raw`\]\(\s*(?:<[^>\n]*>|(?:[^()\s]|\([^()\s]*\))*)|^ {0,3}\[[^\]\n]+\]:\s*\S+|https?:\/\/[^\s<>]+|<\/?[a-zA-Z][^>]*>`;
+const WN_OF_ADRES = new RegExp(String.raw`(${ADRES})|(?<![\p{L}\d])(?:W[Nn]\.(?=\s+[\p{L}\d])|Wn(?![\p{L}\d]))`, 'gmu');
 /**
  * De site schrijft overal "WN", ook waar iemand "Wn." of "Wn" typte. Zo staat elke positie op
- * dezelfde manier in de lijsten; het webadres verandert niet mee.
+ * dezelfde manier in de lijsten; het webadres verandert niet mee. Bestandsnamen en links in een
+ * tekst blijven zoals ze zijn, want anders bestaat de foto of de pagina niet meer.
  */
-export const schrijfWN = (v) =>
-  typeof v === 'string' ? v.replace(/(?<![\p{L}\d])W[Nn]\.(?=\s+[\p{L}\d])/gu, 'WN').replace(/(?<![\p{L}\d])Wn(?![\p{L}\d])/gu, 'WN') : v;
+export const schrijfWN = (v) => (typeof v === 'string' ? v.replace(WN_OF_ADRES, (_, adres) => adres ?? 'WN') : v);
 
 /** Een plaatsnaam zonder dubbele spaties of een komma die achteraan bleef staan ("Saint-Folquin,"). */
 const plaatsnaam = tekst.transform((v) => v?.replace(/\s+/g, ' ').replace(/[\s,;]+$/, '') || undefined);
@@ -177,6 +185,20 @@ export const eenheidSchema = z
     }
   });
 
+/** Een pagina van de rubriek "Buiten de Atlantikwall" (src/content/buiten/). */
+export const buitenSchema = z.object({
+  titel: verplichteTekst('is verplicht'),
+  titel_en: tekst,
+  titel_fr: tekst,
+  land: keuze(landen),
+  // De Nederlandse beschrijving is de tekst onder de velden (body).
+  tekst_en: tekst,
+  tekst_fr: tekst,
+  concept: concept('titel', 'tekst'),
+  fotos,
+  volgorde: z.preprocess(leegIsWeg, z.number({ error: 'moet een getal zijn' }).optional()),
+});
+
 export const startpaginaSchema = z.object({
   titel: verplichteTekst('is verplicht'),
   titel_en: tekst,
@@ -193,7 +215,8 @@ export const startpaginaSchema = z.object({
 export const begrippenSchema = z.object({
   begrippen: lijst(
     z.object({
-      naam: verplichteTekst('is verplicht'),
+      // Uit de naam ontstaat het anker op de begrippenpagina.
+      naam: verplichteTekst('is verplicht').refine(vereenvoudig, { error: 'moet letters of cijfers bevatten' }),
       afkorting: tekst,
       ook: lijst(verplichteTekst('mag geen lege regel bevatten'), 'moet een lijst van woorden zijn'),
       ...inDrieTalen('uitleg', z.preprocess(alsTekst, z.string().trim().max(2000).optional())),
@@ -268,8 +291,12 @@ export function zichtbaar(velden, tekst) {
   };
 }
 
+/** Het adres van de rubriek met plaatsen die niet bij de Atlantikwall horen. */
+export const BUITEN = 'buiten-de-atlantikwall';
+
 /** Namen op het hoogste niveau die al voor een eigen pagina van de site dienen. */
 export const GERESERVEERD = [
+  BUITEN,
   'kaart',
   'bunkertypes',
   'begrippen',

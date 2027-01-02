@@ -1,0 +1,18 @@
+/* Een kleine vlag naast een tekst (Vlag.astro). De kleuren zijn die van de vlag zelf, in beide thema's gelijk. */
+.vlag {
+  display: inline-block;
+  width: 1.2rem;
+  height: 0.8rem;
+  margin-right: 0.15rem;
+  vertical-align: -0.06em;
+  filter: saturate(0.85);
+}
+.vlag svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* Achter de naam van een wapen. */
+.wapen-naam .vlag {
+  margin: 0 0 0 0.35rem;
+}

@@ -7,10 +7,10 @@ interface Treffer {
   gebied?: string;
   /** De plaats in andere talen. */
   plaats?: string;
-  /** Wat voor treffer het is, als het geen eenheid is: "Bunkertype", "Troep", "Begrip". */
+  /** Wat voor treffer het is, als het geen eenheid is: "Bunkertype", "Troep", "Begrip", "Buiten de Atlantikwall". */
   soort?: string;
   /** Welke soort, voor het filter: zonder dit een eenheid (of een foto, zie `bij`). */
-  k?: 'type' | 'troep' | 'begrip';
+  k?: 'type' | 'troep' | 'begrip' | 'buiten';
   /** Een eenheid: het type ("WN") en voluit ("Widerstandsnest"). */
   type?: string;
   wat?: string;
@@ -34,6 +34,7 @@ interface Bron {
   types: Treffer[];
   troepen: Treffer[];
   begrippen: Treffer[];
+  buiten: Treffer[];
   fotos: { bij: string; nr: number; titel: string; beeld: string; info?: 1 }[];
 }
 type Teksten = Record<
@@ -56,11 +57,12 @@ type Teksten = Record<
   | 'types'
   | 'troepen'
   | 'begrippen'
+  | 'buiten'
   | 'fotos',
   string
 >;
 /** De soorten treffers waarop het venster kan filteren, in de volgorde van de knoppen. */
-const SOORTEN = ['pos', 'type', 'troep', 'begrip', 'foto'] as const;
+const SOORTEN = ['pos', 'type', 'troep', 'begrip', 'buiten', 'foto'] as const;
 type Soort = (typeof SOORTEN)[number];
 const soortVan = (e: Treffer): Soort => (e.bij ? 'foto' : (e.k ?? 'pos'));
 const SOORT_TEKST: Record<Soort, keyof Teksten> = {
@@ -68,14 +70,16 @@ const SOORT_TEKST: Record<Soort, keyof Teksten> = {
   type: 'types',
   troep: 'troepen',
   begrip: 'begrippen',
+  buiten: 'buiten',
   foto: 'fotos',
 };
-/** Een teken voor wat geen foto heeft: niveaus onder elkaar, een kazemat, een schild en een boek. */
+/** Een teken voor wat geen foto heeft: niveaus onder elkaar, een kazemat, een schild, een boek en een wereldbol. */
 const TEKENS = {
   eenheid: 'M6 1.5h4v3H6zM1.5 11.5h4v3h-4zM10.5 11.5h4v3h-4zM8 4.5V8M3.5 11.5V8h9v3.5',
   type: 'M1 13V8l3-4h8l3 4v5zM5 9.5h6',
   troep: 'M8 1.5l5.5 2v4.5c0 3.5-2.5 5.5-5.5 6.5-3-1-5.5-3-5.5-6.5V3.5z',
   begrip: 'M3 2h10v12H3zM6 5.5h4M6 8.5h4',
+  buiten: 'M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM1.5 8h13M8 1.5c-3.5 3.5-3.5 9.5 0 13 3.5-3.5 3.5-9.5 0-13',
 };
 
 /**
@@ -391,7 +395,7 @@ export function startZoeken(venster: HTMLDialogElement) {
         const pagina = info ? `${e.href}bezettende-troepen/` : e.href;
         return [{ href: `${pagina}#foto-${nr}`, titel, beeld, bij, gebied: e.titel, achter: true }];
       });
-      alles = [...bron.eenheden, ...bron.types, ...bron.troepen, ...bron.begrippen, ...fotos];
+      alles = [...bron.eenheden, ...bron.types, ...bron.troepen, ...bron.begrippen, ...bron.buiten, ...fotos];
     } catch {
       melding(teksten.fout);
       return;

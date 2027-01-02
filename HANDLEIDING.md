@@ -22,6 +22,16 @@ De knop **Nieuw AOK** bovenaan is enkel voor een nieuw legercommando, op het hoo
 
 Wat u leeg laat, verschijnt niet op de site.
 
+## Uitleg schrijven bij een Stp. of WN
+
+Wilt u in doorlopende tekst iets vertellen over een plaats? Daarvoor dient het vak **Beschrijving (Nederlands)**.
+
+1. Open de eenheid en ga naar **Beschrijving (Nederlands)**. Het staat onder **Toegang**.
+2. Schrijf uw tekst, zo lang als u wilt. Een nieuwe alinea begint u met Enter.
+3. Klik op **Save**.
+
+De tekst komt op de pagina van die plaats, boven de foto's. Hebt u ook een Engelse of Franse tekst, zet die dan in de vakken eronder. Dat hoeft niet.
+
 ## De plaats op de kaart
 
 Dit kan enkel bij een Stp., WN of Batterie.
@@ -84,9 +94,22 @@ Bij een Stp., WN of Batterie kunt u invullen welke troepen er lagen en welke wap
 - **Bezetting:** één regel per eenheid. Vul bij **Eenheid** de naam in zoals in uw bron, bv. *Inf. Rgt. 574 - I. / 574 - 3. Kp.* Vul **Van** en **Tot** in als u ze kent; één van beide mag ook. Een einddatum die vóór de begindatum ligt, weigert het programma.
 - **Op de pagina van:** bij welke troepen deze regel hoort, als dat iets anders is dan de naam, bv. *Inf. Rgt. 574*. Elke troep krijgt een eigen pagina onder **Troepen**, met alle plaatsen waar ze lag en een tijdlijn. Schrijfwijzen als *Rgt.* en *Regiment* komen vanzelf samen.
 - **Embleem:** enkel bij een KVA of AOK, voor het embleem van een divisie.
-- **Bewapening:** één regel per wapen, met het aantal. Schrijf het wapen zoals in de bron, bv. *sMg 34* of *7,5 cm Beutegeschütz (b)*. De site legt de afkortingen uit op de pagina **Afkortingen**.
+- **Bewapening:** één regel per wapen, met het aantal. Schrijf het wapen zoals in de bron, bv. *sMg 34* of *7,5 cm Beutegeschütz (b)*. De site legt de afkortingen uit op de pagina **Afkortingen**. Bij een letter voor het land van herkomst, zoals *(b)* of *(f)*, zet ze vanzelf een vlagje.
 
 Heeft een KVA of AOK een **Bezetting**, dan krijgt ze een aparte pagina **Bezettende troepen**, met een tijdlijn van alle posities eronder.
+
+## Plaatsen buiten de Atlantikwall
+
+Hebt u foto's van een plaats die niet bij de Atlantikwall hoort, bv. in Italië? Daarvoor is er een aparte rubriek.
+
+1. Klik links op **Buiten de Atlantikwall** en dan op **Nieuwe pagina**.
+2. Vul bij **Naam** in waarover de pagina gaat, en kies het **Land**.
+3. Schrijf uw uitleg bij **Beschrijving (Nederlands)** en voeg de foto's toe. Dat werkt zoals bij een Stp.
+4. Klik op **Create entry**.
+
+Maak per plaats een aparte pagina: zo blijven ze kort, en kunt u de link van één plaats doorsturen.
+
+Zodra er een eerste pagina is, verschijnt **Buiten de Atlantikwall** op de site: op de startpagina, in het menu en onderaan elke pagina. Zolang er geen is, ziet een bezoeker er niets van. Deze pagina's staan niet op de kaart.
 
 ## Uitleg bij een bunkertype
 
@@ -132,6 +155,7 @@ Na het bewaren duurt het meestal enkele minuten. Onderaan elke pagina van de sit
 
 - **Vragen voor u:** wat op de site misschien niet klopt, met telkens een vak voor uw antwoord. Zie hierboven.
 - **Eenheden:** alles van AOK tot WN, met foto's, bunkertypes en plaats op de kaart.
+- **Buiten de Atlantikwall:** pagina's met uitleg en foto's van andere plaatsen, bv. in Italië. Zie hierboven.
 - **Infopagina over de bezettende troepen:** een deel van het formulier van een AOK of KVA. Vult u het in, dan verschijnt er een aparte pagina.
 - **Bezetting en Bewapening:** in het formulier van elke eenheid, zie hierboven.
 - **Startpagina:** de titel en de inleiding van de site, en de kleine tekst onderaan elke pagina, in drie talen.

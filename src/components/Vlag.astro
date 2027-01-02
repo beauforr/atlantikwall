@@ -1,0 +1,30 @@
+---
+import '../styles/vlag.css';
+import { VLAGGEN } from '../lib/vlaggen.mjs';
+
+interface Props {
+  /** Een land uit VLAGGEN; onbekend: geen vlag. */
+  land?: string;
+  /** Wat de vlag betekent, als dat er niet al in woorden naast staat. */
+  uitleg?: string;
+  /** Taal van de uitleg, als de tekst errond in een andere taal staat. */
+  taal?: string;
+}
+const { land, uitleg, taal } = Astro.props;
+const tekening = land && (VLAGGEN as Record<string, string>)[land];
+---
+
+{
+  tekening && (
+    <span
+      class="vlag"
+      role={uitleg && 'img'}
+      aria-label={uitleg}
+      aria-hidden={uitleg ? undefined : 'true'}
+      title={uitleg}
+      lang={uitleg && taal}
+    >
+      <svg viewBox="0 0 18 12" aria-hidden="true" set:html={tekening} />
+    </span>
+  )
+}

@@ -2,14 +2,16 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { bunkerSlug } from './bunkers.mjs';
-import { EENHEDEN, FOTOFORMATEN, OMLEIDINGEN, UPLOADS, leesBestand, leesOmleidingen, lijst } from './bestanden.mjs';
+import { BUITENMAP, EENHEDEN, FOTOFORMATEN, OMLEIDINGEN, UPLOADS, leesBestand, leesOmleidingen, lijst } from './bestanden.mjs';
 import { meters, toonAfstand } from './locatie.mjs';
 import {
+  BUITEN,
   GERESERVEERD,
   INFOPAGINA,
   POSITIE_TYPES,
   RANGORDE,
   begrippenSchema,
+  buitenSchema,
   bunkertypesSchema,
   eenheidSchema,
   schrijfWN,
@@ -19,11 +21,14 @@ import {
 import { inTalen, TALEN } from './talen.mjs';
 import { maakHtml, uploadsIn, vreemdeAfbeeldingen } from './tekst.mjs';
 import { divisieVan, lijkenDubbel, paginaNamen, troepSleutel, troepSlug } from './troepen.mjs';
+import { WAPENLIJST } from './wapenlijst.mjs';
+import { vereenvoudig } from './zoektekst.mjs';
 
 const VELDEN = {
   titel: 'Naam',
   type: 'Type',
   gemeente: 'Gemeente',
+  land: 'Land',
   gebied: 'Gebied of streek',
   locatie: 'Locatie',
   volgorde: 'Volgorde',
@@ -81,6 +86,9 @@ const VELDEN = {
   plattegrond_bron: 'Bron van de plattegrond',
 };
 
+/** Wordt een webadres: enkel kleine letters, cijfers en streepjes. */
+const isSlug = (naam) => /^[\p{L}\p{M}\p{N}]+(-[\p{L}\p{M}\p{N}]+)*$/u.test(naam) && !/\p{Lu}/u.test(naam);
+
 /** Kleiner dan dit (langste zijde, in pixels) is een foto wazig op een groot scherm. */
 export const KLEINE_FOTO = 600;
 /** Zoveel foto's tegelijk nakijken: sharp rekent op vier threads van Node, meer maakt het niet sneller. */
@@ -123,6 +131,19 @@ const telConcepten = (waarde) =>
       : 0;
 
 /**
+ * Elke tekst die de site als Markdown toont (Tekst.astro), in elke taal. Ook de begrippen en de
+ * bunkertypes: dat zijn in het CMS gewone tekstvakken, maar een afbeelding erin werkt evengoed.
+ */
+const markdownTeksten = (data) =>
+  [
+    [data, 'tekst'],
+    [data, 'inleiding'],
+    [data.infopagina, 'tekst'],
+    ...(data.begrippen ?? []).map((b) => [b, 'uitleg']),
+    ...(data.types ?? []).map((t) => [t, 'beschrijving']),
+  ].flatMap(([object, veld]) => Object.values(inTalen(object, veld)));
+
+/**
  * Controleert alle inhoud en geeft elke fout in gewone taal terug, en apart wat beter kan maar de
  * site niet tegenhoudt (waarschuwingen).
  * @param {string} wortel map van het project
@@ -159,17 +180,19 @@ export async function controleerInhoud(wortel = '.') {
     gelezen.set(pad, uitkomst.data);
     namen.set(pad, naam);
     // Verborgen onderdelen komen niet op de site, dus een ontbrekende foto daarin is geen probleem.
-    const { fotos = [], infopagina, tekst } = zichtbaar(uitkomst.data, bestand.tekst);
-    const paden = [
+    const getoond = zichtbaar(uitkomst.data, bestand.tekst);
+    const { fotos = [], infopagina } = getoond;
+    // Elke tekst apart omzetten: een fout in de opmaak van de ene mag de volgende niet meeslepen.
+    const html = markdownTeksten(getoond).map(maakHtml);
+    // Een Set: dezelfde foto in drie talen is één melding, geen drie.
+    const paden = new Set([
       ...[...fotos, ...(infopagina?.fotos ?? [])].map((f) => f.foto),
       // Een kapot embleem of een kapotte plattegrond zou de build laten struikelen zonder uitleg.
-      ...(uitkomst.data.bezetting ?? []).map((r) => r.embleem).filter(Boolean),
-      ...(uitkomst.data.types ?? []).map((t) => t.plattegrond).filter(Boolean),
-      ...uploadsIn(maakHtml(tekst)),
-      ...uploadsIn(maakHtml(infopagina?.tekst)),
-    ];
-    const vreemd = [tekst, infopagina?.tekst].flatMap((t) => vreemdeAfbeeldingen(maakHtml(t)));
-    for (const src of vreemd) {
+      ...getoond.bezetting.map((r) => r.embleem).filter(Boolean),
+      ...(getoond.types ?? []).map((t) => t.plattegrond).filter(Boolean),
+      ...html.flatMap(uploadsIn),
+    ]);
+    for (const src of new Set(html.flatMap(vreemdeAfbeeldingen))) {
       meld(
         naam,
         `in de tekst staat een afbeelding die niet geüpload is${src && ` (${src})`}. Verwijder ze en voeg ze toe via de mediabibliotheek`,
@@ -192,13 +215,21 @@ export async function controleerInhoud(wortel = '.') {
   // Mag ontbreken: dan heeft de site die uitleg gewoon niet.
   const types = 'src/content/bunkertypes.md';
   if (existsSync(join(wortel, types))) controleer(types, bunkertypesSchema);
+  // Ook deze map mag ontbreken: dan toont de site de rubriek niet.
+  const buiten = existsSync(join(wortel, BUITENMAP)) ? lijst(join(wortel, BUITENMAP)) : [];
+  for (const b of buiten) {
+    if (!/^[^/]+\.md$/.test(b)) meld(`${BUITENMAP}/${b}`, 'onverwacht bestand: elke pagina is één .md-bestand, zonder mappen');
+    else if (!isSlug(b.slice(0, -3)))
+      meld(`${BUITENMAP}/${b}`, 'de bestandsnaam wordt een webadres en mag enkel kleine letters, cijfers en streepjes bevatten');
+    else controleer(`${BUITENMAP}/${b}`, buitenSchema);
+  }
 
   // 2. De boom: geen onderliggende eenheden zonder bovenliggende pagina
   const mappen = new Set(bestanden.map((b) => b.split('/').slice(0, -1).join('/')).filter(Boolean));
   const ouderloos = new Set();
   for (const map of mappen) {
     const delen = map.split('/');
-    if (!/^[\p{L}\p{M}\p{N}]+(-[\p{L}\p{M}\p{N}]+)*$/u.test(delen.at(-1)) || /\p{Lu}/u.test(map)) {
+    if (!isSlug(delen.at(-1)) || /\p{Lu}/u.test(map)) {
       meld(
         `${EENHEDEN}/${map}`,
         `de mapnaam "${delen.at(-1)}" wordt een webadres en mag enkel kleine letters, cijfers en streepjes bevatten`,
@@ -335,7 +366,7 @@ export async function controleerInhoud(wortel = '.') {
     }
     // Een beschrijving of uitleg die niet in elke taal bestaat (bijschriften mogen in één taal).
     const teksten = [
-      ...(pad.startsWith(EENHEDEN) ? [[{ ...data, tekst: leesBestand(join(wortel, pad)).tekst }, 'tekst']] : []),
+      ...(pad.startsWith(EENHEDEN) || pad.startsWith(BUITENMAP) ? [[{ ...data, tekst: leesBestand(join(wortel, pad)).tekst }, 'tekst']] : []),
       ...(data.begrippen ?? []).map((b) => [b, 'uitleg']),
       ...(data.types ?? []).map((t) => [t, 'beschrijving']),
     ];
@@ -370,7 +401,12 @@ export async function controleerInhoud(wortel = '.') {
       `${onvertaald.length} ${onvertaald.length === 1 ? 'tekst bestaat' : 'teksten bestaan'} niet in alle drie de talen; bezoekers zien daar een andere taal: ${opsomming(onvertaald)}`,
     );
   }
-  waarschuwingen.push(...verreLocaties(mappen, eenheid), ...historisch(mappen, eenheid), ...dodeLinks(gelezen, namen, mappen, wortel));
+  waarschuwingen.push(
+    ...verreLocaties(mappen, eenheid),
+    ...historisch(mappen, eenheid),
+    ...dodeLinks(gelezen, namen, mappen, wortel),
+    ...naslag([...gelezen.values()].map((data) => zichtbaar(data))),
+  );
 
   return { fouten, waarschuwingen, eenheden: mappen.size, fotos: gebruikteFotos.size };
 }
@@ -456,6 +492,46 @@ function historisch(mappen, eenheid) {
   return gevonden;
 }
 
+/**
+ * Wat stilletjes misloopt bij wapens, bunkertypes en begrippen: de site werkt, maar een tekening of
+ * een uitleg ontbreekt, zonder dat iemand het merkt.
+ */
+function naslag(getoond) {
+  const gevonden = [];
+  const alle = (veld) => getoond.flatMap((d) => d[veld] ?? []);
+  /** Wat er al stond, met dezelfde sleutel. */
+  const dubbel = (namen, sleutel) => [...new Set(namen.filter((naam, n) => namen.findIndex((m) => sleutel(m) === sleutel(naam)) < n))];
+
+  const wapens = [...new Set(alle('bewapening').map((b) => b.wapen))].filter((w) => !Object.hasOwn(WAPENLIJST, w));
+  if (wapens.length)
+    gevonden.push({
+      waar: 'Wapens',
+      wat: `${wapens.length === 1 ? '1 schrijfwijze is' : `${wapens.length} schrijfwijzen zijn`} nog niet nagekeken, dus de tekening ernaast ontbreekt of klopt misschien niet: ${wapens.map((w) => `"${w}"`).join(', ')}. Voor de beheerder: zet ze in src/lib/wapenlijst.mjs`,
+    });
+
+  const inGebruik = new Set(alle('bunkers').map((b) => bunkerSlug(b.type)));
+  const types = alle('types').map((t) => t.type);
+  const nergens = [...new Set(types)].filter((t) => !inGebruik.has(bunkerSlug(t)));
+  if (nergens.length)
+    gevonden.push({
+      waar: 'Uitleg bij bunkertypes',
+      wat: `${opsomming(nergens)}: geen enkele eenheid op de site heeft dit type, dus de uitleg verschijnt nergens. Kijk na of het type juist geschreven is`,
+    });
+  const dubbeleTypes = dubbel(types, bunkerSlug);
+  if (dubbeleTypes.length)
+    gevonden.push({
+      waar: 'Uitleg bij bunkertypes',
+      wat: `${opsomming(dubbeleTypes)} staat er meer dan één keer; enkel de eerste uitleg verschijnt op de site. Voeg ze samen`,
+    });
+  const dubbeleBegrippen = dubbel(alle('begrippen').map((b) => b.naam), vereenvoudig);
+  if (dubbeleBegrippen.length)
+    gevonden.push({
+      waar: 'Begrippen',
+      wat: `${opsomming(dubbeleBegrippen.map((b) => `"${b}"`))} staat er meer dan één keer; links in de teksten gaan altijd naar het eerste. Voeg ze samen`,
+    });
+  return gevonden;
+}
+
 /** Een webadres leesbaar maken. Een los procentteken ("/stp-100%/") is geen geldige code: dan blijft het staan. */
 function leesbaar(adres) {
   try {
@@ -474,6 +550,7 @@ function dodeLinks(gelezen, namen, mappen, wortel) {
     ...mappen,
     ...[...mappen].map((m) => `${m}/${INFOPAGINA}`),
     ...Object.keys(leesOmleidingen(wortel)),
+    ...[...gelezen.keys()].filter((p) => p.startsWith(BUITENMAP)).map((p) => `${BUITEN}/${p.slice(BUITENMAP.length + 1, -3)}`),
     ...alle.flatMap((d) => (d.bunkers ?? []).map((b) => `bunkertypes/${bunkerSlug(b.type)}`)),
     ...alle.flatMap((d) => (d.bezetting ?? []).flatMap(paginaNamen).map((n) => `troepen/${troepSlug(n)}`)),
   ]);
@@ -481,8 +558,9 @@ function dodeLinks(gelezen, namen, mappen, wortel) {
   for (const [pad, data] of gelezen) {
     const teksten = [
       leesBestand(join(wortel, pad)).tekst,
-      ...Object.entries(data).filter(([, v]) => typeof v === 'string').map(([, v]) => v),
-      ...Object.values(data.infopagina ?? {}).filter((v) => typeof v === 'string'),
+      ...[data, data.infopagina ?? {}, ...(data.begrippen ?? []), ...(data.types ?? [])]
+        .flatMap((velden) => Object.values(velden))
+        .filter((v) => typeof v === 'string'),
     ];
     const dood = new Set();
     for (const [, doel] of teksten.join('\n').matchAll(/\]\(<?(\/[^)\s>]*)/g)) {

@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { buitenRoutes, type Buitenpagina } from '../../../lib/buiten';
+import { ANDERE_TALEN } from '../../../lib/url';
+import Rubriek from '../../../paginas/Buiten.astro';
+import Pagina from '../../../paginas/Buitenpagina.astro';
+
+export const getStaticPaths = (async () => {
+  const routes = await buitenRoutes();
+  return ANDERE_TALEN.flatMap((taal) =>
+    routes.map(({ slug, pagina }) => ({ params: { taal, slug }, props: { pagina } })),
+  );
+}) satisfies GetStaticPaths;
+
+interface Props {
+  /** Zonder dit de rubriek zelf. */
+  pagina?: Buitenpagina;
+}
+const { pagina } = Astro.props;
+const taal = Astro.params.taal!;
+---
+
+{pagina ? <Pagina pagina={pagina} taal={taal} /> : <Rubriek taal={taal} />}

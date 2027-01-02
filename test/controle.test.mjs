@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import sharp from 'sharp';
+import { parse } from 'yaml';
 import { controleerInhoud } from '../src/lib/controle.mjs';
 import { eenheidSchema, schrijfWN } from '../src/lib/schema.mjs';
 
@@ -67,6 +68,14 @@ const goed = {
   'ontbrekende foto in een verborgen onderdeel': wn(
     'titel: WN 1\ntype: WN\nfotos:\n  - foto: /uploads/weg.jpg\nverberg: [fotos]',
   ),
+  'ontbrekend embleem in een verborgen bezetting': wn(
+    'titel: WN 1\ntype: WN\nbezetting:\n  - eenheid: Inf. Rgt. 1\n    embleem: /uploads/weg.png\nverberg: [bezetting]',
+  ),
+  'foto in de tekst met "Wn." in de bestandsnaam': {
+    ...wn("titel: WN 1\ntype: WN\ntekst_en: '![x](/uploads/Wn-5.jpg)'", '![Wn. 5](</uploads/Wn. 5.jpg>)'),
+    'src/uploads/Wn. 5.jpg': null,
+    'src/uploads/Wn-5.jpg': null,
+  },
   'namen met bijzondere tekens': Object.fromEntries(
     Object.entries({
       's-gravenhage': "'s Gravenhage",
@@ -107,6 +116,11 @@ const goed = {
     'Stp.',
     'WN',
   ),
+  'pagina buiten de Atlantikwall': {
+    'src/content/buiten/proef.md':
+      "---\ntitel: Proef\ntitel_en: ''\nland: Italië\nconcept: [titel_fr]\nvolgorde: null\nfotos:\n  - foto: /uploads/echt.jpg\n---\nTekst",
+    'src/content/buiten/leeg.md': "---\ntitel: Leeg\nland: ''\nfotos: []\n---\n",
+  },
   'types zonder vaste rang ertussen': tak(
     'KVA',
     'Verteidigungsbereich',
@@ -120,6 +134,22 @@ for (const [naam, bestanden] of Object.entries(goed)) {
 }
 
 const fout = {
+  'pagina buiten de Atlantikwall met een foto die weg is': [
+    { 'src/content/buiten/proef.md': '---\ntitel: Proef\nfotos:\n  - foto: /uploads/weg.jpg\n---\n' },
+    /^Proef \(src\/content\/buiten\/proef\.md\): de foto "\/uploads\/weg\.jpg" bestaat niet/,
+  ],
+  'pagina buiten de Atlantikwall met een onbekend land': [
+    { 'src/content/buiten/proef.md': '---\ntitel: Proef\nland: Atlantis\n---\n' },
+    /veld "Land" moet een van deze zijn/,
+  ],
+  'pagina buiten de Atlantikwall in een map': [
+    { 'src/content/buiten/map/proef.md': '---\ntitel: Proef\n---\n' },
+    /elke pagina is één \.md-bestand/,
+  ],
+  'eenheid op het adres van de rubriek buiten de Atlantikwall': [
+    { 'src/content/eenheden/buiten-de-atlantikwall/index.md': '---\ntitel: X\ntype: AOK\n---\n' },
+    /is gereserveerd voor een pagina van de site/,
+  ],
   'dubbele naam op dezelfde plaats': [
     { ...wn('titel: WN 9\ntype: WN'), 'src/content/eenheden/aok/wn-1/index.md': '---\ntitel: wn  9\ntype: WN\n---\n' },
     /bestaat al op deze plaats \(src\/content\/eenheden\/aok\/wn\/index.md\)/,
@@ -169,6 +199,14 @@ const fout = {
   'begrip zonder uitleg': [
     { 'src/content/begrippen.md': '---\nbegrippen:\n  - naam: Festung\n---\n' },
     /"Begrippen › nr. 1 › Uitleg" is verplicht/,
+  ],
+  'begrip zonder letters of cijfers': [
+    { 'src/content/begrippen.md': "---\nbegrippen:\n  - naam: '?'\n    uitleg: x\n---\n" },
+    /"Begrippen › nr. 1 › Begrip" moet letters of cijfers bevatten/,
+  ],
+  'verwijderd embleem': [
+    wn('titel: WN 1\ntype: WN\nbezetting:\n  - eenheid: Inf. Rgt. 1\n    embleem: /uploads/weg.png'),
+    /bestaat niet \(meer\)/,
   ],
   'onbekende toestand': [
     wn('titel: WN 1\ntype: WN\ntoestand: Mooi'),
@@ -235,6 +273,84 @@ for (const [naam, [bestanden, melding]] of Object.entries(fout)) {
   });
 }
 
+/** Elke tekst die de site als Markdown toont, met een afbeelding erin: de bestanden, en waar de melding naar wijst. */
+const INFO = 'titel: K\ntype: KVA\ninfopagina:\n  ';
+const pagina = (naam, kop, tekst = '') => ({ [`src/content/${naam}.md`]: `---\n${kop}\n---\n${tekst}` });
+const WN_1 = 'WN 1 (src/content/eenheden/aok/wn/index.md)';
+const metAfbeelding = (beeld) => ({
+  'beschrijving van een eenheid': [wn('titel: WN 1\ntype: WN', beeld), WN_1],
+  'Engelse beschrijving van een eenheid': [wn(`titel: WN 1\ntype: WN\ntekst_en: '${beeld}'`), WN_1],
+  'Franse beschrijving van een eenheid': [wn(`titel: WN 1\ntype: WN\ntekst_fr: '${beeld}'`), WN_1],
+  ...Object.fromEntries(
+    ['tekst', 'tekst_en', 'tekst_fr'].map((veld) => [
+      `infopagina, ${veld}`,
+      [wn(`${INFO}${veld}: '${beeld}'`), 'K (src/content/eenheden/aok/wn/index.md)'],
+    ]),
+  ),
+  'pagina buiten de Atlantikwall': [pagina('buiten/proef', 'titel: Proef', beeld), 'Proef (src/content/buiten/proef.md)'],
+  ...Object.fromEntries(
+    ['tekst_en', 'tekst_fr'].map((veld) => [
+      `pagina buiten de Atlantikwall, ${veld}`,
+      [pagina('buiten/proef', `titel: Proef\n${veld}: '${beeld}'`), 'Proef (src/content/buiten/proef.md)'],
+    ]),
+  ),
+  startpagina: [pagina('startpagina', 'titel: Test', beeld), 'Test (src/content/startpagina.md)'],
+  ...Object.fromEntries(
+    ['inleiding_en', 'inleiding_fr'].map((veld) => [
+      `startpagina, ${veld}`,
+      [pagina('startpagina', `titel: Test\n${veld}: '${beeld}'`), 'Test (src/content/startpagina.md)'],
+    ]),
+  ),
+  // In het CMS gewone tekstvakken, maar de site toont ze ook als Markdown.
+  ...Object.fromEntries(
+    ['uitleg', 'uitleg_en', 'uitleg_fr'].map((veld) => [
+      `begrip, ${veld}`,
+      [pagina('begrippen', `begrippen:\n  - naam: Festung\n    ${veld}: '${beeld}'`), 'src/content/begrippen.md'],
+    ]),
+  ),
+  ...Object.fromEntries(
+    ['beschrijving', 'beschrijving_en', 'beschrijving_fr'].map((veld) => [
+      `bunkertype, ${veld}`,
+      [pagina('bunkertypes', `types:\n  - type: R621\n    ${veld}: '${beeld}'`), 'src/content/bunkertypes.md'],
+    ]),
+  ),
+});
+const AFBEELDINGEN = {
+  'verwijderde foto': ['![a](/uploads/weg.jpg)', 'de foto "/uploads/weg.jpg" bestaat niet (meer) in de mediabibliotheek'],
+  'afbeelding van een andere site': [
+    '![a](https://example.com/a.jpg)',
+    'in de tekst staat een afbeelding die niet geüpload is (https://example.com/a.jpg). Verwijder ze en voeg ze toe via de mediabibliotheek',
+  ],
+};
+for (const [soort, [beeld, melding]] of Object.entries(AFBEELDINGEN)) {
+  for (const [plaats, [bestanden, waar]] of Object.entries(metAfbeelding(beeld))) {
+    test(`weigert een ${soort} in de tekst: ${plaats}`, async () =>
+      assert.deepEqual(await fouten(bestanden), [`${waar}: ${melding}`]));
+  }
+}
+test('een beschadigde foto in een Franse tekst wordt geweigerd', async () => {
+  const f = await fouten({ ...wn("titel: WN 1\ntype: WN\ntekst_fr: '![a](/uploads/nep.jpg)'"), 'src/uploads/nep.jpg': 'geen foto' });
+  assert.equal(f.length, 1, f.join('\n'));
+  assert.match(f[0], /beschadigd/);
+});
+test('dezelfde afbeelding in drie talen geeft één melding per pagina', async () => {
+  for (const [beeld, melding] of Object.values(AFBEELDINGEN)) {
+    const talen = `tekst_en: '${beeld}'\ntekst_fr: '${beeld}'`;
+    assert.deepEqual(await fouten(wn(`titel: WN 1\ntype: WN\n${talen}`, beeld)), [`${WN_1}: ${melding}`]);
+  }
+  // Een kleine foto telt ook maar één keer.
+  const klein = '![a](/uploads/echt.jpg)';
+  const w = await waarschuwingen(wn(`titel: WN 1\ntype: WN\ntekst_en: '${klein}'\ntekst_fr: '${klein}'`, klein));
+  assert.match(w.join('\n'), /1 foto is kleiner dan 600 pixels .*: WN 1 \(1\)/);
+});
+test('een afbeelding in een verborgen tekst is geen probleem, in geen enkele taal', async () => {
+  for (const [beeld] of Object.values(AFBEELDINGEN)) {
+    const talen = (inspringing) => ['tekst_en', 'tekst_fr'].map((veld) => `${inspringing}${veld}: '${beeld}'`).join('\n');
+    const kop = `titel: K\ntype: KVA\nverberg: [beschrijving, infopagina]\n${talen('')}\ninfopagina:\n  tekst: '${beeld}'\n${talen('  ')}`;
+    assert.deepEqual(await fouten(wn(kop, beeld)), []);
+  }
+});
+
 test('waarschuwt zonder te weigeren: kleine foto, enkel Frans, geen locatie, concepten', async () => {
   const bestanden = wn(
     'titel: WN 1\ntype: WN\nfotos:\n  - foto: /uploads/echt.jpg\n    bijschrift_fr: Entrée\n    concept: [bijschrift_fr]',
@@ -280,6 +396,30 @@ const twijfels = {
     /lijken dezelfde eenheid/,
   ],
   'link naar een pagina die niet bestaat': [stp('', '[weg](/aok/kva/stp-weg/)'), /"\/aok\/kva\/stp-weg\/" in de tekst wijst naar/],
+  'dode link in de uitleg bij een begrip': [
+    pagina('begrippen', "begrippen:\n  - naam: Festung\n    uitleg_en: '[weg](/en/aok/stp-weg/)'"),
+    /^src\/content\/begrippen\.md: de link naar "\/en\/aok\/stp-weg\/" in de tekst wijst naar/m,
+  ],
+  'dode link in de beschrijving van een bunkertype': [
+    pagina('bunkertypes', "types:\n  - type: R621\n    beschrijving: '[weg](/aok/stp-weg/)'"),
+    /^src\/content\/bunkertypes\.md: de link naar "\/aok\/stp-weg\/" in de tekst wijst naar/m,
+  ],
+  'een wapen dat nog niet nagekeken is': [
+    stp('bewapening:\n  - wapen: Zoeklicht\n  - wapen: sMg 34\n  - wapen: 12 cm Kanone X'),
+    /^Wapens: 2 schrijfwijzen zijn nog niet nagekeken, .*: "Zoeklicht", "12 cm Kanone X"\. /m,
+  ],
+  'uitleg bij een bunkertype dat nergens voorkomt': [
+    { ...stp('bunkers:\n  - type: R621'), ...pagina('bunkertypes', 'types:\n  - type: Regelbau 621\n  - type: R999') },
+    /^Uitleg bij bunkertypes: R999: geen enkele eenheid op de site heeft dit type/m,
+  ],
+  'twee keer uitleg bij hetzelfde bunkertype': [
+    { ...stp('bunkers:\n  - type: R621'), ...pagina('bunkertypes', 'types:\n  - type: R621\n  - type: Regelbau 621') },
+    /^Uitleg bij bunkertypes: R621 staat er meer dan één keer/m,
+  ],
+  'twee keer hetzelfde begrip': [
+    pagina('begrippen', 'begrippen:\n  - naam: Festung\n    uitleg: a\n  - naam: festung\n    uitleg: b'),
+    /^Begrippen: "festung" staat er meer dan één keer/m,
+  ],
 };
 for (const [naam, [bestanden, melding]] of Object.entries(twijfels)) {
   test(`waarschuwt zonder te weigeren: ${naam}`, async () => {
@@ -288,6 +428,23 @@ for (const [naam, [bestanden, melding]] of Object.entries(twijfels)) {
     assert.match((await waarschuwingen(alles)).join('\n'), melding);
   });
 }
+test('geen waarschuwing bij een nagekeken wapen, een verborgen bewapening of uitleg die wel verschijnt', async () => {
+  const w = await waarschuwingen({
+    ...kva('verberg: [bewapening]\nbewapening:\n  - wapen: Zoeklicht'),
+    ...stp('bunkers:\n  - type: R621\nbewapening:\n  - wapen: sMg 34\n  - wapen: 88cm FlaK'),
+    ...pagina('bunkertypes', 'types:\n  - type: Regelbau 621'),
+    ...pagina('begrippen', 'begrippen:\n  - naam: Festung\n    uitleg: a\n  - naam: Festungspionier\n    uitleg: b'),
+  });
+  assert.doesNotMatch(w.join('\n'), /^(Wapens|Uitleg bij bunkertypes|Begrippen):/m);
+});
+test('uitleg bij een bunkertype dat enkel in een verborgen lijst staat, verschijnt ook nergens', async () => {
+  const w = await waarschuwingen({
+    ...kva(''),
+    ...stp('verberg: [bunkers]\nbunkers:\n  - type: R621'),
+    ...pagina('bunkertypes', 'types:\n  - type: R621'),
+  });
+  assert.match(w.join('\n'), /^Uitleg bij bunkertypes: R621: geen enkele eenheid/m);
+});
 test('waarschuwt bij een locatie ver van alle andere in dezelfde KVA, vanaf vier posities', async () => {
   const drie = {
     ...kva(''),
@@ -327,6 +484,18 @@ test('geen dode links: een andere taal, een anker, een bunkertype, een troep', a
   });
   assert.doesNotMatch(w.join('\n'), /wijst naar/);
 });
+test('een link naar een pagina buiten de Atlantikwall is dood als die pagina niet bestaat', async () => {
+  const tekst = '[a](/buiten-de-atlantikwall/) [b](/fr/buiten-de-atlantikwall/proef/) [c](/buiten-de-atlantikwall/weg/)';
+  const dood = (
+    await waarschuwingen({
+      ...wn('titel: WN 1\ntype: WN', tekst),
+      'src/content/buiten/proef.md': '---\ntitel: Proef\n---\n',
+    })
+  ).filter((w) => w.includes('de link naar'));
+  assert.equal(dood.length, 1);
+  assert.match(dood[0], /"\/buiten-de-atlantikwall\/weg\/"/);
+});
+
 test('weigert een datum die niet bestaat, ook 30 februari', async () => {
   const f = await fouten({ ...kva(''), ...stp(`bezetting:\n${bezet('Inf. Rgt. 1', '1944-02-30')}`) });
   assert.match(f.join('\n'), /"Bezetting › nr. 1 › Van" is geen bestaande datum/);
@@ -339,6 +508,27 @@ test('"Wn." en "Wn" worden overal "WN"; andere woorden blijven zoals ze zijn', a
   assert.match(f.join('\n'), /de naam "WN Aster" bestaat al/);
   assert.equal(schrijfWN('Tussen het Wn. a en het Wn.'), 'Tussen het WN a en het WN.');
   assert.equal(schrijfWN('ZWn Berlin'), 'ZWn Berlin');
+});
+
+test('"Wn" blijft staan in bestandsnamen en links: anders klopt het adres niet meer', () => {
+  for (const tekst of [
+    '![a](/uploads/Wn-5.jpg)',
+    '![a](</uploads/Wn. 5 ingang.jpg>)',
+    '![a](/uploads/a(1)-Wn-5.jpg)',
+    '<img src="/uploads/Wn. 5.jpg">',
+    '[a](https://example.com/Wn/5)',
+    'Zie https://example.com/Wn/5',
+    '[a]: /uploads/Wn-5.jpg',
+  ])
+    assert.equal(schrijfWN(tekst), tekst);
+  assert.equal(schrijfWN('[Wn. 5](/aok/Wn-5/ "Wn. 5") bij Wn. 6 (Wn. 7)'), '[WN 5](/aok/Wn-5/ "WN 5") bij WN 6 (WN 7)');
+});
+test('tekst die enkel een datum is, blijft gewone tekst', () => {
+  // Astro leest 1944-06-06 zonder aanhalingstekens als een datum, de controle als tekst.
+  const lees = (bron) => eenheidSchema.parse(parse(`titel: WN 1\ntype: WN\n${bron}`, { customTags: ['timestamp'] }));
+  assert.equal(lees('fotos:\n  - foto: /uploads/a.jpg\n    bijschrift: 1944-06-06').fotos[0].bijschrift, '1944-06-06');
+  assert.equal(lees('tekst_en: 1944-06-06 11:30:00').tekst_en, '1944-06-06 11:30:00');
+  assert.equal(lees('gebied: 1944-06-06').gebied, '1944-06-06');
 });
 
 test('een gemeente verliest dubbele spaties en een komma achteraan; leeg blijft leeg', () => {

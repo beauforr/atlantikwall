@@ -52,7 +52,7 @@ The owner's original Word document and email attachment are in `.gitignore`, so 
 ## 3. Invite the editor in Pages CMS
 
 1. Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub and install the GitHub App, for this repository only.
-2. Open the project. **Handleiding**, **Vragen voor u**, **Eenheden**, **Startpagina**, **Uitleg bij bunkertypes**, **Begrippen** and **Foto's** should appear in the sidebar.
+2. Open the project. **Handleiding**, **Vragen voor u**, **Eenheden**, **Buiten de Atlantikwall**, **Startpagina**, **Uitleg bij bunkertypes**, **Begrippen** and **Foto's** should appear in the sidebar.
 3. Go to **Collaborators → Invite collaborator** and enter the editor's email address.
 4. The editor opens the link in the email and signs in with that same address. No GitHub account needed.
 
@@ -65,9 +65,9 @@ The Pages CMS interface is not available in Dutch; the labels and help texts of 
 `.github/workflows/deploy.yml` runs on every push to `main`, except when only `vragen/` changed. It does this, in order:
 
 1. **Process uploads** (`npm run verwerk`). Photos are scaled to at most 2000 px and stripped of metadata, including GPS. Short `maps.app.goo.gl` links are replaced by coordinates. A typing error in coordinates (a misplaced dot or comma, or the two numbers swapped) is repaired when exactly one reading of the same digits lies within 50 km of other positions in that branch of the tree; otherwise step 2 reports it.
-2. **Check all content** (`npm run controleer`). Required fields, types, duplicate names under one parent, missing or damaged photos, units whose parent was deleted, units nested under a lower-ranking one, coordinates (readable, inside the area, not swapped), dates (existing days, Tot not before Van) and redirects.
+2. **Check all content** (`npm run controleer`). Required fields, types, duplicate names under one parent, missing or damaged photos and images that were never uploaded (also inside texts, in all three languages), units whose parent was deleted, units nested under a lower-ranking one, coordinates (readable, inside the area, not swapped), dates (existing days, Tot not before Van) and redirects.
 
-   It also prints **warnings** that never stop the site: photos smaller than 600 px, missing translations, draft translations still to review, positions without a location or municipality, links in texts to pages that don't exist, and historical doubts: a date outside 1939-1945, the same troop listed twice, a troop present before its division arrived, and troop names that look like two spellings of one unit. They appear in the run's summary on GitHub, not in the issue. Questions for the editor are in [vragen/](../vragen/), see [Questions for the editor](#questions-for-the-editor).
+   It also prints **warnings** that never stop the site: photos smaller than 600 px, missing translations, draft translations still to review, positions without a location or municipality, links in texts to pages that don't exist, weapon names nobody has checked yet (they may have no drawing, or the wrong one), bunker type texts that appear nowhere or twice, duplicate glossary terms, and historical doubts: a date outside 1939-1945, the same troop listed twice, a troop present before its division arrived, and troop names that look like two spellings of one unit. They appear in the run's summary on GitHub, not in the issue. Questions for the editor are in [vragen/](../vragen/), see [Questions for the editor](#questions-for-the-editor).
 3. **Build and publish.** Visitors get small WebP versions of the photos.
 4. **Save the processed files** back to the repository, in a separate job.
 
@@ -101,7 +101,7 @@ To process the answers: pull, then ask Claude Code to "verwerk de antwoorden". I
 ## 5. Security and privacy
 
 - **The site** is plain files: no server, database, login, cookies or forms. A Content Security Policy only allows scripts from the site itself and map data from OpenFreeMap. When you add something from another domain, such as a video, add that domain in `astro.config.mjs`.
-- **The editor** can only change what `.pages.yml` lists: units, home page, bunker types, glossary, photos and the answers to questions. The code, the workflow and the configuration are out of reach. HTML and scripts in texts are removed, and only JPG, PNG and WebP can be uploaded.
+- **The editor** can only change what `.pages.yml` lists: units, pages outside the Atlantikwall, home page, bunker types, glossary, photos and the answers to questions. The code, the workflow and the configuration are out of reach. HTML and scripts in texts are removed, and only JPG, PNG and WebP can be uploaded.
 - **The workflow** reads uploads without write access. Writing, publishing and opening issues are separate jobs. There are no secrets. All actions are pinned to a commit; Dependabot proposes updates monthly, and `controle.yml` tests them. Merge those when the check is green.
 - **Pages CMS** is an outside service with write access to the repository. Install it for this repository only, and remove it under **GitHub → Settings → Applications** if you ever stop using it.
 
@@ -133,19 +133,22 @@ Needs Node 22.23.4 or newer.
 ```sh
 npm install
 npm run dev      # http://localhost:4321
-npm test         # location, fields, languages, search, links, timeline and content checks
+npm test         # location, fields, languages, search, links, timeline and content checks; never on the real content
 npm run build    # check + build, same as the workflow
 ```
 
 | What                                        | Where                                                  |
 | ------------------------------------------- | ------------------------------------------------------ |
 | Units; the folder structure is the hierarchy | `src/content/eenheden/**/index.md`                     |
+| Places outside the Atlantikwall, one file per page; without any, the section stays hidden | `src/content/buiten/*.md`, `src/lib/buiten.ts`, `src/paginas/Buiten*.astro` |
 | Forms in the CMS, list of unit types        | `.pages.yml`                                           |
 | Choices for Toestand and Toegang            | `.pages.yml`; the site and map filters follow          |
+| Choices for Land                            | `.pages.yml`, with a translation in `KEUZES` (`src/lib/vertalingen.mjs`) and a flag in `src/lib/vlaggen.mjs` |
 | Field rules                                 | `src/lib/schema.mjs` (keep in step with `.pages.yml`)  |
 | Glossary                                    | `src/content/begrippen.md`, also editable in the CMS   |
 | Overview of levels above the glossary       | `niveaus` in `src/paginas/Begrippen.astro`             |
 | Abbreviations page (weapons, origin letters, units) | `src/lib/afkortingen.mjs`                      |
+| Flags, and which origin letter gets which | `src/lib/vlaggen.mjs`, `src/components/Vlag.astro`  |
 | Bunker type descriptions, specs and floor plans | `src/content/bunkertypes.md`, also editable in the CMS |
 | Place names in other languages, for search  | `src/lib/plaatsen.mjs`                                 |
 | When the home page shows the map            | `KAART_VANAF` in `src/lib/boom.ts`                     |
@@ -164,6 +167,7 @@ npm run build    # check + build, same as the workflow
 | Automatic links to glossary terms and positions | `src/lib/koppelingen.mjs`, `laadKoppelaar` in `src/lib/begrippen.ts` |
 | Troop pages; spellings that count as the same unit | `src/lib/troepen.mjs`, `troepen()` in `src/lib/boom.ts` |
 | Timelines                                   | `src/lib/tijd.mjs`, `src/components/Tijdlijn.astro` |
+| Weapon names that have been checked, each with its drawing; a new name gives a warning | `src/lib/wapenlijst.mjs`; the drawings are in `src/lib/wapens.mjs` |
 | Warnings that don't stop the site           | end of `src/lib/controle.mjs`                        |
 | Ranking of unit types                       | `RANGORDE` in `src/lib/schema.mjs`                     |
 | Area in which positions are allowed         | `GEBIED` in `src/lib/locatie.mjs`                      |

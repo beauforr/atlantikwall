@@ -11,6 +11,7 @@ import Tekst from '../components/Tekst.astro';
 import VanDeDag from '../components/VanDeDag.astro';
 import Basis from '../layouts/Basis.astro';
 import { bunkertypes, eenheidHref, kaartZinvol, laadBoom, troepen, volleNaam } from '../lib/boom';
+import { buitenHref, laadBuiten } from '../lib/buiten';
 import { verklein } from '../lib/fotos';
 import { toegevoegdOp } from '../lib/geschiedenis.mjs';
 import { POSITIE_TYPES } from '../lib/schema.mjs';
@@ -31,6 +32,7 @@ const ondertitel = vertaald(start, 'ondertitel', taal);
 const inleiding = vertaald(start, 'inleiding', taal);
 
 const { wortels, alle } = await laadBoom();
+const heeftBuiten = (await laadBuiten()).length > 0;
 const types = bunkertypes(wortels);
 const posities = alle.filter((e) => POSITIE_TYPES.includes(e.type));
 
@@ -150,6 +152,18 @@ const recenteFotos = toonRecent
       <h2>{t('indeling')}</h2>
       <Lijst eenheden={wortels} taal={taal} />
     </section>
+    {/* Wat niet in de indeling hoort, staat er meteen onder. */}
+    {heeftBuiten && (
+      <a class="infoknop" href={buitenHref(taal)}>
+        <span>
+          {t('buiten')}
+          <small>{t('buitenOnder')}</small>
+        </span>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M5 2l6 6-6 6" />
+        </svg>
+      </a>
+    )}
     {/* Eerst wat er is en waar het ligt; daarna wat nieuw is en de naslag. */}
     {kaartZinvol(wortels) && <Kaart eenheden={wortels} titel={t('allePosities')} taal={taal} />}
     {

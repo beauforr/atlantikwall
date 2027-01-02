@@ -1,8 +1,9 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getEntry } from 'astro:content';
 import { bunkertypes, heeftInfopagina, laadBoom, voorouders } from '../../lib/boom';
+import { laadBuiten } from '../../lib/buiten';
 import { deelbeeld, type Deelbeeld } from '../../lib/deelbeeld';
-import { INFOPAGINA } from '../../lib/schema.mjs';
+import { BUITEN, INFOPAGINA } from '../../lib/schema.mjs';
 import { STANDAARDTAAL, TALEN, vertaald } from '../../lib/talen.mjs';
 import { uitleg } from '../../lib/types.mjs';
 import { vertaler } from '../../lib/vertalingen.mjs';
@@ -11,6 +12,7 @@ export const getStaticPaths = (async () => {
   const start = (await getEntry('startpagina', 'startpagina'))!.data;
   const { wortels, alle } = await laadBoom();
   const types = bunkertypes(wortels);
+  const buiten = await laadBuiten();
   const beeld = (pad: string, velden: Deelbeeld) => ({ params: { pad }, props: velden });
 
   // De beelden van een eenheid hebben enkel namen, in elke taal dezelfde. Wat tekst van de site
@@ -41,6 +43,25 @@ export const getStaticPaths = (async () => {
           boven: t('bunkertype'),
           onder: t('plaatsen', type.eenheden.length),
           foto: type.eenheden.find((e) => e.fotos.length)?.fotos[0].foto,
+          treden: 3,
+        }),
+      ),
+      ...(buiten.length
+        ? [
+            beeld(`${voor}${BUITEN}`, {
+              titel: t('buiten'),
+              onder: t('buitenOnder'),
+              foto: buiten.find((p) => p.fotos.length)?.fotos[0].foto,
+              treden: 2,
+            }),
+          ]
+        : []),
+      ...buiten.map((p) =>
+        beeld(`${voor}${BUITEN}/${p.slug}`, {
+          titel: vertaald(p, 'titel', taal)!.tekst,
+          boven: t('buiten'),
+          onder: p.land && t.keuze(p.land),
+          foto: p.fotos[0]?.foto,
           treden: 3,
         }),
       ),

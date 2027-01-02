@@ -206,6 +206,38 @@ content:
         type: select
         options:
           values: [Vrij toegankelijk, Museum, Enkel van buitenaf te zien, Privéterrein]
+      - name: body
+        label: Beschrijving (Nederlands)
+        description: >-
+          Uw uitleg over deze plaats, in doorlopende tekst en zo lang als u wilt: waarvoor diende ze, wat
+          is er gebeurd, wat is er nu nog te zien? Staat op de pagina boven de foto's.
+        type: rich-text
+        options:
+          switcher: false
+      - name: tekst_en
+        label: Beschrijving (Engels)
+        description: >-
+          Niet verplicht. Bezoekers zien de beschrijving in hun taal; ontbreekt die, dan de Engelse,
+          en anders de Nederlandse of de Franse.
+        type: rich-text
+        options:
+          switcher: false
+      - name: tekst_fr
+        label: Beschrijving (Frans)
+        type: rich-text
+        options:
+          switcher: false
+      - name: concept
+        label: Nog na te kijken vertaling (beschrijving)
+        description: >-
+          Deze vertalingen maakte een machine. Klopt de vertaling, haal ze dan hier weg.
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: tekst, label: Nederlands }
+            - { value: tekst_en, label: Engels }
+            - { value: tekst_fr, label: Frans }
       - name: bunkers
         label: Bunkertypes
         description: >-
@@ -304,35 +336,6 @@ content:
             description: Bv. **7,5 cm Beutegeschütz (b)** of **sMg 34**.
             type: string
             required: true
-      - name: body
-        label: Beschrijving (Nederlands)
-        type: rich-text
-        options:
-          switcher: false
-      - name: tekst_en
-        label: Beschrijving (Engels)
-        description: >-
-          Niet verplicht. Bezoekers zien de beschrijving in hun taal; ontbreekt die, dan de Engelse,
-          en anders de Nederlandse of de Franse.
-        type: rich-text
-        options:
-          switcher: false
-      - name: tekst_fr
-        label: Beschrijving (Frans)
-        type: rich-text
-        options:
-          switcher: false
-      - name: concept
-        label: Nog na te kijken vertaling (beschrijving)
-        description: >-
-          Deze vertalingen maakte een machine. Klopt de vertaling, haal ze dan hier weg.
-        type: select
-        options:
-          multiple: true
-          values:
-            - { value: tekst, label: Nederlands }
-            - { value: tekst_en, label: Engels }
-            - { value: tekst_fr, label: Frans }
       - name: fotos
         component: fotos
         description: De eerste foto verschijnt ook in de lijsten en op de kaart.
@@ -395,6 +398,96 @@ content:
             - { value: beschrijving, label: Beschrijving }
             - { value: fotos, label: Foto's }
             - { value: infopagina, label: Infopagina }
+
+  # Plaatsen die niet bij de Atlantikwall horen: één bestand per pagina. Zonder pagina's toont de site
+  # de rubriek nergens.
+  - name: buiten
+    label: Buiten de Atlantikwall
+    icon: Globe02
+    type: collection
+    path: src/content/buiten
+    subfolders: false
+    filename: '{primary}.md'
+    create:
+      label: Nieuwe pagina
+    operations:
+      rename: false
+    view:
+      primary: titel
+      fields: [titel, land, volgorde]
+      sort: [volgorde, titel]
+      search: [titel, land]
+      default:
+        sort: volgorde
+        order: asc
+    fields:
+      - name: titel
+        label: Naam (Nederlands)
+        description: >-
+          Waarover gaat deze pagina? De naam van een plaats of van een streek. Het webadres ontstaat uit
+          de eerste naam en verandert later niet meer mee.
+        type: string
+        required: true
+        options:
+          maxlength: 100
+      - name: titel_en
+        label: Naam (Engels)
+        description: Niet verplicht. Enkel nodig als de naam in het Engels anders is.
+        type: string
+      - name: titel_fr
+        label: Naam (Frans)
+        description: Niet verplicht.
+        type: string
+      - name: land
+        label: Land
+        description: Niet verplicht. De site vertaalt het land zelf, en zet er een vlagje bij.
+        type: select
+        options:
+          # Een nieuw land? Voeg het ook toe aan KEUZES in src/lib/vertalingen.mjs en aan VLAGGEN in
+          # src/lib/vlaggen.mjs.
+          values: [België, Denemarken, Duitsland, Finland, Frankrijk, Griekenland, Italië, Kroatië, Luxemburg, Nederland, Noorwegen, Oostenrijk, Polen, Slovenië, Spanje, Tsjechië, Verenigd Koninkrijk, Zwitserland]
+      - name: body
+        label: Beschrijving (Nederlands)
+        description: >-
+          Niet verplicht. Uw uitleg in doorlopende tekst, zo lang als u wilt. Staat op de pagina boven de
+          foto's.
+        type: rich-text
+        options:
+          switcher: false
+      - name: tekst_en
+        label: Beschrijving (Engels)
+        description: >-
+          Niet verplicht. Bezoekers zien de beschrijving in hun taal; ontbreekt die, dan de Engelse,
+          en anders de Nederlandse of de Franse.
+        type: rich-text
+        options:
+          switcher: false
+      - name: tekst_fr
+        label: Beschrijving (Frans)
+        type: rich-text
+        options:
+          switcher: false
+      - name: concept
+        label: Nog na te kijken vertaling (naam en beschrijving)
+        description: >-
+          Deze vertalingen maakte een machine. Klopt de vertaling, haal ze dan hier weg.
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: titel_en, label: Naam (Engels) }
+            - { value: titel_fr, label: Naam (Frans) }
+            - { value: tekst, label: Beschrijving (Nederlands) }
+            - { value: tekst_en, label: Beschrijving (Engels) }
+            - { value: tekst_fr, label: Beschrijving (Frans) }
+      - name: fotos
+        component: fotos
+        description: De eerste foto verschijnt ook in de lijst van de rubriek.
+      - name: volgorde
+        label: Volgorde
+        description: >-
+          Niet verplicht. Laagste getal staat eerst; zonder getal volgt de pagina daarna, op naam.
+        type: number
 
   - name: startpagina
     label: Startpagina

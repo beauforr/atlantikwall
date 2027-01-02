@@ -1,9 +1,12 @@
 ---
 import { bunkerHref, eenheidHref, infopaginaBoven, type Eenheid } from '../lib/boom';
+import { AFKORTINGEN } from '../lib/afkortingen.mjs';
 import { INFOPAGINA } from '../lib/schema.mjs';
 import { link } from '../lib/url';
 import { vertaler } from '../lib/vertalingen.mjs';
+import { HERKOMST, herkomst } from '../lib/vlaggen.mjs';
 import Bezetting from './Bezetting.astro';
+import Vlag from './Vlag.astro';
 import WapenSilhouet from './WapenSilhouet.astro';
 
 interface Props {
@@ -14,6 +17,9 @@ const { eenheid, taal } = Astro.props;
 // Toestand en toegang staan bovenaan de pagina, in de kernstrook (Eenheid.astro).
 const { bunkers, bezetting, bewapening, route, locatie } = eenheid;
 const t = vertaler(taal);
+/** Waar een buitgemaakt wapen vandaan komt, in woorden bij de vlag: "(b)" is "Belgisch". */
+const landVan = (letter: string) =>
+  AFKORTINGEN.flatMap((g) => g.termen).find(([kort]) => kort === `(${letter})`)?.[2][taal as 'nl'];
 // De troepen van heel de KVA staan op diens pagina "Bezettende troepen".
 const boven = bezetting.length ? infopaginaBoven(eenheid) : undefined;
 // Vijf cijfers na de komma: op een meter na. Zo plak je ze in elke kaart-app.
@@ -109,7 +115,12 @@ const stand = h % 5;
                 {bewapening.map(({ aantal, wapen }) => (
                   <li>
                     {aantal && <span class="aantal">{t.getal(aantal)} ×</span>} <WapenSilhouet wapen={wapen} />
-                    <span class="wapen-naam">{wapen}</span>
+                    <span class="wapen-naam">
+                      {wapen}
+                      {herkomst(wapen).map((letter) => (
+                        <Vlag land={HERKOMST[letter as 'b']} uitleg={landVan(letter)} taal={taal} />
+                      ))}
+                    </span>
                   </li>
                 ))}
               </ul>

@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { AFKORTINGEN } from '../src/lib/afkortingen.mjs';
 import { bijschriften, conceptIn, kiesTaal, TALEN, vertaald } from '../src/lib/talen.mjs';
-import { kenmerken, toegangen, toestanden } from '../src/lib/types.mjs';
+import { kenmerken, landen, toegangen, toestanden } from '../src/lib/types.mjs';
 import { KAART, KEUZES, TEKSTEN, vertaler } from '../src/lib/vertalingen.mjs';
 
 test('de gekozen taal als die er is', () => {
@@ -52,9 +52,10 @@ test('de kaart heeft dezelfde teksten in elke taal', () => {
   const sleutels = Object.keys(KAART.nl).sort();
   for (const taal of TALEN) assert.deepEqual(Object.keys(KAART[taal]).sort(), sleutels, taal);
 });
-test('elke keuze uit .pages.yml (toestand, toegang, kenmerk) is vertaald', () => {
+test('elke keuze uit .pages.yml (toestand, toegang, kenmerk, land) is vertaald', () => {
   assert.ok(kenmerken.length);
-  for (const waarde of [...toestanden, ...toegangen, ...kenmerken]) {
+  assert.ok(landen.length);
+  for (const waarde of [...toestanden, ...toegangen, ...kenmerken, ...landen]) {
     for (const taal of TALEN) assert.ok(KEUZES[waarde]?.[taal], `${waarde} in ${taal}`);
   }
 });
@@ -90,6 +91,9 @@ test('de velden in .pages.yml en de site gebruiken dezelfde namen', () => {
   const start = veld('startpagina');
   for (const v of ['titel_en', 'titel_fr', 'ondertitel_en', 'inleiding_en', 'inleiding_fr', 'voettekst', 'voettekst_en', 'voettekst_fr', 'concept'])
     assert.ok(start.has(v), `startpagina: ${v}`);
+  const buiten = veld('buiten');
+  for (const v of ['titel_en', 'titel_fr', 'land', 'body', 'tekst_en', 'tekst_fr', 'concept', 'foto', 'bijschrift_en', 'volgorde'])
+    assert.ok(buiten.has(v), `buiten: ${v}`);
   const begrippen = veld('begrippen');
   for (const v of ['uitleg', 'uitleg_en', 'uitleg_fr', 'ook', 'concept']) assert.ok(begrippen.has(v), `begrippen: ${v}`);
 });

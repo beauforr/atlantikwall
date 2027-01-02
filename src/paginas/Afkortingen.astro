@@ -1,10 +1,12 @@
 ---
 import '../styles/naslag.css';
 import Schietgat from '../components/Schietgat.astro';
+import Vlag from '../components/Vlag.astro';
 import Basis from '../layouts/Basis.astro';
 import { AFKORTINGEN } from '../lib/afkortingen.mjs';
 import { link } from '../lib/url';
 import { vertaler } from '../lib/vertalingen.mjs';
+import { HERKOMST } from '../lib/vlaggen.mjs';
 import { vereenvoudig } from '../lib/zoektekst.mjs';
 
 interface Props {
@@ -12,6 +14,8 @@ interface Props {
 }
 const { taal } = Astro.props;
 const t = vertaler(taal);
+/** De vlag bij een letter van herkomst: "(b)". Andere afkortingen hebben er geen. */
+const vlagBij = (kort: string) => (HERKOMST as Record<string, string>)[/^\(([a-z])\)$/.exec(kort)?.[1] ?? ''];
 ---
 
 <Basis
@@ -41,7 +45,9 @@ const t = vertaler(taal);
                   <abbr lang="de">{kort}</abbr>
                   {voluit !== kort && <span lang="de">{voluit}</span>}
                 </dt>
-                <dd>{betekenis[taal]}</dd>
+                <dd>
+                  <Vlag land={vlagBij(kort)} /> {betekenis[taal]}
+                </dd>
               </div>
             ))}
           </dl>

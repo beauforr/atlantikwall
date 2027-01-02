@@ -27,6 +27,7 @@ export const TEKSTEN = {
   bunkertypes: { nl: 'Bunkertypes', en: 'Bunker types', fr: 'Types de bunkers' },
   troepen: { nl: 'Troepen', en: 'Units', fr: 'Unités' },
   afkortingen: { nl: 'Afkortingen', en: 'Abbreviations', fr: 'Abréviations' },
+  buiten: { nl: 'Buiten de Atlantikwall', en: 'Beyond the Atlantikwall', fr: 'Hors de l’Atlantikwall' },
   meer: { nl: 'Meer', en: 'More', fr: 'Plus' },
   menu: { nl: 'Menu', en: 'Menu', fr: 'Menu' },
   // Voor schermlezers: de balk onderaan op een telefoon.
@@ -407,6 +408,18 @@ export const TEKSTEN = {
     fr: (n) => meervoud(n, 'lieu', 'lieux'),
   },
 
+  // Buiten de Atlantikwall
+  buitenOnder: {
+    nl: 'Foto’s en uitleg van plaatsen die niet bij de Atlantikwall horen',
+    en: 'Photos of and notes on places that were not part of the Atlantikwall',
+    fr: 'Photos et explications sur des lieux qui ne faisaient pas partie de l’Atlantikwall',
+  },
+  buitenLeeg: {
+    nl: 'Over deze plaats staat nog geen informatie op de site.',
+    en: 'There is no information about this place on the site yet.',
+    fr: 'Il n’y a pas encore d’informations sur ce lieu sur le site.',
+  },
+
   // Troepen
   troep: { nl: 'Eenheid', en: 'Unit', fr: 'Unité' },
   troepenOnder: {
@@ -478,6 +491,25 @@ export const KEUZES = {
   Beton: { nl: 'Beton', en: 'Concrete', fr: 'Béton' },
   Bemanning: { nl: 'Bemanning', en: 'Crew', fr: 'Équipage' },
   Bewapening: { nl: 'Bewapening', en: 'Armament', fr: 'Armement' },
+  // Landen, bij Buiten de Atlantikwall
+  België: { nl: 'België', en: 'Belgium', fr: 'Belgique' },
+  Denemarken: { nl: 'Denemarken', en: 'Denmark', fr: 'Danemark' },
+  Duitsland: { nl: 'Duitsland', en: 'Germany', fr: 'Allemagne' },
+  Finland: { nl: 'Finland', en: 'Finland', fr: 'Finlande' },
+  Frankrijk: { nl: 'Frankrijk', en: 'France', fr: 'France' },
+  Griekenland: { nl: 'Griekenland', en: 'Greece', fr: 'Grèce' },
+  Italië: { nl: 'Italië', en: 'Italy', fr: 'Italie' },
+  Kroatië: { nl: 'Kroatië', en: 'Croatia', fr: 'Croatie' },
+  Luxemburg: { nl: 'Luxemburg', en: 'Luxembourg', fr: 'Luxembourg' },
+  Nederland: { nl: 'Nederland', en: 'Netherlands', fr: 'Pays-Bas' },
+  Noorwegen: { nl: 'Noorwegen', en: 'Norway', fr: 'Norvège' },
+  Oostenrijk: { nl: 'Oostenrijk', en: 'Austria', fr: 'Autriche' },
+  Polen: { nl: 'Polen', en: 'Poland', fr: 'Pologne' },
+  Slovenië: { nl: 'Slovenië', en: 'Slovenia', fr: 'Slovénie' },
+  Spanje: { nl: 'Spanje', en: 'Spain', fr: 'Espagne' },
+  Tsjechië: { nl: 'Tsjechië', en: 'Czechia', fr: 'Tchéquie' },
+  'Verenigd Koninkrijk': { nl: 'Verenigd Koninkrijk', en: 'United Kingdom', fr: 'Royaume-Uni' },
+  Zwitserland: { nl: 'Zwitserland', en: 'Switzerland', fr: 'Suisse' },
 };
 
 /** Datums zoals een bezoeker ze in zijn taal leest: "10 dec 1941". */

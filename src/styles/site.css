@@ -219,6 +219,12 @@ a {
     display: none;
   }
 }
+/* "Buiten de Atlantikwall" past pas op een breed scherm naast de rest; anders leiden de startpagina en de voet erheen. */
+@media (width < 90rem) {
+  .balk .menu .ruim {
+    display: none;
+  }
+}
 .balk a:hover,
 .balk a[aria-current] {
   background: #2c2b29;

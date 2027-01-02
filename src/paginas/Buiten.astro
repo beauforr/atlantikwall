@@ -1,0 +1,79 @@
+---
+import Schietgat from '../components/Schietgat.astro';
+import Silhouet from '../components/Silhouet.astro';
+import Vlag from '../components/Vlag.astro';
+import Basis from '../layouts/Basis.astro';
+import { buitenHref, buitenPad, laadBuiten } from '../lib/buiten';
+import { verklein } from '../lib/fotos';
+import { BUITEN } from '../lib/schema.mjs';
+import { STANDAARDTAAL, vertaald } from '../lib/talen.mjs';
+import { link } from '../lib/url';
+import { vertaler } from '../lib/vertalingen.mjs';
+
+/** De rubriek "Buiten de Atlantikwall": een lijst van haar pagina's. */
+interface Props {
+  taal: string;
+}
+const { taal } = Astro.props;
+const t = vertaler(taal);
+const rijen = await Promise.all(
+  (await laadBuiten()).map(async (p) => ({
+    href: buitenHref(taal, p.slug),
+    titel: vertaald(p, 'titel', taal)!,
+    land: p.land,
+    onder: [p.land && t.keuze(p.land), p.fotos.length > 0 && t('aantalFotos', p.fotos.length)].filter(Boolean).join(' · '),
+    beeld: p.fotos[0] && (await verklein(p.fotos[0].foto, 176)),
+  })),
+);
+// Heeft een deel van de rijen een foto, dan krijgt de rest een tekening: zo blijft de kolom recht.
+const metBeelden = rijen.some((r) => r.beeld);
+---
+
+<Basis
+  taal={taal}
+  pad={buitenPad()}
+  titel={t('buiten')}
+  beschrijving={t('buitenOnder')}
+  deel={`${taal === STANDAARDTAAL ? '' : `${taal}/`}${BUITEN}`}
+  omhoog={{ titel: t('overzicht'), href: link('/', taal) }}
+  huidig="buiten"
+>
+  <header class="wand">
+    <Schietgat treden={1}>
+      <h1>{t('buiten')}</h1>
+      <p>{t('buitenOnder')}</p>
+    </Schietgat>
+  </header>
+  <main id="inhoud">
+    <ul class="planken">
+      {
+        rijen.map((r) => (
+          <li>
+            <a href={r.href}>
+              {r.beeld ? (
+                <span class="plank-beeld">
+                  <img src={r.beeld.src} alt="" width="88" height="88" loading="lazy" decoding="async" />
+                </span>
+              ) : (
+                metBeelden && <Silhouet klasse="plank-leeg" />
+              )}
+              <span class="plank-tekst">
+                <span class="plank-naam" lang={r.titel.taal}>
+                  {r.titel.tekst}
+                </span>
+                {r.onder && (
+                  <span class="plank-onder">
+                    <Vlag land={r.land} /> {r.onder}
+                  </span>
+                )}
+              </span>
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M5 2l6 6-6 6" />
+              </svg>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</Basis>

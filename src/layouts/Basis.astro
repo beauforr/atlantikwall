@@ -16,6 +16,7 @@ import zoekbeeld from '../assets/zoekbeeld.jpg';
 import Vergroot from '../components/Vergroot.astro';
 import Voet from '../components/Voet.astro';
 import Zoeken from '../components/Zoeken.astro';
+import { buitenPad, laadBuiten } from '../lib/buiten';
 import { TAALSCRIPT } from '../lib/taalkeuze.mjs';
 import { STANDAARDTAAL, TALEN, vertaald } from '../lib/talen.mjs';
 import { url, link } from '../lib/url';
@@ -33,7 +34,7 @@ interface Props {
   /** Eén niveau hoger. Zonder dit staat de naam van de site in de balk. */
   omhoog?: { titel: string; href: string };
   /** Welk menu-item bij deze pagina hoort. */
-  huidig?: 'kaart' | 'bunkertypes' | 'troepen' | 'begrippen' | 'afkortingen' | 'posities';
+  huidig?: 'kaart' | 'bunkertypes' | 'troepen' | 'begrippen' | 'afkortingen' | 'posities' | 'buiten';
   /** Pad van het deelbeeld onder /deel/; zonder dit het beeld van de startpagina. */
   deel?: string;
   /** De weg naar deze pagina, met de pagina zelf achteraan: zo tonen zoekmachines ze. */
@@ -55,10 +56,19 @@ const volledig = (p: string) => new URL(p, Astro.site ?? Astro.url).href;
 const thuis = link('/', taal);
 const deelbeeld = deel ?? (taal === STANDAARDTAAL ? 'start' : `${taal}/start`);
 // De naslagpagina's: in de balk (en onderaan elke pagina, als platen: Voet.astro).
-const naslag = (['posities', 'bunkertypes', 'troepen', 'begrippen', 'afkortingen'] as const).map((sleutel) => ({
+const naslag = [
+  ...(['posities', 'bunkertypes', 'troepen', 'begrippen', 'afkortingen'] as const).map((sleutel) => ({
+    sleutel,
+    pad: `/${sleutel}/`,
+  })),
+  // Pas als de redacteur er een pagina in zette.
+  ...((await laadBuiten()).length ? [{ sleutel: 'buiten' as const, pad: buitenPad() }] : []),
+].map(({ sleutel, pad }) => ({
   naam: t(sleutel),
-  href: link(`/${sleutel}/`, taal),
+  href: link(pad, taal),
   huidig: huidig === sleutel,
+  // Een lange naam: in de balk enkel waar ze past (.ruim in site.css).
+  ruim: sleutel === 'buiten',
 }));
 // Gegevens voor zoekmachines (schema.org). "<" gecodeerd: zo kan een naam het script nooit afsluiten.
 const schemaOrg = [
@@ -219,7 +229,7 @@ const talen = TALEN.map((tl) => ({ taal: tl, naam: vertaler(tl)('taalnaam'), hre
         {/* Breed: alles naast elkaar. Smaller: dezelfde links in het menu "Meer". */}
         {
           naslag.map((n) => (
-            <a class="breed" href={n.href} aria-current={n.huidig ? 'page' : undefined}>
+            <a class:list={['breed', { ruim: n.ruim }]} href={n.href} aria-current={n.huidig ? 'page' : undefined}>
               {n.naam}
             </a>
           ))

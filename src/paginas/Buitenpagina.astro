@@ -1,0 +1,63 @@
+---
+import ConceptMelding from '../components/ConceptMelding.astro';
+import Fotos from '../components/Fotos.astro';
+import Schietgat from '../components/Schietgat.astro';
+import Tekst from '../components/Tekst.astro';
+import Vlag from '../components/Vlag.astro';
+import Basis from '../layouts/Basis.astro';
+import { buitenHref, buitenPad, type Buitenpagina } from '../lib/buiten';
+import { BUITEN } from '../lib/schema.mjs';
+import { STANDAARDTAAL, vertaald } from '../lib/talen.mjs';
+import { eersteZin } from '../lib/tekst.mjs';
+import { vertaler } from '../lib/vertalingen.mjs';
+
+/** Eén pagina van de rubriek "Buiten de Atlantikwall": een tekst en foto's. */
+interface Props {
+  pagina: Buitenpagina;
+  taal: string;
+}
+const { pagina, taal } = Astro.props;
+const t = vertaler(taal);
+const hier = buitenHref(taal, pagina.slug);
+const titel = vertaald(pagina, 'titel', taal)!;
+const tekst = vertaald(pagina, 'tekst', taal);
+const land = pagina.land && t.keuze(pagina.land);
+---
+
+<Basis
+  taal={taal}
+  pad={buitenPad(pagina.slug)}
+  titel={titel.tekst}
+  beschrijving={[land, t('buiten'), eersteZin(tekst?.tekst)].filter(Boolean).join(' · ')}
+  deel={`${taal === STANDAARDTAAL ? '' : `${taal}/`}${BUITEN}/${pagina.slug}`}
+  omhoog={{ titel: t('buiten'), href: buitenHref(taal) }}
+  kruimels={[
+    { naam: t('buiten'), href: buitenHref(taal) },
+    { naam: titel.tekst, href: hier },
+  ]}
+  huidig="buiten"
+>
+  <header class="wand">
+    <Schietgat treden={2}>
+      {land && (
+        <p class="soort">
+          <Vlag land={pagina.land} /> {land}
+        </p>
+      )}
+      <h1 lang={titel.taal}>{titel.tekst}</h1>
+    </Schietgat>
+  </header>
+  <main id="inhoud">
+    <ConceptMelding
+      teksten={[
+        [pagina, 'titel'],
+        [pagina, 'tekst'],
+        ...pagina.fotos.map((f) => [f, 'bijschrift'] as [object, string]),
+      ]}
+      taal={taal}
+    />
+    {tekst && <Tekst markdown={tekst.tekst} taal={taal} lang={tekst.taal} niet={hier} />}
+    <Fotos fotos={pagina.fotos} bij={titel.tekst} taal={taal} niet={hier} id="fotos" />
+    {!tekst && !pagina.fotos.length && <p class="leeg">{t('buitenLeeg')}</p>}
+  </main>
+</Basis>

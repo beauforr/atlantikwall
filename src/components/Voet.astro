@@ -1,6 +1,7 @@
 ---
 import '../styles/strand.css';
 import { getEntry } from 'astro:content';
+import { buitenHref, laadBuiten } from '../lib/buiten';
 import { branding, golflijn, helmpol, schuimkoppen, WATERLIJN } from '../lib/strand.mjs';
 import { vertaald } from '../lib/talen.mjs';
 import { link } from '../lib/url';
@@ -28,6 +29,8 @@ const knoppen = (['bunkertypes', 'troepen', 'begrippen', 'afkortingen', 'positie
   pad: `/${sleutel}/`,
   huidig: sleutel === huidig,
 }));
+// De rubriek "Buiten de Atlantikwall" is een dunne plaat zoals contact: zo blijft het rooster vol, ook zonder haar.
+const heeftBuiten = (await laadBuiten()).length > 0;
 
 // Drie rijen golven voor het strand onderaan, elk met een andere golflengte (strand.mjs): ze drijven
 // elk op hun eigen tempo, achteraan het traagst, en samen herhaalt het beeld zich pas na heel lang.
@@ -79,6 +82,17 @@ const helm = [
         <small><time datetime={bouwIso} data-relatief>{bouwmoment(taal)}</time></small>
       </span>
     </p>
+    {heeftBuiten && (
+      <a class="infoknop plaat-breed" href={buitenHref(taal)} aria-current={huidig === 'buiten' ? 'page' : undefined}>
+        <span>
+          {t('buiten')}
+          <small>{t('buitenOnder')}</small>
+        </span>
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M5 2l6 6-6 6" />
+        </svg>
+      </a>
+    )}
     {/* Het adres staat niet in de HTML: bediening.ts zet het pas in de browser in elkaar en toont de plaat. */}
     <a class="infoknop plaat-breed contact" data-contact hidden>
       <span>

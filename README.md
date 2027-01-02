@@ -4,10 +4,11 @@
 
 <p align="center">
   <b>The Atlantic Wall, from army command down to the smallest strongpoint.</b><br>
-  A website with a map, photos and bunker types for every position.
+  A website with a map, photos, bunker types and the troops that were there.
 </p>
 
 <p align="center">
+  <a href="https://belgianatlantikwallbunkersite.be"><b>Visit the site</b></a> ·
   <a href="docs/beheer.md"><b>Setup</b></a> ·
   <a href="HANDLEIDING.md"><b>Handleiding voor de redacteur</b></a> ·
   <a href="docs/beheer.md#7-working-on-the-site"><b>Development</b></a>
@@ -20,12 +21,14 @@
 | | |
 | :-: | --- |
 | <img src="docs/beeld/stp.svg" width="34" alt=""> | **Drill down** from AOK to KVA to Stützpunkt and Widerstandsnest, and back up in one tap |
-| <img src="docs/beeld/wn.svg" width="34" alt=""> | **Map** with every position, filters for condition and access, and "near me" |
+| <img src="docs/beeld/wn.svg" width="34" alt=""> | **Map** with every position whose location is known, filters for type, sector, bunker type and photos, and "near me" |
+| <img src="docs/beeld/boek.svg" width="34" alt=""> | **Search** that forgives typos: positions, places, bunker types, weapons, troops and photo captions |
 | <img src="docs/beeld/bunker.svg" width="34" alt=""> | **Bunker types**: every place with an R621 on one page |
-| <img src="docs/beeld/boek.svg" width="34" alt=""> | **Glossary** for the German terms, linked from every caption and text, plus a page of weapon and unit **abbreviations** |
+| <img src="docs/beeld/boek.svg" width="34" alt=""> | **Glossary** for the German terms, linked from every caption and text, plus a page of weapon and unit **abbreviations**, with a flag for the origin of captured weapons |
 | <img src="docs/beeld/stp.svg" width="34" alt=""> | **Troops**: a page per German unit with every position it held, and **timelines** built only from the dates on the site |
 | <img src="docs/beeld/wn.svg" width="34" alt=""> | **Photos** in rows that keep their shape; a viewer with zoom, arrows, swipe and a working back button |
 | <img src="docs/beeld/bunker.svg" width="34" alt=""> | **Dutch, English and French**, with a notice on pages that still have draft translations, and a **dark mode** |
+| <img src="docs/beeld/boek.svg" width="34" alt=""> | **Outside the Atlantikwall**: a separate section for other places, hidden until the editor adds the first page |
 
 ## How an edit goes live
 

@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { bunkertypes, heeftInfopagina, laadBoom, troepen } from '../lib/boom';
+import { buitenPad, buitenRoutes } from '../lib/buiten';
 import { INFOPAGINA } from '../lib/schema.mjs';
 import { STANDAARDTAAL, TALEN } from '../lib/talen.mjs';
 import { link } from '../lib/url';
@@ -22,6 +23,7 @@ export const GET: APIRoute = async ({ site, url: adres }) => {
     ...types.map((t) => `/bunkertypes/${t.slug}/`),
     ...(lijst.length ? ['/troepen/'] : []),
     ...lijst.map((t) => `/troepen/${t.slug}/`),
+    ...(await buitenRoutes()).map(({ slug }) => buitenPad(slug)),
     ...alle.flatMap((e) => [`/${e.pad}/`, ...(heeftInfopagina(e) ? [`/${e.pad}/${INFOPAGINA}/`] : [])]),
   ];
   const volledig = (pad: string, taal: string) => new URL(link(pad, taal), site ?? adres).href;
